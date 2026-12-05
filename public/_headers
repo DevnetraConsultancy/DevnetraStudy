@@ -1,0 +1,21 @@
+/geography/sw.js
+  Cache-Control: no-cache
+  Service-Worker-Allowed: /geography/
+
+/geography/data/geo/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+/geography/vendor/*
+  Cache-Control: public, max-age=2592000, immutable
+
+/geography/assets/*
+  Cache-Control: public, max-age=604800
+
+/geography/js/*
+  Cache-Control: public, max-age=0, must-revalidate
+
+/geography/css/*
+  Cache-Control: public, max-age=0, must-revalidate
+
+/geography/data/*
+  Cache-Control: public, max-age=0, must-revalidate
