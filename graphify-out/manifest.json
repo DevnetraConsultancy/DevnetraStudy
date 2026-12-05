@@ -1,0 +1,2076 @@
+{
+  "app/globals.css": {
+    "mtime": 1796490540.1829364,
+    "seen": 1796496326.2416341,
+    "ast_hash": "91fa14e34619d67f980603dce6e40fab",
+    "semantic_hash": "91fa14e34619d67f980603dce6e40fab",
+    "ast_empty": true
+  },
+  "app/layout.js": {
+    "mtime": 1796489256.47855,
+    "seen": 1796496326.241645,
+    "ast_hash": "ef282e7c5253a00454aa4b7a62f672ed",
+    "semantic_hash": "ef282e7c5253a00454aa4b7a62f672ed"
+  },
+  "app/math/page.js": {
+    "mtime": 1796489256.47855,
+    "seen": 1796496326.2417853,
+    "ast_hash": "de6d034322781b07973e58d65e0c2f35",
+    "semantic_hash": "de6d034322781b07973e58d65e0c2f35"
+  },
+  "app/page.js": {
+    "mtime": 1796489256.47855,
+    "seen": 1796496326.2418795,
+    "ast_hash": "8c96c2b12391fc54ba30e05e56d0c16a",
+    "semantic_hash": "8c96c2b12391fc54ba30e05e56d0c16a"
+  },
+  "app/polity/page.js": {
+    "mtime": 1796489256.47855,
+    "seen": 1796496326.242042,
+    "ast_hash": "9e1f3dc2f23400c0d144a622cc1de5c5",
+    "semantic_hash": "9e1f3dc2f23400c0d144a622cc1de5c5"
+  },
+  "app/polity/polity.css": {
+    "mtime": 1796489256.480276,
+    "seen": 1796496326.2421305,
+    "ast_hash": "10782a638dfd7403a332ceaa6f505c42",
+    "semantic_hash": "10782a638dfd7403a332ceaa6f505c42",
+    "ast_empty": true
+  },
+  "app/reasoning/page.js": {
+    "mtime": 1796489256.480276,
+    "seen": 1796496326.2421353,
+    "ast_hash": "4d8befae21e642ccfde121223766048e",
+    "semantic_hash": "4d8befae21e642ccfde121223766048e"
+  },
+  "app/reasoning/reasoning.css": {
+    "mtime": 1796489256.4808645,
+    "seen": 1796496326.242221,
+    "ast_hash": "395acb3a789cafd2e3246f021cb615d4",
+    "semantic_hash": "395acb3a789cafd2e3246f021cb615d4",
+    "ast_empty": true
+  },
+  "app/static-gk/page.js": {
+    "mtime": 1796489256.4808645,
+    "seen": 1796496326.242225,
+    "ast_hash": "6ea4b524ee1489040502f61e2f60e797",
+    "semantic_hash": "6ea4b524ee1489040502f61e2f60e797"
+  },
+  "app/static-gk/sgk.css": {
+    "mtime": 1796489256.4811196,
+    "seen": 1796496326.242313,
+    "ast_hash": "2f8da4425958eae6a12e62c6c84fa18d",
+    "semantic_hash": "2f8da4425958eae6a12e62c6c84fa18d",
+    "ast_empty": true
+  },
+  "components/App.js": {
+    "mtime": 1796490115.2562354,
+    "seen": 1796496326.2423167,
+    "ast_hash": "811864581a694c30ca3538155169d34a",
+    "semantic_hash": "811864581a694c30ca3538155169d34a"
+  },
+  "components/Fold.js": {
+    "mtime": 1796489256.4814928,
+    "seen": 1796496326.2424414,
+    "ast_hash": "ff2e94e9287bd1bce49b1f53e59c1d7e",
+    "semantic_hash": "ff2e94e9287bd1bce49b1f53e59c1d7e"
+  },
+  "components/SideDock.js": {
+    "mtime": 1796489256.4814928,
+    "seen": 1796496326.2425663,
+    "ast_hash": "1ec6b5985bb0b8a9a556faf240d3fde6",
+    "semantic_hash": "1ec6b5985bb0b8a9a556faf240d3fde6"
+  },
+  "components/StudyApp.js": {
+    "mtime": 1796490231.4686606,
+    "seen": 1796496326.2426422,
+    "ast_hash": "02ab0bc8f3b15ecce9187e84bd1cc597",
+    "semantic_hash": "02ab0bc8f3b15ecce9187e84bd1cc597"
+  },
+  "components/StudyIcons.js": {
+    "mtime": 1796489256.4814928,
+    "seen": 1796496326.2427158,
+    "ast_hash": "29dcd2d9acac08ceca518492a0038bda",
+    "semantic_hash": "29dcd2d9acac08ceca518492a0038bda"
+  },
+  "components/polity/PolityApp.js": {
+    "mtime": 1796490410.1362598,
+    "seen": 1796496326.24279,
+    "ast_hash": "be4e9d3c459cc33ed3f24c7b9d046335",
+    "semantic_hash": "be4e9d3c459cc33ed3f24c7b9d046335"
+  },
+  "components/reasoning/ReasoningApp.js": {
+    "mtime": 1796490115.6762667,
+    "seen": 1796496326.2428718,
+    "ast_hash": "a2239fc7cd9a19584757b764d92ef319",
+    "semantic_hash": "a2239fc7cd9a19584757b764d92ef319"
+  },
+  "components/sgk/StaticGK.js": {
+    "mtime": 1796490523.0331216,
+    "seen": 1796496326.242962,
+    "ast_hash": "c0738f388ca3d8b881dde0f31519f6a7",
+    "semantic_hash": "c0738f388ca3d8b881dde0f31519f6a7"
+  },
+  "lib/chapters/ages.js": {
+    "mtime": 1796489256.48655,
+    "seen": 1796496326.243044,
+    "ast_hash": "dacc994a66061a8c50e1285ee0689475",
+    "semantic_hash": "dacc994a66061a8c50e1285ee0689475"
+  },
+  "lib/chapters/algebra.js": {
+    "mtime": 1796489256.48655,
+    "seen": 1796496326.2431269,
+    "ast_hash": "662488a7ba8f366ef6a21a8a0c3fb4c5",
+    "semantic_hash": "662488a7ba8f366ef6a21a8a0c3fb4c5"
+  },
+  "lib/chapters/average.js": {
+    "mtime": 1796489256.48655,
+    "seen": 1796496326.2432063,
+    "ast_hash": "f2d5206d073c4f6eea4f606cc3c70ef1",
+    "semantic_hash": "f2d5206d073c4f6eea4f606cc3c70ef1"
+  },
+  "lib/chapters/boats.js": {
+    "mtime": 1796489256.49055,
+    "seen": 1796496326.2432845,
+    "ast_hash": "54977d38020caae42d7d6f9def40d029",
+    "semantic_hash": "54977d38020caae42d7d6f9def40d029"
+  },
+  "lib/chapters/calendar.js": {
+    "mtime": 1796489256.49055,
+    "seen": 1796496326.2433646,
+    "ast_hash": "cf8794861557ebde05c296221c1bace3",
+    "semantic_hash": "cf8794861557ebde05c296221c1bace3"
+  },
+  "lib/chapters/chain.js": {
+    "mtime": 1796489256.49055,
+    "seen": 1796496326.2434964,
+    "ast_hash": "800078027cd285c8d9b9b5f5fd9d4297",
+    "semantic_hash": "800078027cd285c8d9b9b5f5fd9d4297"
+  },
+  "lib/chapters/circles.js": {
+    "mtime": 1796489256.49455,
+    "seen": 1796496326.2435882,
+    "ast_hash": "83f6a75041206bee97faaa8dac5838dd",
+    "semantic_hash": "83f6a75041206bee97faaa8dac5838dd"
+  },
+  "lib/chapters/clock.js": {
+    "mtime": 1796489256.49455,
+    "seen": 1796496326.2436697,
+    "ast_hash": "3403980fc4d6fbab1fd7e40e4b1ba476",
+    "semantic_hash": "3403980fc4d6fbab1fd7e40e4b1ba476"
+  },
+  "lib/chapters/coord.js": {
+    "mtime": 1796489256.49455,
+    "seen": 1796496326.2437491,
+    "ast_hash": "6c0f81d0f01933f4605af8674e2fb47b",
+    "semantic_hash": "6c0f81d0f01933f4605af8674e2fb47b"
+  },
+  "lib/chapters/di.js": {
+    "mtime": 1796489256.49855,
+    "seen": 1796496326.2438283,
+    "ast_hash": "e1f7293caeb8b76163ab10bcb9778ae7",
+    "semantic_hash": "e1f7293caeb8b76163ab10bcb9778ae7"
+  },
+  "lib/chapters/discount.js": {
+    "mtime": 1796489256.49855,
+    "seen": 1796496326.2439082,
+    "ast_hash": "c90ca6ff13cb009014bd4c16422a179f",
+    "semantic_hash": "c90ca6ff13cb009014bd4c16422a179f"
+  },
+  "lib/chapters/ds.js": {
+    "mtime": 1796489256.49855,
+    "seen": 1796496326.243987,
+    "ast_hash": "40cf151172fe4f45d329398b41eb4c28",
+    "semantic_hash": "40cf151172fe4f45d329398b41eb4c28"
+  },
+  "lib/chapters/fastcalc.js": {
+    "mtime": 1796489256.50255,
+    "seen": 1796496326.2440662,
+    "ast_hash": "b1a2aef141219b4d5946157d9c2ef0f2",
+    "semantic_hash": "b1a2aef141219b4d5946157d9c2ef0f2"
+  },
+  "lib/chapters/hcflcm.js": {
+    "mtime": 1796489256.50255,
+    "seen": 1796496326.2441592,
+    "ast_hash": "523bda8a2fda057dc3d7ab64b0951d58",
+    "semantic_hash": "523bda8a2fda057dc3d7ab64b0951d58"
+  },
+  "lib/chapters/heights.js": {
+    "mtime": 1796489256.50655,
+    "seen": 1796496326.2442386,
+    "ast_hash": "64e1a5880453c3a1fa900fc7b4335677",
+    "semantic_hash": "64e1a5880453c3a1fa900fc7b4335677"
+  },
+  "lib/chapters/index.js": {
+    "mtime": 1796489256.50655,
+    "seen": 1796496326.2443173,
+    "ast_hash": "fcbfbe73fe2a87caffe0239314e39543",
+    "semantic_hash": "fcbfbe73fe2a87caffe0239314e39543"
+  },
+  "lib/chapters/indices.js": {
+    "mtime": 1796489256.50655,
+    "seen": 1796496326.2444334,
+    "ast_hash": "d15ac3d8bd3b4a483eacd80efb69d303",
+    "semantic_hash": "d15ac3d8bd3b4a483eacd80efb69d303"
+  },
+  "lib/chapters/interest.js": {
+    "mtime": 1796489256.50655,
+    "seen": 1796496326.2445378,
+    "ast_hash": "30705ecdbc919e7837b72053bbb9519d",
+    "semantic_hash": "30705ecdbc919e7837b72053bbb9519d"
+  },
+  "lib/chapters/lineq.js": {
+    "mtime": 1796489256.51055,
+    "seen": 1796496326.2446198,
+    "ast_hash": "7baf2e8e934b87b94e4a470f433d44b7",
+    "semantic_hash": "7baf2e8e934b87b94e4a470f433d44b7"
+  },
+  "lib/chapters/log.js": {
+    "mtime": 1796489256.51055,
+    "seen": 1796496326.244737,
+    "ast_hash": "0fcc4d0271a5898c041a4134be6e6820",
+    "semantic_hash": "0fcc4d0271a5898c041a4134be6e6820"
+  },
+  "lib/chapters/mens2d.js": {
+    "mtime": 1796489256.51455,
+    "seen": 1796496326.2448196,
+    "ast_hash": "bab49d6447435bea17379165bcfca917",
+    "semantic_hash": "bab49d6447435bea17379165bcfca917"
+  },
+  "lib/chapters/mens3d.js": {
+    "mtime": 1796489256.51455,
+    "seen": 1796496326.2448997,
+    "ast_hash": "ed5a5422ac64d1af0bd9981e57186e44",
+    "semantic_hash": "ed5a5422ac64d1af0bd9981e57186e44"
+  },
+  "lib/chapters/mixture.js": {
+    "mtime": 1796489256.51855,
+    "seen": 1796496326.2449794,
+    "ast_hash": "3bae8916eca114f254339cc8a621115d",
+    "semantic_hash": "3bae8916eca114f254339cc8a621115d"
+  },
+  "lib/chapters/number.js": {
+    "mtime": 1796489256.51855,
+    "seen": 1796496326.2450583,
+    "ast_hash": "6084b28a7d16270647a538e417bce4f6",
+    "semantic_hash": "6084b28a7d16270647a538e417bce4f6"
+  },
+  "lib/chapters/numbers.js": {
+    "mtime": 1796489256.5225499,
+    "seen": 1796496326.2451365,
+    "ast_hash": "dc55e4be0dad0bbfebada0f8668495c0",
+    "semantic_hash": "dc55e4be0dad0bbfebada0f8668495c0"
+  },
+  "lib/chapters/partnership.js": {
+    "mtime": 1796489256.5225499,
+    "seen": 1796496326.2452328,
+    "ast_hash": "1b42bc538aa316953973f15339287ece",
+    "semantic_hash": "1b42bc538aa316953973f15339287ece"
+  },
+  "lib/chapters/percentage.js": {
+    "mtime": 1796489256.52655,
+    "seen": 1796496326.2453132,
+    "ast_hash": "cc5a3fcfa3cecbd75da2c0b1e34dac53",
+    "semantic_hash": "cc5a3fcfa3cecbd75da2c0b1e34dac53"
+  },
+  "lib/chapters/perm.js": {
+    "mtime": 1796489256.52655,
+    "seen": 1796496326.2454355,
+    "ast_hash": "2ab73e6be0b485be1e8541a361b1b7a7",
+    "semantic_hash": "2ab73e6be0b485be1e8541a361b1b7a7"
+  },
+  "lib/chapters/pipes.js": {
+    "mtime": 1796489256.53055,
+    "seen": 1796496326.24554,
+    "ast_hash": "dcdff50ea18176bcda660c7f39040eca",
+    "semantic_hash": "dcdff50ea18176bcda660c7f39040eca"
+  },
+  "lib/chapters/poly.js": {
+    "mtime": 1796489256.53055,
+    "seen": 1796496326.245623,
+    "ast_hash": "dc4e47e0508efa3242f9d98d90ac6670",
+    "semantic_hash": "dc4e47e0508efa3242f9d98d90ac6670"
+  },
+  "lib/chapters/prob.js": {
+    "mtime": 1796489256.53055,
+    "seen": 1796496326.245704,
+    "ast_hash": "e6b2916dc7deefeae4e10f0ec9cf9b60",
+    "semantic_hash": "e6b2916dc7deefeae4e10f0ec9cf9b60"
+  },
+  "lib/chapters/profitloss.js": {
+    "mtime": 1796489256.53455,
+    "seen": 1796496326.2457838,
+    "ast_hash": "b449e0cf535c707ffa7912520d09e215",
+    "semantic_hash": "b449e0cf535c707ffa7912520d09e215"
+  },
+  "lib/chapters/quadeq.js": {
+    "mtime": 1796489256.53455,
+    "seen": 1796496326.245864,
+    "ast_hash": "88066b8b399ae5f0b057e17402b3207a",
+    "semantic_hash": "88066b8b399ae5f0b057e17402b3207a"
+  },
+  "lib/chapters/quadri.js": {
+    "mtime": 1796489256.53855,
+    "seen": 1796496326.2460127,
+    "ast_hash": "27a0f019618f4a2552228cea6b2cac67",
+    "semantic_hash": "27a0f019618f4a2552228cea6b2cac67"
+  },
+  "lib/chapters/races.js": {
+    "mtime": 1796489256.53855,
+    "seen": 1796496326.246103,
+    "ast_hash": "3f07653fc49b57d2bbe7744df66fd209",
+    "semantic_hash": "3f07653fc49b57d2bbe7744df66fd209"
+  },
+  "lib/chapters/ratio.js": {
+    "mtime": 1796489256.53855,
+    "seen": 1796496326.2462306,
+    "ast_hash": "459ae880c133cbe6588c44d78824a34d",
+    "semantic_hash": "459ae880c133cbe6588c44d78824a34d"
+  },
+  "lib/chapters/roots.js": {
+    "mtime": 1796489256.54255,
+    "seen": 1796496326.2463152,
+    "ast_hash": "2b5e2f13b4f551bd9cd1004047415dcb",
+    "semantic_hash": "2b5e2f13b4f551bd9cd1004047415dcb"
+  },
+  "lib/chapters/series.js": {
+    "mtime": 1796489256.54255,
+    "seen": 1796496326.246434,
+    "ast_hash": "6717de84d771c0c386666c75bfd309b8",
+    "semantic_hash": "6717de84d771c0c386666c75bfd309b8"
+  },
+  "lib/chapters/shares.js": {
+    "mtime": 1796489256.54655,
+    "seen": 1796496326.246539,
+    "ast_hash": "9ac6b264b931d21c9be5f2dcfc0759b3",
+    "semantic_hash": "9ac6b264b931d21c9be5f2dcfc0759b3"
+  },
+  "lib/chapters/simplify.js": {
+    "mtime": 1796489256.54655,
+    "seen": 1796496326.2466211,
+    "ast_hash": "65b0eac772f229016951b85cf7a32fe5",
+    "semantic_hash": "65b0eac772f229016951b85cf7a32fe5"
+  },
+  "lib/chapters/speed.js": {
+    "mtime": 1796489256.54655,
+    "seen": 1796496326.2467012,
+    "ast_hash": "2a29af24332a790afb8b215ff6015c4b",
+    "semantic_hash": "2a29af24332a790afb8b215ff6015c4b"
+  },
+  "lib/chapters/stats.js": {
+    "mtime": 1796489256.55055,
+    "seen": 1796496326.2467864,
+    "ast_hash": "dfa8dca8bedeb9ec81ea4b73218d268b",
+    "semantic_hash": "dfa8dca8bedeb9ec81ea4b73218d268b"
+  },
+  "lib/chapters/trains.js": {
+    "mtime": 1796489256.55055,
+    "seen": 1796496326.2468662,
+    "ast_hash": "a22c2545fd3bcf3f87b5bfaa5b5b330d",
+    "semantic_hash": "a22c2545fd3bcf3f87b5bfaa5b5b330d"
+  },
+  "lib/chapters/triangles.js": {
+    "mtime": 1796489256.55455,
+    "seen": 1796496326.2469451,
+    "ast_hash": "00110db4969e3e50432e3dec9d4097ef",
+    "semantic_hash": "00110db4969e3e50432e3dec9d4097ef"
+  },
+  "lib/chapters/trig.js": {
+    "mtime": 1796489256.55455,
+    "seen": 1796496326.2470343,
+    "ast_hash": "5c1ae55ff4fe91518804dfc248cb40ab",
+    "semantic_hash": "5c1ae55ff4fe91518804dfc248cb40ab"
+  },
+  "lib/chapters/work.js": {
+    "mtime": 1796489256.55855,
+    "seen": 1796496326.2471154,
+    "ast_hash": "58c077f4c9ca7bff8a53258f76121d1e",
+    "semantic_hash": "58c077f4c9ca7bff8a53258f76121d1e"
+  },
+  "lib/fig.js": {
+    "mtime": 1796489256.55855,
+    "seen": 1796496326.2471948,
+    "ast_hash": "6397cebc424a6d865194b0cc519581f4",
+    "semantic_hash": "6397cebc424a6d865194b0cc519581f4"
+  },
+  "lib/polity/ch/activism.js": {
+    "mtime": 1796489256.5601642,
+    "seen": 1796496326.2472684,
+    "ast_hash": "38cd4e18bc35d44679858d4426755ac7",
+    "semantic_hash": "38cd4e18bc35d44679858d4426755ac7"
+  },
+  "lib/polity/ch/advgen.js": {
+    "mtime": 1796489256.5611508,
+    "seen": 1796496326.247359,
+    "ast_hash": "a0703ad4eff19d3908186539a61a8b6f",
+    "semantic_hash": "a0703ad4eff19d3908186539a61a8b6f"
+  },
+  "lib/polity/ch/ag.js": {
+    "mtime": 1796489256.5611508,
+    "seen": 1796496326.247512,
+    "ast_hash": "a4c3b6c9daf4b52bbe6a138af9ca1ef5",
+    "semantic_hash": "a4c3b6c9daf4b52bbe6a138af9ca1ef5"
+  },
+  "lib/polity/ch/amendment.js": {
+    "mtime": 1796489256.5611508,
+    "seen": 1796496326.2476149,
+    "ast_hash": "d3c6485c780d467c9c6001c2e8f0ecd9",
+    "semantic_hash": "d3c6485c780d467c9c6001c2e8f0ecd9"
+  },
+  "lib/polity/ch/amendments.js": {
+    "mtime": 1796489256.56255,
+    "seen": 1796496326.2477057,
+    "ast_hash": "ccf518cec2bb38e0010cba0a2d928df1",
+    "semantic_hash": "ccf518cec2bb38e0010cba0a2d928df1"
+  },
+  "lib/polity/ch/antidef.js": {
+    "mtime": 1796489256.56255,
+    "seen": 1796496326.2477937,
+    "ast_hash": "f73347070378f36ef7daec5030f96d26",
+    "semantic_hash": "f73347070378f36ef7daec5030f96d26"
+  },
+  "lib/polity/ch/articles.js": {
+    "mtime": 1796489256.56255,
+    "seen": 1796496326.2478817,
+    "ast_hash": "c01a2ee23b91037d128716cb46fd22a7",
+    "semantic_hash": "c01a2ee23b91037d128716cb46fd22a7"
+  },
+  "lib/polity/ch/basic.js": {
+    "mtime": 1796489256.56655,
+    "seen": 1796496326.2479708,
+    "ast_hash": "a106edbe99eac71e3d4a3c14ef7f3420",
+    "semantic_hash": "a106edbe99eac71e3d4a3c14ef7f3420"
+  },
+  "lib/polity/ch/cabcomm.js": {
+    "mtime": 1796489256.56655,
+    "seen": 1796496326.248063,
+    "ast_hash": "f0a902cb56bab55d65fc8c676d90a1e6",
+    "semantic_hash": "f0a902cb56bab55d65fc8c676d90a1e6"
+  },
+  "lib/polity/ch/cag.js": {
+    "mtime": 1796489256.56655,
+    "seen": 1796496326.2481563,
+    "ast_hash": "b506b513f74f8e7a298074556b66fd43",
+    "semantic_hash": "b506b513f74f8e7a298074556b66fd43"
+  },
+  "lib/polity/ch/cases.js": {
+    "mtime": 1796489256.56655,
+    "seen": 1796496326.2482445,
+    "ast_hash": "fa3413c633bfe7e7dc3fd532a5271355",
+    "semantic_hash": "fa3413c633bfe7e7dc3fd532a5271355"
+  },
+  "lib/polity/ch/cbi.js": {
+    "mtime": 1796489256.56655,
+    "seen": 1796496326.248332,
+    "ast_hash": "fc7c5127c91f4876e2e58e2b1545b561",
+    "semantic_hash": "fc7c5127c91f4876e2e58e2b1545b561"
+  },
+  "lib/polity/ch/cic.js": {
+    "mtime": 1796489256.57055,
+    "seen": 1796496326.2484667,
+    "ast_hash": "1c4fb6440f77ec4761919940e916b79a",
+    "semantic_hash": "1c4fb6440f77ec4761919940e916b79a"
+  },
+  "lib/polity/ch/citizenship.js": {
+    "mtime": 1796489256.57055,
+    "seen": 1796496326.2485669,
+    "ast_hash": "937fb73f59da22b6efb0b9bd0171b1d4",
+    "semantic_hash": "937fb73f59da22b6efb0b9bd0171b1d4"
+  },
+  "lib/polity/ch/cm.js": {
+    "mtime": 1796489256.57055,
+    "seen": 1796496326.2486587,
+    "ast_hash": "9265739ea6b797f920ebf99e049b7dea",
+    "semantic_hash": "9265739ea6b797f920ebf99e049b7dea"
+  },
+  "lib/polity/ch/coalition.js": {
+    "mtime": 1796489256.57055,
+    "seen": 1796496326.248748,
+    "ast_hash": "740353e0d1739b2e1361391b4e1de5d8",
+    "semantic_hash": "740353e0d1739b2e1361391b4e1de5d8"
+  },
+  "lib/polity/ch/com.js": {
+    "mtime": 1796489256.57455,
+    "seen": 1796496326.2488356,
+    "ast_hash": "c390e6526e018ebfb13254858aa86537",
+    "semantic_hash": "c390e6526e018ebfb13254858aa86537"
+  },
+  "lib/polity/ch/coop.js": {
+    "mtime": 1796489256.57455,
+    "seen": 1796496326.2489219,
+    "ast_hash": "23be2c8e8f4272d55d7dbee27d5290a1",
+    "semantic_hash": "23be2c8e8f4272d55d7dbee27d5290a1"
+  },
+  "lib/polity/ch/csrel.js": {
+    "mtime": 1796489256.57455,
+    "seen": 1796496326.2490127,
+    "ast_hash": "611ac299cc596be8580b0cf9b4f335dc",
+    "semantic_hash": "611ac299cc596be8580b0cf9b4f335dc"
+  },
+  "lib/polity/ch/cvc.js": {
+    "mtime": 1796489256.57455,
+    "seen": 1796496326.2491014,
+    "ast_hash": "806b4ad0d1d6510a61a03b85d3663308",
+    "semantic_hash": "806b4ad0d1d6510a61a03b85d3663308"
+  },
+  "lib/polity/ch/dpsp.js": {
+    "mtime": 1796489256.57455,
+    "seen": 1796496326.2491882,
+    "ast_hash": "c4a9f76cb35c0a284e9bf904ac2617b0",
+    "semantic_hash": "c4a9f76cb35c0a284e9bf904ac2617b0"
+  },
+  "lib/polity/ch/eci.js": {
+    "mtime": 1796489256.5785499,
+    "seen": 1796496326.2492783,
+    "ast_hash": "0a9e9b2fd940951d1398bdd427ad4195",
+    "semantic_hash": "0a9e9b2fd940951d1398bdd427ad4195"
+  },
+  "lib/polity/ch/elections.js": {
+    "mtime": 1796489256.5785499,
+    "seen": 1796496326.2493644,
+    "ast_hash": "13ab5d7ccc0e2f788735e85e0e250f69",
+    "semantic_hash": "13ab5d7ccc0e2f788735e85e0e250f69"
+  },
+  "lib/polity/ch/emergency.js": {
+    "mtime": 1796489256.5785499,
+    "seen": 1796496326.249506,
+    "ast_hash": "a69c67e566f6714b3c05e9483f2364b9",
+    "semantic_hash": "a69c67e566f6714b3c05e9483f2364b9"
+  },
+  "lib/polity/ch/ereforms.js": {
+    "mtime": 1796489256.5785499,
+    "seen": 1796496326.2496,
+    "ast_hash": "a9463251f2c5e8241e9a65959166daca",
+    "semantic_hash": "a9463251f2c5e8241e9a65959166daca"
+  },
+  "lib/polity/ch/fc.js": {
+    "mtime": 1796489256.58255,
+    "seen": 1796496326.2496905,
+    "ast_hash": "e4548e5d929932d03e2d594452e8803c",
+    "semantic_hash": "e4548e5d929932d03e2d594452e8803c"
+  },
+  "lib/polity/ch/fd.js": {
+    "mtime": 1796489256.58255,
+    "seen": 1796496326.2497792,
+    "ast_hash": "6f66b6c724217596e6d16616af8120ea",
+    "semantic_hash": "6f66b6c724217596e6d16616af8120ea"
+  },
+  "lib/polity/ch/features.js": {
+    "mtime": 1796489256.58255,
+    "seen": 1796496326.2498672,
+    "ast_hash": "694a125624508bf2b791054df7314477",
+    "semantic_hash": "694a125624508bf2b791054df7314477"
+  },
+  "lib/polity/ch/federal.js": {
+    "mtime": 1796489256.58255,
+    "seen": 1796496326.2500532,
+    "ast_hash": "d31af03b6f2feb65726e35111a65dc69",
+    "semantic_hash": "d31af03b6f2feb65726e35111a65dc69"
+  },
+  "lib/polity/ch/foreign.js": {
+    "mtime": 1796489256.58255,
+    "seen": 1796496326.2501452,
+    "ast_hash": "933eeb29330c96515c992c5fc8987029",
+    "semantic_hash": "933eeb29330c96515c992c5fc8987029"
+  },
+  "lib/polity/ch/fr.js": {
+    "mtime": 1796489256.58655,
+    "seen": 1796496326.250233,
+    "ast_hash": "145374f9c8966c530f7a10ed0837589d",
+    "semantic_hash": "145374f9c8966c530f7a10ed0837589d"
+  },
+  "lib/polity/ch/governor.js": {
+    "mtime": 1796489256.58655,
+    "seen": 1796496326.2503202,
+    "ast_hash": "836e51f733b6381725a45f18593585a4",
+    "semantic_hash": "836e51f733b6381725a45f18593585a4"
+  },
+  "lib/polity/ch/gst.js": {
+    "mtime": 1796489256.58655,
+    "seen": 1796496326.250452,
+    "ast_hash": "98192bc98f375348134c94240b7f7e5c",
+    "semantic_hash": "98192bc98f375348134c94240b7f7e5c"
+  },
+  "lib/polity/ch/hc.js": {
+    "mtime": 1796489256.59055,
+    "seen": 1796496326.2505603,
+    "ast_hash": "063334897c106ac8d37edf2ad8d5fda3",
+    "semantic_hash": "063334897c106ac8d37edf2ad8d5fda3"
+  },
+  "lib/polity/ch/history.js": {
+    "mtime": 1796489256.59055,
+    "seen": 1796496326.2506495,
+    "ast_hash": "ce83ef6b380f3f4e0a5cc978730a9234",
+    "semantic_hash": "ce83ef6b380f3f4e0a5cc978730a9234"
+  },
+  "lib/polity/ch/integration.js": {
+    "mtime": 1796489256.59055,
+    "seen": 1796496326.2507372,
+    "ast_hash": "68b7b83f9abced8df877439b1034274c",
+    "semantic_hash": "68b7b83f9abced8df877439b1034274c"
+  },
+  "lib/polity/ch/isrel.js": {
+    "mtime": 1796489256.59055,
+    "seen": 1796496326.250825,
+    "ast_hash": "dd718d85ffe576833068ac986c7f854e",
+    "semantic_hash": "dd718d85ffe576833068ac986c7f854e"
+  },
+  "lib/polity/ch/jk.js": {
+    "mtime": 1796489256.59055,
+    "seen": 1796496326.2509112,
+    "ast_hash": "3a101228e3317e52385504c331f5deb6",
+    "semantic_hash": "3a101228e3317e52385504c331f5deb6"
+  },
+  "lib/polity/ch/jr.js": {
+    "mtime": 1796489256.59455,
+    "seen": 1796496326.2509975,
+    "ast_hash": "ed2242d6f20f2bf2dbc09c1302d48153",
+    "semantic_hash": "ed2242d6f20f2bf2dbc09c1302d48153"
+  },
+  "lib/polity/ch/language.js": {
+    "mtime": 1796489256.59455,
+    "seen": 1796496326.251088,
+    "ast_hash": "6597f6a7542801591c86f729ed9f9c64",
+    "semantic_hash": "6597f6a7542801591c86f729ed9f9c64"
+  },
+  "lib/polity/ch/linguistic.js": {
+    "mtime": 1796489256.59455,
+    "seen": 1796496326.2511752,
+    "ast_hash": "4c39c903bed47d43fdf2a19544526070",
+    "semantic_hash": "4c39c903bed47d43fdf2a19544526070"
+  },
+  "lib/polity/ch/lokpal.js": {
+    "mtime": 1796489256.59455,
+    "seen": 1796496326.251262,
+    "ast_hash": "1b69e8acae1c1b0a8bcc254f828812b8",
+    "semantic_hash": "1b69e8acae1c1b0a8bcc254f828812b8"
+  },
+  "lib/polity/ch/making.js": {
+    "mtime": 1796489256.59455,
+    "seen": 1796496326.2513485,
+    "ast_hash": "d374a3313d9f6e481426665f7257918c",
+    "semantic_hash": "d374a3313d9f6e481426665f7257918c"
+  },
+  "lib/polity/ch/municipal.js": {
+    "mtime": 1796489256.59855,
+    "seen": 1796496326.2514913,
+    "ast_hash": "9e9778b41090f84282f31d54064a3099",
+    "semantic_hash": "9e9778b41090f84282f31d54064a3099"
+  },
+  "lib/polity/ch/ncbc.js": {
+    "mtime": 1796489256.59855,
+    "seen": 1796496326.2515914,
+    "ast_hash": "77943196cc50259e28858815dc9b3dd5",
+    "semantic_hash": "77943196cc50259e28858815dc9b3dd5"
+  },
+  "lib/polity/ch/ncrwc.js": {
+    "mtime": 1796489256.59855,
+    "seen": 1796496326.251681,
+    "ast_hash": "8932e0d705661af69d0a2f0b46b881ff",
+    "semantic_hash": "8932e0d705661af69d0a2f0b46b881ff"
+  },
+  "lib/polity/ch/ncsc.js": {
+    "mtime": 1796489256.59855,
+    "seen": 1796496326.2517688,
+    "ast_hash": "8906fa0208f4199ca49fee3267c99753",
+    "semantic_hash": "8906fa0208f4199ca49fee3267c99753"
+  },
+  "lib/polity/ch/ncst.js": {
+    "mtime": 1796489256.59855,
+    "seen": 1796496326.2518554,
+    "ast_hash": "72747f40cda9e399fbce9605093eacfc",
+    "semantic_hash": "72747f40cda9e399fbce9605093eacfc"
+  },
+  "lib/polity/ch/ndma.js": {
+    "mtime": 1796489256.59855,
+    "seen": 1796496326.2519417,
+    "ast_hash": "f4313747a3ff024504537753b91c0699",
+    "semantic_hash": "f4313747a3ff024504537753b91c0699"
+  },
+  "lib/polity/ch/nhrc.js": {
+    "mtime": 1796489256.60255,
+    "seen": 1796496326.252028,
+    "ast_hash": "ecdf64e5bcb618ca1bc7785edac78405",
+    "semantic_hash": "ecdf64e5bcb618ca1bc7785edac78405"
+  },
+  "lib/polity/ch/nia.js": {
+    "mtime": 1796489256.60255,
+    "seen": 1796496326.2521133,
+    "ast_hash": "c5df35790bee1c3b1abb910e9ddeea21",
+    "semantic_hash": "c5df35790bee1c3b1abb910e9ddeea21"
+  },
+  "lib/polity/ch/niti.js": {
+    "mtime": 1796489256.60255,
+    "seen": 1796496326.2522,
+    "ast_hash": "b4ab728e00898f4f981138b8695004cb",
+    "semantic_hash": "b4ab728e00898f4f981138b8695004cb"
+  },
+  "lib/polity/ch/othercomm.js": {
+    "mtime": 1796489256.60255,
+    "seen": 1796496326.2522855,
+    "ast_hash": "d17e05fdd506164be36140823ad0a28e",
+    "semantic_hash": "d17e05fdd506164be36140823ad0a28e"
+  },
+  "lib/polity/ch/panchayat.js": {
+    "mtime": 1796489256.60255,
+    "seen": 1796496326.2523713,
+    "ast_hash": "bd8a89ae60361e46700ef89107df4410",
+    "semantic_hash": "bd8a89ae60361e46700ef89107df4410"
+  },
+  "lib/polity/ch/parlcomm.js": {
+    "mtime": 1796489256.60655,
+    "seen": 1796496326.2525113,
+    "ast_hash": "f6aba34ee43bdeec5b543946fa666d6e",
+    "semantic_hash": "f6aba34ee43bdeec5b543946fa666d6e"
+  },
+  "lib/polity/ch/parlforums.js": {
+    "mtime": 1796489256.60655,
+    "seen": 1796496326.2526057,
+    "ast_hash": "df71f0ccd42b367bf96e206136f8871e",
+    "semantic_hash": "df71f0ccd42b367bf96e206136f8871e"
+  },
+  "lib/polity/ch/parliament.js": {
+    "mtime": 1796489256.60655,
+    "seen": 1796496326.252693,
+    "ast_hash": "c9f6da40b8d735fb94331cdd46eb4887",
+    "semantic_hash": "c9f6da40b8d735fb94331cdd46eb4887"
+  },
+  "lib/polity/ch/parliamentary.js": {
+    "mtime": 1796489256.60655,
+    "seen": 1796496326.2527802,
+    "ast_hash": "393409fc61853a9923fa62af89766d8a",
+    "semantic_hash": "393409fc61853a9923fa62af89766d8a"
+  },
+  "lib/polity/ch/parties.js": {
+    "mtime": 1796489256.61055,
+    "seen": 1796496326.2528682,
+    "ast_hash": "9f8f07f7b3c6ccce06fc37e6b1ed6752",
+    "semantic_hash": "9f8f07f7b3c6ccce06fc37e6b1ed6752"
+  },
+  "lib/polity/ch/pm.js": {
+    "mtime": 1796489256.61055,
+    "seen": 1796496326.2529545,
+    "ast_hash": "174d8890163382c94a161e2e16ed9ec4",
+    "semantic_hash": "174d8890163382c94a161e2e16ed9ec4"
+  },
+  "lib/polity/ch/preamble.js": {
+    "mtime": 1796489256.61055,
+    "seen": 1796496326.2530415,
+    "ast_hash": "bfe66f7c2c49c33eb4ddd38b5d3120e9",
+    "semantic_hash": "bfe66f7c2c49c33eb4ddd38b5d3120e9"
+  },
+  "lib/polity/ch/president.js": {
+    "mtime": 1796489256.61055,
+    "seen": 1796496326.2531283,
+    "ast_hash": "1063af45edbe936106498a92cac2a11e",
+    "semantic_hash": "1063af45edbe936106498a92cac2a11e"
+  },
+  "lib/polity/ch/pressure.js": {
+    "mtime": 1796489256.61055,
+    "seen": 1796496326.253215,
+    "ast_hash": "0ed69c2b2ca5c9889a739e75cb7f532a",
+    "semantic_hash": "0ed69c2b2ca5c9889a739e75cb7f532a"
+  },
+  "lib/polity/ch/regional.js": {
+    "mtime": 1796489256.6145499,
+    "seen": 1796496326.2533019,
+    "ast_hash": "e2a9cebb0302ae01dd31945cf4593444",
+    "semantic_hash": "e2a9cebb0302ae01dd31945cf4593444"
+  },
+  "lib/polity/ch/rights.js": {
+    "mtime": 1796489256.6145499,
+    "seen": 1796496326.2534215,
+    "ast_hash": "bccc904fcd386428ff21d3d5c64661a8",
+    "semantic_hash": "bccc904fcd386428ff21d3d5c64661a8"
+  },
+  "lib/polity/ch/sc.js": {
+    "mtime": 1796489256.6145499,
+    "seen": 1796496326.2535355,
+    "ast_hash": "3af07422dde238ba67c2c841747d577b",
+    "semantic_hash": "3af07422dde238ba67c2c841747d577b"
+  },
+  "lib/polity/ch/scheduled.js": {
+    "mtime": 1796489256.6145499,
+    "seen": 1796496326.2536275,
+    "ast_hash": "ce0e32759e2dcd2b8c4f329561cbe8e8",
+    "semantic_hash": "ce0e32759e2dcd2b8c4f329561cbe8e8"
+  },
+  "lib/polity/ch/schedules.js": {
+    "mtime": 1796489256.6145499,
+    "seen": 1796496326.2537186,
+    "ast_hash": "cfe96432ba9515e914006a36b06c00d1",
+    "semantic_hash": "cfe96432ba9515e914006a36b06c00d1"
+  },
+  "lib/polity/ch/scom.js": {
+    "mtime": 1796489256.61855,
+    "seen": 1796496326.2538064,
+    "ast_hash": "537ea147199b50905bf8aaee6bc3c601",
+    "semantic_hash": "537ea147199b50905bf8aaee6bc3c601"
+  },
+  "lib/polity/ch/services.js": {
+    "mtime": 1796489256.61855,
+    "seen": 1796496326.2539463,
+    "ast_hash": "a1cbb96e100f5f86c4696f681061ac2a",
+    "semantic_hash": "a1cbb96e100f5f86c4696f681061ac2a"
+  },
+  "lib/polity/ch/sources.js": {
+    "mtime": 1796489256.61855,
+    "seen": 1796496326.2540488,
+    "ast_hash": "9558510549076dc4841ff7078660970f",
+    "semantic_hash": "9558510549076dc4841ff7078660970f"
+  },
+  "lib/polity/ch/spclasses.js": {
+    "mtime": 1796489256.61855,
+    "seen": 1796496326.2541397,
+    "ast_hash": "8d32d0f68ab02ca0b0fb68edac3b885f",
+    "semantic_hash": "8d32d0f68ab02ca0b0fb68edac3b885f"
+  },
+  "lib/polity/ch/special.js": {
+    "mtime": 1796489256.62255,
+    "seen": 1796496326.2542272,
+    "ast_hash": "278105c503a46c087d055b4ad67278d5",
+    "semantic_hash": "278105c503a46c087d055b4ad67278d5"
+  },
+  "lib/polity/ch/spsc.js": {
+    "mtime": 1796489256.62255,
+    "seen": 1796496326.2543142,
+    "ast_hash": "876d2cef8fa2b4a304fe62e3a68d19a0",
+    "semantic_hash": "876d2cef8fa2b4a304fe62e3a68d19a0"
+  },
+  "lib/polity/ch/statelegis.js": {
+    "mtime": 1796489256.62255,
+    "seen": 1796496326.2544405,
+    "ast_hash": "7369068bbee78a06faccc96b9c7fda40",
+    "semantic_hash": "7369068bbee78a06faccc96b9c7fda40"
+  },
+  "lib/polity/ch/subcourts.js": {
+    "mtime": 1796489256.62255,
+    "seen": 1796496326.254547,
+    "ast_hash": "051183353d576a2846c6f3cff33ffa69",
+    "semantic_hash": "051183353d576a2846c6f3cff33ffa69"
+  },
+  "lib/polity/ch/tribunals.js": {
+    "mtime": 1796489256.62255,
+    "seen": 1796496326.2546494,
+    "ast_hash": "d343aa51febad8cd235e661e3bf2c8ce",
+    "semantic_hash": "d343aa51febad8cd235e661e3bf2c8ce"
+  },
+  "lib/polity/ch/union.js": {
+    "mtime": 1796489256.62655,
+    "seen": 1796496326.254755,
+    "ast_hash": "9378f137d8d3694e7c50d0dbbeb5a144",
+    "semantic_hash": "9378f137d8d3694e7c50d0dbbeb5a144"
+  },
+  "lib/polity/ch/upsc.js": {
+    "mtime": 1796489256.62655,
+    "seen": 1796496326.2548425,
+    "ast_hash": "ca717420ccf9bb7fd5794834e58b9cb6",
+    "semantic_hash": "ca717420ccf9bb7fd5794834e58b9cb6"
+  },
+  "lib/polity/ch/ut.js": {
+    "mtime": 1796489256.62655,
+    "seen": 1796496326.2549305,
+    "ast_hash": "b23c58ce21a1fdab818aebb60d16df59",
+    "semantic_hash": "b23c58ce21a1fdab818aebb60d16df59"
+  },
+  "lib/polity/ch/voting.js": {
+    "mtime": 1796489256.62655,
+    "seen": 1796496326.2550175,
+    "ast_hash": "1ac8ba2504f042fd0dfa1818e7aa276d",
+    "semantic_hash": "1ac8ba2504f042fd0dfa1818e7aa276d"
+  },
+  "lib/polity/ch/vp.js": {
+    "mtime": 1796489256.62655,
+    "seen": 1796496326.2551043,
+    "ast_hash": "049e10049f444c3b92a4e2b267d51d90",
+    "semantic_hash": "049e10049f444c3b92a4e2b267d51d90"
+  },
+  "lib/polity/chapters.js": {
+    "mtime": 1796489256.62655,
+    "seen": 1796496326.2551916,
+    "ast_hash": "82bc20bb70827f2edbdfbefb5daa3977",
+    "semantic_hash": "82bc20bb70827f2edbdfbefb5daa3977"
+  },
+  "lib/progress.js": {
+    "mtime": 1796489741.2895553,
+    "seen": 1796496326.2552722,
+    "ast_hash": "90497bb255073d8208bc4d392cd6c161",
+    "semantic_hash": "90497bb255073d8208bc4d392cd6c161"
+  },
+  "lib/reasoning/ch/alphabet.js": {
+    "mtime": 1796489256.631158,
+    "seen": 1796496326.2553465,
+    "ast_hash": "4cb236e895d005e65b828d7e0cdd3e61",
+    "semantic_hash": "4cb236e895d005e65b828d7e0cdd3e61"
+  },
+  "lib/reasoning/ch/analogy.js": {
+    "mtime": 1796489256.632991,
+    "seen": 1796496326.2554808,
+    "ast_hash": "412f60c6d5715c35c4a7a21f09e81bbf",
+    "semantic_hash": "412f60c6d5715c35c4a7a21f09e81bbf"
+  },
+  "lib/reasoning/ch/arith.js": {
+    "mtime": 1796489256.63455,
+    "seen": 1796496326.2555861,
+    "ast_hash": "f44dc5d0b1666cc406d4a897b5b9fd48",
+    "semantic_hash": "f44dc5d0b1666cc406d4a897b5b9fd48"
+  },
+  "lib/reasoning/ch/blood.js": {
+    "mtime": 1796489256.63455,
+    "seen": 1796496326.2556763,
+    "ast_hash": "6d59df5aeedba680bcff9e0af171b3af",
+    "semantic_hash": "6d59df5aeedba680bcff9e0af171b3af"
+  },
+  "lib/reasoning/ch/circular.js": {
+    "mtime": 1796489256.63455,
+    "seen": 1796496326.255765,
+    "ast_hash": "73dbd91453e4d6080eafcea76509e160",
+    "semantic_hash": "73dbd91453e4d6080eafcea76509e160"
+  },
+  "lib/reasoning/ch/classify.js": {
+    "mtime": 1796489256.63455,
+    "seen": 1796496326.2558525,
+    "ast_hash": "7ea95e780fc830c05149a398ab4202d6",
+    "semantic_hash": "7ea95e780fc830c05149a398ab4202d6"
+  },
+  "lib/reasoning/ch/coding.js": {
+    "mtime": 1796489256.63455,
+    "seen": 1796496326.255941,
+    "ast_hash": "2b59c267ebe0f6bbb6f696f879d155b9",
+    "semantic_hash": "2b59c267ebe0f6bbb6f696f879d155b9"
+  },
+  "lib/reasoning/ch/completion.js": {
+    "mtime": 1796489256.63855,
+    "seen": 1796496326.2560287,
+    "ast_hash": "f58b7ee066cc1ceb54e7020c0b517c9e",
+    "semantic_hash": "f58b7ee066cc1ceb54e7020c0b517c9e"
+  },
+  "lib/reasoning/ch/construct.js": {
+    "mtime": 1796489256.63855,
+    "seen": 1796496326.2561166,
+    "ast_hash": "0608a15b77236d8c21cacd40031a35e1",
+    "semantic_hash": "0608a15b77236d8c21cacd40031a35e1"
+  },
+  "lib/reasoning/ch/counting.js": {
+    "mtime": 1796489256.63855,
+    "seen": 1796496326.2562041,
+    "ast_hash": "547f78b5157732c828acfb5b286a8ade",
+    "semantic_hash": "547f78b5157732c828acfb5b286a8ade"
+  },
+  "lib/reasoning/ch/critical.js": {
+    "mtime": 1796489256.64255,
+    "seen": 1796496326.256291,
+    "ast_hash": "b52e66e6c60138a984705fca7e36bba0",
+    "semantic_hash": "b52e66e6c60138a984705fca7e36bba0"
+  },
+  "lib/reasoning/ch/cubes.js": {
+    "mtime": 1796489256.64255,
+    "seen": 1796496326.256377,
+    "ast_hash": "0013e9ddd31656c5987e2c47594852eb",
+    "semantic_hash": "0013e9ddd31656c5987e2c47594852eb"
+  },
+  "lib/reasoning/ch/direction.js": {
+    "mtime": 1796489256.64655,
+    "seen": 1796496326.2565198,
+    "ast_hash": "c1f9d1c1365265bc2c5a43636db12250",
+    "semantic_hash": "c1f9d1c1365265bc2c5a43636db12250"
+  },
+  "lib/reasoning/ch/dotsit.js": {
+    "mtime": 1796489256.64655,
+    "seen": 1796496326.2566135,
+    "ast_hash": "43f0ebb5254832a8687a2e3c0aefe81e",
+    "semantic_hash": "43f0ebb5254832a8687a2e3c0aefe81e"
+  },
+  "lib/reasoning/ch/ds.js": {
+    "mtime": 1796489256.64655,
+    "seen": 1796496326.2567022,
+    "ast_hash": "5dadb2217c2f2a262dbe63b75243cf80",
+    "semantic_hash": "5dadb2217c2f2a262dbe63b75243cf80"
+  },
+  "lib/reasoning/ch/figanalogy.js": {
+    "mtime": 1796489256.64655,
+    "seen": 1796496326.2567914,
+    "ast_hash": "66fc7491de687945c8ecb8f41bf6cf63",
+    "semantic_hash": "66fc7491de687945c8ecb8f41bf6cf63"
+  },
+  "lib/reasoning/ch/figclass.js": {
+    "mtime": 1796489256.65055,
+    "seen": 1796496326.256882,
+    "ast_hash": "b71afd62bbd3c048aace4ec7ea25f993",
+    "semantic_hash": "b71afd62bbd3c048aace4ec7ea25f993"
+  },
+  "lib/reasoning/ch/figseries.js": {
+    "mtime": 1796489256.65055,
+    "seen": 1796496326.2569728,
+    "ast_hash": "58821590745595ac57dfb4450e2ab7d2",
+    "semantic_hash": "58821590745595ac57dfb4450e2ab7d2"
+  },
+  "lib/reasoning/ch/inequality.js": {
+    "mtime": 1796489256.65055,
+    "seen": 1796496326.257067,
+    "ast_hash": "c899ba2076bfd774f78cd6dd468df011",
+    "semantic_hash": "c899ba2076bfd774f78cd6dd468df011"
+  },
+  "lib/reasoning/ch/inputoutput.js": {
+    "mtime": 1796489256.65455,
+    "seen": 1796496326.2571592,
+    "ast_hash": "bc5ceae0842fd6d2c5133517bf250184",
+    "semantic_hash": "bc5ceae0842fd6d2c5133517bf250184"
+  },
+  "lib/reasoning/ch/letterseries.js": {
+    "mtime": 1796489256.65455,
+    "seen": 1796496326.2572489,
+    "ast_hash": "55cfe05f0d3134344115e8b714822fb5",
+    "semantic_hash": "55cfe05f0d3134344115e8b714822fb5"
+  },
+  "lib/reasoning/ch/linear.js": {
+    "mtime": 1796489256.65855,
+    "seen": 1796496326.257338,
+    "ast_hash": "88d3b2e6fcdb894b6b24ae05b1d1aa3b",
+    "semantic_hash": "88d3b2e6fcdb894b6b24ae05b1d1aa3b"
+  },
+  "lib/reasoning/ch/mathops.js": {
+    "mtime": 1796489256.65855,
+    "seen": 1796496326.2574801,
+    "ast_hash": "9e97d743339c299a55814fa69788ed72",
+    "semantic_hash": "9e97d743339c299a55814fa69788ed72"
+  },
+  "lib/reasoning/ch/mirror.js": {
+    "mtime": 1796489256.65855,
+    "seen": 1796496326.2575824,
+    "ast_hash": "c9d9be5f9f9d7b737ae3b396c545c556",
+    "semantic_hash": "c9d9be5f9f9d7b737ae3b396c545c556"
+  },
+  "lib/reasoning/ch/missingnum.js": {
+    "mtime": 1796489256.65855,
+    "seen": 1796496326.2576716,
+    "ast_hash": "ec38ffe91f82903c86616655f37ca376",
+    "semantic_hash": "ec38ffe91f82903c86616655f37ca376"
+  },
+  "lib/reasoning/ch/paperfold.js": {
+    "mtime": 1796489256.65855,
+    "seen": 1796496326.25776,
+    "ast_hash": "26dd3f07427222ba2ac2fbd00dbe6b13",
+    "semantic_hash": "26dd3f07427222ba2ac2fbd00dbe6b13"
+  },
+  "lib/reasoning/ch/puzzle.js": {
+    "mtime": 1796489256.66255,
+    "seen": 1796496326.2578478,
+    "ast_hash": "2292640190b249c578953d8f928a3ffd",
+    "semantic_hash": "2292640190b249c578953d8f928a3ffd"
+  },
+  "lib/reasoning/ch/ranking.js": {
+    "mtime": 1796489256.66255,
+    "seen": 1796496326.2580125,
+    "ast_hash": "a3ca3ed7f5381d6cb1fffb7ba00310a7",
+    "semantic_hash": "a3ca3ed7f5381d6cb1fffb7ba00310a7"
+  },
+  "lib/reasoning/ch/situation.js": {
+    "mtime": 1796489256.66255,
+    "seen": 1796496326.2581046,
+    "ast_hash": "904aff549a3f4a7c0f6b1be416916d93",
+    "semantic_hash": "904aff549a3f4a7c0f6b1be416916d93"
+  },
+  "lib/reasoning/ch/start.js": {
+    "mtime": 1796489256.66655,
+    "seen": 1796496326.2581944,
+    "ast_hash": "24f61b4ab13160622950a037c8e49aa1",
+    "semantic_hash": "24f61b4ab13160622950a037c8e49aa1"
+  },
+  "lib/reasoning/ch/statements.js": {
+    "mtime": 1796489256.66655,
+    "seen": 1796496326.258282,
+    "ast_hash": "0d92a5dc7414d67ba7d79a4e13a65adc",
+    "semantic_hash": "0d92a5dc7414d67ba7d79a4e13a65adc"
+  },
+  "lib/reasoning/ch/syllogism.js": {
+    "mtime": 1796489256.6705499,
+    "seen": 1796496326.2583692,
+    "ast_hash": "5f5fb63d4ff9025bfa3ef18120a0f307",
+    "semantic_hash": "5f5fb63d4ff9025bfa3ef18120a0f307"
+  },
+  "lib/reasoning/ch/truth.js": {
+    "mtime": 1796489256.6705499,
+    "seen": 1796496326.2585177,
+    "ast_hash": "380e78265b14385d6dd5ae262b08fbfc",
+    "semantic_hash": "380e78265b14385d6dd5ae262b08fbfc"
+  },
+  "lib/reasoning/ch/venn.js": {
+    "mtime": 1796489256.6705499,
+    "seen": 1796496326.25861,
+    "ast_hash": "41ceffecd20ced07272a507b56cc3471",
+    "semantic_hash": "41ceffecd20ced07272a507b56cc3471"
+  },
+  "lib/reasoning/ch/wordseq.js": {
+    "mtime": 1796489256.67455,
+    "seen": 1796496326.2587,
+    "ast_hash": "5c0a8bcd30a5be164d0a65a50b6130d0",
+    "semantic_hash": "5c0a8bcd30a5be164d0a65a50b6130d0"
+  },
+  "lib/reasoning/index.js": {
+    "mtime": 1796489256.67455,
+    "seen": 1796496326.2587888,
+    "ast_hash": "0b28716611db015b1b63b74fc50a01f8",
+    "semantic_hash": "0b28716611db015b1b63b74fc50a01f8"
+  },
+  "lib/reasoning/kit.js": {
+    "mtime": 1796489256.67455,
+    "seen": 1796496326.2588685,
+    "ast_hash": "b79260aaf81c823289fd894293d5ee62",
+    "semantic_hash": "b79260aaf81c823289fd894293d5ee62"
+  },
+  "lib/sgk/awards.js": {
+    "mtime": 1796489256.67455,
+    "seen": 1796496326.258949,
+    "ast_hash": "6bf509f5cc430410b7ea7c41f65bba23",
+    "semantic_hash": "6bf509f5cc430410b7ea7c41f65bba23"
+  },
+  "lib/sgk/culture.js": {
+    "mtime": 1796489256.6786895,
+    "seen": 1796496326.2590306,
+    "ast_hash": "53683253cae54183f38413acd8dd8e25",
+    "semantic_hash": "53683253cae54183f38413acd8dd8e25"
+  },
+  "lib/sgk/days.js": {
+    "mtime": 1796489256.6786895,
+    "seen": 1796496326.259112,
+    "ast_hash": "0fe580b7738b04cae1a5971d19b9a020",
+    "semantic_hash": "0fe580b7738b04cae1a5971d19b9a020"
+  },
+  "lib/sgk/firsts.js": {
+    "mtime": 1796489256.6786895,
+    "seen": 1796496326.2591937,
+    "ast_hash": "b1c78fbb832fa9a2e6979138f2f45486",
+    "semantic_hash": "b1c78fbb832fa9a2e6979138f2f45486"
+  },
+  "lib/sgk/history.js": {
+    "mtime": 1796489256.6786895,
+    "seen": 1796496326.259272,
+    "ast_hash": "959a0c01f92b15a31f7b5f154d64f967",
+    "semantic_hash": "959a0c01f92b15a31f7b5f154d64f967"
+  },
+  "lib/sgk/index.js": {
+    "mtime": 1796489256.6786895,
+    "seen": 1796496326.2593505,
+    "ast_hash": "6df7541c8b3586a5c6af03c9b9bba662",
+    "semantic_hash": "6df7541c8b3586a5c6af03c9b9bba662"
+  },
+  "lib/sgk/india.js": {
+    "mtime": 1796489256.6786895,
+    "seen": 1796496326.2594829,
+    "ast_hash": "894099e96c78ed1be23c44a8b916b11d",
+    "semantic_hash": "894099e96c78ed1be23c44a8b916b11d"
+  },
+  "lib/sgk/lit.js": {
+    "mtime": 1796489256.6786895,
+    "seen": 1796496326.259575,
+    "ast_hash": "92b69b1824cb759af5d62e2fff4e030d",
+    "semantic_hash": "92b69b1824cb759af5d62e2fff4e030d"
+  },
+  "lib/sgk/misc.js": {
+    "mtime": 1796489256.68255,
+    "seen": 1796496326.2596567,
+    "ast_hash": "70e56ec061e5fdd94b26edbd5daf1855",
+    "semantic_hash": "70e56ec061e5fdd94b26edbd5daf1855"
+  },
+  "lib/sgk/orgs.js": {
+    "mtime": 1796489256.68255,
+    "seen": 1796496326.259737,
+    "ast_hash": "cf9b93b3d4d4cc5493aba6e41be266b9",
+    "semantic_hash": "cf9b93b3d4d4cc5493aba6e41be266b9"
+  },
+  "lib/sgk/science.js": {
+    "mtime": 1796489256.68255,
+    "seen": 1796496326.2598171,
+    "ast_hash": "81ebec3acadfbbd1ed65ad066633eb0e",
+    "semantic_hash": "81ebec3acadfbbd1ed65ad066633eb0e"
+  },
+  "lib/sgk/sports.js": {
+    "mtime": 1796489256.68255,
+    "seen": 1796496326.2598984,
+    "ast_hash": "c9585f2b28db7260d458e8e8c15dc608",
+    "semantic_hash": "c9585f2b28db7260d458e8e8c15dc608"
+  },
+  "lib/sgk/states.js": {
+    "mtime": 1796489256.68255,
+    "seen": 1796496326.2599828,
+    "ast_hash": "7d87856c4758bd40fb2ccd6d6ba45050",
+    "semantic_hash": "7d87856c4758bd40fb2ccd6d6ba45050"
+  },
+  "lib/sgk/world.js": {
+    "mtime": 1796489256.68255,
+    "seen": 1796496326.260061,
+    "ast_hash": "86ee8af92ea976f9671661e51a969834",
+    "semantic_hash": "86ee8af92ea976f9671661e51a969834"
+  },
+  "lib/util.js": {
+    "mtime": 1796489256.68255,
+    "seen": 1796496326.2601392,
+    "ast_hash": "519a991149f1e27fd521d61f7d2e44f8",
+    "semantic_hash": "519a991149f1e27fd521d61f7d2e44f8"
+  },
+  "next.config.mjs": {
+    "mtime": 1796489256.68255,
+    "seen": 1796496326.260214,
+    "ast_hash": "828c8fcea0bcef639dd5f32c8b655069",
+    "semantic_hash": "828c8fcea0bcef639dd5f32c8b655069"
+  },
+  "package.json": {
+    "mtime": 1796489256.68255,
+    "seen": 1796496326.2602818,
+    "ast_hash": "4e038dfded241235eb2a4bc52bec81c4",
+    "semantic_hash": "4e038dfded241235eb2a4bc52bec81c4"
+  },
+  "public/geography/css/style.css": {
+    "mtime": 1796495816.6341634,
+    "seen": 1796496326.260348,
+    "ast_hash": "a172f68d8fdaf8aa888fe38c1bdec928",
+    "semantic_hash": "a172f68d8fdaf8aa888fe38c1bdec928",
+    "ast_empty": true
+  },
+  "public/geography/data/base.js": {
+    "mtime": 1796489771.9305887,
+    "seen": 1796496326.260352,
+    "ast_hash": "dc8cb5800e3cb355cfdbfc5077401d31",
+    "semantic_hash": "dc8cb5800e3cb355cfdbfc5077401d31"
+  },
+  "public/geography/data/bk-ancient.js": {
+    "mtime": 1796489257.71055,
+    "seen": 1796496326.2605524,
+    "ast_hash": "546c9aed6f6fc7df84dce172464079e5",
+    "semantic_hash": "546c9aed6f6fc7df84dce172464079e5"
+  },
+  "public/geography/data/bk-asia-sci.js": {
+    "mtime": 1796489257.71055,
+    "seen": 1796496326.2606478,
+    "ast_hash": "49878c8abbf6ffb983822f467c9a5897",
+    "semantic_hash": "49878c8abbf6ffb983822f467c9a5897"
+  },
+  "public/geography/data/bk-darshan.js": {
+    "mtime": 1796489257.71055,
+    "seen": 1796496326.2607396,
+    "ast_hash": "1283d2e202bedacf697c24bd2eebba27",
+    "semantic_hash": "1283d2e202bedacf697c24bd2eebba27"
+  },
+  "public/geography/data/bk-medieval.js": {
+    "mtime": 1796489257.71455,
+    "seen": 1796496326.26083,
+    "ast_hash": "c0fe0f739adaf2ed982644988bc48258",
+    "semantic_hash": "c0fe0f739adaf2ed982644988bc48258"
+  },
+  "public/geography/data/bk-modern.js": {
+    "mtime": 1796489257.71455,
+    "seen": 1796496326.260919,
+    "ast_hash": "d583f6bfda857431999f28de2b72940b",
+    "semantic_hash": "d583f6bfda857431999f28de2b72940b"
+  },
+  "public/geography/data/bk-west.js": {
+    "mtime": 1796489257.71855,
+    "seen": 1796496326.2610087,
+    "ast_hash": "013a9acdb61930d88040952650957d8d",
+    "semantic_hash": "013a9acdb61930d88040952650957d8d"
+  },
+  "public/geography/data/census.js": {
+    "mtime": 1796489257.71855,
+    "seen": 1796496326.2610967,
+    "ast_hash": "ae16b75cb259d93a3f05189e9653e4a0",
+    "semantic_hash": "ae16b75cb259d93a3f05189e9653e4a0"
+  },
+  "public/geography/data/chapter-info.js": {
+    "mtime": 1796494569.8372834,
+    "seen": 1796496326.2611864,
+    "ast_hash": "87d09097dbf4360ccff451b31a37f44c",
+    "semantic_hash": "87d09097dbf4360ccff451b31a37f44c"
+  },
+  "public/geography/data/country-facts.js": {
+    "mtime": 1796489257.71855,
+    "seen": 1796496326.2612753,
+    "ast_hash": "fb93fa13e856519077c5c8c8826f8a12",
+    "semantic_hash": "fb93fa13e856519077c5c8c8826f8a12"
+  },
+  "public/geography/data/cul-arch.js": {
+    "mtime": 1796489257.72255,
+    "seen": 1796496326.2613647,
+    "ast_hash": "fbf8b035ecdec17b4c53495cf07d8639",
+    "semantic_hash": "fbf8b035ecdec17b4c53495cf07d8639"
+  },
+  "public/geography/data/cul-arts.js": {
+    "mtime": 1796489257.72255,
+    "seen": 1796496326.2615097,
+    "ast_hash": "c83c6ae3831886c3984a2e8e9b8acb6a",
+    "semantic_hash": "c83c6ae3831886c3984a2e8e9b8acb6a"
+  },
+  "public/geography/data/culture-more.js": {
+    "mtime": 1796489257.72255,
+    "seen": 1796496326.2616048,
+    "ast_hash": "a648ab1bf039aea0470e9a4340f1f635",
+    "semantic_hash": "a648ab1bf039aea0470e9a4340f1f635"
+  },
+  "public/geography/data/his-extent.js": {
+    "mtime": 1796489257.92655,
+    "seen": 1796496326.2616959,
+    "ast_hash": "3858926a47df755ebc2ccb71571272b6",
+    "semantic_hash": "3858926a47df755ebc2ccb71571272b6"
+  },
+  "public/geography/data/his-maps.js": {
+    "mtime": 1796489772.534681,
+    "seen": 1796496326.2617848,
+    "ast_hash": "901a0dfa34a0e828eec9e9be27039739",
+    "semantic_hash": "901a0dfa34a0e828eec9e9be27039739"
+  },
+  "public/geography/data/his-med.js": {
+    "mtime": 1796489257.9305499,
+    "seen": 1796496326.2618723,
+    "ast_hash": "1422e081f33f774619fc28d031ecb4fc",
+    "semantic_hash": "1422e081f33f774619fc28d031ecb4fc"
+  },
+  "public/geography/data/his-mod.js": {
+    "mtime": 1796489257.9305499,
+    "seen": 1796496326.2620778,
+    "ast_hash": "7a493293249be2c43a67c910536b5ecc",
+    "semantic_hash": "7a493293249be2c43a67c910536b5ecc"
+  },
+  "public/geography/data/his-pre.js": {
+    "mtime": 1796489257.93455,
+    "seen": 1796496326.262169,
+    "ast_hash": "08dcbf5ce03afd0a420596ae31aa9bc6",
+    "semantic_hash": "08dcbf5ce03afd0a420596ae31aa9bc6"
+  },
+  "public/geography/data/his-world.js": {
+    "mtime": 1796489257.93855,
+    "seen": 1796496326.2622576,
+    "ast_hash": "ba0b1f9fffe54de7014dc6bc9b87546e",
+    "semantic_hash": "ba0b1f9fffe54de7014dc6bc9b87546e"
+  },
+  "public/geography/data/in-eco.js": {
+    "mtime": 1796489257.93855,
+    "seen": 1796496326.2623527,
+    "ast_hash": "0cf93ded17c1c79489d8629dd72a204b",
+    "semantic_hash": "0cf93ded17c1c79489d8629dd72a204b"
+  },
+  "public/geography/data/in-env.js": {
+    "mtime": 1796489257.93855,
+    "seen": 1796496326.2624948,
+    "ast_hash": "96d1753cdfc1941cb1ab95823c67d99d",
+    "semantic_hash": "96d1753cdfc1941cb1ab95823c67d99d"
+  },
+  "public/geography/data/in-more.js": {
+    "mtime": 1796489257.93855,
+    "seen": 1796496326.262594,
+    "ast_hash": "5618d7fff43c0d340e3c6213bd881eee",
+    "semantic_hash": "5618d7fff43c0d340e3c6213bd881eee"
+  },
+  "public/geography/data/in-phy.js": {
+    "mtime": 1796489257.94255,
+    "seen": 1796496326.262684,
+    "ast_hash": "62aa910bca28aa296a8dcaffe8675c7b",
+    "semantic_hash": "62aa910bca28aa296a8dcaffe8675c7b"
+  },
+  "public/geography/data/ir-groups.js": {
+    "mtime": 1796489257.94255,
+    "seen": 1796496326.262772,
+    "ast_hash": "bb48c5a3320c4b13875dc2791cf65821",
+    "semantic_hash": "bb48c5a3320c4b13875dc2791cf65821"
+  },
+  "public/geography/data/ir-india.js": {
+    "mtime": 1796489257.94255,
+    "seen": 1796496326.2628589,
+    "ast_hash": "b7bde54f4e25e32b02a588ef8489a4e1",
+    "semantic_hash": "b7bde54f4e25e32b02a588ef8489a4e1"
+  },
+  "public/geography/data/regions.js": {
+    "mtime": 1796489257.94255,
+    "seen": 1796496326.2629447,
+    "ast_hash": "5c1d8b04621471107164d24c4c89c024",
+    "semantic_hash": "5c1d8b04621471107164d24c4c89c024"
+  },
+  "public/geography/data/river-net.js": {
+    "mtime": 1796489257.94255,
+    "seen": 1796496326.2630315,
+    "ast_hash": "d063219cfba049d7d6cea217c78d2e08",
+    "semantic_hash": "d063219cfba049d7d6cea217c78d2e08"
+  },
+  "public/geography/data/sgk-people.js": {
+    "mtime": 1796489257.94655,
+    "seen": 1796496326.2631176,
+    "ast_hash": "0c926a2a31e7f283485d3f24f5ed5ecb",
+    "semantic_hash": "0c926a2a31e7f283485d3f24f5ed5ecb"
+  },
+  "public/geography/data/sgk-places.js": {
+    "mtime": 1796489257.94655,
+    "seen": 1796496326.263245,
+    "ast_hash": "92bb577d3d0d113f2fecd32097209db6",
+    "semantic_hash": "92bb577d3d0d113f2fecd32097209db6"
+  },
+  "public/geography/data/sgk-things.js": {
+    "mtime": 1796489257.94655,
+    "seen": 1796496326.2633338,
+    "ast_hash": "936dc4086485ecfd28e3375d3252c35e",
+    "semantic_hash": "936dc4086485ecfd28e3375d3252c35e"
+  },
+  "public/geography/data/stadiums.js": {
+    "mtime": 1796489257.94655,
+    "seen": 1796496326.2634594,
+    "ast_hash": "4189e4a08e54b353cbead159e2b52bce",
+    "semantic_hash": "4189e4a08e54b353cbead159e2b52bce"
+  },
+  "public/geography/data/state-facts.js": {
+    "mtime": 1796489257.94655,
+    "seen": 1796496326.2635708,
+    "ast_hash": "0870f394881eb6f2fd1231347f4f6a80",
+    "semantic_hash": "0870f394881eb6f2fd1231347f4f6a80"
+  },
+  "public/geography/data/un.js": {
+    "mtime": 1796489257.94655,
+    "seen": 1796496326.2636611,
+    "ast_hash": "ab1536168c5c8a4d50f5dfa06f4ab04d",
+    "semantic_hash": "ab1536168c5c8a4d50f5dfa06f4ab04d"
+  },
+  "public/geography/data/w-more.js": {
+    "mtime": 1796489257.95055,
+    "seen": 1796496326.2637522,
+    "ast_hash": "cb237f23354ec8bb12823b8c53efd104",
+    "semantic_hash": "cb237f23354ec8bb12823b8c53efd104"
+  },
+  "public/geography/data/w-oce.js": {
+    "mtime": 1796489257.95055,
+    "seen": 1796496326.263841,
+    "ast_hash": "da99c154b3da0ac514df6ee18d66a67b",
+    "semantic_hash": "da99c154b3da0ac514df6ee18d66a67b"
+  },
+  "public/geography/data/w-phy.js": {
+    "mtime": 1796489257.95055,
+    "seen": 1796496326.2639294,
+    "ast_hash": "f00aa6d0cc831f5e8df6385835fc1069",
+    "semantic_hash": "f00aa6d0cc831f5e8df6385835fc1069"
+  },
+  "public/geography/data/zz-spread.js": {
+    "mtime": 1796489257.95055,
+    "seen": 1796496326.2640166,
+    "ast_hash": "f3ef97b9f831567aec369ca1ce5a1a96",
+    "semantic_hash": "f3ef97b9f831567aec369ca1ce5a1a96"
+  },
+  "public/geography/js/app.js": {
+    "mtime": 1796495804.6372783,
+    "seen": 1796496326.2641037,
+    "ast_hash": "56639a4b06fd5e39ba78231012991381",
+    "semantic_hash": "56639a4b06fd5e39ba78231012991381"
+  },
+  "public/geography/js/core.js": {
+    "mtime": 1796489257.95455,
+    "seen": 1796496326.264208,
+    "ast_hash": "ed24a889e3e3aea0f6f1372691ef1d76",
+    "semantic_hash": "ed24a889e3e3aea0f6f1372691ef1d76"
+  },
+  "public/geography/js/dock.js": {
+    "mtime": 1796489257.95455,
+    "seen": 1796496326.2642965,
+    "ast_hash": "6a88c70f35208f790cc4fec92282121a",
+    "semantic_hash": "6a88c70f35208f790cc4fec92282121a"
+  },
+  "public/geography/js/icons.js": {
+    "mtime": 1796489257.95455,
+    "seen": 1796496326.2643838,
+    "ast_hash": "e3a393a29ef4163f9131caf7b4443739",
+    "semantic_hash": "e3a393a29ef4163f9131caf7b4443739"
+  },
+  "public/geography/manifest.json": {
+    "mtime": 1796489257.95455,
+    "seen": 1796496326.26453,
+    "ast_hash": "cc622199efaea2438144175f473cfa68",
+    "semantic_hash": "cc622199efaea2438144175f473cfa68"
+  },
+  "public/geography/sw.js": {
+    "mtime": 1796495822.090566,
+    "seen": 1796496326.2646146,
+    "ast_hash": "0c61fe4dbd81645099fdc815bcdb6a30",
+    "semantic_hash": "0c61fe4dbd81645099fdc815bcdb6a30"
+  },
+  "public/polity/data/activism.json": {
+    "mtime": 1796489257.967099,
+    "seen": 1796496326.2646983,
+    "ast_hash": "0d8a4b51d626dd85e671c8eed3acecd5",
+    "semantic_hash": "0d8a4b51d626dd85e671c8eed3acecd5",
+    "ast_empty": true
+  },
+  "public/polity/data/advgen.json": {
+    "mtime": 1796489257.967922,
+    "seen": 1796496326.2647026,
+    "ast_hash": "f8db1ebc6e95c880f5de47b34fcb49af",
+    "semantic_hash": "f8db1ebc6e95c880f5de47b34fcb49af",
+    "ast_empty": true
+  },
+  "public/polity/data/ag.json": {
+    "mtime": 1796489257.967922,
+    "seen": 1796496326.2647054,
+    "ast_hash": "a1687ed68817f68bf99ac784b582c168",
+    "semantic_hash": "a1687ed68817f68bf99ac784b582c168",
+    "ast_empty": true
+  },
+  "public/polity/data/amendment.json": {
+    "mtime": 1796489257.967922,
+    "seen": 1796496326.264708,
+    "ast_hash": "0beb26e88317b0f5c8f111f8de5b17df",
+    "semantic_hash": "0beb26e88317b0f5c8f111f8de5b17df",
+    "ast_empty": true
+  },
+  "public/polity/data/amendments.json": {
+    "mtime": 1796489257.967922,
+    "seen": 1796496326.264711,
+    "ast_hash": "1f45fc670111d6fab5c93cd8abfaed28",
+    "semantic_hash": "1f45fc670111d6fab5c93cd8abfaed28",
+    "ast_empty": true
+  },
+  "public/polity/data/antidef.json": {
+    "mtime": 1796489257.967922,
+    "seen": 1796496326.2647135,
+    "ast_hash": "a7f7e433fe7f294d029f7960d155f7c6",
+    "semantic_hash": "a7f7e433fe7f294d029f7960d155f7c6",
+    "ast_empty": true
+  },
+  "public/polity/data/articles.json": {
+    "mtime": 1796489257.97055,
+    "seen": 1796496326.2647164,
+    "ast_hash": "f765062f959ea1f41fa09e9a479bb8b2",
+    "semantic_hash": "f765062f959ea1f41fa09e9a479bb8b2",
+    "ast_empty": true
+  },
+  "public/polity/data/bank.json": {
+    "mtime": 1796489257.99455,
+    "seen": 1796496326.264719,
+    "ast_hash": "7228251f31b81c63a3439e9aa429713a",
+    "semantic_hash": "7228251f31b81c63a3439e9aa429713a",
+    "ast_empty": true
+  },
+  "public/polity/data/basic.json": {
+    "mtime": 1796489257.99455,
+    "seen": 1796496326.2647219,
+    "ast_hash": "2680ed139d7a32bb771b0e839b0d205f",
+    "semantic_hash": "2680ed139d7a32bb771b0e839b0d205f",
+    "ast_empty": true
+  },
+  "public/polity/data/cabcomm.json": {
+    "mtime": 1796489257.99455,
+    "seen": 1796496326.2647245,
+    "ast_hash": "6546cc42004f00643546b5dfb12c97b1",
+    "semantic_hash": "6546cc42004f00643546b5dfb12c97b1",
+    "ast_empty": true
+  },
+  "public/polity/data/cag.json": {
+    "mtime": 1796489257.99455,
+    "seen": 1796496326.2647274,
+    "ast_hash": "553c5f18d5a08949d183e2e9b128ebc3",
+    "semantic_hash": "553c5f18d5a08949d183e2e9b128ebc3",
+    "ast_empty": true
+  },
+  "public/polity/data/cases.json": {
+    "mtime": 1796489257.99455,
+    "seen": 1796496326.2647302,
+    "ast_hash": "42ce9f71e0c56734343851e2bf242f28",
+    "semantic_hash": "42ce9f71e0c56734343851e2bf242f28",
+    "ast_empty": true
+  },
+  "public/polity/data/cbi.json": {
+    "mtime": 1796489257.99855,
+    "seen": 1796496326.2647328,
+    "ast_hash": "baa2dd13771fbb5518ed3086992bf5d9",
+    "semantic_hash": "baa2dd13771fbb5518ed3086992bf5d9",
+    "ast_empty": true
+  },
+  "public/polity/data/cic.json": {
+    "mtime": 1796489257.99855,
+    "seen": 1796496326.2647355,
+    "ast_hash": "ea01f73e9a2514ba455825e9092052a6",
+    "semantic_hash": "ea01f73e9a2514ba455825e9092052a6",
+    "ast_empty": true
+  },
+  "public/polity/data/citizenship.json": {
+    "mtime": 1796489257.99855,
+    "seen": 1796496326.2647386,
+    "ast_hash": "3247ecd28992f6adde8c5ea2103dc628",
+    "semantic_hash": "3247ecd28992f6adde8c5ea2103dc628",
+    "ast_empty": true
+  },
+  "public/polity/data/cm.json": {
+    "mtime": 1796489257.99855,
+    "seen": 1796496326.2647417,
+    "ast_hash": "ee722d36c84f12b3aac9aa72af949229",
+    "semantic_hash": "ee722d36c84f12b3aac9aa72af949229",
+    "ast_empty": true
+  },
+  "public/polity/data/com.json": {
+    "mtime": 1796489257.99855,
+    "seen": 1796496326.2647448,
+    "ast_hash": "5bf370db241f7261904f468221273df7",
+    "semantic_hash": "5bf370db241f7261904f468221273df7",
+    "ast_empty": true
+  },
+  "public/polity/data/coop.json": {
+    "mtime": 1796489257.99855,
+    "seen": 1796496326.2647479,
+    "ast_hash": "6c1355fd46af38c0d8b786174dd3b6c1",
+    "semantic_hash": "6c1355fd46af38c0d8b786174dd3b6c1",
+    "ast_empty": true
+  },
+  "public/polity/data/csrel.json": {
+    "mtime": 1796489257.99855,
+    "seen": 1796496326.2647505,
+    "ast_hash": "cfbe3cba1a73bb2917fe37cabff1667a",
+    "semantic_hash": "cfbe3cba1a73bb2917fe37cabff1667a",
+    "ast_empty": true
+  },
+  "public/polity/data/cvc.json": {
+    "mtime": 1796489258.00255,
+    "seen": 1796496326.2647533,
+    "ast_hash": "d620b02ff0686e58f3b90e826196507b",
+    "semantic_hash": "d620b02ff0686e58f3b90e826196507b",
+    "ast_empty": true
+  },
+  "public/polity/data/dpsp.json": {
+    "mtime": 1796489258.00255,
+    "seen": 1796496326.2647567,
+    "ast_hash": "e99607a9590e5c6c167ef85e64fea791",
+    "semantic_hash": "e99607a9590e5c6c167ef85e64fea791",
+    "ast_empty": true
+  },
+  "public/polity/data/eci.json": {
+    "mtime": 1796489258.00255,
+    "seen": 1796496326.2647598,
+    "ast_hash": "ce1b2852c0f968149716b2ddb01226ab",
+    "semantic_hash": "ce1b2852c0f968149716b2ddb01226ab",
+    "ast_empty": true
+  },
+  "public/polity/data/elections.json": {
+    "mtime": 1796489258.00255,
+    "seen": 1796496326.2647629,
+    "ast_hash": "193b39340df9c5bede08e4537cf45faa",
+    "semantic_hash": "193b39340df9c5bede08e4537cf45faa",
+    "ast_empty": true
+  },
+  "public/polity/data/emergency.json": {
+    "mtime": 1796489258.00255,
+    "seen": 1796496326.2647662,
+    "ast_hash": "68aa5691e9b0b50b9cfc7d6263cbd336",
+    "semantic_hash": "68aa5691e9b0b50b9cfc7d6263cbd336",
+    "ast_empty": true
+  },
+  "public/polity/data/ereforms.json": {
+    "mtime": 1796489258.00655,
+    "seen": 1796496326.264769,
+    "ast_hash": "99faa67dd22d8259759c306f49b50eb5",
+    "semantic_hash": "99faa67dd22d8259759c306f49b50eb5",
+    "ast_empty": true
+  },
+  "public/polity/data/fc.json": {
+    "mtime": 1796489258.00655,
+    "seen": 1796496326.264772,
+    "ast_hash": "d3d42631727b321dd8b09aa686be9547",
+    "semantic_hash": "d3d42631727b321dd8b09aa686be9547",
+    "ast_empty": true
+  },
+  "public/polity/data/fd.json": {
+    "mtime": 1796489258.00655,
+    "seen": 1796496326.2647748,
+    "ast_hash": "2703c19f3118793e5677bb6506876669",
+    "semantic_hash": "2703c19f3118793e5677bb6506876669",
+    "ast_empty": true
+  },
+  "public/polity/data/features.json": {
+    "mtime": 1796489258.00655,
+    "seen": 1796496326.2647777,
+    "ast_hash": "5d773e2d0fb4a19dd3e75ee0f9f56f9c",
+    "semantic_hash": "5d773e2d0fb4a19dd3e75ee0f9f56f9c",
+    "ast_empty": true
+  },
+  "public/polity/data/federal.json": {
+    "mtime": 1796489258.00655,
+    "seen": 1796496326.2647808,
+    "ast_hash": "131befc6e8adf044a52eebf193b8209c",
+    "semantic_hash": "131befc6e8adf044a52eebf193b8209c",
+    "ast_empty": true
+  },
+  "public/polity/data/foreign.json": {
+    "mtime": 1796489258.00655,
+    "seen": 1796496326.2647839,
+    "ast_hash": "807f5e346965d58f6f73e7c236775aef",
+    "semantic_hash": "807f5e346965d58f6f73e7c236775aef",
+    "ast_empty": true
+  },
+  "public/polity/data/fr.json": {
+    "mtime": 1796489258.01055,
+    "seen": 1796496326.2647872,
+    "ast_hash": "d6de43db1bf46cf837de90a1a258bb7c",
+    "semantic_hash": "d6de43db1bf46cf837de90a1a258bb7c",
+    "ast_empty": true
+  },
+  "public/polity/data/governor.json": {
+    "mtime": 1796489258.01055,
+    "seen": 1796496326.2647903,
+    "ast_hash": "bd668b4549b8fd33f12422a0cfd19092",
+    "semantic_hash": "bd668b4549b8fd33f12422a0cfd19092",
+    "ast_empty": true
+  },
+  "public/polity/data/gst.json": {
+    "mtime": 1796489258.01055,
+    "seen": 1796496326.2647934,
+    "ast_hash": "3884279350bf256d80dd65cb9f323fb4",
+    "semantic_hash": "3884279350bf256d80dd65cb9f323fb4",
+    "ast_empty": true
+  },
+  "public/polity/data/hc.json": {
+    "mtime": 1796489258.01055,
+    "seen": 1796496326.2647965,
+    "ast_hash": "93be507d6ba612e27ff9605854c7731d",
+    "semantic_hash": "93be507d6ba612e27ff9605854c7731d",
+    "ast_empty": true
+  },
+  "public/polity/data/history.json": {
+    "mtime": 1796489258.01055,
+    "seen": 1796496326.264799,
+    "ast_hash": "a3f8ec3691d886cbae8071a409f619de",
+    "semantic_hash": "a3f8ec3691d886cbae8071a409f619de",
+    "ast_empty": true
+  },
+  "public/polity/data/integration.json": {
+    "mtime": 1796489258.01455,
+    "seen": 1796496326.2648022,
+    "ast_hash": "9bfaadd6c1172c1710852567cc10062b",
+    "semantic_hash": "9bfaadd6c1172c1710852567cc10062b",
+    "ast_empty": true
+  },
+  "public/polity/data/isrel.json": {
+    "mtime": 1796489258.01455,
+    "seen": 1796496326.264805,
+    "ast_hash": "6de2f0a84588c8bb4f3e5b43707ff41d",
+    "semantic_hash": "6de2f0a84588c8bb4f3e5b43707ff41d",
+    "ast_empty": true
+  },
+  "public/polity/data/jk.json": {
+    "mtime": 1796489258.01455,
+    "seen": 1796496326.2648082,
+    "ast_hash": "e1f1abc315a691881ee01db80e8277a1",
+    "semantic_hash": "e1f1abc315a691881ee01db80e8277a1",
+    "ast_empty": true
+  },
+  "public/polity/data/jr.json": {
+    "mtime": 1796489258.01455,
+    "seen": 1796496326.2648115,
+    "ast_hash": "c632ffc29cc3f6afb211cf327ce90190",
+    "semantic_hash": "c632ffc29cc3f6afb211cf327ce90190",
+    "ast_empty": true
+  },
+  "public/polity/data/language.json": {
+    "mtime": 1796489258.01455,
+    "seen": 1796496326.2648146,
+    "ast_hash": "b33415d0fedf185ec773d73454064b25",
+    "semantic_hash": "b33415d0fedf185ec773d73454064b25",
+    "ast_empty": true
+  },
+  "public/polity/data/linguistic.json": {
+    "mtime": 1796489258.01455,
+    "seen": 1796496326.2648175,
+    "ast_hash": "f634023d208b249484772f1b00230acf",
+    "semantic_hash": "f634023d208b249484772f1b00230acf",
+    "ast_empty": true
+  },
+  "public/polity/data/lokpal.json": {
+    "mtime": 1796489258.01455,
+    "seen": 1796496326.2648203,
+    "ast_hash": "3429bc205042c738825d0ec9d9b0bdd6",
+    "semantic_hash": "3429bc205042c738825d0ec9d9b0bdd6",
+    "ast_empty": true
+  },
+  "public/polity/data/making.json": {
+    "mtime": 1796489258.01855,
+    "seen": 1796496326.2648232,
+    "ast_hash": "ff31b2059457ab7b39578607698981ff",
+    "semantic_hash": "ff31b2059457ab7b39578607698981ff",
+    "ast_empty": true
+  },
+  "public/polity/data/meta.json": {
+    "mtime": 1796489258.01855,
+    "seen": 1796496326.2648263,
+    "ast_hash": "a399334c10bb26a756ca8386ea911b54",
+    "semantic_hash": "a399334c10bb26a756ca8386ea911b54",
+    "ast_empty": true
+  },
+  "public/polity/data/municipal.json": {
+    "mtime": 1796489258.01855,
+    "seen": 1796496326.264829,
+    "ast_hash": "8964aedcdf7d834224cbdf85b0891bd1",
+    "semantic_hash": "8964aedcdf7d834224cbdf85b0891bd1",
+    "ast_empty": true
+  },
+  "public/polity/data/ncbc.json": {
+    "mtime": 1796489258.01855,
+    "seen": 1796496326.2648318,
+    "ast_hash": "65737a182d7835f4040ff503ad9303fd",
+    "semantic_hash": "65737a182d7835f4040ff503ad9303fd",
+    "ast_empty": true
+  },
+  "public/polity/data/ncrwc.json": {
+    "mtime": 1796489258.01855,
+    "seen": 1796496326.2648344,
+    "ast_hash": "dc394d65a3e3d264923cda9624502814",
+    "semantic_hash": "dc394d65a3e3d264923cda9624502814",
+    "ast_empty": true
+  },
+  "public/polity/data/ncsc.json": {
+    "mtime": 1796489258.01855,
+    "seen": 1796496326.264837,
+    "ast_hash": "bd7da85e59b22480a83293b69f2b986b",
+    "semantic_hash": "bd7da85e59b22480a83293b69f2b986b",
+    "ast_empty": true
+  },
+  "public/polity/data/ncst.json": {
+    "mtime": 1796489258.01855,
+    "seen": 1796496326.2648401,
+    "ast_hash": "a637b69cbd713dda7cb36334d04e60ea",
+    "semantic_hash": "a637b69cbd713dda7cb36334d04e60ea",
+    "ast_empty": true
+  },
+  "public/polity/data/ndma.json": {
+    "mtime": 1796489258.01855,
+    "seen": 1796496326.264843,
+    "ast_hash": "b196db8bb1242557db00e68d158666a2",
+    "semantic_hash": "b196db8bb1242557db00e68d158666a2",
+    "ast_empty": true
+  },
+  "public/polity/data/nhrc.json": {
+    "mtime": 1796489258.01855,
+    "seen": 1796496326.2648456,
+    "ast_hash": "be1cf776940578b8ed0aa0721e1027eb",
+    "semantic_hash": "be1cf776940578b8ed0aa0721e1027eb",
+    "ast_empty": true
+  },
+  "public/polity/data/nia.json": {
+    "mtime": 1796489258.0225499,
+    "seen": 1796496326.2648487,
+    "ast_hash": "6df9071566649dd236f3750008c8a6b4",
+    "semantic_hash": "6df9071566649dd236f3750008c8a6b4",
+    "ast_empty": true
+  },
+  "public/polity/data/niti.json": {
+    "mtime": 1796489258.0225499,
+    "seen": 1796496326.2648518,
+    "ast_hash": "25d541b784142d538eb89decb54f2f05",
+    "semantic_hash": "25d541b784142d538eb89decb54f2f05",
+    "ast_empty": true
+  },
+  "public/polity/data/othercomm.json": {
+    "mtime": 1796489258.0225499,
+    "seen": 1796496326.2648547,
+    "ast_hash": "617e78df125bd3d9fa09636c318efb8d",
+    "semantic_hash": "617e78df125bd3d9fa09636c318efb8d",
+    "ast_empty": true
+  },
+  "public/polity/data/panchayat.json": {
+    "mtime": 1796489258.0225499,
+    "seen": 1796496326.2648575,
+    "ast_hash": "65f46be9ed42071a2d5a01849f66177e",
+    "semantic_hash": "65f46be9ed42071a2d5a01849f66177e",
+    "ast_empty": true
+  },
+  "public/polity/data/parlcomm.json": {
+    "mtime": 1796489258.0225499,
+    "seen": 1796496326.2648604,
+    "ast_hash": "dd7221022878b603d39a394ec41263de",
+    "semantic_hash": "dd7221022878b603d39a394ec41263de",
+    "ast_empty": true
+  },
+  "public/polity/data/parlforums.json": {
+    "mtime": 1796489258.0225499,
+    "seen": 1796496326.2648635,
+    "ast_hash": "231863b9051839941ac89cd408212b6e",
+    "semantic_hash": "231863b9051839941ac89cd408212b6e",
+    "ast_empty": true
+  },
+  "public/polity/data/parliament.json": {
+    "mtime": 1796489258.02655,
+    "seen": 1796496326.2648664,
+    "ast_hash": "ec8f43fb69723db8823091a52ee49dd8",
+    "semantic_hash": "ec8f43fb69723db8823091a52ee49dd8",
+    "ast_empty": true
+  },
+  "public/polity/data/parliamentary.json": {
+    "mtime": 1796489258.02655,
+    "seen": 1796496326.2648692,
+    "ast_hash": "e6645545318ea4afec52409e70853da8",
+    "semantic_hash": "e6645545318ea4afec52409e70853da8",
+    "ast_empty": true
+  },
+  "public/polity/data/parties.json": {
+    "mtime": 1796489258.02655,
+    "seen": 1796496326.264872,
+    "ast_hash": "de37bb682dc55330788404aace1d79d7",
+    "semantic_hash": "de37bb682dc55330788404aace1d79d7",
+    "ast_empty": true
+  },
+  "public/polity/data/pm.json": {
+    "mtime": 1796489258.02655,
+    "seen": 1796496326.264875,
+    "ast_hash": "d2290646660b9a9b877c0cf00c4da6c8",
+    "semantic_hash": "d2290646660b9a9b877c0cf00c4da6c8",
+    "ast_empty": true
+  },
+  "public/polity/data/preamble.json": {
+    "mtime": 1796489258.02655,
+    "seen": 1796496326.2648785,
+    "ast_hash": "272e7895632ac75fc46b6dbdf8b7cdd0",
+    "semantic_hash": "272e7895632ac75fc46b6dbdf8b7cdd0",
+    "ast_empty": true
+  },
+  "public/polity/data/president.json": {
+    "mtime": 1796489258.03055,
+    "seen": 1796496326.2648814,
+    "ast_hash": "1f0161a7abbde501be0dfc3e850ea822",
+    "semantic_hash": "1f0161a7abbde501be0dfc3e850ea822",
+    "ast_empty": true
+  },
+  "public/polity/data/pressure.json": {
+    "mtime": 1796489258.03055,
+    "seen": 1796496326.2648845,
+    "ast_hash": "7f4e14e903b9a731b89c080888c2dda4",
+    "semantic_hash": "7f4e14e903b9a731b89c080888c2dda4",
+    "ast_empty": true
+  },
+  "public/polity/data/rights.json": {
+    "mtime": 1796489258.03055,
+    "seen": 1796496326.2648876,
+    "ast_hash": "88f1e47000adeea5aab4e3141c72430c",
+    "semantic_hash": "88f1e47000adeea5aab4e3141c72430c",
+    "ast_empty": true
+  },
+  "public/polity/data/sc.json": {
+    "mtime": 1796489258.03055,
+    "seen": 1796496326.2648907,
+    "ast_hash": "00ff62fb0ae506f568b412f7b4948ed0",
+    "semantic_hash": "00ff62fb0ae506f568b412f7b4948ed0",
+    "ast_empty": true
+  },
+  "public/polity/data/scheduled.json": {
+    "mtime": 1796489258.03055,
+    "seen": 1796496326.2648935,
+    "ast_hash": "f5ef5ea1c07591fc57283a192a4e807c",
+    "semantic_hash": "f5ef5ea1c07591fc57283a192a4e807c",
+    "ast_empty": true
+  },
+  "public/polity/data/schedules.json": {
+    "mtime": 1796489258.03055,
+    "seen": 1796496326.2648962,
+    "ast_hash": "db76887ffa98ef556046e83bf237eb39",
+    "semantic_hash": "db76887ffa98ef556046e83bf237eb39",
+    "ast_empty": true
+  },
+  "public/polity/data/scom.json": {
+    "mtime": 1796489258.03455,
+    "seen": 1796496326.264899,
+    "ast_hash": "16b1a39ca4542485c13b85183ef611f1",
+    "semantic_hash": "16b1a39ca4542485c13b85183ef611f1",
+    "ast_empty": true
+  },
+  "public/polity/data/search.json": {
+    "mtime": 1796489258.05455,
+    "seen": 1796496326.2649026,
+    "ast_hash": "cf37e9226049faefa8e472e7c04dafb4",
+    "semantic_hash": "cf37e9226049faefa8e472e7c04dafb4",
+    "ast_empty": true
+  },
+  "public/polity/data/services.json": {
+    "mtime": 1796489258.05455,
+    "seen": 1796496326.2649052,
+    "ast_hash": "87b2caf5bc893d3bab4df170377a1762",
+    "semantic_hash": "87b2caf5bc893d3bab4df170377a1762",
+    "ast_empty": true
+  },
+  "public/polity/data/sources.json": {
+    "mtime": 1796489258.05855,
+    "seen": 1796496326.2649088,
+    "ast_hash": "d7af0185070b02e4bdcd4bb780f6a010",
+    "semantic_hash": "d7af0185070b02e4bdcd4bb780f6a010",
+    "ast_empty": true
+  },
+  "public/polity/data/spclasses.json": {
+    "mtime": 1796489258.05855,
+    "seen": 1796496326.2649117,
+    "ast_hash": "b9f4eea64f0921f68d9b61b3d5b49823",
+    "semantic_hash": "b9f4eea64f0921f68d9b61b3d5b49823",
+    "ast_empty": true
+  },
+  "public/polity/data/special.json": {
+    "mtime": 1796489258.05855,
+    "seen": 1796496326.264915,
+    "ast_hash": "cf5430e1304e075cd5dc7093ae283891",
+    "semantic_hash": "cf5430e1304e075cd5dc7093ae283891",
+    "ast_empty": true
+  },
+  "public/polity/data/spsc.json": {
+    "mtime": 1796489258.05855,
+    "seen": 1796496326.2649179,
+    "ast_hash": "3723a088e40ac0d0ac7b679bf0db83bd",
+    "semantic_hash": "3723a088e40ac0d0ac7b679bf0db83bd",
+    "ast_empty": true
+  },
+  "public/polity/data/statelegis.json": {
+    "mtime": 1796489258.05855,
+    "seen": 1796496326.2649212,
+    "ast_hash": "e6ccabde894a68e294ce86cd667913ac",
+    "semantic_hash": "e6ccabde894a68e294ce86cd667913ac",
+    "ast_empty": true
+  },
+  "public/polity/data/subcourts.json": {
+    "mtime": 1796489258.05855,
+    "seen": 1796496326.264924,
+    "ast_hash": "705aa9fe614e3d4dc53bd62b0845314e",
+    "semantic_hash": "705aa9fe614e3d4dc53bd62b0845314e",
+    "ast_empty": true
+  },
+  "public/polity/data/tribunals.json": {
+    "mtime": 1796489258.06255,
+    "seen": 1796496326.2649271,
+    "ast_hash": "62f759ab48af89367b49adf0241e99ce",
+    "semantic_hash": "62f759ab48af89367b49adf0241e99ce",
+    "ast_empty": true
+  },
+  "public/polity/data/union.json": {
+    "mtime": 1796489258.06255,
+    "seen": 1796496326.26493,
+    "ast_hash": "b6c0a8316727e53628716530cceece1a",
+    "semantic_hash": "b6c0a8316727e53628716530cceece1a",
+    "ast_empty": true
+  },
+  "public/polity/data/upsc.json": {
+    "mtime": 1796489258.06255,
+    "seen": 1796496326.264933,
+    "ast_hash": "c6d7368ab4c4c3f65f976ee120c5687c",
+    "semantic_hash": "c6d7368ab4c4c3f65f976ee120c5687c",
+    "ast_empty": true
+  },
+  "public/polity/data/ut.json": {
+    "mtime": 1796489258.06255,
+    "seen": 1796496326.264936,
+    "ast_hash": "235108b1fae3cb78b9fdc342a7b90abc",
+    "semantic_hash": "235108b1fae3cb78b9fdc342a7b90abc",
+    "ast_empty": true
+  },
+  "public/polity/data/voting.json": {
+    "mtime": 1796489258.06255,
+    "seen": 1796496326.264939,
+    "ast_hash": "ddbf7f05db1410dfeaa3a262c35c602a",
+    "semantic_hash": "ddbf7f05db1410dfeaa3a262c35c602a",
+    "ast_empty": true
+  },
+  "public/polity/data/vp.json": {
+    "mtime": 1796489258.06255,
+    "seen": 1796496326.2649422,
+    "ast_hash": "c7fd295657dbe0fde891e83a62ce027d",
+    "semantic_hash": "c7fd295657dbe0fde891e83a62ce027d",
+    "ast_empty": true
+  },
+  "scripts/regions.js": {
+    "mtime": 1796489258.06255,
+    "seen": 1796496326.2649453,
+    "ast_hash": "810039a972d7dd7b0f228073c7dff7d1",
+    "semantic_hash": "810039a972d7dd7b0f228073c7dff7d1"
+  }
+}

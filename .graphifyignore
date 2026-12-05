@@ -1,0 +1,15 @@
+# Build & dependency artifacts
+node_modules/
+.next/
+out/
+.vercel/
+.wrangler/
+graphify-out/
+package-lock.json
+
+# Vendored libraries & raw static assets / GeoJSON blobs
+public/geography/vendor/
+public/geography/data/geo/
+public/geography/assets/
+public/icons/
+public/geography/data/state-facts.json
