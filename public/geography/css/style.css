@@ -70,6 +70,7 @@ body.home #top .modes,body.home #top .tools{display:none}
 
 #stage{flex:1;position:relative;display:flex;min-height:0}
 #map{flex:1;background:#cfe3ea;min-width:0}
+body.dark #map{background:#16202a}
 #panel{width:340px;flex:none;background:var(--paper);border-left:1px solid var(--line);overflow:auto;padding:14px}
 #home{position:absolute;inset:0;background:var(--paper);overflow:auto;display:none;z-index:1100;
   background-image:repeating-linear-gradient(0deg,transparent 0 47px,rgba(13,36,40,.045) 47px 48px),repeating-linear-gradient(90deg,transparent 0 47px,rgba(13,36,40,.045) 47px 48px)}

@@ -66,7 +66,7 @@ var BG = {
 };
 
 var map, baseL, labelL, layerG, tmpG, bgG, stG, flowG, rvBar, namesEl, panel = $('#panel');
-var cur = null, mode = 'study', sel = null, hidden = {}, showNames = true, Q = null, lastQ = null, qCount = 10, tick = null, autoT = null;
+var cur = null, mode = 'study', sel = null, hidden = {}, showNames = store.get('showNames', true), Q = null, lastQ = null, qCount = 10, tick = null, autoT = null;
 var rvFlow = store.get('rvFlow', true), rvArrows = store.get('rvArrows', true);
 var isRiverPage = function (p) { return !!(p && GEO.RIVER_NET && GEO.RIVER_NET[p.id]); };
 
@@ -129,7 +129,11 @@ function setAnchor(it) {
     if (rn && rn.mouth && !it._ori) { it.c = orientRiverSegs(it.c, rn.mouth); it._ori = true; }
     if (rn && rn.anchor) { it.a = L.latLng(rn.anchor[0], rn.anchor[1]); return; }
     var best = it.c[0]; it.c.forEach(function (s) { if (s.length > best.length) best = s; }); var m = best[best.length >> 1]; it.a = L.latLng(m[0], m[1]);
-  } else { var c = polyCenter(it.geo); it.a = L.latLng(c[0], c[1]); }
+  } else {
+    var lp = it.p && it.p.remote && it.p.remote.src === 'states' && LPOS[SHORT[it.n] || it.n];
+    if (lp) { it.a = L.latLng(lp[0], lp[1]); return; }
+    var c = polyCenter(it.geo); it.a = L.latLng(c[0], c[1]);
+  }
 }
 function polyCenter(g) {
   var best = [0, 0], ba = -1, polys = g.type === 'Polygon' ? [g.coordinates] : g.coordinates;
@@ -334,8 +338,9 @@ function loadRemote(key) {
 var keyName = function (s) { return String(s || '').toLowerCase().replace(/&/g, 'and').replace(/[^a-z]/g, ''); };
 function buildRemote(p) {
   if (p.built) return Promise.resolve();
+  if (p._building) return p._building;
   var R = p.remote;
-  return loadRemote(R.key || R.src).then(function (data) {
+  p._building = loadRemote(R.key || R.src).then(function (data) {
     if (p.built) return;
     norm(p);
     if (R.src === 'rivers') {
@@ -455,15 +460,17 @@ function buildRemote(p) {
         if (nm === 'India') india = it; else p.items.push(it);
       });
       if (india) {
-        p.items.push(india); finish(p); p.built = true;
+        p.items.push(india); finish(p);
         return loadRemote('states').then(function (s) {
           var G = groupStates(s, { alias: {} }), polys = []; G.order.forEach(function (k) { polys = polys.concat(G.grp[k].polys); });
           if (polys.length) { india.geo = { type: 'MultiPolygon', coordinates: polys }; india.d += ' · boundary as per Survey of India map'; india.a = L.latLng(22.5, 79); }
-        }).catch(function () {});
+          p.built = true; p._building = null;
+        }).catch(function () { p.built = true; p._building = null; });
       }
     }
-    finish(p); p.built = true;
-  });
+    finish(p); p.built = true; p._building = null;
+  }).catch(function (err) { p._building = null; throw err; });
+  return p._building;
 }
 function groupStates(data, R) {
   var grp = {}, order = [];
@@ -504,15 +511,32 @@ function initMap() {
   bRend = L.canvas({ pane: 'bnd', padding: 0.3 }); inG = L.layerGroup().addTo(map); extG = L.layerGroup().addTo(map);
   stG = L.layerGroup().addTo(map); bgG = L.layerGroup().addTo(map); layerG = L.featureGroup().addTo(map); flowG = L.layerGroup().addTo(map); tmpG = L.layerGroup().addTo(map);
   map.createPane('offbase').style.zIndex = 210; map.getPane('offbase').style.pointerEvents = 'none';
+  offRend = L.canvas({ pane: 'offbase', padding: 0.3 });
   if (navigator.onLine === false) setBase('offline', true); else setBase(store.get('base', 'physical'));
   map.on('zoomstart', function () { namesEl.style.opacity = 0; refEl.style.opacity = 0; });
-  map.on('zoomend moveend', drawNames);
-  map.on('zoomend', function () { if (isRiverPage(cur) && mode === 'study' && !printing) renderRiverFlow(); });
+  map.on('zoomend moveend viewreset', drawNames);
+  map.on('zoomend viewreset', function () { if (isRiverPage(cur) && mode === 'study' && !printing) renderRiverFlow(); });
   map.on('click', onMapClick);
   map.setView([22.5, 82], 5);
   if (bst.esri) setLabels(true);
+  var rszT = null, rszT2 = null;
+  var syncMapSize = function () {
+    if (!map || printing || document.body.classList.contains('home')) return;
+    map.invalidateSize({ animate: false });
+    drawNames();
+    if (isRiverPage(cur) && mode === 'study') renderRiverFlow();
+  };
+  var onResize = function () {
+    clearTimeout(rszT); clearTimeout(rszT2);
+    rszT = setTimeout(syncMapSize, 60);
+    rszT2 = setTimeout(syncMapSize, 260);
+  };
+  if (window.ResizeObserver) {
+    new ResizeObserver(onResize).observe(document.getElementById('map'));
+  }
+  window.addEventListener('resize', onResize);
 }
-var offL = null, curBase = '';
+var offL = null, offRend = null, curBase = '';
 function setBase(k, auto) {
   if (!BASES[k]) k = 'physical';
   if (baseL) { map.removeLayer(baseL); baseL = null; }
@@ -521,7 +545,7 @@ function setBase(k, auto) {
   if (k === 'offline') {   // plain land/sea map drawn from the bundled country shapes — needs no internet
     loadRemote('countries').then(function (d) {
       if (curBase !== 'offline' || offL) return;
-      offL = L.geoJSON(d, { pane: 'offbase', interactive: false, renderer: L.canvas({ pane: 'offbase' }), style: { color: '#cbbf9f', weight: 0.6, fillColor: '#f4eedc', fillOpacity: 1 } }).addTo(map);
+      offL = L.geoJSON(d, { pane: 'offbase', interactive: false, renderer: offRend || L.canvas({ pane: 'offbase' }), style: { color: '#cbbf9f', weight: 0.6, fillColor: '#f4eedc', fillOpacity: 1 } }).addTo(map);
     }).catch(function () {});
   } else {
     var ok = 0, bad = 0, lyr = L.tileLayer(BASES[k][1], Object.assign({ maxZoom: 12, crossOrigin: true }, BASES[k][2]));
@@ -628,7 +652,7 @@ function render() {
       } else it.L = L.geoJSON(it.geo, { style: Object.assign({ bubblingMouseEvents: false }, st) });
       var hit = it.H || it.L;
       hit.on('click', function (e) { L.DomEvent.stop(e); onItemClick(it); });
-      hit.on('mouseover', function () { if (Q && (Q.lock || (Q.kind === 'name' && it === Q.cur))) return; if (isRiverPage(cur) && mode === 'study' && sel) return; if (it.k === 'pt') it.L.setStyle({ radius: 9 }); else if (it.k === 'line') it.L.setStyle({ weight: st.weight + 3 }); else it.L.setStyle({ fillOpacity: 0.8 }); });
+      hit.on('mouseover', function () { if (Q && (Q.lock || (Q.kind === 'name' && it === Q.cur))) return; if (mode === 'study' && it === sel) return; if (isRiverPage(cur) && mode === 'study' && sel) return; if (it.k === 'pt') it.L.setStyle({ radius: 9 }); else if (it.k === 'line') it.L.setStyle({ weight: st.weight + 3 }); else it.L.setStyle({ fillOpacity: 0.8 }); });
       hit.on('mouseout', function () { if (Q && (Q.lock || (Q.kind === 'name' && it === Q.cur))) return; if (isRiverPage(cur) && mode === 'study' && sel) return; if (it === sel) return; if (it.k === 'pt') it.L.setStyle({ radius: st.radius }); else if (it.k === 'line') it.L.setStyle({ weight: st.weight }); else it.L.setStyle({ fillOpacity: st.fillOpacity }); });
       if (mode === 'study') hit.bindTooltip(esc(it.n), { sticky: true, className: 'tt', direction: 'top', offset: [0, -6] });
       it.L.addTo(layerG); if (it.H) it.H.addTo(layerG);
@@ -648,11 +672,12 @@ var RV_COL = {
   sub: '#0d9488',
   parent: '#475569'
 };
-function riverBasin(it) {
+function riverBasin(it, onlyVisible) {
   var empty = { main: it, heads: [], tribsL: [], tribsR: [], dists: [], subTribs: [], parents: [], roleOf: {} };
   if (!it || !cur || !cur.items || !isRiverPage(cur)) return empty;
   var byN = {}, kids = {};
   cur.items.forEach(function (x) {
+    if (onlyVisible && x !== it && !visible(x)) return;
     byN[x.n] = x;
     if (x.rn && x.rn.parent) (kids[x.rn.parent] = kids[x.rn.parent] || []).push(x);
   });
@@ -765,7 +790,7 @@ function updateRvBar(basin) {
   rvBar.innerHTML = h;
   rvBar.classList.add('on');
 }
-function clearRiverSel() {
+function clearSel() {
   if (sel && sel.L) sel.L.setStyle(baseStyle(sel));
   sel = null; tmpG.clearLayers(); map.closePopup();
   var dc = $('#dcard'); if (dc) dc.remove();
@@ -773,12 +798,13 @@ function clearRiverSel() {
   renderRiverFlow();
   drawNames();
 }
+function clearRiverSel() { clearSel(); }
 function renderRiverFlow() {
   if (!flowG) return;
   flowG.clearLayers();
   if (!cur || !cur.items || !isRiverPage(cur) || mode !== 'study' || printing) { updateRvBar(null); return; }
   if (sel && sel.k === 'line') {
-    var B = riverBasin(sel);
+    var B = riverBasin(sel, true);
     // Dim unrelated rivers cleanly so the selected basin stands out
     cur.items.forEach(function (it) {
       if (!it.L || it.k !== 'line') return;
@@ -832,7 +858,7 @@ function renderRiverFlow() {
   } else {
     // Overview mode: restore normal colors + gentle global water pulse & 1 midpoint direction arrow per visible river
     cur.items.forEach(function (it) {
-      if (!it.L || it.k !== 'line') return;
+      if (!it.L || it.k !== 'line' || !it.c || !it.c.length) return;
       it.L.setStyle(baseStyle(it));
       if (rvFlow) {
         L.polyline(it.c, { pane: 'flow', color: '#ffffff', weight: 1.5, opacity: 0.62, dashArray: '5 15', interactive: false, lineCap: 'round', className: 'rv-pulse-all' }).addTo(flowG);
@@ -881,7 +907,8 @@ function riverDetailHtml(it) {
 function drawNames() {
   if (!namesEl) return; namesEl.innerHTML = ''; namesEl.style.opacity = 1;
   var placed = [];
-  if (!cur || !cur.items || mode !== 'study' || !showNames) { drawRef(placed); return; }
+  var forceNamed = printing && printKind === 'named';
+  if (!cur || !cur.items || (!forceNamed && (mode !== 'study' || !showNames))) { drawRef(placed); return; }
   var admin = cur.remote && /states|countries|grouping/.test(cur.remote.src);
   var b = map.getBounds().pad(0.05), list = cur.items.filter(function (it) { return it.L && b.contains(it.a); });
   if (sel) list.sort(function (x, y) { return (y === sel) - (x === sel); });
@@ -943,7 +970,33 @@ function bStyle(k) {
   var da = s.d === 'dash' ? (w * 4).toFixed(1) + ' ' + (w * 3).toFixed(1) : s.d === 'dot' ? '0.1 ' + (w * 2.6).toFixed(1) : s.d === 'dashdot' ? (w * 6).toFixed(1) + ' ' + (w * 2.5).toFixed(1) + ' 0.1 ' + (w * 2.5).toFixed(1) : null;
   return { color: s.c, weight: w, opacity: +s.o, fill: false, dashArray: da, lineCap: s.d === 'dot' || s.d === 'dashdot' ? 'round' : 'butt', lineJoin: 'round', interactive: false };
 }
-function restyleBounds() { if (stL) stL.setStyle(bStyle('st')); if (inL) inL.setStyle(bStyle('in')); }
+function restyleBounds() {
+  if (stL) stL.setStyle(bStyle('st'));
+  if (inL) inL.setStyle(bStyle('in'));
+  if (bRend && bRend._redraw) bRend._redraw();
+}
+function syncBordersUI() {
+  var cb = $('#tBorders');
+  if (cb) {
+    cb.checked = !!(bst.st.on || bst.in.on);
+    cb.indeterminate = (!!bst.st.on !== !!bst.in.on);
+  }
+  var pop = $('#bPop');
+  if (pop && pop.classList.contains('on')) {
+    var stCb = pop.querySelector('input[data-k="st"][data-f="on"]');
+    var inCb = pop.querySelector('input[data-k="in"][data-f="on"]');
+    if (stCb) stCb.checked = !!bst.st.on;
+    if (inCb) inCb.checked = !!bst.in.on;
+  }
+}
+function clampPop(pop) {
+  if (!pop || window.innerWidth <= 900) { if (pop) pop.style.transform = ''; return; }
+  pop.style.transform = '';
+  var r = pop.getBoundingClientRect(), dx = 0;
+  if (r.left < 8) dx = 8 - r.left;
+  else if (r.right > window.innerWidth - 8) dx = (window.innerWidth - 8) - r.right;
+  if (dx) pop.style.transform = 'translateX(' + Math.round(dx) + 'px)';
+}
 var bgTok = 0, extTok = 0;
 function loadBg() {
   bgG.clearLayers(); stG.clearLayers(); inG.clearLayers();
@@ -951,9 +1004,9 @@ function loadBg() {
   var src = BG[p.id] && GEO.byId[BG[p.id]], hist = p.remote && p.remote.src === 'hist';
   if (src) buildRemote(src).then(function () { if (cur !== p || tok !== bgTok) return; src.items.forEach(function (it) { if (it.k === 'line') L.polyline(it.c, { color: '#1f78b4', weight: 1.6, opacity: 0.75, interactive: false, pane: 'bg' }).addTo(bgG); }); }).catch(function () {});
   if (bst.st.on && !p.world && !(p.remote && /states|hist/.test(p.remote.src)))
-    loadRemote('states').then(function (d) { if (cur !== p || tok !== bgTok) return; if (!stL) stL = L.geoJSON(d, { pane: 'bg', interactive: false, style: function () { return bStyle('st'); } }); stG.addLayer(stL); }).catch(function () {});
+    loadRemote('states').then(function (d) { if (cur !== p || tok !== bgTok) return; if (!stL) stL = L.geoJSON(d, { pane: 'bg', interactive: false, style: function () { return bStyle('st'); } }); stG.addLayer(stL); stL.setStyle(bStyle('st')); }).catch(function () {});
   if (bst.in.on && !hist)
-    loadRemote('borders').then(function (d) { if (cur !== p || tok !== bgTok) return; if (!inL) inL = L.geoJSON(d, { pane: 'bnd', renderer: bRend, interactive: false, style: function () { return bStyle('in'); } }); inG.addLayer(inL); }).catch(function () {});
+    loadRemote('borders').then(function (d) { if (cur !== p || tok !== bgTok) return; if (!inL) inL = L.geoJSON(d, { pane: 'bnd', renderer: bRend, interactive: false, style: function () { return bStyle('in'); } }); inG.addLayer(inL); inL.setStyle(bStyle('in')); if (bRend && bRend._redraw) bRend._redraw(); }).catch(function () {});
 }
 var SWATCH = ['#8e2a4a', '#c0392b', '#e67e22', '#7a5c45', '#2c3e50', '#6c3483', '#1f618d', '#117a65', '#555555', '#000000'];
 function bPopHtml() {
@@ -976,7 +1029,7 @@ function bPopHtml() {
 function bSave() { store.set('bstyle', bst); }
 function initBoundsUI() {
   var btn = $('#bBtn'), pop = $('#bPop');
-  var open = function (on) { if (on) closePrintPop(); pop.classList.toggle('on', on); btn.classList.toggle('on', on); if (on) pop.innerHTML = bPopHtml(); };
+  var open = function (on) { if (on) closePrintPop(); pop.classList.toggle('on', on); btn.classList.toggle('on', on); if (on) { pop.innerHTML = bPopHtml(); clampPop(pop); } };
   btn.onclick = function (e) { e.stopPropagation(); open(!pop.classList.contains('on')); };
   document.addEventListener('click', function (e) { if (!e.target.closest('#bPop') && !e.target.closest('#bBtn')) open(false); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') open(false); });
@@ -990,16 +1043,17 @@ function initBoundsUI() {
   pop.addEventListener('change', function (e) {
     var t = e.target, k = t.dataset.k;
     if (k === 'esri') { bst.esri = t.checked; setLabels(t.checked && mode === 'study'); bSave(); return; }
-    if (t.dataset.f === 'on') { bst[k].on = t.checked; bSave(); loadBg(); }
+    if (t.dataset.f === 'on') { bst[k].on = t.checked; bSave(); syncBordersUI(); loadBg(); }
   });
   pop.addEventListener('click', function (e) {
     e.stopPropagation();   // the popover re-renders itself, so the outside-click closer must not see this click
     var b = e.target.closest('button'); if (!b) return; var k = b.dataset.k;
     if (b.dataset.x === 'close') { open(false); return; }
-    if (b.dataset.x === 'reset') { bst.st = Object.assign({}, BDEF.st); bst.in = Object.assign({}, BDEF.in); bst.esri = false; setLabels(false); bSave(); restyleBounds(); loadBg(); pop.innerHTML = bPopHtml(); return; }
+    if (b.dataset.x === 'reset') { bst.st = Object.assign({}, BDEF.st); bst.in = Object.assign({}, BDEF.in); bst.esri = false; setLabels(false); bSave(); syncBordersUI(); restyleBounds(); loadBg(); pop.innerHTML = bPopHtml(); return; }
     if (b.dataset.c) bst[k].c = b.dataset.c; else if (b.dataset.d) bst[k].d = b.dataset.d; else return;
     restyleBounds(); bSave(); pop.innerHTML = bPopHtml();
   });
+  syncBordersUI();
 }
 
 /* ---------------- reference labels: country/state names, seas, cities ---------------- */
@@ -1049,7 +1103,7 @@ function refPrep(key) {
     G.order.forEach(function (k) {
       var nm = R.info && R.info[k] ? R.info[k][0] : G.grp[k].raw; nm = SHORT[nm] || nm;
       var bp = bigPart({ type: 'MultiPolygon', coordinates: G.grp[k].polys }), c = LPOS[nm] ? [LPOS[nm][1], LPOS[nm][0]] : polylabel(bp.rings);
-      out.push({ n: nm, a: L.latLng(c[1], c[0]), z: bp.area > 15 ? 4 : bp.area > 4 ? 5 : bp.area > 0.8 ? 5.5 : bp.area > 0.1 ? 6.5 : 7.5, area: bp.area });
+      out.push({ n: nm, a: L.latLng(c[1], c[0]), z: bp.area > 6 ? 4 : bp.area > 2.5 ? 4.5 : bp.area > 0.7 ? 5 : bp.area > 0.1 ? 6 : 7, area: bp.area });
     });
     return (REF.states = out.sort(function (a, b) { return b.area - a.area; }));
   });
@@ -1068,7 +1122,12 @@ var SEAS = [['Arabian Sea', 15.5, 64.5, 3.5, 1], ['Bay of Bengal', 15.5, 88.5, 3
 var refBusy = {};
 function wantRef() {   // which reference layers make sense on this page
   var p = cur, src = p && p.remote && p.remote.src || '';
-  return { states: !p.world && !/states|hist/.test(src), countries: !/countries|grouping|hist/.test(src), cities: !/hist/.test(src) && !/capitals|rivercities/.test(p.id) };
+  return {
+    states: !p.world && !/states|hist/.test(src),
+    countries: !/countries|grouping|hist/.test(src),
+    seas: !/hist/.test(src) && !(mode === 'quiz' && /seas|straits|coast|currents|indianocean/.test(p.id)),
+    cities: !/hist/.test(src) && !/capitals|rivercities/.test(p.id)
+  };
 }
 function drawRef(placed) {
   if (!refEl) return; refEl.innerHTML = ''; refEl.style.opacity = 1;
@@ -1095,7 +1154,7 @@ function drawRef(placed) {
     var sfs = z < 4.5 ? 9.5 : z < 5.5 ? 11 : z < 6.5 ? 12.5 : z < 7.5 ? 14 : 15.5, cfs = z < 3 ? 10 : z < 4 ? 11.5 : z < 5.5 ? 12.5 : 14;
     if (W.states && REF.states) caps(REF.states, 'rl st', sfs, 0.14);
     if (W.countries && REF.countries) caps(REF.countries.filter(function (o) { return !(W.states && o.n === 'India'); }), 'rl co', cfs, 0.2);
-    SEAS.forEach(function (s) {
+    if (W.seas) SEAS.forEach(function (s) {
       if ((s[4] === 1) === !!cur.world || s[3] > z || !b.contains([s[1], s[2]])) return;
       var fs = z < 4 ? 10.5 : 12, w = s[0].length * fs * 0.55, pt = map.latLngToLayerPoint([s[1], s[2]]);
       put('rl sea', esc(s[0]), pt.x - w / 2, pt.y - fs / 2, w, fs * 1.2, 2);
@@ -1165,7 +1224,7 @@ function detailHtml(it, open) {
   if (D.more) h += '<p class="dmore">' + esc(D.more) + '</p>';
   if (it.x) h += '<p class="dfacts">' + it.x.map(esc).join('<br>') + '</p>';
   if (D.books && D.books.length) {
-    h += '<h5>' + uiIc('book', 13) + ' Books &amp; Works <small>' + D.books.length + 'টি — বইয়ে click করো</small></h5>' + D.books.map(function (b, i) {
+    h += '<h5>' + (window.GEO_ICON ? window.GEO_ICON.svg('bookMarked', 13) : '') + ' Books &amp; Works <small>' + D.books.length + 'টি — বইয়ে click করো</small></h5>' + D.books.map(function (b, i) {
       return '<details class="book"' + (open === i ? ' open' : '') + ' data-b="' + i + '"><summary><b>' + esc(b.t) + '</b><span>' + [b.y, b.lang].filter(Boolean).map(esc).join(' · ') + '</span></summary>' +
         (b.sum ? '<p>' + esc(b.sum) + '</p>' : '') + (b.key ? '<p class="bkey">Key: ' + esc(b.key) + '</p>' : '') + '</details>';
     }).join('');
@@ -1182,10 +1241,20 @@ function showDetail(it, open) {
 }
 function factsHtml(it) { return it.x ? '<span class="facts">' + it.x.map(esc).join('<br>') + '</span>' : ''; }
 function select(it, fly) {
+  if (!it) return;
+  if (!visible(it) || !it.L) {
+    if (it.t && hidden[it.t]) hidden[it.t] = false;
+    if (scope && !inScope(it)) {
+      scope = '';
+      var sc = store.get('scope', {}); delete sc[cur.id]; store.set('scope', sc);
+    }
+    render(); renderPanel();
+  }
   if (sel && sel.L) sel.L.setStyle(baseStyle(sel));
   tmpG.clearLayers(); sel = it;
-  if (isRiverPage(cur) && mode === 'study' && it.k === 'line') {
+  if (isRiverPage(cur) && mode === 'study') {
     renderRiverFlow();
+    if (it.k !== 'line') ring(it, '#ffc53d');
   } else {
     ring(it, '#ffc53d');
   }
@@ -1240,9 +1309,9 @@ function renderPanel() {
 }
 
 /* ---------------- print / outline-map practice ---------------- */
-var printing = false;
+var printing = false, printKind = '';
 function printMap(kind) {   // num: numbered pins + answer key · dot: unnamed dots · blank: borders only · named: revision sheet
-  if (printing || !cur || !cur.items) return; printing = true;
+  if (printing || !cur || !cur.items) return; printing = true; printKind = kind;
   var vis = cur.items.filter(visible), base0 = curBase, prG = L.layerGroup(), view = [map.getCenter(), map.getZoom()];
   document.body.classList.add('printing', 'pr-' + kind);
   setLabels(false); setBase('offline', true); sel = null; tmpG.clearLayers(); if (flowG) flowG.clearLayers(); updateRvBar(null); map.closePopup();
@@ -1258,18 +1327,26 @@ function printMap(kind) {   // num: numbered pins + answer key · dot: unnamed d
   else key.innerHTML = '';
   var ttl = document.createElement('div'); ttl.id = 'printTitle'; ttl.innerHTML = head + '<small>GeoOnline · geoonline.vercel.app</small>';
   document.body.appendChild(ttl); document.body.appendChild(key);
-  map.invalidateSize();
-  if (vis.length) map.fitBounds(L.latLngBounds(vis.map(function (it) { return it.a; })).pad(0.08), { maxZoom: cur.world ? 5 : 8 }); else fit();
+  map.invalidateSize({ animate: false });
+  var fb = vis.length ? scopeBounds() : null;
+  if (fb) map.fitBounds(fb.pad(0.08), { maxZoom: cur.world ? 5 : 8 }); else fit();
   drawNames();
   var done = function () {
-    window.removeEventListener('afterprint', done); if (!printing) return; printing = false;
+    window.removeEventListener('afterprint', done); if (!printing) return; printing = false; printKind = '';
     document.body.classList.remove('printing', 'pr-' + kind); key.remove(); ttl.remove(); map.removeLayer(prG);
     if (!map.hasLayer(layerG)) layerG.addTo(map);
     setBase(base0, true); setLabels(mode === 'study' && bst.esri);
-    map.invalidateSize(); map.setView(view[0], view[1]); drawNames(); renderRiverFlow();
+    map.invalidateSize({ animate: false }); map.setView(view[0], view[1]); drawNames(); renderRiverFlow();
   };
   window.addEventListener('afterprint', done);
-  setTimeout(function () { window.print(); setTimeout(done, 400); }, 700);   // give the outline base a moment to draw; some browsers never fire afterprint
+  var launched = false;
+  var goPrint = function () {
+    if (launched || !printing) return; launched = true;
+    drawNames();
+    setTimeout(function () { window.print(); setTimeout(done, 400); }, 280);
+  };
+  loadRemote('countries').then(goPrint).catch(goPrint);
+  setTimeout(goPrint, 1200);
 }
 
 /* ---------------- top-bar Print popover (beside Style) ---------------- */
@@ -1292,6 +1369,7 @@ function initPrintUI() {
           '<button type="button" data-pk="blank">Blank Outline<small>শুধু border</small></button>' +
           '<button type="button" data-pk="named">Named Sheet<small>Revision sheet</small></button>' +
         '</div>';
+      clampPop(pop);
     }
   };
   closePrintPop = function () { open(false); };
@@ -1869,7 +1947,7 @@ function onItemClick(it) {
   answer(ok, ok ? '' : 'তুমি ক্লিক করেছ: <b>' + esc(it.n) + '</b>');
 }
 function onMapClick(e) {
-  if (mode === 'study' && sel && isRiverPage(cur)) { clearRiverSel(); return; }
+  if (mode === 'study' && sel) { clearSel(); return; }
   if (mode !== 'quiz' || !Q || Q.lock || Q.kind !== 'pin') return;
   var it = Q.cur, km = map.distance(e.latlng, it.a) / 1000, T = cur.world ? 400 : 100, ok = km <= T; Q.km += km;
   L.circleMarker(e.latlng, { radius: 6, color: '#fff', weight: 2, fillColor: ok ? '#1f9d7a' : '#d63f3f', fillOpacity: 1, interactive: false }).addTo(tmpG);
@@ -1882,12 +1960,20 @@ function onMapClick(e) {
 }
 function reveal() {
   if (Q.kind === 'order') { orderCheck(true); return; }
-  var it = Q.cur; if (Q.kind === 'pin') { render(); L.circleMarker(it.a, { radius: 8, color: '#fff', weight: 2, fillColor: '#ffc53d', fillOpacity: 1 }).addTo(tmpG); } else ring(it, '#1f9d7a'); tag(it, it.n, 'ok'); focusOn(it, false); answer(false, '(Answer shown)');
+  var it = Q.cur;
+  if (Q.opts) {
+    var bs = panel.querySelectorAll('.opts button');
+    for (var i = 0; i < bs.length; i++) if (Q.opts[i] === it) bs[i].classList.add('ok');
+  }
+  if (Q.kind === 'pin') { render(); L.circleMarker(it.a, { radius: 8, color: '#fff', weight: 2, fillColor: '#ffc53d', fillOpacity: 1, interactive: false }).addTo(tmpG); }
+  else ring(it, '#1f9d7a');
+  tag(it, it.n, 'ok'); focusOn(it, false); answer(false, '(Answer shown)');
 }
 
 /* ---------------- chrome ---------------- */
 function setMode(m) {
   mode = m; Q = null; clearInterval(tick); clearTimeout(autoT); sel = null; setLabels(m === 'study' && bst.esri);
+  document.body.classList.remove('pin');
   $('#mStudy').classList.toggle('on', m === 'study'); $('#mQuiz').classList.toggle('on', m === 'quiz');
   if (cur && cur.items) { render(); renderPanel(); }
 }
@@ -2007,16 +2093,23 @@ function renderHome() {
 }
 function go() {
   closePrintPop(); closeInfoModal();
+  var wasHome = document.body.classList.contains('home');
   var m = location.hash.replace(/^#\/?/, '').split('/'), id = m[0], wantQuiz = m[1] === 'quiz', want = m[1] === 'at' ? decodeURIComponent(m[2] || '') : '';
   var p = GEO.byId[id] || null; cur = p; Q = null; clearInterval(tick); clearTimeout(autoT); mode = 'study'; hidden = {}; sel = null; scope = ''; setLabels(bst.esri);
   if (p && p.hideTypes) p.hideTypes.forEach(function (t) { hidden[t] = true; });
-  document.body.classList.toggle('home', !p); document.body.classList.remove('nav');
+  document.body.classList.toggle('home', !p); document.body.classList.remove('nav', 'pin');
   $('#mStudy').classList.add('on'); $('#mQuiz').classList.remove('on');
   buildNav();
   if (!p) { layerG.clearLayers(); tmpG.clearLayers(); if (flowG) flowG.clearLayers(); updateRvBar(null); bgG.clearLayers(); stG.clearLayers(); inG.clearLayers(); extG.clearLayers(); refEl.innerHTML = ''; renderHome(); return; }
   $('#ptitle').textContent = p.title; $('#psub').textContent = (p.bn || '') + ' · ' + countOf(p) + ' places';
   layerG.clearLayers(); tmpG.clearLayers(); if (flowG) flowG.clearLayers(); updateRvBar(null); namesEl.innerHTML = '';
-  map.invalidateSize(); fit(); loadBg(); drawExtent();
+  map.invalidateSize({ animate: false }); fit(); loadBg(); drawExtent();
+  if (wasHome) {
+    requestAnimationFrame(function () {
+      if (cur !== p || printing) return;
+      map.invalidateSize({ animate: false }); fit(); drawNames();
+    });
+  }
   var ready = function () {
     if (cur !== p) return;
     $('#psub').textContent = (p.bn || '') + ' · ' + p.items.length + ' places'; buildNav();
@@ -2086,7 +2179,7 @@ panel.addEventListener('click', function (e) {
   else if (a === 'chip') { hidden[t.dataset.t] = !hidden[t.dataset.t]; sel = null; checkScope(); render(); renderPanel(); }
   else if (a === 'ext') { extSel[cur.id] = +t.dataset.i; drawExtent(); var ex = panel.querySelector('.ext'); if (ex) ex.outerHTML = extHtml(); }
   else if (a === 'fold') { var sec = t.parentNode, shut = sec.classList.toggle('shut'), fs = store.get('fold', {}); fs[sec.dataset.fold] = !shut; store.set('fold', fs); t.querySelector('i').textContent = shut ? '＋' : '−'; t.setAttribute('aria-expanded', !shut); }
-  else if (a === 'dclose') { if (isRiverPage(cur) && sel) clearRiverSel(); else { var dc = $('#dcard'); if (dc) dc.remove(); } }
+  else if (a === 'dclose') { clearSel(); }
   else if (a === 'rjump') { var rIt = cur && cur.items && cur.items[+t.dataset.i]; if (rIt) select(rIt, true); }
   else if (a === 'qn') { qCount = +t.dataset.n; quizSetup(); }
   else if (a === 'qstart') quizStart(t.dataset.kind);
@@ -2165,9 +2258,14 @@ if (resetBtn) resetBtn.addEventListener('click', function () {
 });
 $('#mStudy').onclick = function () { if (cur) setMode('study'); };
 $('#mQuiz').onclick = function () { if (cur) setMode('quiz'); };
-$('#tNames').onchange = function (e) { showNames = e.target.checked; drawNames(); };
-$('#tAdmin').checked = showAdmin; $('#tCities').checked = showCities;
+$('#tNames').checked = showNames; $('#tAdmin').checked = showAdmin; $('#tCities').checked = showCities;
+$('#tNames').onchange = function (e) { showNames = e.target.checked; store.set('showNames', showNames); drawNames(); };
 $('#tAdmin').onchange = function (e) { showAdmin = e.target.checked; store.set('showAdmin', showAdmin); drawNames(); };
+if ($('#tBorders')) $('#tBorders').onchange = function (e) {
+  var on = e.target.checked;
+  bst.st.on = on; bst.in.on = on;
+  bSave(); syncBordersUI(); loadBg();
+};
 $('#tCities').onchange = function (e) { showCities = e.target.checked; store.set('showCities', showCities); drawNames(); };
 initBoundsUI();
 initPrintUI();
