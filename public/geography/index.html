@@ -26,7 +26,7 @@
   </div>
   <div id="sideMe" class="me"></div>
   <div class="gsearch">
-    <input id="gq" type="search" aria-label="Search any place" placeholder="যেকোনো জায়গা Search করো… (e.g. Zoji La)" autocomplete="off">
+    <input id="gq" type="search" aria-label="Search any place" placeholder="যেকোনো জায়গা খুঁজো… (Zoji La)" autocomplete="off">
     <div id="gres"></div>
   </div>
   <nav id="nav"></nav>
@@ -47,13 +47,14 @@
       <button id="mQuiz"><svg class="lu" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg> Quiz</button>
     </div>
     <div class="tools">
-      <label class="tg" title="Map Item Names"><input type="checkbox" id="tNames" checked><span>Names</span></label>
+      <label class="tg study-only" title="Map Item Names (Study mode)"><input type="checkbox" id="tNames" checked><span>Names</span></label>
       <label class="tg" title="State, Country &amp; Sea Names"><input type="checkbox" id="tAdmin" checked><span>States</span></label>
       <label class="tg" title="State &amp; International Borders"><input type="checkbox" id="tBorders" checked><span>Borders</span></label>
-      <label class="tg" title="Cities &amp; Towns"><input type="checkbox" id="tCities"><span>Cities</span></label>
+      <label class="tg study-only" title="Cities &amp; Towns (Study mode)"><input type="checkbox" id="tCities"><span>Cities</span></label>
       <div class="bwrap"><button id="bBtn" type="button" title="Boundary style"><svg class="lu" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="21" x2="14" y1="4" y2="4"/><line x1="10" x2="3" y1="4" y2="4"/><line x1="21" x2="12" y1="12" y2="12"/><line x1="8" x2="3" y1="12" y2="12"/><line x1="21" x2="16" y1="20" y2="20"/><line x1="12" x2="3" y1="20" y2="20"/><line x1="14" x2="14" y1="2" y2="6"/><line x1="8" x2="8" y1="10" y2="14"/><line x1="16" x2="16" y1="18" y2="22"/></svg> Style</button><div id="bPop" class="bpop"></div></div>
       <div class="bwrap"><button id="pBtn" type="button" title="Print / Blank Map Practice"><svg class="lu" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6"/><rect x="6" y="14" width="12" height="8" rx="1"/></svg> Print</button><div id="pPop" class="bpop ppop"></div></div>
-      <button id="infoBtn" type="button" title="UPSC · SSC Master Info Sheet (Largest, Smallest, Man-Made & Full Notes)"><svg class="lu" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg> Info</button>
+      <button id="infoBtn" type="button" title="UPSC · SSC Master Info Sheet (Largest, Smallest, Man-Made &amp; Full Notes)"><svg class="lu" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg> Info</button>
+      <button id="sfxBtn" type="button" title="Quiz Sound Effects ON/OFF" aria-label="Toggle Sound"></button>
       <select id="bsel" title="Basemap" aria-label="Basemap"></select>
     </div>
   </header>

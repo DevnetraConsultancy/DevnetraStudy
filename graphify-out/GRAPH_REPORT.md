@@ -1,125 +1,135 @@
 # Graph Report - DevnetraStudy  (2026-12-05)
 
 ## Corpus Check
-- cluster-only mode — file stats not available
+- 331 files · ~2,520,713 words
+- Verdict: corpus is large enough that graph structure adds value.
+- Unclassified: 5 file(s) not represented in the graph (top: (none) 5)
 
 ## Summary
-- 3368 nodes · 8165 edges · 226 communities (102 shown, 124 thin omitted)
+- 3376 nodes · 8193 edges · 234 communities (110 shown, 124 thin omitted)
 - Extraction: 98% EXTRACTED · 2% INFERRED · 0% AMBIGUOUS · INFERRED: 159 edges (avg confidence: 0.85)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `36de0f6b`
+- Built from commit: `29890de5`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
 ## Community Hubs (Navigation)
-- Community 0
-- Community 1
-- Community 2
-- Community 3
-- Community 4
-- Community 5
-- Community 6
-- Community 7
-- Community 8
-- Community 9
-- Community 10
-- Community 11
-- Community 12
-- Community 13
-- Community 14
-- Community 15
-- Community 16
-- Community 17
-- Community 18
-- Community 19
-- Community 20
-- Community 21
-- Community 22
-- Community 23
-- Community 24
-- Community 25
-- Community 26
-- Community 27
-- Community 28
-- Community 29
-- Community 30
-- Community 31
-- Community 32
-- Community 33
-- Community 34
-- Community 35
-- Community 36
-- Community 37
-- Community 38
-- Community 39
-- Community 40
-- Community 41
-- Community 42
-- Community 43
-- Community 44
-- Community 45
-- Community 46
-- Community 47
-- Community 48
-- Community 49
-- Community 50
-- Community 51
-- Community 52
-- Community 53
-- Community 54
-- Community 55
-- Community 56
-- Community 57
-- Community 58
-- Community 59
-- Community 60
-- Community 61
-- Community 62
-- Community 63
-- Community 64
-- Community 65
-- Community 66
-- Community 67
-- Community 68
-- Community 69
-- Community 70
-- Community 71
-- Community 72
-- Community 73
-- Community 74
-- Community 75
-- Community 76
-- Community 77
-- Community 78
-- Community 79
-- Community 80
-- Community 81
-- Community 82
-- Community 83
-- Community 84
-- Community 85
-- Community 86
-- Community 87
-- Community 88
-- Community 89
-- Community 90
-- Community 91
-- Community 92
-- Community 93
-- Community 94
-- Community 95
-- Community 96
-- Community 97
-- Community 98
-- Community 99
-- Community 100
-- Community 101
-- Community 102
-- Community 103
-- Community 104
-- Community 105
+- pick
+- construct.js
+- paperfold.js
+- linear.js
+- puzzle.js
+- completion.js
+- counting.js
+- cubes.js
+- di.js
+- mirror.js
+- venn.js
+- dotsit.js
+- mens3d.js
+- triangles.js
+- figseries.js
+- quadri.js
+- scripts/regions.js
+- fmt
+- PolityApp.js
+- inputoutput.js
+- wordseq.js
+- StudyApp.js
+- gcd
+- trig.js
+- circular.js
+- alphabet.js
+- analogy.js
+- inequality.js
+- coding.js
+- clock.js
+- classify.js
+- circles.js
+- number.js
+- blood.js
+- figclass.js
+- missingnum.js
+- truth.js
+- app.js
+- ch/ds.js
+- critical.js
+- figanalogy.js
+- syllogism.js
+- direction.js
+- statements.js
+- mens2d.js
+- mathops.js
+- text
+- StaticGK.js
+- coord.js
+- label
+- letterseries.js
+- heights.js
+- perm.js
+- poly.js
+- prob.js
+- pickOneQ
+- fastcalc.js
+- roots.js
+- package.json
+- algebra.js
+- ranking.js
+- sgk/index.js
+- util.js
+- quadeq.js
+- kit.js
+- printMap
+- indices.js
+- series.js
+- calendar.js
+- situation.js
+- quizEnd
+- isSyllabusItem
+- chapters/index.js
+- hcflcm.js
+- speed.js
+- StaticGK
+- FoldAll
+- races.js
+- basic
+- lineq.js
+- simplify.js
+- log.js
+- mixture.js
+- partnership.js
+- trains.js
+- work.js
+- pos
+- StudyIcons.js
+- chapters/ds.js
+- pipes.js
+- ratio.js
+- loadRemote
+- start.js
+- shares.js
+- shuffle
+- render
+- buildQ
+- stats.js
+- manifest.json
+- sw.js
+- orderBuild
+- next.config.mjs
+- perms
+- app/page.js
+- icons.js
+- dock.js
+- go
+- numbers.js
+- classify
+- chain.js
+- interest.js
+- K
+- unknownQ
+- pageCleared
 
 ## God Nodes (most connected - your core abstractions)
 1. `pick()` - 345 edges
@@ -148,415 +158,447 @@
 ## Import Cycles
 - None detected.
 
-## Communities (226 total, 124 thin omitted)
+## Communities (234 total, 124 thin omitted)
 
-### Community 0 - "Community 0"
+### Community 0 - "pick"
 Cohesion: 0.06
-Nodes (90): co(), minusForm(), plusForm(), TRIP, trip(), ap(), si(), nz() (+82 more)
+Nodes (86): TRIP, trip(), ap(), si(), nz(), properFrac(), nz(), base() (+78 more)
 
-### Community 1 - "Community 1"
+### Community 1 - "construct.js"
 Cohesion: 0.05
-Nodes (79): ABCD, area(), areasTxt(), bbox(), buildQ(), canon(), cc(), cnt() (+71 more)
+Nodes (47): ABCD, cc(), cnt(), combos(), drawSheet(), ELN, ELS, FIG_AREA (+39 more)
 
-### Community 2 - "Community 2"
+### Community 2 - "paperfold.js"
 Cohesion: 0.08
-Nodes (77): add(), area(), arrow(), calcs, centroid(), chord(), clip(), countQ() (+69 more)
+Nodes (76): add(), area(), arrow(), calcs, centroid(), chord(), clip(), countQ() (+68 more)
 
-### Community 3 - "Community 3"
-Cohesion: 0.04
-Nodes (68): arrText(), asEx(), ask(), ATTS, BC, buildPuzzle(), CK, cyd() (+60 more)
+### Community 3 - "linear.js"
+Cohesion: 0.05
+Nodes (51): arrText(), asEx(), ask(), ATTS, BC, CK, cyd(), ex1 (+43 more)
 
-### Community 4 - "Community 4"
+### Community 4 - "puzzle.js"
 Cohesion: 0.06
-Nodes (68): intro(), cap(), introList(), introListBn(), linIntro(), names(), NUMW(), ORD (+60 more)
+Nodes (64): intro(), cap(), introList(), introListBn(), linIntro(), NUMW(), ORD, ORDB (+56 more)
 
-### Community 5 - "Community 5"
+### Community 5 - "completion.js"
 Cohesion: 0.06
-Nodes (68): applyT(), bbox(), contains(), crossOK(), DIRS, dotT(), drawDots(), drawEdges() (+60 more)
+Nodes (69): applyT(), bbox(), contains(), crossOK(), DIRS, dotT(), drawDots(), drawEdges() (+61 more)
 
-### Community 6 - "Community 6"
-Cohesion: 0.07
-Nodes (69): analyze(), apex2, apexFig(), apexNames, apexQ(), ask(), byRegions(), C2() (+61 more)
+### Community 6 - "counting.js"
+Cohesion: 0.08
+Nodes (67): analyze(), apex2, apexFig(), apexNames, apexQ(), ask(), byRegions(), C2() (+59 more)
 
-### Community 7 - "Community 7"
+### Community 7 - "cubes.js"
 Cohesion: 0.06
-Nodes (64): adjQ(), C30, calcs, COLB, COLE, consistent(), cubeFaces(), cutsQ() (+56 more)
+Nodes (46): adjQ(), C30, calcs, COLB, COLE, consistent(), deduce(), dirOf() (+38 more)
 
-### Community 8 - "Community 8"
+### Community 8 - "di.js"
 Cohesion: 0.05
 Nodes (61): axes(), barBody(), barChart(), barPoly(), BV, BY, calcs, ctxPie() (+53 more)
 
-### Community 9 - "Community 9"
-Cohesion: 0.08
-Nodes (62): demo, g_pair, mini(), demo, g_oddrot, g_oddsym, isSym(), symFig() (+54 more)
+### Community 9 - "mirror.js"
+Cohesion: 0.07
+Nodes (66): demo, demo, g_oddrot, g_oddrot2, g_oddsym, isSym(), OQ(), symFig() (+58 more)
 
-### Community 10 - "Community 10"
+### Community 10 - "venn.js"
 Cohesion: 0.05
 Nodes (59): bc(), bnDesc(), calcs, canon(), CATS, cellBody(), circ(), CL (+51 more)
 
-### Community 11 - "Community 11"
+### Community 11 - "dotsit.js"
 Cohesion: 0.07
-Nodes (55): ABCD, analyse(), andJ(), BASE, BIT, BITS, bitsOf(), bnKinds() (+47 more)
+Nodes (54): ABCD, analyse(), andJ(), BASE, BIT, BITS, bitsOf(), bnKinds() (+46 more)
 
-### Community 12 - "Community 12"
+### Community 12 - "mens3d.js"
 Cohesion: 0.05
 Nodes (44): A3, ang(), arcBy(), arcP(), balls(), BOX, BOXF, calcs (+36 more)
 
-### Community 13 - "Community 13"
+### Community 13 - "triangles.js"
 Cohesion: 0.06
-Nodes (44): orthoc(), bis(), bptFig(), calcs, centreFig(), circumc(), cm(), dartFig() (+36 more)
+Nodes (45): bis(), bptFig(), calcs, centreFig(), circumc(), cm(), dartFig(), dg() (+37 more)
 
-### Community 14 - "Community 14"
-Cohesion: 0.09
-Nodes (51): g_pos, angFig, BASES, BGK, canon(), CO, COMP, CW() (+43 more)
+### Community 14 - "figseries.js"
+Cohesion: 0.08
+Nodes (54): g_pos, angFig, BASES, BGK, canon(), CO, COMP, CW() (+46 more)
 
-### Community 15 - "Community 15"
+### Community 15 - "quadri.js"
 Cohesion: 0.06
-Nodes (41): bis(), bisAt(), calcs, circumc(), cm(), dg(), dist(), excentreA() (+33 more)
+Nodes (42): bis(), bisAt(), calcs, circumc(), cm(), dg(), dist(), excentreA() (+34 more)
 
-### Community 16 - "Community 16"
+### Community 16 - "scripts/regions.js"
 Cohesion: 0.05
-Nodes (45): C_ALIAS, CIDX, cIndex(), classify(), CONT, CONT_FIX, COUNTRIES, countriesInLabel() (+37 more)
+Nodes (33): C_ALIAS, CIDX, CONT, CONT_FIX, COUNTRIES, CSH, ctx, data (+25 more)
 
-### Community 17 - "Community 17"
-Cohesion: 0.05
-Nodes (40): YR(), calcs, FR, GOOD, lab(), lessons, mixed(), NM (+32 more)
+### Community 17 - "fmt"
+Cohesion: 0.08
+Nodes (28): calcs, FR, GOOD, lab(), lessons, mixed(), NM, NMm (+20 more)
 
-### Community 18 - "Community 18"
+### Community 18 - "PolityApp.js"
 Cohesion: 0.10
 Nodes (46): ABCD, Articles(), blank, cache, Cases(), CH, Chapter(), chProgress() (+38 more)
 
-### Community 19 - "Community 19"
+### Community 19 - "inputoutput.js"
 Cohesion: 0.07
 Nodes (45): arithQ(), EX(), finalOf(), givenQ(), head, illus(), KEYS, lcm() (+37 more)
 
-### Community 20 - "Community 20"
-Cohesion: 0.10
-Nodes (42): ds(), codeMap(), latin(), matrixLatin(), ceFindQ(), dmCountQ(), codingBuild(), codeBook() (+34 more)
+### Community 20 - "wordseq.js"
+Cohesion: 0.15
+Nodes (20): arr(), box(), DIR, dirTxt(), FIG_CHAIN, firstlast(), LAB(), lessons (+12 more)
 
-### Community 21 - "Community 21"
+### Community 21 - "StudyApp.js"
 Cohesion: 0.12
 Nodes (44): ALL_TABS, Attack(), blank, Blitz(), Boss(), Calc(), CalcForm(), Cfg (+36 more)
 
-### Community 22 - "Community 22"
-Cohesion: 0.06
-Nodes (33): BN, calcs, coprime(), lcm(), lessons, mk(), NM, NMB (+25 more)
+### Community 22 - "gcd"
+Cohesion: 0.09
+Nodes (23): BN, calcs, coprime(), lcm(), lessons, mk(), NM, NMB (+15 more)
 
-### Community 23 - "Community 23"
+### Community 23 - "trig.js"
 Cohesion: 0.08
-Nodes (32): alt(), calcs, co(), DEF, F(), FIG_ASTC, FIG_COMP, FIG_RT (+24 more)
+Nodes (25): alt(), calcs, co(), DEF, F(), FIG_ASTC, FIG_COMP, FIG_RT (+17 more)
 
-### Community 24 - "Community 24"
+### Community 24 - "circular.js"
 Cohesion: 0.07
 Nodes (38): circBase(), circQ(), D(), e1, e10, e11, e12, e13 (+30 more)
 
-### Community 25 - "Community 25"
-Cohesion: 0.06
+### Community 25 - "alphabet.js"
+Cohesion: 0.07
 Nodes (31): C2, C3, calcs, CAT, cnt(), CONS, DCL, deficit() (+23 more)
 
-### Community 26 - "Community 26"
+### Community 26 - "analogy.js"
 Cohesion: 0.07
 Nodes (31): ALLR, ALLX, byCat(), calcs, CATS, DR, fitting(), inRange() (+23 more)
 
-### Community 27 - "Community 27"
+### Community 27 - "inequality.js"
 Cohesion: 0.10
-Nodes (37): ANS5, calcs, chainTxt(), chooseTargets(), closure(), codeC(), codeChain(), codedQ() (+29 more)
+Nodes (36): ANS5, calcs, chainTxt(), chooseTargets(), closure(), codeC(), codeChain(), codedQ() (+28 more)
 
-### Community 28 - "Community 28"
+### Community 28 - "coding.js"
 Cohesion: 0.07
-Nodes (32): isV(), buildSents(), calcs, CODEPOOL, condQ(), DCOND, diffStr(), domains() (+24 more)
+Nodes (32): WORDS, buildSents(), calcs, CODEPOOL, condQ(), DCOND, diffStr(), domains() (+24 more)
 
-### Community 29 - "Community 29"
+### Community 29 - "clock.js"
 Cohesion: 0.09
-Nodes (32): angleFig(), between(), btw(), C1, calcs, CP(), DB, DN (+24 more)
+Nodes (36): angleFig(), arcCW(), between(), btw(), C1, calcs, CP(), DB (+28 more)
 
-### Community 30 - "Community 30"
+### Community 30 - "classify.js"
 Cohesion: 0.07
 Nodes (27): PAIRS, relText(), calcs, clean(), digits(), dprod(), dsum(), FAKEP (+19 more)
 
-### Community 31 - "Community 31"
+### Community 31 - "circles.js"
 Cohesion: 0.07
 Nodes (26): arcP(), calcs, dg(), FIG, FIG_ANG, FIG_CHORD, FIG_CYC, FIG_TAN (+18 more)
 
-### Community 32 - "Community 32"
+### Community 32 - "number.js"
 Cohesion: 0.09
 Nodes (26): altSums(), base(), calcs, check(), CYC, dig(), DRILL, dsum() (+18 more)
 
-### Community 33 - "Community 33"
+### Community 33 - "blood.js"
 Cohesion: 0.07
 Nodes (26): ansLine(), calcs, familyStatements(), FIG_CODE, FIG_FX, FN, FX, FXN (+18 more)
 
-### Community 34 - "Community 34"
-Cohesion: 0.09
-Nodes (31): cross(), CUR, FAM, fmtP(), g_group2, g_oddcount2, g_oddin, g_oddpos (+23 more)
+### Community 34 - "figclass.js"
+Cohesion: 0.07
+Nodes (34): cross(), CUR, FAM, fmtP(), g_group, g_group2, g_oddangle, g_oddcount (+26 more)
 
-### Community 35 - "Community 35"
+### Community 35 - "missingnum.js"
 Cohesion: 0.08
 Nodes (27): BX, C4, CC, exBox, exCC, exCirc, exGrid, exGsum (+19 more)
 
-### Community 36 - "Community 36"
+### Community 36 - "truth.js"
 Cohesion: 0.11
 Nodes (30): cap(), chain(), DAYS, DB, deduceQ(), ESS, ESS_Q, FIG_IF (+22 more)
 
-### Community 37 - "Community 37"
-Cohesion: 0.12
-Nodes (30): addCountry(), bigPart(), bPopHtml(), bSave(), bStyle(), buildMix(), buildRemote(), clampPop() (+22 more)
+### Community 37 - "app.js"
+Cohesion: 0.11
+Nodes (27): autoChapterRecords(), bigPart(), bPopHtml(), bSave(), bStyle(), buildInfoHtml(), chapterDistributionHtml(), clampPop() (+19 more)
 
-### Community 38 - "Community 38"
+### Community 38 - "ch/ds.js"
 Cohesion: 0.07
 Nodes (30): LB, letters(), W, AGE_W, ATTR, cat(), CODES, DATE_W (+22 more)
 
-### Community 39 - "Community 39"
+### Community 39 - "critical.js"
 Cohesion: 0.08
-Nodes (30): A2, ageOn(), ARG, argQ2(), argQ3(), CE, CE5, COA (+22 more)
+Nodes (29): A2, ageOn(), ARG, argQ2(), argQ3(), CE, CE5, COA (+21 more)
 
-### Community 40 - "Community 40"
-Cohesion: 0.11
-Nodes (31): ANG(), AQ(), base1(), g_add, g_combo, g_del, g_inout, g_inoutc (+23 more)
+### Community 40 - "figanalogy.js"
+Cohesion: 0.10
+Nodes (35): ANG(), AQ(), base1(), delObj(), g_add, g_combo, g_count, g_del (+27 more)
 
-### Community 41 - "Community 41"
+### Community 41 - "syllogism.js"
 Cohesion: 0.08
 Nodes (28): always(), art(), base(), comboText(), CON, DEF, FIG4, FIGEX (+20 more)
 
-### Community 42 - "Community 42"
+### Community 42 - "direction.js"
 Cohesion: 0.08
-Nodes (25): calcs, CARD, dbn(), den(), DIRS, dl(), EX_W, FIG_EX (+17 more)
+Nodes (32): calcs, CARD, clampX(), clampY(), dbn(), den(), DIRS, dl() (+24 more)
 
-### Community 43 - "Community 43"
+### Community 43 - "statements.js"
 Cohesion: 0.07
-Nodes (28): A2, ADJ, AR, ARO, ASM, bank3(), C2, CH (+20 more)
+Nodes (37): ceQ(), A2, ADJ, AR, ARO, arQ(), ASM, bank2() (+29 more)
 
-### Community 44 - "Community 44"
+### Community 44 - "mens2d.js"
 Cohesion: 0.08
 Nodes (22): ang(), arcBy(), arcP(), calcs, circP(), F2, FIG_PATH, FIG_QUAD (+14 more)
 
-### Community 45 - "Community 45"
+### Community 45 - "mathops.js"
 Cohesion: 0.09
 Nodes (22): ap(), calcs, COND, DEF, derange(), ev(), evL(), lessons (+14 more)
 
-### Community 46 - "Community 46"
-Cohesion: 0.32
-Nodes (28): cfig(), arcCW(), dial(), twoFig(), windowFig(), gfig(), scene(), draw() (+20 more)
+### Community 46 - "text"
+Cohesion: 0.29
+Nodes (31): cfig(), gfig(), scene(), draw(), draw(), scene(), scene(), circFig() (+23 more)
 
-### Community 47 - "Community 47"
+### Community 47 - "StaticGK.js"
 Cohesion: 0.17
 Nodes (26): Cards(), CAT, Cat(), catFacts(), dstr(), examStats(), factCleared(), Home() (+18 more)
 
-### Community 48 - "Community 48"
+### Community 48 - "coord.js"
 Cohesion: 0.09
-Nodes (23): bp(), bq(), calcs, clip(), dot(), expr(), FIG_DIST, FIG_LINE (+15 more)
+Nodes (25): bp(), bq(), calcs, clip(), dot(), expr(), F(), FIG_DIST (+17 more)
 
-### Community 49 - "Community 49"
-Cohesion: 0.19
-Nodes (28): FIG_AZ, famFig(), matrixFig(), clampX(), clampY(), dotLab(), fitter(), pointsFig() (+20 more)
+### Community 49 - "label"
+Cohesion: 0.20
+Nodes (25): FIG_AZ, famFig(), matrixFig(), labelSvg(), regNum(), cubeFaces(), drawNet(), roseFig() (+17 more)
 
-### Community 50 - "Community 50"
+### Community 50 - "letterseries.js"
 Cohesion: 0.10
 Nodes (20): calcs, clusterQ(), colLine(), dif(), gapText(), lessons, minPeriod(), nearC() (+12 more)
 
-### Community 51 - "Community 51"
+### Community 51 - "heights.js"
 Cohesion: 0.09
 Nodes (20): bldgFig(), calcs, COT, ct(), dg(), dis(), FIG_BLDG, FIG_ELEV (+12 more)
 
-### Community 52 - "Community 52"
+### Community 52 - "perm.js"
 Cohesion: 0.11
 Nodes (21): C(), calcs, counts(), denom(), DISTINCT, fact(), formula(), lessons (+13 more)
 
-### Community 53 - "Community 53"
+### Community 53 - "poly.js"
 Cohesion: 0.14
 Nodes (21): calcs, distinct(), evFrac(), factStr(), fr(), fromRoots(), gen(), lessons (+13 more)
 
-### Community 54 - "Community 54"
+### Community 54 - "prob.js"
 Cohesion: 0.09
 Nodes (21): bag(), calcs, COL, counts(), DAYS, deckEn(), F(), FACE (+13 more)
 
-### Community 55 - "Community 55"
+### Community 55 - "pickOneQ"
 Cohesion: 0.28
 Nodes (26): bn(), chainStatements(), closure(), code2(), codedQ(), complementary(), diagramFor(), en() (+18 more)
 
-### Community 56 - "Community 56"
+### Community 56 - "fastcalc.js"
 Cohesion: 0.08
 Nodes (13): absF(), calcs, digits(), dr(), DRILL, FIG_BASE, FIG_CROSS, FR (+5 more)
 
-### Community 57 - "Community 57"
+### Community 57 - "roots.js"
 Cohesion: 0.10
 Nodes (17): calcs, cbCheck(), CBU, DRILL, factorise(), fs(), lessons, mkF() (+9 more)
 
-### Community 58 - "Community 58"
+### Community 58 - "package.json"
 Cohesion: 0.10
 Nodes (19): body, metadata, mono, dependencies, lucide-react@^1.88.0, next@16.4.6, react@19.3.1, react-dom@19.3.1 (+11 more)
 
-### Community 59 - "Community 59"
-Cohesion: 0.12
-Nodes (16): calcs, fr(), frac(), gen(), lessons, M(), near(), notes (+8 more)
+### Community 59 - "algebra.js"
+Cohesion: 0.11
+Nodes (19): calcs, co(), fr(), frac(), gen(), lessons, M(), minusForm() (+11 more)
 
-### Community 60 - "Community 60"
-Cohesion: 0.10
-Nodes (18): ATTR, bo(), calcs, compareQ(), CTX, FIG_BETWEEN, FIG_OVER, FIG_TOTAL (+10 more)
+### Community 60 - "ranking.js"
+Cohesion: 0.09
+Nodes (19): ATTR, bo(), calcs, compareQ(), CTX, FIG_BETWEEN, FIG_OVER, FIG_TOTAL (+11 more)
 
-### Community 61 - "Community 61"
+### Community 61 - "sgk/index.js"
 Cohesion: 0.10
 Nodes (9): CATS, FACT, FACTS, fill(), makeQ(), makeQuiz(), shuffle(), TOPIC (+1 more)
 
-### Community 62 - "Community 62"
-Cohesion: 0.09
-Nodes (17): calcs, ITEMS, JOBS, lcm(), LEN, lessons, mk(), notes (+9 more)
+### Community 62 - "util.js"
+Cohesion: 0.11
+Nodes (13): calcs, GRP, lessons, notes, types, calcs, deal(), lessons (+5 more)
 
-### Community 63 - "Community 63"
+### Community 63 - "quadeq.js"
 Cohesion: 0.16
 Nodes (18): abc(), calcs, D(), EQ(), fr(), gen(), kt(), lessons (+10 more)
 
-### Community 64 - "Community 64"
+### Community 64 - "kit.js"
 Cohesion: 0.12
-Nodes (17): draw(), piePts(), pol(), triFig(), ABCD, CORNERS, EJOTY, frame() (+9 more)
+Nodes (19): draw(), piePts(), pol(), triFig(), ABCD, cells(), CORNERS, EJOTY (+11 more)
 
-### Community 65 - "Community 65"
-Cohesion: 0.19
-Nodes (22): addFlowTrack(), baseStyle(), checkScope(), clearRiverSel(), clearSel(), colorOf(), drawFlowArrows(), drawNames() (+14 more)
+### Community 65 - "printMap"
+Cohesion: 0.25
+Nodes (11): clearRiverSel(), fit(), initInfoUI(), initMap(), packSoon(), printMap(), scopeBounds(), setBase() (+3 more)
 
-### Community 66 - "Community 66"
+### Community 66 - "indices.js"
 Cohesion: 0.10
 Nodes (12): calcs, factorise(), fr(), lcm(), lessons, mkF(), notes, RT (+4 more)
 
-### Community 67 - "Community 67"
+### Community 67 - "series.js"
 Cohesion: 0.11
 Nodes (12): B, calcs, FIG_DIFF, lessons, nextQ(), notes, opts(), PF (+4 more)
 
-### Community 68 - "Community 68"
+### Community 68 - "calendar.js"
 Cohesion: 0.12
 Nodes (16): calcs, D(), days(), dayWrong(), DB, DN, doy(), leap() (+8 more)
 
-### Community 69 - "Community 69"
+### Community 69 - "situation.js"
 Cohesion: 0.10
 Nodes (15): CIVIC, detailQ(), FIG_LADDER, LADDER, lessons, notes, OFFICER, PR (+7 more)
 
-### Community 70 - "Community 70"
+### Community 70 - "quizEnd"
 Cohesion: 0.18
-Nodes (20): barPct(), buildNav(), bumpGeoStreak(), countOf(), exactPct(), fmtPct(), foldAllSvg(), geoDay() (+12 more)
+Nodes (20): barPct(), buildNav(), bumpDaily(), bumpGeoStreak(), confettiBurst(), dailyProg(), exactPct(), fmtPct() (+12 more)
 
-### Community 71 - "Community 71"
-Cohesion: 0.25
-Nodes (19): chipsHtml(), factsHtml(), fillList(), fold(), isItemCleared(), isSyllabusItem(), itemStatOf(), mkOrder() (+11 more)
+### Community 71 - "isSyllabusItem"
+Cohesion: 0.22
+Nodes (21): chipsHtml(), detailHtml(), factsHtml(), fillList(), fold(), isItemCleared(), isSyllabusItem(), itemStatOf() (+13 more)
 
-### Community 72 - "Community 72"
-Cohesion: 0.13
-Nodes (12): MathPage(), metadata, App(), CFG, UNITS, calcs, GRP, lessons (+4 more)
+### Community 72 - "chapters/index.js"
+Cohesion: 0.27
+Nodes (7): MathPage(), metadata, App(), CFG, UNITS, CHAPTERS, SECTIONS
 
-### Community 73 - "Community 73"
+### Community 73 - "hcflcm.js"
 Cohesion: 0.14
 Nodes (16): BELL, calcs, coprimeSet(), DRILL, factLines(), factorise(), fr(), fs() (+8 more)
 
-### Community 74 - "Community 74"
+### Community 74 - "speed.js"
 Cohesion: 0.12
 Nodes (12): calcs, GEN, lcm(), lessons, M(), MS(), NM, notes (+4 more)
 
-### Community 75 - "Community 75"
+### Community 75 - "StaticGK"
 Cohesion: 0.18
 Nodes (12): metadata, PolityPage(), metadata, StaticGKPage(), PolityApp(), StaticGK(), BurgerButton(), DN_APPS (+4 more)
 
-### Community 76 - "Community 76"
+### Community 76 - "FoldAll"
 Cohesion: 0.28
 Nodes (16): FoldAll(), FoldHead(), useFolds(), chPassed(), Home(), Notes(), Plan(), bn() (+8 more)
 
-### Community 77 - "Community 77"
+### Community 77 - "races.js"
 Cohesion: 0.12
 Nodes (11): calcs, GAME, GEN, lcm(), LEN, lessons, NM, NMB (+3 more)
 
-### Community 78 - "Community 78"
+### Community 78 - "basic"
 Cohesion: 0.20
 Nodes (17): allPaths(), basic(), chainSteps(), evalHops(), exprOf(), hopsOf(), isAdj(), kids() (+9 more)
 
-### Community 79 - "Community 79"
+### Community 79 - "lineq.js"
 Cohesion: 0.23
 Nodes (15): calcs, E(), fr(), gen(), lcm(), lessons, lineOf(), M() (+7 more)
 
-### Community 80 - "Community 80"
+### Community 80 - "simplify.js"
 Cohesion: 0.12
 Nodes (9): calcs, DRILL, fr(), lcm(), lessons, mixed(), mkF(), notes (+1 more)
 
-### Community 81 - "Community 81"
+### Community 81 - "log.js"
 Cohesion: 0.14
 Nodes (7): calcs, fr(), lessons, mkF(), notes, types, VARY()
 
-### Community 82 - "Community 82"
+### Community 82 - "mixture.js"
 Cohesion: 0.15
 Nodes (11): calcs, coprime(), GOODS, lcm(), lessons, LIQ, mk(), notes (+3 more)
 
-### Community 83 - "Community 83"
+### Community 83 - "partnership.js"
 Cohesion: 0.18
 Nodes (11): BIZ, calcs, gA(), lessons, mkR(), NM, notes, profitFor() (+3 more)
 
-### Community 84 - "Community 84"
+### Community 84 - "trains.js"
 Cohesion: 0.14
 Nodes (9): calcs, lcm(), lessons, notes, OBJ, PLAT, PLATG, rat() (+1 more)
 
-### Community 85 - "Community 85"
+### Community 85 - "work.js"
 Cohesion: 0.19
 Nodes (12): calcs, fr(), lcm(), lcmA(), lcmLine(), lessons, mk(), notes (+4 more)
 
-### Community 86 - "Community 86"
+### Community 86 - "pos"
 Cohesion: 0.18
 Nodes (14): dictWhy(), wl(), nearC(), oppS(), rndCluster(), shiftAll(), vec(), S() (+6 more)
 
-### Community 87 - "Community 87"
+### Community 87 - "StudyIcons.js"
 Cohesion: 0.17
 Nodes (12): BADGE_ICONS, BadgeIcon(), hashIdx(), ICON_POOL, MATH_ICONS, POLITY_ICONS, RSN_ICONS, SGK_CAT_ICONS (+4 more)
 
-### Community 88 - "Community 88"
+### Community 88 - "chapters/ds.js"
 Cohesion: 0.15
 Nodes (9): calcs, lcm(), lessons, NM, notes, O, rat(), TRI (+1 more)
 
-### Community 89 - "Community 89"
+### Community 89 - "pipes.js"
 Cohesion: 0.19
 Nodes (11): calcs, CW(), fr(), lcm(), lcmA(), lessons, mk(), notes (+3 more)
 
-### Community 90 - "Community 90"
+### Community 90 - "ratio.js"
 Cohesion: 0.17
 Nodes (10): calcs, g3(), lessons, mkR(), NM, notes, PAIRS, R() (+2 more)
 
-### Community 91 - "Community 91"
-Cohesion: 0.18
-Nodes (12): detailHtml(), drawExtent(), extHtml(), extIndex(), extList(), loadLocal(), loadMedia(), loadRemote() (+4 more)
+### Community 91 - "loadRemote"
+Cohesion: 0.28
+Nodes (8): drawExtent(), extHtml(), extIndex(), extList(), loadLocal(), loadMedia(), loadRemote(), showDetail()
 
-### Community 92 - "Community 92"
-Cohesion: 0.21
-Nodes (8): metadata, ReasoningPage(), CFG, ReasoningApp(), UNITS, ds(), CHAPTERS, SECTIONS
+### Community 92 - "start.js"
+Cohesion: 0.12
+Nodes (18): metadata, ReasoningPage(), CFG, ReasoningApp(), UNITS, ds(), ids(), lessons (+10 more)
 
-### Community 93 - "Community 93"
+### Community 93 - "shares.js"
 Cohesion: 0.17
 Nodes (9): BL, calcs, lessons, notes, PREM, SAME, types, XS (+1 more)
 
-### Community 94 - "Community 94"
-Cohesion: 0.23
-Nodes (12): ceQ(), g_rule, arQ(), bank2(), cap(), chainQ(), code2(), condQ() (+4 more)
+### Community 94 - "shuffle"
+Cohesion: 0.14
+Nodes (29): ds(), codeMap(), latin(), matrixLatin(), ceFindQ(), dmCountQ(), swQ(), netOppQ() (+21 more)
 
-### Community 95 - "Community 95"
-Cohesion: 0.29
-Nodes (12): answer(), focusOn(), onItemClick(), onMapClick(), orderCheck(), orderPick(), quizAsk(), quizNext() (+4 more)
+### Community 95 - "render"
+Cohesion: 0.19
+Nodes (22): addFlowTrack(), answer(), baseStyle(), clearSel(), colorOf(), drawFlowArrows(), drawNames(), focusOn() (+14 more)
 
-### Community 96 - "Community 96"
-Cohesion: 0.18
-Nodes (9): calcs, CRAFT, hr(), lcm(), lessons, notes, rat(), red() (+1 more)
+### Community 96 - "buildQ"
+Cohesion: 0.22
+Nodes (24): area(), areasTxt(), bbox(), buildQ(), canon(), connected(), dims(), drawSet() (+16 more)
 
-### Community 97 - "Community 97"
-Cohesion: 0.25
-Nodes (10): ids(), lessons, mixType(), NONVERBAL, notes, NV, tid(), types (+2 more)
+### Community 97 - "stats.js"
+Cohesion: 0.15
+Nodes (10): calcs, devLine(), L(), lessons, med(), notes, sgn(), srt() (+2 more)
 
-### Community 98 - "Community 98"
+### Community 98 - "manifest.json"
 Cohesion: 0.18
 Nodes (10): background_color, description, display, icons, lang, name, scope, short_name (+2 more)
 
-### Community 99 - "Community 99"
+### Community 99 - "sw.js"
 Cohesion: 0.25
 Nodes (7): CORE_GEO, imgFirst(), lat2y(), lon2x(), tileFirst(), tilesFor(), trimCache()
 
-### Community 100 - "Community 100"
+### Community 100 - "orderBuild"
 Cohesion: 0.42
 Nodes (9): ageBuild(), bo(), dateBuild(), dayBuild(), F(), ord(), orderBuild(), rankBuild() (+1 more)
 
-### Community 102 - "Community 102"
-Cohesion: 0.40
-Nodes (5): autoChapterRecords(), buildInfoHtml(), chapterDistributionHtml(), initInfoUI(), itemExtraSummary()
+### Community 102 - "perms"
+Cohesion: 0.22
+Nodes (14): buildPuzzle(), ex13, ex5, genFor(), names(), permInv(), perms(), pickAtt() (+6 more)
+
+### Community 226 - "go"
+Cohesion: 0.22
+Nodes (14): addCountry(), buildMix(), buildRemote(), checkScope(), countryKeys(), finish(), go(), gsearch() (+6 more)
+
+### Community 227 - "numbers.js"
+Cohesion: 0.15
+Nodes (9): calcs, fr(), KIND, lcm(), lessons, mk(), MULT, notes (+1 more)
+
+### Community 228 - "classify"
+Cohesion: 0.23
+Nodes (12): cIndex(), classify(), countriesInLabel(), distKm(), inside(), isState(), lineTokens(), nameOf() (+4 more)
+
+### Community 229 - "chain.js"
+Cohesion: 0.18
+Nodes (9): calcs, ITEMS, JOBS, lcm(), LEN, lessons, mk(), notes (+1 more)
+
+### Community 230 - "interest.js"
+Cohesion: 0.22
+Nodes (7): calcs, ciP(), lessons, multP(), notes, RS, types
+
+### Community 231 - "K"
+Cohesion: 0.32
+Nodes (8): edgesOf(), EK(), K(), latticeDots(), orients(), tiles(), triVerts(), UK()
+
+### Community 232 - "unknownQ"
+Cohesion: 0.38
+Nodes (7): ex7, posTxt(), relBn(), relEn(), sideBn(), sideEn(), unknownQ()
+
+### Community 233 - "pageCleared"
+Cohesion: 0.67
+Nodes (4): countOf(), groupingNames(), pageCleared(), pageTotal()
 
 ## Knowledge Gaps
 - **124 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
@@ -564,17 +606,17 @@ Nodes (5): autoChapterRecords(), buildInfoHtml(), chapterDistributionHtml(), ini
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `pick()` connect `Community 0` to `Community 1`, `Community 2`, `Community 3`, `Community 4`, `Community 5`, `Community 6`, `Community 7`, `Community 8`, `Community 9`, `Community 10`, `Community 11`, `Community 12`, `Community 13`, `Community 14`, `Community 15`, `Community 17`, `Community 19`, `Community 20`, `Community 21`, `Community 22`, `Community 23`, `Community 24`, `Community 25`, `Community 26`, `Community 27`, `Community 28`, `Community 29`, `Community 30`, `Community 31`, `Community 32`, `Community 33`, `Community 34`, `Community 35`, `Community 36`, `Community 38`, `Community 39`, `Community 40`, `Community 41`, `Community 42`, `Community 43`, `Community 44`, `Community 45`, `Community 48`, `Community 49`, `Community 50`, `Community 51`, `Community 52`, `Community 53`, `Community 54`, `Community 55`, `Community 56`, `Community 57`, `Community 59`, `Community 60`, `Community 62`, `Community 63`, `Community 64`, `Community 66`, `Community 67`, `Community 68`, `Community 69`, `Community 72`, `Community 73`, `Community 74`, `Community 77`, `Community 78`, `Community 79`, `Community 80`, `Community 81`, `Community 82`, `Community 83`, `Community 84`, `Community 85`, `Community 88`, `Community 89`, `Community 90`, `Community 93`, `Community 94`, `Community 96`, `Community 97`, `Community 100`?**
-  _High betweenness centrality (0.248) - this node is a cross-community bridge._
-- **Should `Community 0` be split into smaller, more focused modules?**
-  _Cohesion score 0.05586722767648434 - nodes in this community are weakly interconnected._
-- **Why does `ri()` connect `Community 0` to `Community 1`, `Community 2`, `Community 3`, `Community 4`, `Community 5`, `Community 6`, `Community 7`, `Community 8`, `Community 9`, `Community 10`, `Community 11`, `Community 12`, `Community 13`, `Community 14`, `Community 15`, `Community 17`, `Community 19`, `Community 20`, `Community 22`, `Community 23`, `Community 24`, `Community 25`, `Community 26`, `Community 27`, `Community 28`, `Community 29`, `Community 30`, `Community 31`, `Community 32`, `Community 33`, `Community 34`, `Community 35`, `Community 36`, `Community 38`, `Community 39`, `Community 40`, `Community 41`, `Community 42`, `Community 43`, `Community 44`, `Community 45`, `Community 48`, `Community 49`, `Community 50`, `Community 51`, `Community 52`, `Community 53`, `Community 54`, `Community 55`, `Community 56`, `Community 57`, `Community 59`, `Community 60`, `Community 62`, `Community 63`, `Community 64`, `Community 66`, `Community 67`, `Community 68`, `Community 72`, `Community 73`, `Community 74`, `Community 77`, `Community 78`, `Community 79`, `Community 80`, `Community 81`, `Community 82`, `Community 83`, `Community 84`, `Community 85`, `Community 86`, `Community 88`, `Community 89`, `Community 90`, `Community 93`, `Community 94`, `Community 96`, `Community 100`?**
-  _High betweenness centrality (0.128) - this node is a cross-community bridge._
-- **Should `Community 1` be split into smaller, more focused modules?**
-  _Cohesion score 0.05389942788316772 - nodes in this community are weakly interconnected._
-- **Why does `shuffle()` connect `Community 20` to `Community 0`, `Community 1`, `Community 2`, `Community 3`, `Community 4`, `Community 5`, `Community 6`, `Community 7`, `Community 8`, `Community 9`, `Community 10`, `Community 11`, `Community 13`, `Community 14`, `Community 15`, `Community 17`, `Community 19`, `Community 23`, `Community 25`, `Community 26`, `Community 27`, `Community 28`, `Community 30`, `Community 31`, `Community 32`, `Community 33`, `Community 34`, `Community 35`, `Community 36`, `Community 38`, `Community 39`, `Community 40`, `Community 41`, `Community 42`, `Community 43`, `Community 45`, `Community 48`, `Community 49`, `Community 50`, `Community 52`, `Community 53`, `Community 54`, `Community 55`, `Community 56`, `Community 57`, `Community 60`, `Community 62`, `Community 64`, `Community 66`, `Community 67`, `Community 68`, `Community 69`, `Community 73`, `Community 80`, `Community 81`, `Community 83`, `Community 86`, `Community 88`, `Community 90`, `Community 94`, `Community 100`?**
-  _High betweenness centrality (0.081) - this node is a cross-community bridge._
-- **Should `Community 2` be split into smaller, more focused modules?**
-  _Cohesion score 0.08055555555555556 - nodes in this community are weakly interconnected._
-- **Should `Community 3` be split into smaller, more focused modules?**
-  _Cohesion score 0.04456140350877193 - nodes in this community are weakly interconnected._
+- **Why does `pick()` connect `pick` to `construct.js`, `paperfold.js`, `linear.js`, `puzzle.js`, `completion.js`, `counting.js`, `cubes.js`, `di.js`, `mirror.js`, `venn.js`, `dotsit.js`, `mens3d.js`, `triangles.js`, `figseries.js`, `quadri.js`, `fmt`, `inputoutput.js`, `wordseq.js`, `StudyApp.js`, `gcd`, `trig.js`, `circular.js`, `alphabet.js`, `analogy.js`, `inequality.js`, `coding.js`, `clock.js`, `classify.js`, `circles.js`, `number.js`, `blood.js`, `figclass.js`, `missingnum.js`, `truth.js`, `ch/ds.js`, `critical.js`, `figanalogy.js`, `syllogism.js`, `direction.js`, `statements.js`, `mens2d.js`, `mathops.js`, `coord.js`, `label`, `letterseries.js`, `heights.js`, `perm.js`, `poly.js`, `prob.js`, `pickOneQ`, `fastcalc.js`, `roots.js`, `algebra.js`, `ranking.js`, `util.js`, `quadeq.js`, `kit.js`, `indices.js`, `series.js`, `calendar.js`, `situation.js`, `hcflcm.js`, `speed.js`, `races.js`, `basic`, `lineq.js`, `simplify.js`, `log.js`, `mixture.js`, `partnership.js`, `trains.js`, `work.js`, `chapters/ds.js`, `pipes.js`, `ratio.js`, `start.js`, `shares.js`, `shuffle`, `buildQ`, `stats.js`, `orderBuild`, `perms`, `numbers.js`, `chain.js`, `interest.js`, `unknownQ`?**
+  _High betweenness centrality (0.242) - this node is a cross-community bridge._
+- **Should `pick` be split into smaller, more focused modules?**
+  _Cohesion score 0.06052093973442288 - nodes in this community are weakly interconnected._
+- **Why does `ri()` connect `pick` to `construct.js`, `paperfold.js`, `linear.js`, `puzzle.js`, `completion.js`, `counting.js`, `cubes.js`, `di.js`, `mirror.js`, `venn.js`, `dotsit.js`, `mens3d.js`, `triangles.js`, `figseries.js`, `quadri.js`, `fmt`, `inputoutput.js`, `wordseq.js`, `gcd`, `trig.js`, `circular.js`, `alphabet.js`, `analogy.js`, `inequality.js`, `coding.js`, `clock.js`, `classify.js`, `circles.js`, `number.js`, `blood.js`, `figclass.js`, `missingnum.js`, `truth.js`, `ch/ds.js`, `critical.js`, `figanalogy.js`, `syllogism.js`, `direction.js`, `statements.js`, `mens2d.js`, `mathops.js`, `coord.js`, `label`, `letterseries.js`, `heights.js`, `perm.js`, `poly.js`, `prob.js`, `pickOneQ`, `fastcalc.js`, `roots.js`, `algebra.js`, `ranking.js`, `util.js`, `quadeq.js`, `kit.js`, `indices.js`, `series.js`, `calendar.js`, `hcflcm.js`, `speed.js`, `races.js`, `basic`, `lineq.js`, `simplify.js`, `log.js`, `mixture.js`, `partnership.js`, `trains.js`, `work.js`, `pos`, `chapters/ds.js`, `pipes.js`, `ratio.js`, `shares.js`, `shuffle`, `buildQ`, `stats.js`, `orderBuild`, `perms`, `numbers.js`, `chain.js`, `interest.js`, `unknownQ`?**
+  _High betweenness centrality (0.151) - this node is a cross-community bridge._
+- **Should `construct.js` be split into smaller, more focused modules?**
+  _Cohesion score 0.05061224489795919 - nodes in this community are weakly interconnected._
+- **Why does `shuffle()` connect `shuffle` to `pick`, `construct.js`, `paperfold.js`, `linear.js`, `puzzle.js`, `completion.js`, `counting.js`, `cubes.js`, `di.js`, `mirror.js`, `venn.js`, `dotsit.js`, `triangles.js`, `figseries.js`, `quadri.js`, `fmt`, `inputoutput.js`, `wordseq.js`, `trig.js`, `alphabet.js`, `analogy.js`, `inequality.js`, `coding.js`, `classify.js`, `circles.js`, `number.js`, `blood.js`, `figclass.js`, `missingnum.js`, `truth.js`, `ch/ds.js`, `critical.js`, `figanalogy.js`, `syllogism.js`, `direction.js`, `statements.js`, `mathops.js`, `coord.js`, `label`, `letterseries.js`, `perm.js`, `poly.js`, `prob.js`, `pickOneQ`, `fastcalc.js`, `roots.js`, `ranking.js`, `util.js`, `kit.js`, `indices.js`, `series.js`, `calendar.js`, `situation.js`, `hcflcm.js`, `simplify.js`, `log.js`, `partnership.js`, `pos`, `chapters/ds.js`, `ratio.js`, `buildQ`, `stats.js`, `orderBuild`, `unknownQ`?**
+  _High betweenness centrality (0.074) - this node is a cross-community bridge._
+- **Should `paperfold.js` be split into smaller, more focused modules?**
+  _Cohesion score 0.0810126582278481 - nodes in this community are weakly interconnected._
+- **Should `linear.js` be split into smaller, more focused modules?**
+  _Cohesion score 0.049094097019286964 - nodes in this community are weakly interconnected._

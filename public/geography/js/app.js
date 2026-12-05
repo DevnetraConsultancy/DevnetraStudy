@@ -69,6 +69,84 @@ var map, baseL, labelL, layerG, tmpG, bgG, stG, flowG, rvBar, namesEl, panel = $
 var cur = null, mode = 'study', sel = null, hidden = {}, showNames = store.get('showNames', true), Q = null, lastQ = null, qCount = 10, tick = null, autoT = null;
 var rvFlow = store.get('rvFlow', true), rvArrows = store.get('rvArrows', true);
 var isRiverPage = function (p) { return !!(p && GEO.RIVER_NET && GEO.RIVER_NET[p.id]); };
+var sfxOn = store.get('sfx', true), audioCtx = null, homeSubjFilter = 'all';
+
+function playTone(kind, streak) {
+  if (!sfxOn) return;
+  try {
+    var AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return;
+    if (!audioCtx) audioCtx = new AC();
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+    var now = audioCtx.currentTime;
+    var note = function (freq, start, dur, type, vol) {
+      var o = audioCtx.createOscillator(), g = audioCtx.createGain();
+      o.type = type || 'sine'; o.frequency.setValueAtTime(freq, now + start);
+      g.gain.setValueAtTime(0.0001, now + start);
+      g.gain.exponentialRampToValueAtTime(vol || 0.08, now + start + 0.015);
+      g.gain.exponentialRampToValueAtTime(0.0001, now + start + dur);
+      o.connect(g); g.connect(audioCtx.destination);
+      o.start(now + start); o.stop(now + start + dur + 0.02);
+    };
+    if (kind === 'ok') {
+      var lift = Math.min(8, Math.max(0, (streak || 1) - 1)) * 28;
+      note(523.25 + lift, 0, 0.14, 'triangle', 0.08);
+      note(659.25 + lift, 0.07, 0.18, 'triangle', 0.08);
+      if (streak >= 3) note(783.99 + lift, 0.14, 0.22, 'sine', 0.07);
+    } else if (kind === 'no') {
+      note(240, 0, 0.14, 'sawtooth', 0.045);
+      note(185, 0.09, 0.18, 'sawtooth', 0.04);
+    } else if (kind === 'win') {
+      [523.25, 659.25, 783.99, 1046.5].forEach(function (f, i) { note(f, i * 0.08, 0.28, 'triangle', 0.085); });
+    } else if (kind === 'tap') {
+      note(440, 0, 0.06, 'sine', 0.03);
+    }
+  } catch (e) {}
+}
+function confettiBurst() {
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var box = document.createElement('div'); box.className = 'geo-confetti';
+  var cols = ['#0f766e', '#14b8a6', '#f59e0b', '#ec4899', '#3b82f6', '#22c55e', '#f97316'];
+  for (var i = 0; i < 34; i++) {
+    var s = document.createElement('i');
+    s.style.left = (10 + Math.random() * 80).toFixed(1) + '%';
+    s.style.background = cols[i % cols.length];
+    s.style.animationDelay = (Math.random() * 0.35).toFixed(2) + 's';
+    s.style.animationDuration = (1.35 + Math.random() * 0.9).toFixed(2) + 's';
+    s.style.setProperty('--dx', ((Math.random() - 0.5) * 180).toFixed(0) + 'px');
+    s.style.setProperty('--rot', ((Math.random() - 0.5) * 720).toFixed(0) + 'deg');
+    box.appendChild(s);
+  }
+  document.body.appendChild(box);
+  setTimeout(function () { box.remove(); }, 2500);
+}
+var ATLAS_RANKS = [
+  [0, 'Novice Explorer', 'নতুন অভিযাত্রী'],
+  [25, 'Map Scout', 'ম্যাপ স্কাউট'],
+  [100, 'Cartographer', 'মানচিত্রকার'],
+  [300, 'Atlas Scholar', 'অ্যাটলাস স্কলার'],
+  [800, 'UPSC Pathfinder', 'পাথফাইন্ডার'],
+  [2000, 'Grand Geographer', 'গ্র্যান্ড জিওগ্রাফার'],
+  [5000, 'All-India Atlas Master', 'অ্যাটলাস মাস্টার']
+];
+function rankOf(cleared) {
+  var curR = ATLAS_RANKS[0], nextR = ATLAS_RANKS[1];
+  for (var i = 0; i < ATLAS_RANKS.length; i++) {
+    if (cleared >= ATLAS_RANKS[i][0]) { curR = ATLAS_RANKS[i]; nextR = ATLAS_RANKS[i + 1] || null; }
+  }
+  return { name: curR[1], bn: curR[2], min: curR[0], next: nextR };
+}
+var DAILY_TARGET = 15;
+function dailyProg() {
+  var t = geoDay(0), d = store.get('daily', { day: '', n: 0 });
+  var n = d.day === t ? (d.n || 0) : 0;
+  return { n: n, target: DAILY_TARGET, pct: Math.min(100, Math.round((n / DAILY_TARGET) * 100)), done: n >= DAILY_TARGET };
+}
+function bumpDaily() {
+  var t = geoDay(0), d = store.get('daily', { day: '', n: 0 });
+  var n = d.day === t ? (d.n || 0) + 1 : 1;
+  store.set('daily', { day: t, n: n });
+}
 
 function segLen(c) {
   var L = 0;
@@ -487,8 +565,21 @@ function groupStates(data, R) {
 /* ---------------- map ---------------- */
 function initMap() {
   map = L.map('map', { zoomControl: false, worldCopyJump: true, minZoom: 2, maxZoom: 12, zoomSnap: 0.5, zoomDelta: 0.5 });
-  map.attributionControl.addAttribution('Data: <a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth</a>, <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a>, <a href="https://github.com/datameet/maps" target="_blank" rel="noopener">DataMeet</a> (CC BY 4.0)');
+  map.attributionControl.addAttribution('Data: <a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth</a>, <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap</a>, <a href="https://github.com/datameet/maps" target="_blank" rel="noopener">DataMeet</a>');
   L.control.zoom({ position: 'bottomright' }).addTo(map);
+  var ResetCtrl = L.Control.extend({
+    options: { position: 'bottomright' },
+    onAdd: function () {
+      var wrap = L.DomUtil.create('div', 'leaflet-bar leaflet-control geo-reset-ctrl');
+      var a = L.DomUtil.create('a', 'geo-reset-btn', wrap);
+      a.href = '#'; a.title = 'ম্যাপ রিসেট করো (Reset View)'; a.setAttribute('aria-label', 'Reset map view');
+      a.innerHTML = window.GEO_ICON ? window.GEO_ICON.svg('crosshair', 15) : '⌖';
+      L.DomEvent.disableClickPropagation(wrap);
+      L.DomEvent.on(a, 'click', function (e) { L.DomEvent.preventDefault(e); if (cur) { fit(); playTone('tap'); } });
+      return wrap;
+    }
+  });
+  new ResetCtrl().addTo(map);
   L.control.scale({ imperial: false, position: 'bottomleft' }).addTo(map);
   map.createPane('bg').style.zIndex = 350; map.getPane('bg').style.pointerEvents = 'none';
   map.createPane('names').style.zIndex = 640; map.getPane('names').style.pointerEvents = 'none';
@@ -911,14 +1002,27 @@ function drawNames() {
   if (!cur || !cur.items || (!forceNamed && (mode !== 'study' || !showNames))) { drawRef(placed); return; }
   var admin = cur.remote && /states|countries|grouping/.test(cur.remote.src);
   var b = map.getBounds().pad(0.05), list = cur.items.filter(function (it) { return it.L && b.contains(it.a); });
-  if (sel) list.sort(function (x, y) { return (y === sel) - (x === sel); });
+  if (admin) {
+    list.forEach(function (it) {
+      if (it.k === 'poly' && it._area == null && it.geo) it._area = bigPart(it.geo).area;
+    });
+    list.sort(function (x, y) { return ((y === sel) - (x === sel)) || ((y._area || 0) - (x._area || 0)); });
+  } else if (sel) {
+    list.sort(function (x, y) { return (y === sel) - (x === sel); });
+  }
   var frag = document.createDocumentFragment();
   list.forEach(function (it) {
-    var big = admin && it.k === 'poly', pt = map.latLngToLayerPoint(it.a), w = big ? it.n.length * 7.6 + 8 : it.n.length * 6.3 + 12, h = 16;
-    var x = it.k === 'pt' ? pt.x + 8 : pt.x - w / 2, y = pt.y - h / 2, box = [x, y, x + w, y + h];
-    for (var i = 0; i < placed.length; i++) { var q = placed[i]; if (!(box[2] < q[0] || box[0] > q[2] || box[3] < q[1] || box[1] > q[3])) return; }
-    placed.push(box);
-    var d = document.createElement('div'); d.className = 'nm' + (big ? ' adm' : '') + (it === sel ? ' on' : ''); d.textContent = it.n;
+    var big = admin && it.k === 'poly', txt = big ? (SHORT[it.n] || it.n) : it.n;
+    var pt = map.latLngToLayerPoint(it.a), w = big ? txt.length * 6.9 + 8 : txt.length * 6.3 + 12, h = 16;
+    var x = it.k === 'pt' ? pt.x + 8 : pt.x - w / 2, y0 = pt.y - h / 2, y = null;
+    var shifts = big ? [0, -14, 14] : [0];
+    for (var si = 0; si < shifts.length; si++) {
+      var ty = y0 + shifts[si], box = [x, ty, x + w, ty + h], ok = true;
+      for (var i = 0; i < placed.length; i++) { var q = placed[i]; if (!(box[2] < q[0] || box[0] > q[2] || box[3] < q[1] || box[1] > q[3])) { ok = false; break; } }
+      if (ok) { placed.push(box); y = ty; break; }
+    }
+    if (y === null) return;
+    var d = document.createElement('div'); d.className = 'nm' + (big ? ' adm' : '') + (it === sel ? ' on' : ''); d.textContent = txt;
     d.style.transform = 'translate(' + Math.round(x) + 'px,' + Math.round(y) + 'px)'; frag.appendChild(d);
   });
   namesEl.appendChild(frag);
@@ -1153,7 +1257,7 @@ function drawRef(placed) {
   if (showAdmin) {
     var sfs = z < 4.5 ? 9.5 : z < 5.5 ? 11 : z < 6.5 ? 12.5 : z < 7.5 ? 14 : 15.5, cfs = z < 3 ? 10 : z < 4 ? 11.5 : z < 5.5 ? 12.5 : 14;
     if (W.states && REF.states) caps(REF.states, 'rl st', sfs, 0.14);
-    if (W.countries && REF.countries) caps(REF.countries.filter(function (o) { return !(W.states && o.n === 'India'); }), 'rl co', cfs, 0.2);
+    if (W.countries && REF.countries) caps(REF.countries.filter(function (o) { return !(!cur.world && o.n === 'India'); }), 'rl co', cfs, 0.2);
     if (W.seas) SEAS.forEach(function (s) {
       if ((s[4] === 1) === !!cur.world || s[3] > z || !b.contains([s[1], s[2]])) return;
       var fs = z < 4 ? 10.5 : 12, w = s[0].length * fs * 0.55, pt = map.latLngToLayerPoint([s[1], s[2]]);
@@ -1212,11 +1316,32 @@ function loadMedia() {
   loadRemote('media').then(function (d) { mediaBusy = false; if (d) { MEDIA = d; if (sel && $('#dcard')) showDetail(sel); } })
     .catch(function () { mediaBusy = false; });   // a failed load is retried on the next card instead of disabling images for the session
 }
+function tourList() {
+  if (!cur || !cur.items) return [];
+  return cur.items.filter(visible).sort(function (a, b) { return a.n.localeCompare(b.n); });
+}
+function tourStep(dir) {
+  if (mode !== 'study' || !cur || !cur.items) return;
+  var list = tourList(); if (!list.length) return;
+  var idx = sel ? list.indexOf(sel) : -1;
+  var next = idx < 0 ? (dir > 0 ? 0 : list.length - 1) : (idx + dir + list.length) % list.length;
+  playTone('tap');
+  select(list[next], true);
+}
 function detailHtml(it, open) {
-  var D = it.dt || {}, M = mediaOf(it), ty = it.p.types && it.p.types[it.t] ? it.p.types[it.t][0] : '';
-  var h = '<div class="dcard" id="dcard"><button class="dx" data-act="dclose" aria-label="বন্ধ">✕</button><h4>' + esc(it.n) + '</h4>' +
-    '<div class="dmeta">' + [D.era, D.place || it.s, ty].filter(Boolean).map(esc).join(' · ') + '</div>';
-  if (M && M[1]) h += '<figure class="dimg"><img src="assets/img/' + esc(M[1]) + '" alt="' + esc(it.n) + '" loading="lazy" onerror="this.parentNode.remove()">' + (M[2] ? '<figcaption>' + (M[3] ? '<a href="https://commons.wikimedia.org/wiki/File:' + encodeURIComponent(M[3]) + '" target="_blank" rel="noopener">' + esc(M[2]) + '</a>' : esc(M[2])) + ' (resized)</figcaption>' : '') + '</figure>';
+  var D = it.dt || {}, M = mediaOf(it), ty = it.p.types && it.p.types[it.t] ? it.p.types[it.t][0] : '', GI = window.GEO_ICON;
+  var tList = tourList(), tIdx = tList.indexOf(it);
+  var tourBar = tList.length > 1 && tIdx >= 0
+    ? '<div class="dtour"><button type="button" data-act="tourprev" title="আগের জায়গা (←)">' + (GI ? GI.svg('chevronLeft', 13) : '←') + ' Prev</button><span>' + (tIdx + 1) + ' / ' + tList.length + '</span><button type="button" data-act="tournext" title="পরের জায়গা (→)">Next ' + (GI ? GI.svg('chevronRight', 13) : '→') + '</button></div>'
+    : '';
+  var cleared = isSyllabusItem(cur, it) && isItemCleared(itemStatOf(it));
+  var h = '<div class="dcard" id="dcard"><button class="dx" data-act="dclose" aria-label="বন্ধ">✕</button>' +
+    '<h4>' + esc(it.n) + (cleared ? ' <span class="ck" title="Quiz-এ Cleared">✓</span>' : '') + '</h4>' +
+    '<div class="dmeta">' + [D.era, D.place || it.s, ty].filter(Boolean).map(esc).join(' · ') + '</div>' + tourBar;
+  if (M && M[1]) {
+    var capTxt = M[2] ? esc(String(M[2]).replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#39;/g, "'")) : '';
+    h += '<figure class="dimg"><img src="assets/img/' + esc(M[1]) + '" alt="' + esc(it.n) + '" loading="lazy" onerror="this.parentNode.remove()">' + (capTxt ? '<figcaption>' + (M[3] ? '<a href="https://commons.wikimedia.org/wiki/File:' + encodeURIComponent(M[3]) + '" target="_blank" rel="noopener">' + capTxt + '</a>' : capTxt) + ' (resized)</figcaption>' : '') + '</figure>';
+  }
   if (it.d) h += '<p class="dnote">' + esc(it.d) + '</p>';
   h += riverDetailHtml(it);
   if (D.old) h += '<p class="dold"><b>পুরনো / অন্য নাম</b>' + esc(D.old) + '</p>';
@@ -1224,7 +1349,7 @@ function detailHtml(it, open) {
   if (D.more) h += '<p class="dmore">' + esc(D.more) + '</p>';
   if (it.x) h += '<p class="dfacts">' + it.x.map(esc).join('<br>') + '</p>';
   if (D.books && D.books.length) {
-    h += '<h5>' + (window.GEO_ICON ? window.GEO_ICON.svg('bookMarked', 13) : '') + ' Books &amp; Works <small>' + D.books.length + 'টি — বইয়ে click করো</small></h5>' + D.books.map(function (b, i) {
+    h += '<h5>' + (GI ? GI.svg('bookMarked', 13) : '') + ' Books &amp; Works <small>' + D.books.length + 'টি — বইয়ে click করো</small></h5>' + D.books.map(function (b, i) {
       return '<details class="book"' + (open === i ? ' open' : '') + ' data-b="' + i + '"><summary><b>' + esc(b.t) + '</b><span>' + [b.y, b.lang].filter(Boolean).map(esc).join(' · ') + '</span></summary>' +
         (b.sum ? '<p>' + esc(b.sum) + '</p>' : '') + (b.key ? '<p class="bkey">Key: ' + esc(b.key) + '</p>' : '') + '</details>';
     }).join('');
@@ -1260,7 +1385,8 @@ function select(it, fly) {
   }
   var D = it.dt, extra = '';
   if (D && D.books && D.books.length) extra += '<div class="pbooks">' + D.books.map(function (b, i) { return '<a href="#" data-pb="' + i + '">' + esc(b.t) + (b.y ? ' <em>' + esc(b.y) + '</em>' : '') + '</a>'; }).join('') + '</div>';
-  L.popup({ offset: [0, -6], autoPan: !fly, maxWidth: 280 }).setLatLng(it.a).setContent('<b>' + esc(it.n) + '</b><small>' + esc(it.s) + (D && D.era ? ' · ' + esc(D.era) : '') + '</small>' + extra + '<span class="pside">Details পাশের panel-এ দেখো</span>').openOn(map);
+  var panelHint = window.innerWidth <= 900 ? 'Details নিচের panel-এ দেখো' : 'Details পাশের panel-এ দেখো';
+  L.popup({ offset: [0, -6], autoPan: !fly, maxWidth: 280 }).setLatLng(it.a).setContent('<b>' + esc(it.n) + '</b><small>' + esc(it.s) + (D && D.era ? ' · ' + esc(D.era) : '') + '</small>' + extra + '<span class="pside">' + panelHint + '</span>').openOn(map);
   showDetail(it);
   if (fly) focusOn(it, true);
   drawNames();
@@ -1279,7 +1405,8 @@ function fillList(q) {
   var its = cur.items.filter(visible).filter(function (it) { return !q || (it.n + ' ' + it.s + ' ' + it.d + (it.dt ? ' ' + (it.dt.old || '') + ' ' + (it.dt.books || []).map(function (b) { return b.t; }).join(' ') : '')).toLowerCase().indexOf(q) >= 0; }).sort(function (a, b) { return a.n.localeCompare(b.n); });
   Lst.innerHTML = its.map(function (it) {
     var ok = isSyllabusItem(cur, it) && isItemCleared(itemStatOf(it, statAll));
-    return '<div class="row' + (it === sel ? ' on' : '') + (ok ? ' cleared' : '') + '" data-act="sel" tabindex="0" role="button" data-i="' + it.i + '"><i style="background:' + colorOf(it) + '"></i><div><b>' + esc(it.n) + (ok ? ' <span class="ck" title="Quiz-এ Cleared">✓</span>' : '') + (nBooks(it) ? ' <span class="nb">' + nBooks(it) + ' books</span>' : '') + '</b><small>' + esc((it.dt && it.dt.era ? it.dt.era + ' · ' : '') + it.s) + '</small><p>' + esc(it.d) + factsHtml(it) + '</p></div></div>';
+    var nb = nBooks(it);
+    return '<div class="row' + (it === sel ? ' on' : '') + (ok ? ' cleared' : '') + '" data-act="sel" tabindex="0" role="button" data-i="' + it.i + '"><i style="background:' + colorOf(it) + '"></i><div><b>' + esc(it.n) + (ok ? ' <span class="ck" title="Quiz-এ Cleared">✓</span>' : '') + (nb ? ' <span class="nb">' + nb + (nb === 1 ? ' book' : ' books') + '</span>' : '') + '</b><small>' + esc((it.dt && it.dt.era ? it.dt.era + ' · ' : '') + it.s) + '</small><p>' + esc(it.d) + factsHtml(it) + '</p></div></div>';
   }).join('') || '<div class="empty">কিছু পাওয়া যায়নি</div>';
 }
 function chipsHtml() {
@@ -1301,8 +1428,16 @@ function fold(key, title, body, defOpen) {   // a section with a ＋/− header;
 }
 function renderPanel() {
   if (mode === 'quiz') { if (Q) quizPanel(); else quizSetup(); return; }
-  var ex = extHtml(), ch = chipsHtml();
-  panel.innerHTML = fold('intro', 'Overview', '<p class="intro">' + esc(cur.intro || '') + '</p>') + (ex ? fold('ext', 'Empire Extent', ex) : '') + (ch ? fold('chips', 'Filter by Type', ch) : '') +
+  var ex = extHtml(), ch = chipsHtml(), GI = window.GEO_ICON;
+  var pr = pageProg(cur);
+  var studyBar = '<div class="st-cta">' +
+    '<div class="st-prog"><div class="st-top"><span>Chapter Mastery</span><b class="' + (pr.done ? 'pass' : '') + '">' + pr.cleared + '/' + pr.total + ' · ' + pr.pctLabel + (pr.done ? ' ✓' : '') + '</b></div>' +
+    '<div class="st-bar' + (pr.done ? ' done' : '') + '"><i style="width:' + pr.bar + '%"></i></div></div>' +
+    '<div class="st-btns">' +
+      '<button type="button" class="st-tour" data-act="tournext" title="এক এক করে সব জায়গা ম্যাপে ঘোরো (→)">' + (GI ? GI.svg('navigation', 12) : '') + ' Guided Tour</button>' +
+      '<button type="button" class="st-qz" data-act="goquiz">' + (GI ? GI.svg('target', 12) : '') + ' Quiz খেলো →</button>' +
+    '</div></div>';
+  panel.innerHTML = studyBar + fold('intro', 'Overview', '<p class="intro">' + esc(cur.intro || '') + '</p>') + (ex ? fold('ext', 'Empire Extent', ex) : '') + (ch ? fold('chips', 'Filter by Type', ch) : '') +
     scopeHtml() + '<input id="q" class="find" placeholder="এই page-এ Search করো… (' + cur.items.filter(inScope).length + ')"><div id="list" class="list"></div>';
   fillList('');
   $('#q').addEventListener('input', function (e) { fillList(e.target.value); });
@@ -1805,9 +1940,21 @@ function orderCheck(skipped) {
 function answer(ok, extra, noStat) {
   if (!Q || Q.lock) return; Q.lock = true; var it = Q.cur, GI = window.GEO_ICON;
   if (!noStat) recStat(it, ok);
+  if (ok) {
+    Q.ok++; Q.streak++; Q.bestStreak = Math.max(Q.bestStreak, Q.streak);
+    bumpDaily();
+    playTone('ok', Q.streak);
+  } else {
+    Q.streak = 0; Q.wrong.push(it); if (Q.bks) Q.wrongBk.push(Q.bk);
+    playTone('no');
+  }
   renderSideMe();
-  if (ok) { Q.ok++; Q.streak++; Q.bestStreak = Math.max(Q.bestStreak, Q.streak); } else { Q.streak = 0; Q.wrong.push(it); if (Q.bks) Q.wrongBk.push(Q.bk); }
-  var fb = $('#fb'); if (fb) fb.innerHTML = '<div class="fb ' + (ok ? 'ok' : 'no') + '"><b>' + (ok ? 'Correct!' : 'Wrong') + '</b> ' + (extra || '') + '<div class="fbn">' + esc(it.n) + ' <small>' + esc(it.s) + '</small></div><p>' + esc(it.d) + '</p></div><button class="next" data-act="qnext">' + (Q.i + 1 < Q.qs.length ? 'Next Question →' : 'See Result →') + '</button>';
+  var combo = ok && Q.streak >= 3
+    ? '<span class="qcombo">' + (Q.streak >= 10 ? '🏆 ' + Q.streak + 'x Unstoppable!' : Q.streak >= 5 ? '⚡ ' + Q.streak + 'x On Fire!' : '🔥 ' + Q.streak + 'x Streak!') + '</span>'
+    : '';
+  var fb = $('#fb'); if (fb) fb.innerHTML = '<div class="fb ' + (ok ? 'ok' : 'no') + '"><div class="fb-top"><b>' + (ok ? 'Correct!' : 'Wrong') + '</b>' + combo + '</div> ' + (extra || '') + '<div class="fbn">' + esc(it.n) + ' <small>' + esc(it.s) + '</small></div><p>' + esc(it.d) + '</p></div><button class="next" data-act="qnext">' + (Q.i + 1 < Q.qs.length ? 'Next Question →' : 'See Result →') + '</button>';
+  var qacts = panel.querySelector('.qacts');
+  if (qacts) qacts.querySelectorAll('[data-act="qhint"],[data-act="qskip"]').forEach(function (b) { b.hidden = true; });
   var bar = panel.querySelector('.qbar'); if (bar) { bar.children[1].innerHTML = (GI ? GI.svg('check', 13) : '') + ' ' + Q.ok; bar.children[2].innerHTML = (GI ? GI.svg('flame', 13) : '') + ' ' + Q.streak; }
   if (ok && Q.kind !== 'pin' && Q.kind !== 'order' && Q.kind !== 'book' && Q.kind !== 'old') autoT = setTimeout(quizNext, 1400);
 }
@@ -1844,6 +1991,8 @@ function geoStats() {
     bar: roll.bar,
     done: roll.done,
     streak: geoStreak(),
+    rank: rankOf(roll.cleared),
+    daily: dailyProg(),
     next: next || pages[0],
     stat: statAll
   };
@@ -1852,9 +2001,9 @@ function renderSideMe() {
   var el = $('#sideMe'); if (!el) return;
   var GI = window.GEO_ICON, st = geoStats();
   el.innerHTML =
-    '<div class="me-top"><b>Progress</b><span>' + st.pctLabel + '</span></div>' +
+    '<div class="me-top"><b title="' + esc(st.rank.bn) + '">' + (GI ? GI.svg('award', 12) : '') + ' ' + esc(st.rank.name) + '</b><span>' + st.pctLabel + '</span></div>' +
     '<div class="bar"><i style="width:' + st.bar + '%"></i></div>' +
-    '<div class="me-bot"><span>' + st.cleared + '/' + st.total + ' Cleared</span><span>' + (GI ? GI.svg('flame', 11) : '') + ' ' + st.streak + 'd · ' + st.doneCh + '/' + st.totalCh + ' Ch</span></div>';
+    '<div class="me-bot"><span>' + st.cleared.toLocaleString() + '/' + st.total.toLocaleString() + '</span><span>' + (GI ? GI.svg('flame', 11) : '') + ' ' + st.streak + 'd · ' + st.doneCh + '/' + st.totalCh + ' Ch</span></div>';
 }
 function startSectionQuiz(groupKey) {
   var g = GROUPS.filter(function (x) { return x[0] === groupKey; })[0];
@@ -1905,7 +2054,7 @@ function startSectionQuiz(groupKey) {
 
 function quizNext() { if (!Q) return; clearTimeout(autoT); Q.i++; if (Q.i >= Q.qs.length) quizEnd(); else quizAsk(); }
 function quizEnd() {
-  clearInterval(tick); clearTimeout(autoT); var n = Q.qs.length, pc = exactPct(Q.ok, n), secs = Math.round((Date.now() - Q.t0) / 1000);
+  clearInterval(tick); clearTimeout(autoT); var n = Q.qs.length, pc = exactPct(Q.ok, n), secs = Math.round((Date.now() - Q.t0) / 1000), bestStr = Q.bestStreak || 0;
   bumpGeoStreak();
   var statAll = store.get('stat', {});
   var chProg = pageProg(cur, statAll);
@@ -1917,11 +2066,12 @@ function quizEnd() {
   var wrong = Q.wrong, kind = Q.kind, again = (Q.label === 'weak' || Q.label === 'rem') ? Q.label : kind;
   var flat = kind === 'order' ? wrong.reduce(function (a, s) { return a.concat(s.items); }, []) : wrong;
   lastQ = { kind: kind, wrong: flat, bks: Q.bks ? Q.wrongBk : null }; Q = null; render(); buildNav(); renderSideMe();
+  if (chProg.done || pc >= 80) { playTone('win'); confettiBurst(); }
   var remLeft = remItems().length;
   var row = function (it) { return it.order ? '<div class="row on"><i style="background:#d63f3f"></i><div><b>' + esc(it.n) + '</b><small>' + esc(it.s) + '</small><p>' + esc(it.d) + '</p></div></div>'
     : '<div class="row" data-act="review" tabindex="0" role="button" data-i="' + it.i + '"><i style="background:#d63f3f"></i><div><b>' + esc(it.n) + '</b><small>' + esc(it.s) + '</small><p>' + esc(it.d) + '</p></div></div>'; };
   panel.innerHTML = '<div class="score"><div class="med ' + (chProg.done ? 'pass' : '') + '">' + badgeIc + '</div><div class="big">' + (n - wrong.length) + '<small>/' + n + '</small></div>' +
-    '<p>Quiz Score: <b>' + pc + '%</b> · Time ' + Math.floor(secs / 60) + ':' + ('0' + secs % 60).slice(-2) + '</p>' +
+    '<p>Quiz Score: <b>' + pc + '%</b> · Time ' + Math.floor(secs / 60) + ':' + ('0' + secs % 60).slice(-2) + (bestStr >= 3 ? ' · Best Streak <b>' + bestStr + '🔥</b>' : '') + '</p>' +
     '<div class="qprog end">' +
       '<div class="qp-row"><span>Chapter Progress</span><b class="' + (chProg.done ? 'pass' : '') + '">' + chProg.cleared + '/' + chProg.total + ' · ' + chProg.pctLabel + (chProg.done ? ' ✓ Complete' : '') + '</b></div>' +
       '<div class="qp-bar' + (chProg.done ? ' done' : '') + '"><i style="width:' + chProg.bar + '%"></i></div>' +
@@ -1974,8 +2124,14 @@ function reveal() {
 function setMode(m) {
   mode = m; Q = null; clearInterval(tick); clearTimeout(autoT); sel = null; setLabels(m === 'study' && bst.esri);
   document.body.classList.remove('pin');
+  document.body.classList.toggle('quiz-mode', m === 'quiz');
   $('#mStudy').classList.toggle('on', m === 'study'); $('#mQuiz').classList.toggle('on', m === 'quiz');
-  if (cur && cur.items) { render(); renderPanel(); }
+  if (cur && window.history && history.replaceState) {
+    var wantHash = '#/' + cur.id + (m === 'quiz' ? '/quiz' : '');
+    if (location.hash !== wantHash) history.replaceState(null, '', wantHash);
+  }
+  panel.scrollTop = 0;
+  if (cur && cur.items) { if (m === 'quiz') fit(); render(); renderPanel(); }
 }
 function foldAllSvg(allOpen) {
   return '<svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" aria-hidden="true"><path d="M5.5 2.5h7a1 1 0 0 1 1 1v7"/><rect x="2.5" y="5.5" width="8" height="8" rx="1"/><path d="M4.5 9.5h4"/>' + (allOpen ? '' : '<path d="M6.5 7.5v4"/>') + '</svg>';
@@ -2000,13 +2156,13 @@ function buildNav() {
       var S = SUBJECTS.filter(function (s) { return s[0] === g[3]; })[0];
       var sOpen = subjOpen[g[3]] !== false || (cur && cur.group && GROUPS.some(function (x) { return x[0] === cur.group && x[3] === g[3]; }));
       var sr = subjRolls[g[3]] || { cleared: 0, total: 0, pctLabel: '0%', doneCh: 0, totalCh: 0 };
-      h += '<div class="sgrp' + (sOpen ? '' : ' shut') + '" data-s="' + g[3] + '"><button class="subj" aria-expanded="' + sOpen + '" title="' + sr.cleared + '/' + sr.total + ' Cleared · ' + sr.doneCh + '/' + sr.totalCh + ' Chapters 100%">' +
+      h += '<div class="sgrp' + (sOpen ? '' : ' shut') + '" data-s="' + g[3] + '"><button class="subj" aria-expanded="' + sOpen + '" title="' + sr.cleared.toLocaleString() + '/' + sr.total.toLocaleString() + ' Cleared · ' + sr.doneCh + '/' + sr.totalCh + ' Chapters 100%">' +
         (GI ? '<span class="sic">' + GI.subj(g[3], 14) + '</span>' : '') +
         '<span class="stx">' + (S ? S[1] : g[3]) + '</span><small>' + sr.pctLabel + '</small><i>' + (sOpen ? '−' : '＋') + '</i></button>';
     }
     var gRoll = rollupPages(ps, statAll);
     var isOpen = open[g[0]] || (cur && cur.group === g[0]);
-    h += '<div class="grp' + (isOpen ? '' : ' shut') + '" data-g="' + g[0] + '"><button title="' + gRoll.cleared + '/' + gRoll.total + ' Cleared · ' + gRoll.doneCh + '/' + gRoll.totalCh + ' Chapters 100%"><span class="gtx">' + g[1] + '</span><small>' + gRoll.pctLabel + '</small><i>' + (isOpen ? '−' : '＋') + '</i></button><div class="links">' + ps.map(function (p) {
+    h += '<div class="grp' + (isOpen ? '' : ' shut') + '" data-g="' + g[0] + '"><button title="' + gRoll.cleared.toLocaleString() + '/' + gRoll.total.toLocaleString() + ' Cleared · ' + gRoll.doneCh + '/' + gRoll.totalCh + ' Chapters 100%"><span class="gtx">' + g[1] + '</span><small>' + gRoll.pctLabel + '</small><i>' + (isOpen ? '−' : '＋') + '</i></button><div class="links">' + ps.map(function (p) {
       var pr = pageProg(p, statAll);
       return '<a href="#/' + p.id + '" data-id="' + p.id + '"' + (cur === p ? ' class="on"' : '') + ' title="' + pr.cleared + '/' + pr.total + ' Cleared">' +
         '<span class="ic">' + (GI ? GI.page(p, 14) : '') + '</span>' +
@@ -2032,18 +2188,51 @@ function syncHomeAll() {
   b.title = open ? 'Collapse All' : 'Expand All'; b.setAttribute('aria-label', b.title);
 }
 function renderHome() {
-  var GI = window.GEO_ICON, st = geoStats(), statAll = st.stat;
+  var GI = window.GEO_ICON, st = geoStats(), statAll = st.stat, dg = st.daily, rk = st.rank;
   var savedShut = store.get('hshut2', null);
+  var nextRankNote = rk.next ? ('পরের Rank "' + rk.next[1] + '"-এর জন্য আরও ' + (rk.next[0] - st.cleared).toLocaleString() + 'টি জায়গা বাকি') : 'সর্বোচ্চ Atlas Master Rank অর্জিত!';
   var h = '<div class="hero">' +
-    '<div class="hero-t"><h1>GeoOnline Map Atlas</h1><p>প্রতিটি Chapter-এর সব জায়গা 100% clear করো — Micro থেকে Macro পর্যন্ত Exact Progress</p></div>' +
-    '<div class="hero-r"><div class="stats">' +
-    '<div><b>' + st.pctLabel + '</b><span>Progress</span></div>' +
-    '<div><b>' + st.doneCh + '/' + st.totalCh + '</b><span>Chapters</span></div>' +
-    '<div><b>' + st.cleared.toLocaleString() + '/' + st.total.toLocaleString() + '</b><span>Cleared</span></div>' +
-    '<div><b>' + st.streak + 'd</b><span>Streak</span></div>' +
+    '<div class="hero-top">' +
+      '<div class="hero-t">' +
+        '<div class="hero-badges">' +
+          '<span class="rank-pill" title="' + esc(nextRankNote) + '">' + (GI ? GI.svg('award', 13) : '') + ' ' + esc(rk.name) + ' <small>' + esc(rk.bn) + '</small></span>' +
+          '<span class="daily-pill' + (dg.done ? ' done' : '') + '">' + (GI ? GI.svg(dg.done ? 'check' : 'zap', 12) : '') + ' আজকের টার্গেট: <b>' + dg.n + '/' + dg.target + '</b>' + (dg.done ? ' ✓' : '') + '</span>' +
+        '</div>' +
+        '<h1>GeoOnline Interactive Map Atlas</h1>' +
+        '<p>প্রতিটি Chapter-এর ম্যাপ ঘোরো, Guided Tour দেখো, Master Info Sheet পড়ো আর 100% Quiz Clear করে Rank বাড়াও।</p>' +
+      '</div>' +
+      '<div class="hero-acts">' +
+        (st.next ? '<a class="btn cta" href="#/' + st.next.id + '"><span>' + (st.cleared ? 'Continue' : 'শুরু করো') + ': ' + esc(st.next.title) + '</span>' + (GI ? GI.svg('arrowRight', 14) : '→') + '</a>' : '') +
+        '<a class="btn cta-sec" href="#/mix-in/quiz">' + (GI ? GI.svg('sparkles', 14) : '') + '<span>Mega Quiz</span></a>' +
+      '</div>' +
     '</div>' +
-    (st.next ? '<a class="btn cta" href="#/' + st.next.id + '"><span>' + (st.cleared ? 'Continue' : 'শুরু করো') + ': ' + esc(st.next.title) + '</span>' + (GI ? GI.svg('arrowRight', 14) : '→') + '</a>' : '') +
-    '<button id="homeFoldAll" type="button" class="fold-all" title="Expand All" aria-label="Expand All"></button></div></div>';
+    '<div class="hero-bot">' +
+      '<div class="stats">' +
+        '<div><b>' + st.pctLabel + '</b><span>Progress</span></div>' +
+        '<div><b>' + st.doneCh + '/' + st.totalCh + '</b><span>Chapters</span></div>' +
+        '<div><b>' + st.cleared.toLocaleString() + '/' + st.total.toLocaleString() + '</b><span>Cleared</span></div>' +
+        '<div><b>' + st.streak + 'd</b><span>Streak 🔥</span></div>' +
+      '</div>' +
+      '<div class="daily-bar-wrap" title="' + esc(nextRankNote) + '">' +
+        '<div class="daily-bar"><i style="width:' + dg.pct + '%"></i></div>' +
+        '<small>' + (dg.done ? 'আজকের লক্ষ্য পূর্ণ হয়েছে! দারুণ চালিয়ে যাও!' : 'আজ আরও ' + (dg.target - dg.n) + 'টি জায়গা clear করলে Daily Goal complete!') + '</small>' +
+      '</div>' +
+    '</div>' +
+  '</div>';
+
+  // Subject quick-filter tabs + Expand/Collapse All
+  h += '<div class="hfilter">' +
+    '<div class="hf-pills">' +
+      '<button type="button" class="hf-pill' + (homeSubjFilter === 'all' ? ' on' : '') + '" data-hsubj="all">সব বিষয় (' + st.totalCh + ')</button>' +
+      SUBJECTS.map(function (s) {
+        return '<button type="button" class="hf-pill' + (homeSubjFilter === s[0] ? ' on' : '') + '" data-hsubj="' + s[0] + '">' + (GI ? GI.subj(s[0], 13) : '') + ' ' + s[1] + '</button>';
+      }).join('') +
+    '</div>' +
+    '<div class="hf-right">' +
+      '<input id="homeFind" type="search" placeholder="Chapter খুঁজো… (Rivers, Mughal)">' +
+      '<button id="homeFoldAll" type="button" class="fold-all" title="Expand All" aria-label="Expand All"></button>' +
+    '</div>' +
+  '</div>';
 
   var subjPages = {};
   GROUPS.forEach(function (g) {
@@ -2056,34 +2245,35 @@ function renderHome() {
 
   var lastSub = '', gi = 0;
   GROUPS.forEach(function (g) {
+    if (homeSubjFilter !== 'all' && g[3] !== homeSubjFilter) return;
     var ps = GEO.pages.filter(function (p) { return p.group === g[0] && !p._sec; }); if (!ps.length) return;
     if (g[3] !== lastSub) {
       lastSub = g[3];
       var S = SUBJECTS.filter(function (s) { return s[0] === g[3]; })[0];
       var sr = subjRolls[g[3]] || { cleared: 0, total: 0, pctLabel: '0%', bar: 0, doneCh: 0, totalCh: 0 };
       if (S) {
-        h += '<div class="hsubj">' +
+        h += '<div class="hsubj" data-subj="' + S[0] + '">' +
           '<span class="hsubj-ic">' + (GI ? GI.subj(S[0], 15) : '') + '</span>' +
           '<h2>' + S[1] + '</h2><small class="hsubj-en">' + S[2] + '</small>' +
           '<span class="hsubj-prog" title="' + sr.doneCh + '/' + sr.totalCh + ' Chapters 100% Complete"><span class="mbar"><i style="width:' + sr.bar + '%"></i></span><b>' + sr.cleared.toLocaleString() + '/' + sr.total.toLocaleString() + ' · ' + sr.pctLabel + '</b></span></div>';
       }
     }
     var gRoll = rollupPages(ps, statAll);
-    var isShut = savedShut ? !!savedShut[g[0]] : gi > 0;
+    var isShut = homeSubjFilter !== 'all' ? false : (savedShut ? !!savedShut[g[0]] : gi > 0);
     gi++;
-    h += '<section class="hsec' + (isShut ? ' shut' : '') + '" data-h="' + g[0] + '">' +
+    h += '<section class="hsec' + (isShut ? ' shut' : '') + '" data-h="' + g[0] + '" data-subj="' + g[3] + '">' +
       '<h3 class="fold-h"><button type="button" class="fold-t" data-hx="' + g[0] + '" aria-expanded="' + (!isShut) + '">' +
-      '<span class="ft-title">' + g[1] + '</span><small>' + g[2] + ' · ' + gRoll.cleared + '/' + gRoll.total + ' (' + gRoll.pctLabel + ') · ' + gRoll.doneCh + '/' + gRoll.totalCh + ' Ch</small><i aria-hidden="true">' + (isShut ? '＋' : '−') + '</i></button>' +
+      '<span class="ft-title">' + g[1] + '</span><small>' + g[2] + ' · ' + gRoll.cleared.toLocaleString() + '/' + gRoll.total.toLocaleString() + ' (' + gRoll.pctLabel + ') · ' + gRoll.doneCh + '/' + gRoll.totalCh + ' Ch</small><i aria-hidden="true">' + (isShut ? '＋' : '−') + '</i></button>' +
       (g[0] !== 'mix' ? '<button type="button" class="sec-qz" data-secquiz="' + g[0] + '" title="এই Section-এর সব Chapter মিলিয়ে Quiz">Section Quiz ' + (GI ? GI.svg('arrowUpRight', 12) : '') + '</button>' : '') +
       '</h3>' +
       '<div class="cards">' + ps.map(function (p) {
         var pr = pageProg(p, statAll);
-        return '<a class="tile' + (pr.done ? ' done' : '') + '" href="#/' + p.id + '">' +
+        return '<a class="tile' + (pr.done ? ' done' : '') + '" href="#/' + p.id + '" data-htxt="' + esc((p.title + ' ' + (p.bn || '') + ' ' + g[1] + ' ' + g[2]).toLowerCase()) + '">' +
           '<span class="tile-ic">' + (pr.done && GI ? GI.svg('check', 14) : (GI ? GI.page(p, 15) : '')) + '</span>' +
-          '<span class="tile-name"><b>' + esc(p.title) + '</b><small>' + esc(p.bn || '') + ' · ' + pr.cleared + '/' + pr.total + ' cleared</small></span>' +
+          '<span class="tile-name"><b>' + esc(p.title) + '</b><small title="' + esc(p.bn || '') + '">' + esc(p.bn || '') + '</small></span>' +
           '<span class="tile-meta">' +
           '<span class="tbar"><i style="width:' + pr.bar + '%"></i></span>' +
-          '<small class="tile-ct' + (pr.done ? ' pass' : '') + '">' + pr.pctLabel + '</small>' +
+          '<small class="tile-ct' + (pr.done ? ' pass' : '') + '" title="' + pr.cleared + ' of ' + pr.total + ' cleared">' + pr.cleared + '/' + pr.total + ' · ' + pr.pctLabel + '</small>' +
           '<span class="tile-qz" data-quiz="' + p.id + '">Quiz ' + (GI ? GI.svg('arrowUpRight', 11) : '→') + '</span></span></a>';
       }).join('') + '</div></section>';
   });
@@ -2097,8 +2287,9 @@ function go() {
   var m = location.hash.replace(/^#\/?/, '').split('/'), id = m[0], wantQuiz = m[1] === 'quiz', want = m[1] === 'at' ? decodeURIComponent(m[2] || '') : '';
   var p = GEO.byId[id] || null; cur = p; Q = null; clearInterval(tick); clearTimeout(autoT); mode = 'study'; hidden = {}; sel = null; scope = ''; setLabels(bst.esri);
   if (p && p.hideTypes) p.hideTypes.forEach(function (t) { hidden[t] = true; });
-  document.body.classList.toggle('home', !p); document.body.classList.remove('nav', 'pin');
+  document.body.classList.toggle('home', !p); document.body.classList.remove('nav', 'pin', 'quiz-mode');
   $('#mStudy').classList.add('on'); $('#mQuiz').classList.remove('on');
+  panel.scrollTop = 0;
   buildNav();
   if (!p) { layerG.clearLayers(); tmpG.clearLayers(); if (flowG) flowG.clearLayers(); updateRvBar(null); bgG.clearLayers(); stG.clearLayers(); inG.clearLayers(); extG.clearLayers(); refEl.innerHTML = ''; renderHome(); return; }
   $('#ptitle').textContent = p.title; $('#psub').textContent = (p.bn || '') + ' · ' + countOf(p) + ' places';
@@ -2116,7 +2307,7 @@ function go() {
     scope = store.get('scope', {})[p.id] || ''; checkScope();
     if (want && scope && !p.items.some(function (x) { return x.n === want && inScope(x); })) scope = '';
     if (scope) fit();
-    if (wantQuiz) setMode('quiz'); else { render(); renderPanel(); }
+    if (wantQuiz) setMode('quiz'); else { render(); renderPanel(); panel.scrollTop = 0; }
     if (want) { var it = p.items.filter(function (x) { return x.n === want; })[0]; if (it) setTimeout(function () { if (cur === p && mode === 'study') select(it, true); }, 200); }
   };
   if (p.remote && !p.built) {
@@ -2130,12 +2321,13 @@ function buildCensus() {
     literacy: ['#f7fcf0', '#ccebc5', '#a8ddb5', '#7bccc4', '#2b8cbe', '#084081'], urban: ['#f2f0f7', '#dadaeb', '#bcbddc', '#9e9ac8', '#756bb1', '#54278f'] };
   var DEF = ['#fff5eb', '#fdd0a2', '#fdae6b', '#fd8d3c', '#e6550d', '#a63603'];
   var BN = { pop: 'জনসংখ্যা', density: 'জনঘনত্ব', sexratio: 'লিঙ্গ অনুপাত', csr: 'শিশু লিঙ্গ অনুপাত (0–6)', literacy: 'সাক্ষরতার হার', urban: 'নগরায়ণ', growth: 'দশকীয় বৃদ্ধি 2001–11', st: 'তফসিলি উপজাতি %', sc: 'তফসিলি জাতি %' };
+  var srcTxt = String(CE._meta && CE._meta.src || 'Census of India 2011').replace(/\.+$/, '');
   Object.keys(CE.metrics).forEach(function (m) {
     var M = CE.metrics[m], pal = PAL[m] || DEF, b = M.bins, types = {}, f = function (n) { return Number(n).toLocaleString('en-IN'); };
     for (var i = 0; i <= b.length; i++) types['c' + i] = [(i === 0 ? '< ' + f(b[0]) : i === b.length ? '≥ ' + f(b[i - 1]) : f(b[i - 1]) + ' – ' + f(b[i])), pal[i]];
     types.na = ['No data', '#cccccc'];
     GEO.add({ id: 'cen-' + m, group: 'in-census', title: M.label, bn: BN[m] || M.label, icon: '', world: false,
-      intro: 'রাজ্যভিত্তিক map (Census 2011) — রং যত গাঢ়, মান তত বেশি। State-এ click করলে value ও rank দেখাবে। India: ' + f(CE.india[m]) + (M.unit === '%' ? '%' : '') + '। Source: ' + (CE._meta && CE._meta.src || 'Census of India 2011') + '।',
+      intro: 'রাজ্যভিত্তিক map (Census 2011) — রং যত গাঢ়, মান তত বেশি। State-এ click করলে value ও rank দেখাবে। India: ' + f(CE.india[m]) + (M.unit === '%' ? '%' : '') + '। Source: ' + srcTxt + '।',
       types: types, remote: { src: 'states', key: 'states', metric: m, info: st.remote.info, alias: st.remote.alias, n: 36 } });
   });
 }
@@ -2180,6 +2372,9 @@ panel.addEventListener('click', function (e) {
   else if (a === 'ext') { extSel[cur.id] = +t.dataset.i; drawExtent(); var ex = panel.querySelector('.ext'); if (ex) ex.outerHTML = extHtml(); }
   else if (a === 'fold') { var sec = t.parentNode, shut = sec.classList.toggle('shut'), fs = store.get('fold', {}); fs[sec.dataset.fold] = !shut; store.set('fold', fs); t.querySelector('i').textContent = shut ? '＋' : '−'; t.setAttribute('aria-expanded', !shut); }
   else if (a === 'dclose') { clearSel(); }
+  else if (a === 'tourprev') { tourStep(-1); }
+  else if (a === 'tournext') { tourStep(1); }
+  else if (a === 'goquiz') { if (cur) setMode('quiz'); }
   else if (a === 'rjump') { var rIt = cur && cur.items && cur.items[+t.dataset.i]; if (rIt) select(rIt, true); }
   else if (a === 'qn') { qCount = +t.dataset.n; quizSetup(); }
   else if (a === 'qstart') quizStart(t.dataset.kind);
@@ -2204,9 +2399,16 @@ panel.addEventListener('click', function (e) {
 panel.addEventListener('change', function (e) { if (e.target.id === 'scope' && cur && !Q) setScope(e.target.value); });
 document.addEventListener('keydown', function (e) {
   if ((e.key === 'Enter' || e.key === ' ') && e.target.getAttribute && e.target.getAttribute('role') === 'button' && e.target.tagName === 'DIV') { e.preventDefault(); e.target.click(); return; }
-  if (!Q || /INPUT|SELECT|TEXTAREA/.test(e.target.tagName)) return;
+  if (/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)) return;
+  if (mode === 'study' && cur && !document.body.classList.contains('modal-open') && !e.altKey && !e.ctrlKey && !e.metaKey) {
+    if (sel && e.key === 'ArrowRight') { e.preventDefault(); tourStep(1); return; }
+    if (sel && e.key === 'ArrowLeft') { e.preventDefault(); tourStep(-1); return; }
+  }
+  if (!Q) return;
   if (Q.lock && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); quizNext(); }
   else if (!Q.lock && (Q.kind === 'name' || Q.kind === 'order' || Q.kind === 'book' || Q.kind === 'old') && e.key >= '1' && e.key <= '4') { var b = panel.querySelectorAll('.opts button')[+e.key - 1]; if (b) b.click(); }
+  else if (!Q.lock && (e.key === 'h' || e.key === 'H')) { var hb = panel.querySelector('[data-act="qhint"]'); if (hb && !hb.hidden) hb.click(); }
+  else if (!Q.lock && (e.key === 's' || e.key === 'S')) { var sb = panel.querySelector('[data-act="qskip"]'); if (sb && !sb.hidden) sb.click(); }
 });
 $('#navAll').addEventListener('click', function () {
   var on = this.dataset.on !== '1', o = {}, so = {};
@@ -2219,6 +2421,12 @@ $('#nav').addEventListener('click', function (e) {
   var b = e.target.closest('.grp>button'); if (!b) return; var g = b.parentNode, s = store.get('open', {}), sh = g.classList.toggle('shut'); s[g.dataset.g] = !sh; store.set('open', s); b.querySelector('i').textContent = sh ? '＋' : '−';
 });
 $('#home').addEventListener('click', function (e) {
+  var hs = e.target.closest('[data-hsubj]');
+  if (hs) {
+    homeSubjFilter = hs.dataset.hsubj || 'all';
+    renderHome();
+    return;
+  }
   var fa = e.target.closest('#homeFoldAll');
   if (fa) {
     var wantOpen = fa.dataset.on !== '1', stAll = {};
@@ -2249,10 +2457,31 @@ $('#home').addEventListener('click', function (e) {
   var q = e.target.closest('[data-quiz]');
   if (q) { e.preventDefault(); e.stopPropagation(); location.hash = '#/' + q.dataset.quiz + '/quiz'; }
 });
+$('#home').addEventListener('input', function (e) {
+  if (e.target.id !== 'homeFind') return;
+  var q = e.target.value.trim().toLowerCase();
+  var secs = $('#home').querySelectorAll('.hsec');
+  secs.forEach(function (sec) {
+    var tiles = sec.querySelectorAll('.tile'), shown = 0;
+    tiles.forEach(function (tl) {
+      var match = !q || (tl.dataset.htxt || '').indexOf(q) >= 0;
+      tl.hidden = !match;
+      if (match) shown++;
+    });
+    sec.hidden = !!(q && !shown);
+    if (q && shown) sec.classList.remove('shut');
+  });
+  $('#home').querySelectorAll('.hsubj').forEach(function (hd) {
+    if (!q) { hd.hidden = false; return; }
+    var sk = hd.dataset.subj;
+    var any = $('#home').querySelector('.hsec[data-subj="' + sk + '"]:not([hidden])');
+    hd.hidden = !any;
+  });
+});
 var resetBtn = $('#geoReset');
 if (resetBtn) resetBtn.addEventListener('click', function () {
   if (confirm('সব Quiz Progress ও Score reset করবে? এটা undo করা যাবে না।')) {
-    store.set('best', {}); store.set('stat', {}); store.set('streak', { day: '', n: 0 });
+    store.set('best', {}); store.set('stat', {}); store.set('streak', { day: '', n: 0 }); store.set('daily', { day: '', n: 0 });
     buildNav(); if (!cur) renderHome(); else renderPanel();
   }
 });
@@ -2267,6 +2496,20 @@ if ($('#tBorders')) $('#tBorders').onchange = function (e) {
   bSave(); syncBordersUI(); loadBg();
 };
 $('#tCities').onchange = function (e) { showCities = e.target.checked; store.set('showCities', showCities); drawNames(); };
+function syncSfxBtn() {
+  var b = $('#sfxBtn'), GI = window.GEO_ICON;
+  if (!b) return;
+  b.innerHTML = GI ? GI.svg(sfxOn ? 'volume2' : 'volumeX', 14) : (sfxOn ? '🔊' : '🔇');
+  b.classList.toggle('off', !sfxOn);
+  b.title = sfxOn ? 'Sound ON (click to mute)' : 'Sound OFF (click to enable)';
+}
+if ($('#sfxBtn')) {
+  syncSfxBtn();
+  $('#sfxBtn').onclick = function () {
+    sfxOn = !sfxOn; store.set('sfx', sfxOn); syncSfxBtn();
+    if (sfxOn) playTone('tap');
+  };
+}
 initBoundsUI();
 initPrintUI();
 initInfoUI();

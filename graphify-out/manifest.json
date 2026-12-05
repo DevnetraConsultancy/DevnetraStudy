@@ -1222,11 +1222,10 @@
     "semantic_hash": "4e038dfded241235eb2a4bc52bec81c4"
   },
   "public/geography/css/style.css": {
-    "mtime": 1796495816.6341634,
-    "seen": 1796496326.260348,
-    "ast_hash": "a172f68d8fdaf8aa888fe38c1bdec928",
-    "semantic_hash": "a172f68d8fdaf8aa888fe38c1bdec928",
-    "ast_empty": true
+    "mtime": 1796497947.1329904,
+    "seen": 1796498033.3367047,
+    "ast_hash": "940a5ff55db054142bc396dc3c49d55a",
+    "semantic_hash": ""
   },
   "public/geography/data/base.js": {
     "mtime": 1796489771.9305887,
@@ -1451,10 +1450,10 @@
     "semantic_hash": "f3ef97b9f831567aec369ca1ce5a1a96"
   },
   "public/geography/js/app.js": {
-    "mtime": 1796495804.6372783,
-    "seen": 1796496326.2641037,
-    "ast_hash": "56639a4b06fd5e39ba78231012991381",
-    "semantic_hash": "56639a4b06fd5e39ba78231012991381"
+    "mtime": 1796497946.3049293,
+    "seen": 1796498033.3368123,
+    "ast_hash": "45da516b34eaeaed70bef6e5487587da",
+    "semantic_hash": ""
   },
   "public/geography/js/core.js": {
     "mtime": 1796489257.95455,
@@ -1469,10 +1468,10 @@
     "semantic_hash": "6a88c70f35208f790cc4fec92282121a"
   },
   "public/geography/js/icons.js": {
-    "mtime": 1796489257.95455,
-    "seen": 1796496326.2643838,
-    "ast_hash": "e3a393a29ef4163f9131caf7b4443739",
-    "semantic_hash": "e3a393a29ef4163f9131caf7b4443739"
+    "mtime": 1796497377.4308107,
+    "seen": 1796498033.3368208,
+    "ast_hash": "4ad452577ca855da0132158190ea7bec",
+    "semantic_hash": ""
   },
   "public/geography/manifest.json": {
     "mtime": 1796489257.95455,
@@ -1481,10 +1480,10 @@
     "semantic_hash": "cc622199efaea2438144175f473cfa68"
   },
   "public/geography/sw.js": {
-    "mtime": 1796495822.090566,
-    "seen": 1796496326.2646146,
-    "ast_hash": "0c61fe4dbd81645099fdc815bcdb6a30",
-    "semantic_hash": "0c61fe4dbd81645099fdc815bcdb6a30"
+    "mtime": 1796497731.057006,
+    "seen": 1796498033.3368266,
+    "ast_hash": "e2475d3957e3ec8219d190b2112af36c",
+    "semantic_hash": ""
   },
   "public/polity/data/activism.json": {
     "mtime": 1796489257.967099,
@@ -2072,5 +2071,23 @@
     "seen": 1796496326.2649453,
     "ast_hash": "810039a972d7dd7b0f228073c7dff7d1",
     "semantic_hash": "810039a972d7dd7b0f228073c7dff7d1"
+  },
+  "README.md": {
+    "mtime": 1796489256.47455,
+    "seen": 1796496410.3118012,
+    "ast_hash": "60778951af71dd0ad18f8e84924bdb0c",
+    "semantic_hash": ""
+  },
+  "public/geography/THIRD-PARTY-NOTICES.md": {
+    "mtime": 1796489256.6869886,
+    "seen": 1796496410.3118236,
+    "ast_hash": "ea7cfe36ce25b3b40644939dafb7c852",
+    "semantic_hash": ""
+  },
+  "public/geography/index.html": {
+    "mtime": 1796497351.8849158,
+    "seen": 1796498033.3373828,
+    "ast_hash": "d43147d9a629f3c2b563afd1382399db",
+    "semantic_hash": ""
   }
 }
