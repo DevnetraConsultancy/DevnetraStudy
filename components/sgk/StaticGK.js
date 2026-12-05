@@ -8,9 +8,9 @@ import {
 } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { CATS, TOPICS, TOPIC, FACTS, FACT, makeQuiz, shuffle } from '../../lib/sgk';
+import { exactPct, fmtPct, barPct, rollup } from '../../lib/progress';
 
 const KEY = 'sgk-v1';
-const PASS_MARK = 70;
 const bn = (n) => String(n);
 const CAT = Object.fromEntries(CATS.map((c) => [c.id, c]));
 const catFacts = (id) => CAT[id].topics.flatMap((t) => t.facts);
@@ -28,28 +28,42 @@ const UNITS = [
   { id: 'sciw', bn: 'Science, World & Misc', en: 'বিজ্ঞান, বিশ্ব ও বিবিধ', cats: ['sci', 'world', 'misc'] },
 ];
 
-const topicBestPct = (st, id) => (st.best?.['topic:' + id] != null ? st.best['topic:' + id] : null);
-const topicPassed = (st, id) => (topicBestPct(st, id) || 0) >= PASS_MARK;
+const factCleared = (st, f) => !!(st.s?.[f.id] && st.s[f.id][2] === 1);
+function topicProgress(st, t) {
+  const total = t.facts.length;
+  const cleared = t.facts.filter((f) => factCleared(st, f)).length;
+  return {
+    cleared,
+    total,
+    pct: exactPct(cleared, total),
+    pctLabel: fmtPct(cleared, total),
+    bar: barPct(cleared, total),
+    done: total > 0 && cleared >= total,
+  };
+}
+const topicPassed = (st, t) => topicProgress(st, t).done;
 const liveStreak = (st) => {
   const s = st.streak || { day: '', n: 0 };
   return s.day === today() || s.day === yesterday() ? s.n : 0;
 };
 function examStats(st) {
-  const total = TOPICS.length;
-  const done = TOPICS.filter((t) => topicPassed(st, t.id)).length;
-  const scores = TOPICS.map((t) => topicBestPct(st, t.id)).filter((v) => v != null);
-  const avg = scores.length ? Math.round(scores.reduce((a, b) => a + b, 0) / scores.length) : 0;
-  return { total, done, pct: total ? Math.round((done / total) * 100) : 0, avg, streak: liveStreak(st) };
+  const r = rollup(TOPICS.map((t) => topicProgress(st, t)));
+  return { ...r, streak: liveStreak(st) };
+}
+function pickFacts(st, facts, n) {
+  const rem = shuffle(facts.filter((f) => !factCleared(st, f)));
+  const done = shuffle(facts.filter((f) => factCleared(st, f)));
+  return [...rem, ...done].slice(0, Math.min(n, facts.length));
 }
 
-// Progress lives in this browser only: s[factId] = [right, wrong, lastWasRight], bm = bookmarked ids, best = exam high scores.
+// Progress lives in this browser only: s[factId] = [right, wrong, lastWasRight] (quiz-only), fc[factId] = flashcards, bm = bookmarked ids.
 function useStore() {
-  const blank = { s: {}, bm: [], quizzes: 0, best: {}, streak: { day: '', n: 0 } };
+  const blank = { s: {}, fc: {}, bm: [], quizzes: 0, best: {}, streak: { day: '', n: 0 } };
   const [st, setSt] = useState(blank);
   useEffect(() => {
     try {
       const v = JSON.parse(localStorage.getItem(KEY) || 'null');
-      if (v) setSt({ s: v.s || {}, bm: v.bm || [], quizzes: v.quizzes || 0, best: v.best || {}, streak: v.streak || { day: '', n: 0 } });
+      if (v) setSt({ s: v.s || {}, fc: v.fc || {}, bm: v.bm || [], quizzes: v.quizzes || 0, best: v.best || {}, streak: v.streak || { day: '', n: 0 } });
     } catch {}
   }, []);
   const save = (fn) =>
@@ -64,6 +78,7 @@ function useStore() {
       const [c, w] = p.s[fid] || [0, 0, 0];
       return { ...p, s: { ...p.s, [fid]: ok ? [c + 1, w, 1] : [c, w + 1, 0] } };
     }),
+    recordCard: (fid, ok) => save((p) => ({ ...p, fc: { ...(p.fc || {}), [fid]: ok ? 1 : 0 } })),
     toggleBm: (fid) => save((p) => ({ ...p, bm: p.bm.includes(fid) ? p.bm.filter((x) => x !== fid) : [...p.bm, fid] })),
     recordExam: (examKey, scorePct) => save((p) => {
       const prevSt = p.streak || { day: '', n: 0 };
@@ -79,8 +94,6 @@ function useStore() {
   };
 }
 
-const mastered = (s, f) => { const v = s[f.id]; return v && v[2] === 1 && v[0] > v[1]; };
-
 export default function StaticGK() {
   const store = useStore();
   const { st } = store;
@@ -92,8 +105,10 @@ export default function StaticGK() {
   const ov = examStats(st);
   const wrongIds = Object.entries(st.s).filter(([id, v]) => v[2] === 0 && FACT[id]).map(([id]) => id);
 
-  const startQuiz = (facts, n, title, back, examKey = null) =>
-    go({ v: 'quiz', qs: makeQuiz(facts, n), title, back, examKey });
+  const startQuiz = (facts, n, title, back, examKey = null) => {
+    const chosen = pickFacts(st, facts, n);
+    go({ v: 'quiz', qs: makeQuiz(chosen, chosen.length), srcFacts: facts, wantN: n, title, back, examKey });
+  };
 
   const navCat = view.v === 'cat' ? view.id : view.v === 'topic' ? TOPIC[view.id].cat : null;
   const activeTopic = view.v === 'topic' ? view.id : null;
@@ -121,11 +136,11 @@ export default function StaticGK() {
         </div>
 
         <div className="me">
-          <div className="me-top"><b>Progress</b><span>{ov.pct}%</span></div>
-          <div className="bar"><i style={{ width: `${ov.pct}%` }} /></div>
+          <div className="me-top"><b>Progress</b><span>{ov.pctLabel}</span></div>
+          <div className="bar"><i style={{ width: `${ov.bar}%` }} /></div>
           <div className="me-bot">
-            <span>{ov.done}/{ov.total} Done</span>
-            <span><Flame size={11} strokeWidth={2} aria-hidden="true" /> {ov.streak}d · Avg {ov.avg}%</span>
+            <span>{ov.cleared}/{ov.total} Cleared</span>
+            <span><Flame size={11} strokeWidth={2} aria-hidden="true" /> {ov.streak}d · {ov.doneCh}/{ov.totalCh} Ch</span>
           </div>
         </div>
 
@@ -137,41 +152,41 @@ export default function StaticGK() {
           {UNITS.map((u) => {
             const uCats = u.cats.map((cid) => CAT[cid]).filter(Boolean);
             const uTopics = uCats.flatMap((c) => c.topics);
-            const uDone = uTopics.filter((tp) => topicPassed(st, tp.id)).length;
+            const uRoll = rollup(uTopics.map((tp) => topicProgress(st, tp)));
             const uKey = 'u:' + u.id;
             const uOpen = f.isOpen(uKey) || (navCat && u.cats.includes(navCat));
             return (
               <div key={u.id} className="nav-unit">
-                <button type="button" className="unit-btn" aria-expanded={uOpen} onClick={() => f.toggle(uKey)}>
+                <button type="button" className="unit-btn" aria-expanded={uOpen} title={`${uRoll.cleared}/${uRoll.total} Cleared · ${uRoll.doneCh}/${uRoll.totalCh} Topics 100%`} onClick={() => f.toggle(uKey)}>
                   <span className="uic"><UnitIcon id={u.id} size={13} /></span>
                   <span className="utx">{u.bn}</span>
-                  <small>{uDone}/{uTopics.length}</small>
+                  <small>{uRoll.pctLabel}</small>
                   <i aria-hidden="true">{uOpen ? '−' : '＋'}</i>
                 </button>
                 {uOpen && uCats.map((c) => {
-                  const cDone = c.topics.filter((tp) => topicPassed(st, tp.id)).length;
+                  const cRoll = rollup(c.topics.map((tp) => topicProgress(st, tp)));
                   const open = f.isOpen(c.id) || navCat === c.id;
                   return (
                     <div key={c.id} className="sg-navcat nav-grp">
                       <h5>
-                        <button type="button" className="fold-t" aria-expanded={open} onClick={() => f.toggle(c.id)}>
+                        <button type="button" className="fold-t" aria-expanded={open} title={`${cRoll.cleared}/${cRoll.total} Cleared · ${cRoll.doneCh}/${cRoll.totalCh} Topics 100%`} onClick={() => f.toggle(c.id)}>
                           <span>{c.t}</span>
-                          <small>{cDone}/{c.topics.length}</small>
+                          <small>{cRoll.pctLabel}</small>
                           <i aria-hidden="true">{open ? '−' : '＋'}</i>
                         </button>
                       </h5>
                       {open && <div className="nav-links">
                         {c.topics.map((tp) => {
-                          const score = topicBestPct(st, tp.id), pass = (score || 0) >= PASS_MARK;
+                          const pr = topicProgress(st, tp);
                           return (
-                            <button key={tp.id} type="button" className={activeTopic === tp.id ? 'on' : ''} onClick={() => go({ v: 'topic', id: tp.id })}>
-                              <em style={{ color: activeTopic === tp.id ? 'currentColor' : (pass ? '#34d399' : undefined) }}>
+                            <button key={tp.id} type="button" className={activeTopic === tp.id ? 'on' : ''} title={`${pr.cleared}/${pr.total} Facts Cleared`} onClick={() => go({ v: 'topic', id: tp.id })}>
+                              <em style={{ color: activeTopic === tp.id ? 'currentColor' : (pr.done ? '#34d399' : undefined) }}>
                                 <SgkTopicIcon id={tp.id} cat={c.id} size={13} />
                               </em>
                               <span className="ntx">{tp.t}</span>
-                              {pass
-                                ? <small className="nav-pass"><Check size={11} strokeWidth={2.5} aria-hidden="true" />{score}%</small>
-                                : score !== null ? <small>{score}%</small> : null}
+                              {pr.done
+                                ? <small className="nav-pass"><Check size={11} strokeWidth={2.5} aria-hidden="true" />100%</small>
+                                : pr.cleared > 0 ? <small>{pr.pctLabel}</small> : null}
                             </button>
                           );
                         })}
@@ -214,9 +229,10 @@ export default function StaticGK() {
           {view.v === 'search' && <Search store={store} go={go} />}
           {view.v === 'rev' && <Revision store={store} wrongIds={wrongIds} startQuiz={startQuiz} />}
           {view.v === 'quiz' && (
-            <Quiz key={view.qs.map((q) => q.fid).join()} qs={view.qs} title={view.title} examKey={view.examKey} store={store}
+            <Quiz key={view.qs.map((q) => q.fid).join() + view.title} qs={view.qs} title={view.title} examKey={view.examKey} store={store}
               onExit={() => go(view.back || { v: 'home' })}
-              onAgain={() => startQuiz(view.qs.map((q) => FACT[q.fid]), view.qs.length, view.title, view.back, view.examKey)} />
+              onAgain={() => startQuiz(view.srcFacts || view.qs.map((q) => FACT[q.fid]), view.wantN || view.qs.length, view.title, view.back, view.examKey)}
+              onRetryWrong={(wFacts) => startQuiz(wFacts, wFacts.length, `${view.title} · Retry Wrong`, view.back, view.examKey)} />
           )}
         </main>
       </div>
@@ -225,23 +241,23 @@ export default function StaticGK() {
 }
 
 function Home({ st, ov, go, startQuiz, f }) {
-  const next = TOPICS.find((tp) => !topicPassed(st, tp.id)) || TOPICS[0];
+  const next = TOPICS.find((tp) => !topicPassed(st, tp)) || TOPICS[0];
   return (
     <>
       <section className="hero">
         <div className="hero-t">
           <h1>Static GK</h1>
-          <p>WBCS · SSC · Railway · UPSC — {TOPICS.length}টি topic পড়ো, প্রতিটা Quiz Contest-এ 70%+ score করে complete করো</p>
+          <p>WBCS · SSC · Railway · UPSC — প্রতিটি Topic-এর সব Fact 100% clear করে পুরো Static GK complete করো</p>
         </div>
         <div className="hero-r">
           <div className="stats">
-            <div><b>{ov.pct}%</b><span>Progress</span></div>
-            <div><b>{ov.done}/{ov.total}</b><span>Topics</span></div>
-            <div><b>{ov.avg}%</b><span>Avg Score</span></div>
+            <div><b>{ov.pctLabel}</b><span>Progress</span></div>
+            <div><b>{ov.doneCh}/{ov.totalCh}</b><span>Topics</span></div>
+            <div><b>{ov.cleared}/{ov.total}</b><span>Cleared</span></div>
             <div><b>{ov.streak}d</b><span>Streak</span></div>
           </div>
           <button type="button" className="btn cta" onClick={() => go({ v: 'topic', id: next.id })}>
-            <span>{ov.done ? 'Continue' : 'শুরু করো'}: {next.t}</span>
+            <span>{ov.cleared ? 'Continue' : 'শুরু করো'}: {next.t}</span>
             <ArrowRight size={14} strokeWidth={2} aria-hidden="true" />
           </button>
           <FoldAll f={f} />
@@ -251,23 +267,21 @@ function Home({ st, ov, go, startQuiz, f }) {
       {UNITS.map((u) => {
         const uCats = u.cats.map((cid) => CAT[cid]).filter(Boolean);
         const uTopics = uCats.flatMap((c) => c.topics);
-        const uDone = uTopics.filter((tp) => topicPassed(st, tp.id)).length;
-        const uPct = uTopics.length ? Math.round((uDone / uTopics.length) * 100) : 0;
+        const uRoll = rollup(uTopics.map((tp) => topicProgress(st, tp)));
         return (
           <div key={u.id} className="dn-unit">
             <div className="hsubj">
               <span className="hsubj-ic"><UnitIcon id={u.id} size={14} /></span>
               <h2>{u.bn}</h2>
               <small className="hsubj-en">{u.en}</small>
-              <span className="hsubj-prog">
-                <span className="mbar"><i style={{ width: `${uPct}%` }} /></span>
-                <b>{uDone}/{uTopics.length} · {uPct}%</b>
+              <span className="hsubj-prog" title={`${uRoll.doneCh}/${uRoll.totalCh} Topics 100% Complete`}>
+                <span className="mbar"><i style={{ width: `${uRoll.bar}%` }} /></span>
+                <b>{uRoll.cleared}/{uRoll.total} · {uRoll.pctLabel}</b>
               </span>
             </div>
 
             {uCats.map((c) => {
-              const cDone = c.topics.filter((tp) => topicPassed(st, tp.id)).length;
-              const cPct = c.topics.length ? Math.round((cDone / c.topics.length) * 100) : 0;
+              const cRoll = rollup(c.topics.map((tp) => topicProgress(st, tp)));
               return (
                 <section key={c.id} className="dn-sec sg-catsec" style={{ '--c': c.c }}>
                   <FoldHead open={f.isOpen(c.id)} onToggle={() => f.toggle(c.id)}
@@ -279,7 +293,7 @@ function Home({ st, ov, go, startQuiz, f }) {
                       </button>
                     }>
                     <span className="ft-title">{c.t}</span>
-                    <small>{cDone}/{c.topics.length} Done ({cPct}%)</small>
+                    <small>{cRoll.cleared}/{cRoll.total} ({cRoll.pctLabel}) · {cRoll.doneCh}/{cRoll.totalCh} Topics</small>
                   </FoldHead>
                   {f.isOpen(c.id) && <div className="grid">
                     {c.topics.map((t) => <TopicCard key={t.id} t={t} st={st} go={go} startQuiz={startQuiz} />)}
@@ -295,19 +309,19 @@ function Home({ st, ov, go, startQuiz, f }) {
 }
 
 function TopicCard({ t, st, go, startQuiz }) {
-  const score = topicBestPct(st, t.id), pass = (score || 0) >= PASS_MARK, pctVal = score || 0;
+  const pr = topicProgress(st, t);
   return (
-    <div className={'card chap' + (pass ? ' done' : '')} style={{ '--c': t.c }}
+    <div className={'card chap' + (pr.done ? ' done' : '')} style={{ '--c': t.c }}
       role="button" tabIndex={0}
       onClick={() => go({ v: 'topic', id: t.id, tab: 'learn' })}
       onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go({ v: 'topic', id: t.id, tab: 'learn' }); } }}>
       <span className="chap-icon">
-        {pass ? <Check size={14} strokeWidth={2.5} aria-hidden="true" /> : <SgkTopicIcon id={t.id} cat={t.cat} size={15} />}
+        {pr.done ? <Check size={14} strokeWidth={2.5} aria-hidden="true" /> : <SgkTopicIcon id={t.id} cat={t.cat} size={15} />}
       </span>
-      <span className="chap-name"><b>{t.t}</b><small>{t.facts.length} Facts</small></span>
+      <span className="chap-name"><b>{t.t}</b><small>{pr.cleared}/{pr.total} Facts Cleared</small></span>
       <span className="chap-meta">
-        <span className="bar"><i style={{ width: pctVal + '%' }} /></span>
-        <small className={pass ? 'pass' : ''}>{pctVal}%</small>
+        <span className="bar"><i style={{ width: pr.bar + '%' }} /></span>
+        <small className={pr.done ? 'pass' : ''}>{pr.pctLabel}</small>
         <button type="button" className="tile-qz" onClick={(e) => {
           e.stopPropagation();
           startQuiz(t.facts, Math.min(15, t.facts.length), `${t.t} — Quiz Contest`, { v: 'home' }, 'topic:' + t.id);
@@ -322,12 +336,12 @@ function TopicCard({ t, st, go, startQuiz }) {
 function Cat({ id, st, go, startQuiz }) {
   const c = CAT[id];
   const facts = catFacts(id);
-  const cDone = c.topics.filter((tp) => topicPassed(st, tp.id)).length;
+  const cRoll = rollup(c.topics.map((tp) => topicProgress(st, tp)));
   return (
     <div style={{ '--c': c.c }}>
       <div className="chead">
         <span className="chap-icon"><SgkCatIcon id={c.id} size={17} /></span>
-        <div><h1>{c.t}</h1><p className="note">{cDone}/{c.topics.length} Topics Done · {facts.length} Facts</p></div>
+        <div><h1>{c.t}</h1><p className="note">{cRoll.cleared}/{cRoll.total} Facts Cleared ({cRoll.pctLabel}) · {cRoll.doneCh}/{cRoll.totalCh} Topics 100%</p></div>
         <button type="button" className="btn" onClick={() => startQuiz(facts, Math.min(20, facts.length), `${c.t} — Section Quiz`, { v: 'cat', id }, 'sec:' + c.id)}>Section Quiz</button>
       </div>
       <div className="grid">{c.topics.map((t) => <TopicCard key={t.id} t={t} st={st} go={go} startQuiz={startQuiz} />)}</div>
@@ -339,22 +353,23 @@ function Topic({ id, tab, store, go, startQuiz }) {
   const t = TOPIC[id];
   const { st } = store;
   const setTab = (x) => go({ v: 'topic', id, tab: x });
-  const best = topicBestPct(st, id), pass = (best || 0) >= PASS_MARK;
+  const pr = topicProgress(st, t);
+  const remFacts = t.facts.filter((f) => !factCleared(st, f));
   return (
     <div style={{ '--c': t.c }}>
       <div className="chead">
         <span className="chap-icon">
-          {pass ? <Check size={16} strokeWidth={2.5} aria-hidden="true" /> : <SgkTopicIcon id={t.id} cat={t.cat} size={17} />}
+          {pr.done ? <Check size={16} strokeWidth={2.5} aria-hidden="true" /> : <SgkTopicIcon id={t.id} cat={t.cat} size={17} />}
         </span>
         <div>
           <h1>{t.t}</h1>
           <p className="note">
             <button type="button" className="sg-crumb" onClick={() => go({ v: 'cat', id: t.cat })}>{CAT[t.cat].t}</button>
-            {' · '}{t.facts.length} Facts · {pass ? `Passed (${best}%)` : best !== null ? `Best Quiz ${best}% (70%+ needed)` : 'Quiz বাকি (70%+ to complete)'}
+            {' · '}{pr.done ? `100% Complete ✓ (${pr.cleared}/${pr.total})` : `${pr.cleared}/${pr.total} Facts Cleared (${pr.pctLabel})`}
           </p>
         </div>
         <span className="spacer" />
-        <button type="button" className="btn" onClick={() => startQuiz(t.facts, Math.min(15, t.facts.length), `${t.t} — Quiz Contest`, { v: 'topic', id, tab: 'quiz' }, 'topic:' + id)}>
+        <button type="button" className="btn" onClick={() => startQuiz(remFacts.length ? remFacts : t.facts, remFacts.length ? Math.min(15, remFacts.length) : t.facts.length, `${t.t} — Quiz Contest`, { v: 'topic', id, tab: 'quiz' }, 'topic:' + id)}>
           <Timer size={14} strokeWidth={2} aria-hidden="true" /> Quiz Contest
         </button>
       </div>
@@ -369,15 +384,26 @@ function Topic({ id, tab, store, go, startQuiz }) {
       {tab === 'cards' && <Cards key={id} facts={t.facts} t={t} store={store} />}
       {tab === 'quiz' && (
         <div className="card sg-setup">
-          <h3>Quiz Contest · Pass mark {PASS_MARK}%{best != null ? ` · Best ${best}%` : ''}</h3>
-          <div className="row">
-            {[10, 15, 20].filter((n) => n < t.facts.length).map((n) => (
-              <button key={n} type="button" className="btn" onClick={() => startQuiz(t.facts, n, `${t.t} · ${n} Q Quiz`, { v: 'topic', id, tab: 'quiz' }, 'topic:' + id)}>{n} Questions</button>
-            ))}
-            <button type="button" className="btn ghost" onClick={() => startQuiz(t.facts, t.facts.length, `${t.t} · All Questions`, { v: 'topic', id, tab: 'quiz' }, 'topic:' + id)}>All ({t.facts.length})</button>
-            {t.facts.some((f) => !mastered(st.s, f)) && (
-              <button type="button" className="btn ghost" onClick={() => { const left = t.facts.filter((f) => !mastered(st.s, f)); startQuiz(left, Math.min(20, left.length), `${t.t} · Unmastered`, { v: 'topic', id, tab: 'quiz' }, 'topic:' + id); }}>Unmastered Only</button>
+          <div className="qprog">
+            <div className="qp-row">
+              <span>Topic Progress ({t.t})</span>
+              <b className={pr.done ? 'pass' : ''}>{pr.cleared}/{pr.total} Facts · {pr.pctLabel}{pr.done ? ' ✓ Complete' : ''}</b>
+            </div>
+            <div className={'qp-bar' + (pr.done ? ' done' : '')}><i style={{ width: `${pr.bar}%` }} /></div>
+            <p className="qp-note">
+              {pr.done
+                ? `এই Topic-এর সব ${pr.total}টি Fact 100% Complete হয়েছে ✓`
+                : `সব ${pr.total}টি Fact সঠিকভাবে clear করলে এই Topic 100% Complete হবে।`}
+            </p>
+          </div>
+          <div className="row" style={{ flexWrap: 'wrap' }}>
+            <button type="button" className="btn" onClick={() => startQuiz(t.facts, t.facts.length, `${t.t} · All (${t.facts.length} Q)`, { v: 'topic', id, tab: 'quiz' }, 'topic:' + id)}>All ({t.facts.length} Q)</button>
+            {remFacts.length > 0 && remFacts.length < t.facts.length && (
+              <button type="button" className="btn" onClick={() => startQuiz(remFacts, remFacts.length, `${t.t} · Remaining (${remFacts.length} Q)`, { v: 'topic', id, tab: 'quiz' }, 'topic:' + id)}>বাকিগুলো Clear করো ({remFacts.length})</button>
             )}
+            {[10, 15, 20].filter((n) => n < t.facts.length).map((n) => (
+              <button key={n} type="button" className="btn ghost" onClick={() => startQuiz(t.facts, n, `${t.t} · ${n} Q Quiz`, { v: 'topic', id, tab: 'quiz' }, 'topic:' + id)}>{n} Questions</button>
+            ))}
           </div>
         </div>
       )}
@@ -448,7 +474,7 @@ function Cards({ facts, t, store }) {
   const f = FACT[order[i]];
   const tp = TOPIC[f.tp];
   const step = (d) => { setFlip(false); setI((v) => (v + d + order.length) % order.length); };
-  const mark = (ok) => { store.record(f.id, ok); step(1); };
+  const mark = (ok) => { store.recordCard(f.id, ok); step(1); };
   useEffect(() => {
     const h = (e) => {
       if (e.target.tagName === 'INPUT') return;
@@ -614,7 +640,7 @@ function Revision({ store, wrongIds, startQuiz }) {
   );
 }
 
-function Quiz({ qs, title, examKey, store, onExit, onAgain }) {
+function Quiz({ qs, title, examKey, store, onExit, onAgain, onRetryWrong }) {
   const [i, setI] = useState(0);
   const [ans, setAns] = useState([]);
   const q = qs[i];
@@ -631,7 +657,7 @@ function Quiz({ qs, title, examKey, store, onExit, onAgain }) {
   const next = () => {
     if (i + 1 >= qs.length) {
       const score = qs.filter((x, k) => ans[k] === x.answer).length;
-      const scorePct = qs.length ? Math.round((100 * score) / qs.length) : 0;
+      const scorePct = exactPct(score, qs.length);
       store.recordExam(examKey, scorePct);
       setI(qs.length);
     } else setI(i + 1);
@@ -651,8 +677,16 @@ function Quiz({ qs, title, examKey, store, onExit, onAgain }) {
 
   if (i >= qs.length) {
     const score = qs.filter((x, k) => ans[k] === x.answer).length;
-    const p = Math.round((100 * score) / qs.length);
-    const passed = p >= PASS_MARK;
+    const p = exactPct(score, qs.length);
+    const wrongFacts = qs.filter((x, k) => ans[k] !== x.answer).map((x) => x.fact);
+    let scopePr = null, scopeLabel = '';
+    if (examKey && examKey.startsWith('topic:')) {
+      const tp = TOPIC[examKey.slice(6)];
+      if (tp) { scopePr = topicProgress(store.st, tp); scopeLabel = 'Topic Progress'; }
+    } else if (examKey && examKey.startsWith('sec:')) {
+      const c = CAT[examKey.slice(4)];
+      if (c) { scopePr = rollup(c.topics.map((tp) => topicProgress(store.st, tp))); scopeLabel = 'Section Progress'; }
+    }
     const groups = [['bad', '✗ Wrong', false], ['good', '✓ Correct', true]]
       .map(([gid, label, want]) => [gid, label, qs.map((x, k) => k).filter((k) => (ans[k] === qs[k].answer) === want)])
       .filter((g) => g[2].length);
@@ -662,12 +696,24 @@ function Quiz({ qs, title, examKey, store, onExit, onAgain }) {
         <div className="card sg-score">
           <div className="score">{bn(score)}<small>/{bn(qs.length)}</small></div>
           <p className="lead">
-            {passed
-              ? <><Trophy size={15} strokeWidth={2} aria-hidden="true" /> Topic Passed ✓ ({bn(p)}%)</>
-              : `Score ${bn(p)}% — Pass করতে ${PASS_MARK}%+ লাগবে`}
+            {scopePr?.done
+              ? <><Trophy size={15} strokeWidth={2} aria-hidden="true" /> Quiz {bn(p)}% · {scopeLabel} 100% Complete ✓</>
+              : `Quiz Score: ${bn(p)}% (${bn(score)}/${bn(qs.length)})`}
           </p>
-          <div className="row">
-            <button className="btn" onClick={onAgain}>Try Again (New Order)</button>
+          {scopePr && (
+            <div className="qprog end">
+              <div className="qp-row">
+                <span>{scopeLabel}</span>
+                <b className={scopePr.done ? 'pass' : ''}>{scopePr.cleared}/{scopePr.total} Facts · {scopePr.pctLabel}{scopePr.done ? ' ✓ Complete' : ''}</b>
+              </div>
+              <div className={'qp-bar' + (scopePr.done ? ' done' : '')}><i style={{ width: `${scopePr.bar}%` }} /></div>
+            </div>
+          )}
+          <div className="row" style={{ flexWrap: 'wrap' }}>
+            {wrongFacts.length > 0 && onRetryWrong && (
+              <button className="btn" onClick={() => onRetryWrong(wrongFacts)}>Retry Wrong ({bn(wrongFacts.length)})</button>
+            )}
+            <button className="btn" onClick={onAgain}>{scopePr && !scopePr.done ? 'Next Batch (Remaining)' : 'Try Again (New Order)'}</button>
             <button className="btn ghost" onClick={onExit}>Back</button>
             {groups.length > 1 && <FoldAll f={rf} />}
           </div>

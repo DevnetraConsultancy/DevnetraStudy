@@ -9,21 +9,32 @@ import {
 } from 'lucide-react';
 import { createContext, useContext, useEffect, useRef, useState } from 'react';
 import { pick } from '../lib/util';
+import { exactPct, fmtPct, barPct, rollup } from '../lib/progress';
 
 // Shared shell for generator-based subjects (Math, Reasoning).
 // cfg: { key, sections, units, name: [title, sub], title, sub, dock, cls }
 const Cfg = createContext(null);
-const blank = { xp: 0, day: '', streak: 0, stats: {}, best: {}, read: {}, flags: {}, games: {} };
+const blank = { xp: 0, day: '', streak: 0, stats: {}, best: {}, qclear: {}, read: {}, flags: {}, games: {} };
 const dstr = (d) => d.toLocaleDateString('en-CA');
 const today = () => dstr(new Date());
 const yesterday = () => dstr(new Date(Date.now() - 864e5));
-const PASS_MARK = 70;
 const LVL = { 1: 'Easy', 2: 'Medium', 3: 'Hard' };
 
 const mastered = (s) => !!s && s.c >= 5 && s.c / (s.c + s.w) >= 0.7;
-const chBestPct = (save, ch) => (save.best?.[ch.id] != null ? Math.round((save.best[ch.id] / QN) * 100) : null);
-const chPassed = (save, ch) => (chBestPct(save, ch) || 0) >= PASS_MARK;
-const chDone = (save, ch) => ch.types.filter((t) => mastered(save.stats[ch.id]?.[t.id])).length;
+const typeCleared = (save, cid, tid) => save.qclear?.[cid]?.[tid] === 1;
+function chProgress(save, ch) {
+  const total = ch.types.length;
+  const cleared = ch.types.filter((t) => typeCleared(save, ch.id, t.id)).length;
+  return {
+    cleared,
+    total,
+    pct: exactPct(cleared, total),
+    pctLabel: fmtPct(cleared, total),
+    bar: barPct(cleared, total),
+    done: total > 0 && cleared >= total,
+  };
+}
+const chPassed = (save, ch) => chProgress(save, ch).done;
 const totals = (save) => {
   let c = 0, w = 0;
   for (const a of Object.values(save.stats)) for (const s of Object.values(a)) { c += s.c; w += s.w; }
@@ -36,10 +47,10 @@ const makeBadges = (CHAPTERS) => [
   { id: 'combo', n: '5 Correct Streak', t: (s) => !!s.flags.combo5 },
   { id: 'c50', n: '50 Correct Answers', t: (s) => totals(s).c >= 50 },
   { id: 'c200', n: '200 Correct Answers', t: (s) => totals(s).c >= 200 },
-  { id: 'perfect', n: 'Quiz-এ 10/10', t: (s) => !!s.flags.perfect },
+  { id: 'perfect', n: 'Quiz-এ 100% Score', t: (s) => !!s.flags.perfect },
   { id: 'streak3', n: '3 Day Streak', t: (s) => s.streak >= 3 },
   { id: 'boss', n: 'First Boss Win', t: (s) => !!s.flags.boss },
-  { id: 'master', n: 'Chapter Quiz Passed', t: (s) => CHAPTERS.some((ch) => chPassed(s, ch)) },
+  { id: 'master', n: 'Chapter 100% Complete', t: (s) => CHAPTERS.some((ch) => chPassed(s, ch)) },
 ];
 
 // Mutates a draft of the save: one answered question.
@@ -54,19 +65,8 @@ function record(n, cid, tid, ok, xp) {
 }
 
 function examStats(save, chapters) {
-  let done = 0, att = 0, sum = 0;
-  for (const ch of chapters) {
-    const p = chBestPct(save, ch);
-    if (p !== null) { att++; sum += p; if (p >= PASS_MARK) done++; }
-  }
-  const total = chapters.length;
-  return {
-    total,
-    done,
-    pct: total ? Math.round((done / total) * 100) : 0,
-    avg: att ? Math.round(sum / att) : 0,
-    streak: liveStreak(save),
-  };
+  const r = rollup(chapters.map((ch) => chProgress(save, ch)));
+  return { ...r, streak: liveStreak(save) };
 }
 
 export default function StudyApp({ cfg }) {
@@ -89,7 +89,7 @@ export default function StudyApp({ cfg }) {
   useEffect(() => {
     try {
       const s = JSON.parse(localStorage.getItem(KEY));
-      if (s) setSave({ ...blank, ...s });
+      if (s) setSave({ ...blank, ...s, qclear: s.qclear || {} });
     } catch {}
     setReady(true);
   }, []);
@@ -136,11 +136,11 @@ export default function StudyApp({ cfg }) {
         </div>
 
         <div className="me">
-          <div className="me-top"><b>Progress</b><span>{ov.pct}%</span></div>
-          <div className="bar"><i style={{ width: `${ov.pct}%` }} /></div>
+          <div className="me-top"><b>Progress</b><span>{ov.pctLabel}</span></div>
+          <div className="bar"><i style={{ width: `${ov.bar}%` }} /></div>
           <div className="me-bot">
-            <span>{ov.done}/{ov.total} Done</span>
-            <span><Flame size={11} strokeWidth={2} aria-hidden="true" /> {ov.streak}d · Avg {ov.avg}%</span>
+            <span>{ov.cleared}/{ov.total} Cleared</span>
+            <span><Flame size={11} strokeWidth={2} aria-hidden="true" /> {ov.streak}d · {ov.doneCh}/{ov.totalCh} Ch</span>
           </div>
         </div>
 
@@ -152,41 +152,41 @@ export default function StudyApp({ cfg }) {
           {UNITS.map((u) => {
             const uSecs = u.secs.map((idx) => SECTIONS[idx]).filter(Boolean);
             const uChs = uSecs.flatMap((s) => s.chapters);
-            const uDone = uChs.filter((c) => chPassed(save, c)).length;
+            const uRoll = rollup(uChs.map((c) => chProgress(save, c)));
             const uKey = 'u:' + u.id;
             const uOpen = f.isOpen(uKey) || uChs.some((c) => c.id === ch?.id);
             return (
               <div key={u.id} className="nav-unit">
-                <button type="button" className="unit-btn" aria-expanded={uOpen} onClick={() => f.toggle(uKey)}>
+                <button type="button" className="unit-btn" aria-expanded={uOpen} title={`${uRoll.cleared}/${uRoll.total} Cleared · ${uRoll.doneCh}/${uRoll.totalCh} Chapters 100%`} onClick={() => f.toggle(uKey)}>
                   <span className="uic"><UnitIcon id={u.id} size={13} /></span>
                   <span className="utx">{u.bn}</span>
-                  <small>{uDone}/{uChs.length}</small>
+                  <small>{uRoll.pctLabel}</small>
                   <i aria-hidden="true">{uOpen ? '−' : '＋'}</i>
                 </button>
                 {uOpen && uSecs.map((s) => {
-                  const sDone = s.chapters.filter((c) => chPassed(save, c)).length;
+                  const sRoll = rollup(s.chapters.map((c) => chProgress(save, c)));
                   const sOpen = f.isOpen(s.bn) || s.chapters.some((c) => c.id === ch?.id);
                   return (
                     <div key={s.bn} className="nav-grp">
                       <h5>
-                        <button type="button" className="fold-t" aria-expanded={sOpen} onClick={() => f.toggle(s.bn)}>
+                        <button type="button" className="fold-t" aria-expanded={sOpen} title={`${sRoll.cleared}/${sRoll.total} Cleared · ${sRoll.doneCh}/${sRoll.totalCh} Chapters 100%`} onClick={() => f.toggle(s.bn)}>
                           <span>{s.bn}</span>
-                          <small>{sDone}/{s.chapters.length}</small>
+                          <small>{sRoll.pctLabel}</small>
                           <i aria-hidden="true">{sOpen ? '−' : '＋'}</i>
                         </button>
                       </h5>
                       {sOpen && <div className="nav-links">
                         {s.chapters.map((c) => {
-                          const p = chBestPct(save, c), pass = (p || 0) >= PASS_MARK;
+                          const pr = chProgress(save, c);
                           return (
-                            <button key={c.id} type="button" className={ch?.id === c.id ? 'on' : ''} onClick={() => go(c.id)}>
-                              <em style={{ color: ch?.id === c.id ? 'currentColor' : (pass ? '#34d399' : undefined) }}>
+                            <button key={c.id} type="button" className={ch?.id === c.id ? 'on' : ''} title={`${pr.cleared}/${pr.total} Question Types Cleared`} onClick={() => go(c.id)}>
+                              <em style={{ color: ch?.id === c.id ? 'currentColor' : (pr.done ? '#34d399' : undefined) }}>
                                 <ChapterIcon id={c.id} subject={cfg.dock} size={13} />
                               </em>
                               <span className="ntx">{c.bn}</span>
-                              {pass
-                                ? <small className="nav-pass"><Check size={11} strokeWidth={2.5} aria-hidden="true" />{p}%</small>
-                                : p !== null ? <small>{p}%</small> : null}
+                              {pr.done
+                                ? <small className="nav-pass"><Check size={11} strokeWidth={2.5} aria-hidden="true" />100%</small>
+                                : pr.cleared > 0 ? <small>{pr.pctLabel}</small> : null}
                             </button>
                           );
                         })}
@@ -244,12 +244,13 @@ export default function StudyApp({ cfg }) {
 }
 
 function SectionQuizView({ sec, save, mut, lang }) {
+  const sRoll = rollup(sec.chapters.map((c) => chProgress(save, c)));
   const virtualCh = {
     id: 'sec:' + sec.bn,
     bn: sec.bn + ' — Section Quiz',
     en: 'Mixed Quiz Contest',
     color: 'var(--accent)',
-    types: sec.chapters.flatMap((c) => c.types),
+    types: sec.chapters.flatMap((c) => c.types.map((t) => ({ ...t, _cid: c.id }))),
   };
   return (
     <div>
@@ -258,11 +259,11 @@ function SectionQuizView({ sec, save, mut, lang }) {
           <span className="chap-icon"><Timer size={17} strokeWidth={2} aria-hidden="true" /></span>
           <div>
             <h1>{sec.bn} — Section Quiz</h1>
-            <p>{sec.chapters.length} Chapters combined · 70%+ score target</p>
+            <p>{sec.chapters.length} Chapters · {sRoll.cleared}/{sRoll.total} Cleared ({sRoll.pctLabel}) · প্রতিটি সঠিক উত্তর মূল Chapter-এ যোগ হবে</p>
           </div>
         </header>
       </div>
-      <Quiz key={virtualCh.id} ch={virtualCh} save={save} mut={mut} lang={lang} />
+      <Quiz key={virtualCh.id} ch={virtualCh} save={save} mut={mut} lang={lang} isSec secChapters={sec.chapters} />
     </div>
   );
 }
@@ -279,13 +280,13 @@ function Home({ save, go, goSecQuiz, ov, f }) {
         </div>
         <div className="hero-r">
           <div className="stats">
-            <div><b>{ov.pct}%</b><span>Progress</span></div>
-            <div><b>{ov.done}/{ov.total}</b><span>Chapters</span></div>
-            <div><b>{ov.avg}%</b><span>Avg Score</span></div>
+            <div><b>{ov.pctLabel}</b><span>Progress</span></div>
+            <div><b>{ov.doneCh}/{ov.totalCh}</b><span>Chapters</span></div>
+            <div><b>{ov.cleared}/{ov.total}</b><span>Cleared</span></div>
             <div><b>{ov.streak}d</b><span>Streak</span></div>
           </div>
           <button type="button" className="btn cta" onClick={() => go(next.id, 'learn')}>
-            <span>{ov.done ? 'Continue' : 'শুরু করো'}: {next.bn}</span>
+            <span>{ov.cleared ? 'Continue' : 'শুরু করো'}: {next.bn}</span>
             <ArrowRight size={14} strokeWidth={2} aria-hidden="true" />
           </button>
           <FoldAll f={f} />
@@ -295,23 +296,21 @@ function Home({ save, go, goSecQuiz, ov, f }) {
       {UNITS.map((u) => {
         const uSecs = u.secs.map((idx) => SECTIONS[idx]).filter(Boolean);
         const uChs = uSecs.flatMap((s) => s.chapters);
-        const uDone = uChs.filter((c) => chPassed(save, c)).length;
-        const uPct = uChs.length ? Math.round((uDone / uChs.length) * 100) : 0;
+        const uRoll = rollup(uChs.map((c) => chProgress(save, c)));
         return (
           <div key={u.id} className="dn-unit">
             <div className="hsubj">
               <span className="hsubj-ic"><UnitIcon id={u.id} size={14} /></span>
               <h2>{u.bn}</h2>
               <small className="hsubj-en">{u.en}</small>
-              <span className="hsubj-prog">
-                <span className="mbar"><i style={{ width: `${uPct}%` }} /></span>
-                <b>{uDone}/{uChs.length} · {uPct}%</b>
+              <span className="hsubj-prog" title={`${uRoll.doneCh}/${uRoll.totalCh} Chapters 100% Complete`}>
+                <span className="mbar"><i style={{ width: `${uRoll.bar}%` }} /></span>
+                <b>{uRoll.cleared}/{uRoll.total} · {uRoll.pctLabel}</b>
               </span>
             </div>
 
             {uSecs.map((s) => {
-              const sDone = s.chapters.filter((c) => chPassed(save, c)).length;
-              const sPct = s.chapters.length ? Math.round((sDone / s.chapters.length) * 100) : 0;
+              const sRoll = rollup(s.chapters.map((c) => chProgress(save, c)));
               return (
                 <section key={s.bn} className="dn-sec">
                   <FoldHead open={f.isOpen(s.bn)} onToggle={() => f.toggle(s.bn)}
@@ -321,23 +320,23 @@ function Home({ save, go, goSecQuiz, ov, f }) {
                       </button>
                     }>
                     <span className="ft-title">{s.bn}</span>
-                    <small>{sDone}/{s.chapters.length} Done ({sPct}%)</small>
+                    <small>{sRoll.cleared}/{sRoll.total} ({sRoll.pctLabel}) · {sRoll.doneCh}/{sRoll.totalCh} Ch</small>
                   </FoldHead>
                   {f.isOpen(s.bn) && <div className="grid">
                     {s.chapters.map((c) => {
-                      const p = chBestPct(save, c), pass = (p || 0) >= PASS_MARK, pctVal = p || 0;
+                      const pr = chProgress(save, c);
                       return (
-                        <div key={c.id} className={'card chap' + (pass ? ' done' : '')} style={{ '--c': c.color }}
+                        <div key={c.id} className={'card chap' + (pr.done ? ' done' : '')} style={{ '--c': c.color }}
                           role="button" tabIndex={0}
                           onClick={() => go(c.id, 'learn')}
                           onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(c.id, 'learn'); } }}>
                           <span className="chap-icon">
-                            {pass ? <Check size={14} strokeWidth={2.5} aria-hidden="true" /> : <ChapterIcon id={c.id} subject={cfg.dock} size={15} />}
+                            {pr.done ? <Check size={14} strokeWidth={2.5} aria-hidden="true" /> : <ChapterIcon id={c.id} subject={cfg.dock} size={15} />}
                           </span>
-                          <span className="chap-name"><b>{c.bn}</b><small>{c.en}</small></span>
+                          <span className="chap-name"><b>{c.bn}</b><small>{c.en} · {pr.cleared}/{pr.total}</small></span>
                           <span className="chap-meta">
-                            <span className="bar"><i style={{ width: `${pctVal}%` }} /></span>
-                            <small className={pass ? 'pass' : ''}>{pctVal}%</small>
+                            <span className="bar"><i style={{ width: `${pr.bar}%` }} /></span>
+                            <small className={pr.done ? 'pass' : ''}>{pr.pctLabel}</small>
                             <button type="button" className="tile-qz" onClick={(e) => { e.stopPropagation(); go(c.id, 'quiz'); }}>
                               Quiz <ArrowUpRight size={11} strokeWidth={2} aria-hidden="true" />
                             </button>
@@ -360,18 +359,18 @@ const ALL_TABS = [['learn', 'Study'], ['notes', 'Notes'], ['sheet', 'Formula'], 
 
 function Chapter({ ch, view, setView, save, mut, lang }) {
   const { cfg } = useContext(Cfg);
-  const p = chBestPct(save, ch), pass = (p || 0) >= PASS_MARK;
+  const pr = chProgress(save, ch);
   const TABS = ALL_TABS.filter(([k]) => (k !== 'calc' || ch.calcs?.length) && (k !== 'sheet' || ch.lessons.some((L) => L.formula || L.table)));
   return (
     <div style={{ '--c': ch.color }}>
       <div className="chbar">
         <header className="chead">
           <span className="chap-icon">
-            {pass ? <Check size={16} strokeWidth={2.5} aria-hidden="true" /> : <ChapterIcon id={ch.id} subject={cfg.dock} size={17} />}
+            {pr.done ? <Check size={16} strokeWidth={2.5} aria-hidden="true" /> : <ChapterIcon id={ch.id} subject={cfg.dock} size={17} />}
           </span>
           <div>
             <h1>{ch.bn}</h1>
-            <p>{ch.en} · {pass ? `Passed (${p}%)` : p !== null ? `Best Quiz ${p}% (70%+ needed)` : 'Quiz বাকি (70%+ to complete)'}</p>
+            <p>{ch.en} · {pr.done ? `100% Complete ✓ (${pr.cleared}/${pr.total})` : `${pr.cleared}/${pr.total} Question Types Cleared (${pr.pctLabel})`}</p>
           </div>
         </header>
         <div className="tabs">
@@ -918,27 +917,71 @@ function Notes({ ch, practice }) {
   );
 }
 
-const QN = 10, QTIME = 600;
+function shuffleArr(arr) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
 
-function Quiz({ ch, save, mut, lang }) {
+function Quiz({ ch, save, mut, lang, isSec, secChapters }) {
   const [st, setSt] = useState('idle');
   const [qs, setQs] = useState([]);
   const [i, setI] = useState(0);
   const [ans, setAns] = useState({});
-  const [left, setLeft] = useState(QTIME);
+  const [totalTime, setTotalTime] = useState(600);
+  const [left, setLeft] = useState(600);
+  const [label, setLabel] = useState('');
 
-  const begin = () => {
-    setQs(Array.from({ length: QN }, () => { const ty = pick(ch.types); return { ...ty.gen(), tid: ty.id, lvl: ty.lvl, name: ty.bn }; }));
-    setAns({}); setI(0); setLeft(QTIME); setSt('run');
+  const prog = isSec ? rollup(secChapters.map((c) => chProgress(save, c))) : chProgress(save, ch);
+  const cidOf = (ty) => ty._cid || ch.id;
+  const remTypes = ch.types.filter((ty) => !typeCleared(save, cidOf(ty), ty.id));
+
+  const beginWith = (typeList, title) => {
+    if (!typeList.length) return;
+    const generated = shuffleArr(typeList).map((ty) => ({
+      ...ty.gen(),
+      tid: ty.id,
+      cid: cidOf(ty),
+      lvl: ty.lvl,
+      name: ty.bn,
+    }));
+    const sec = Math.max(300, generated.length * 60);
+    setQs(generated);
+    setAns({});
+    setI(0);
+    setTotalTime(sec);
+    setLeft(sec);
+    setLabel(title || '');
+    setSt('run');
   };
+
+  const beginQuick = (n) => {
+    const uncleared = shuffleArr(remTypes);
+    const cleared = shuffleArr(ch.types.filter((ty) => typeCleared(save, cidOf(ty), ty.id)));
+    const pool = [...uncleared, ...cleared].slice(0, Math.min(n, ch.types.length));
+    beginWith(pool, `Quick ${pool.length} Q`);
+  };
+
   const score = qs.filter((q, k) => ans[k] === q.ans).length;
   const finish = () => {
     if (st !== 'run') return;
     setSt('done');
     mut((d) => {
-      qs.forEach((q, k) => record(d, ch.id, q.tid, ans[k] === q.ans, ans[k] === q.ans ? 15 : 0));
-      d.best[ch.id] = Math.max(d.best[ch.id] || 0, score);
-      if (score === QN) d.flags.perfect = 1;
+      d.qclear ??= {};
+      qs.forEach((q, k) => {
+        const cid = q.cid || ch.id;
+        const answered = ans[k] != null;
+        const ok = ans[k] === q.ans;
+        record(d, cid, q.tid, ok, ok ? 15 : 0);
+        if (!String(cid).startsWith('sec:')) {
+          d.qclear[cid] ??= {};
+          if (answered) d.qclear[cid][q.tid] = ok ? 1 : 0;
+        }
+      });
+      if (score === qs.length && qs.length >= 5) d.flags.perfect = 1;
     });
   };
 
@@ -949,22 +992,106 @@ function Quiz({ ch, save, mut, lang }) {
   }, [st]);
   useEffect(() => { if (st === 'run' && left <= 0) finish(); }); // time up
 
-  if (st === 'idle') return (
-    <div className="card center done-card">
-      <p>{QN} Questions · {QTIME / 60} min · Pass mark {PASS_MARK}%{save.best[ch.id] != null ? ` · Best ${Math.round((save.best[ch.id] / QN) * 100)}%` : ''}</p>
-      <button className="btn big" onClick={begin}>Start Quiz</button>
-    </div>
-  );
+  if (st === 'idle') {
+    const lvls = !isSec ? [1, 2, 3].map((lv) => {
+      const list = ch.types.filter((t) => t.lvl === lv);
+      const clr = list.filter((t) => typeCleared(save, ch.id, t.id)).length;
+      return { lv, list, clr, total: list.length };
+    }).filter((x) => x.total > 0) : [];
+
+    return (
+      <div className="card qsetup">
+        <div className="qprog">
+          <div className="qp-row">
+            <span>{isSec ? 'Section Progress' : 'Chapter Progress'}</span>
+            <b className={prog.done ? 'pass' : ''}>{prog.cleared}/{prog.total} Types · {prog.pctLabel}{prog.done ? ' ✓ Complete' : ''}</b>
+          </div>
+          <div className={'qp-bar' + (prog.done ? ' done' : '')}><i style={{ width: `${prog.bar}%` }} /></div>
+          <p className="qp-note">
+            {prog.done
+              ? `সব ${prog.total}টি Question Type 100% Complete হয়েছে ✓`
+              : `সব ${prog.total}টি Question Type সঠিকভাবে clear করলে এই ${isSec ? 'Section' : 'Chapter'} 100% Complete হবে।`}
+          </p>
+        </div>
+
+        <div className="modes">
+          {!isSec && (
+            <button type="button" className="card mode" onClick={() => beginWith(ch.types, `Full Chapter (${ch.types.length} Q)`)}>
+              <span className="mode-i"><Trophy size={20} strokeWidth={1.9} aria-hidden="true" /></span>
+              <b>Full Chapter Quiz ({ch.types.length} Q)</b>
+              <small>সব {ch.types.length}টি Question Type · Full marks পেলে 100% Complete</small>
+            </button>
+          )}
+          {remTypes.length > 0 && remTypes.length < ch.types.length && (
+            <button type="button" className="card mode" onClick={() => beginWith(isSec ? remTypes.slice(0, 30) : remTypes, `Remaining (${isSec ? Math.min(30, remTypes.length) : remTypes.length} Q)`)}>
+              <span className="mode-i"><Target size={20} strokeWidth={1.9} aria-hidden="true" /></span>
+              <b>বাকিগুলো Clear করো ({remTypes.length} বাকি)</b>
+              <small>{isSec ? `বাকি থাকা type থেকে ${Math.min(30, remTypes.length)}টি প্রশ্ন` : `শুধু uncleared ${remTypes.length}টি type — 100% করতে`}</small>
+            </button>
+          )}
+          {ch.types.length > 10 && (
+            <button type="button" className="card mode" onClick={() => beginQuick(isSec ? 15 : 10)}>
+              <span className="mode-i"><Timer size={20} strokeWidth={1.9} aria-hidden="true" /></span>
+              <b>Quick {isSec ? 15 : 10} Q Quiz</b>
+              <small>Uncleared type-গুলো আগে আসবে — ধাপে ধাপে 100% cover করো</small>
+            </button>
+          )}
+          {isSec && (
+            <button type="button" className="card mode" onClick={() => beginWith(ch.types, `Full Section (${ch.types.length} Q)`)}>
+              <span className="mode-i"><Trophy size={20} strokeWidth={1.9} aria-hidden="true" /></span>
+              <b>Full Section Quiz ({ch.types.length} Q)</b>
+              <small>এই Section-এর সব {ch.types.length}টি Question Type একসাথে</small>
+            </button>
+          )}
+          {lvls.map(({ lv, list, clr, total }) => {
+            const full = clr >= total;
+            return (
+              <button key={lv} type="button" className="card mode" onClick={() => beginWith(list, `${LVL[lv]} (${total} Q)`)}>
+                <span className={'tag l' + lv}>{LVL[lv]}</span>
+                <b>{LVL[lv]} Quiz ({clr}/{total} · {fmtPct(clr, total)}{full ? ' ✓' : ''})</b>
+                <small>{total}টি {LVL[lv]} question type</small>
+              </button>
+            );
+          })}
+        </div>
+      </div>
+    );
+  }
 
   if (st === 'done') {
-    const pct = Math.round((score / QN) * 100);
-    const passed = pct >= PASS_MARK;
+    const qn = qs.length;
+    const quizPct = exactPct(score, qn);
+    const wrongTypes = qs
+      .filter((q, k) => ans[k] !== q.ans)
+      .map((q) => ch.types.find((t) => t.id === q.tid && cidOf(t) === q.cid))
+      .filter(Boolean);
+    const took = Math.max(0, totalTime - left);
     return (
       <div>
         <div className="card center done-card">
-          <div className="score">{score}<small>/{QN}</small></div>
-          <p><b>{passed ? `Chapter Passed ✓ (${pct}%)` : `Score ${pct}% — Pass করতে 70%+ লাগবে`}</b> · +{score * 15} XP · {Math.floor((QTIME - left) / 60)}m {(QTIME - left) % 60}s</p>
-          <button className="btn big" onClick={begin}>New Quiz</button>
+          <div className="score">{score}<small>/{qn}</small></div>
+          <p><b>Quiz Score: {quizPct}%{label ? ` (${label})` : ''}</b> · +{score * 15} XP · {Math.floor(took / 60)}m {took % 60}s</p>
+          <div className="qprog end">
+            <div className="qp-row">
+              <span>{isSec ? 'Section Progress' : 'Chapter Progress'}</span>
+              <b className={prog.done ? 'pass' : ''}>{prog.cleared}/{prog.total} Types · {prog.pctLabel}{prog.done ? ' ✓ Complete' : ''}</b>
+            </div>
+            <div className={'qp-bar' + (prog.done ? ' done' : '')}><i style={{ width: `${prog.bar}%` }} /></div>
+            <p className="qp-note">
+              {prog.done
+                ? `অভিনন্দন! এই ${isSec ? 'Section' : 'Chapter'}-এর সব Question Type 100% Complete!`
+                : `আরও ${prog.total - prog.cleared}টি Question Type clear করলে 100% Complete হবে।`}
+            </p>
+          </div>
+          <div className="row" style={{ justifyContent: 'center', flexWrap: 'wrap' }}>
+            {wrongTypes.length > 0 && (
+              <button type="button" className="btn" onClick={() => beginWith(wrongTypes, `Retry Wrong (${wrongTypes.length} Q)`)}>Retry Wrong ({wrongTypes.length})</button>
+            )}
+            {remTypes.length > 0 && (
+              <button type="button" className="btn" onClick={() => beginWith(isSec ? remTypes.slice(0, 30) : remTypes, 'Remaining')}>বাকিগুলো Clear করো ({remTypes.length})</button>
+            )}
+            <button type="button" className="btn ghost" onClick={() => setSt('idle')}>Quiz Options</button>
+          </div>
         </div>
         <h2>Solutions</h2>
         {qs.map((q, k) => {
@@ -984,11 +1111,13 @@ function Quiz({ ch, save, mut, lang }) {
   }
 
   const q = qs[i];
+  const qn = qs.length;
   return (
     <div className="card qcard">
       <div className="qhead">
-        <span className="tag">Q {i + 1}/{QN}</span>
+        <span className="tag">Q {i + 1}/{qn}</span>
         <span className={'tag l' + q.lvl}>{LVL[q.lvl]}</span>
+        <span className="tag">{q.name}</span>
         <span className="spacer" />
         <span className={'timer' + (left < 60 ? ' low' : '')}><Timer size={13} strokeWidth={2} aria-hidden="true" /> {String(Math.floor(left / 60)).padStart(2, '0')}:{String(left % 60).padStart(2, '0')}</span>
       </div>
@@ -998,9 +1127,9 @@ function Quiz({ ch, save, mut, lang }) {
       </div>
       <div className="row">
         <button className="btn ghost" disabled={i === 0} onClick={() => setI(i - 1)}>← Prev</button>
-        {i < QN - 1 && <button className="btn ghost" onClick={() => setI(i + 1)}>Next →</button>}
+        {i < qn - 1 && <button className="btn ghost" onClick={() => setI(i + 1)}>Next →</button>}
         <span className="spacer" />
-        <button className="btn" onClick={() => { if (Object.keys(ans).length === QN || confirm('কিছু question বাকি আছে। Submit করবে?')) finish(); }}>Submit Quiz</button>
+        <button className="btn" onClick={() => { if (Object.keys(ans).length === qn || confirm('কিছু question বাকি আছে। Submit করবে?')) finish(); }}>Submit Quiz</button>
       </div>
     </div>
   );

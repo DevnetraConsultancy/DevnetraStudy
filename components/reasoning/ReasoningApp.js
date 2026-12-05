@@ -13,7 +13,7 @@ const CFG = {
   units: UNITS,
   name: ['Reasoning Master', 'Verbal & Non-Verbal'],
   title: 'Reasoning Master',
-  sub: 'Chapter-wise পড়ো, Quiz Contest-এ 70%+ score করে Progress complete করো',
+  sub: 'সব Question Type 100% clear করে Chapter, Section ও পুরো Reasoning complete করো',
   dock: 'rsn',
   cls: 'rsn',
 };

@@ -180,7 +180,134 @@ function countryKeys(nm, contName) {   // polygon pages (countries, groupings): 
 }
 function zoneKeys(k) { var c = RG && RG.stkey[k]; return c && RG.zone[c] ? ['z:' + RG.zone[c]] : null; }
 function finish(p) { p.items.forEach(function (it, i) { it.i = i; it.p = p; setAnchor(it); }); }
-function countOf(p) { return p.remote && !p.built ? ((p.remote.n || (p.remote.list ? p.remote.list.length : 0)) + p.pts.length + p.lines.length || '') : (p.items ? p.items.length : p.pts.length + p.lines.length); }
+function exactPct(done, total) {
+  if (!total || done <= 0) return 0;
+  if (done >= total) return 100;
+  return Math.min(99, Math.floor((done / total) * 100));
+}
+function fmtPct(done, total) {
+  if (!total || done <= 0) return '0%';
+  if (done >= total) return '100%';
+  var whole = Math.floor((done / total) * 100);
+  if (whole >= 1) return Math.min(99, whole) + '%';
+  var dec = Math.max(0.1, Math.floor((done / total) * 1000) / 10);
+  return dec + '%';
+}
+function barPct(done, total) {
+  if (!total || done <= 0) return 0;
+  if (done >= total) return 100;
+  return Math.min(99.5, (done / total) * 100);
+}
+function isItemCleared(r) {
+  if (!r) return false;
+  if (r.length >= 3) return r[2] === 1;
+  return r[0] > 0 && r[1] === 0;
+}
+function isSyllabusItem(p, it) {
+  return !(p && p.hideTypes && p.hideTypes.indexOf(it.t) >= 0);
+}
+function groupingNames(gKey) {
+  var GR = (GEO.GROUPINGS || {})[gKey] || {}, seen = {}, out = [];
+  ['members', 'observers', 'partners', 'applicants'].forEach(function (k) {
+    (GR[k] || []).forEach(function (n) { if (!seen[n]) { seen[n] = 1; out.push(n); } });
+  });
+  return out;
+}
+function pageTotal(p) {
+  if (!p) return 0;
+  if (p.items && (!p.remote || p.built)) {
+    if (!p.hideTypes) return p.items.length;
+    var n = 0; p.items.forEach(function (it) { if (isSyllabusItem(p, it)) n++; }); return n;
+  }
+  if (p.remote) {
+    if (p.remote.src === 'grouping') return groupingNames(p.remote.g).length + p.pts.length + p.lines.length;
+    return (p.remote.n || (p.remote.list ? p.remote.list.length : 0)) + p.pts.length + p.lines.length;
+  }
+  return p.pts.length + p.lines.length;
+}
+function pageCleared(p, statAll) {
+  if (!p) return 0;
+  var all = statAll || store.get('stat', {});
+  var tot = pageTotal(p);
+  if (!tot) return 0;
+  var c = 0;
+  if (p._srcMap) {
+    var srcItems = p.items || p.pts;
+    srcItems.forEach(function (x) {
+      var nm = p.items ? x.n : x[0];
+      var sid = p._srcMap[nm];
+      if (sid && all[sid] && isItemCleared(all[sid][nm])) c++;
+    });
+    return Math.min(c, tot);
+  }
+  var m = all[p.id];
+  if (!m) return 0;
+  if (p.items && (!p.remote || p.built)) {
+    p.items.forEach(function (it) { if (isSyllabusItem(p, it) && isItemCleared(m[it.n])) c++; });
+    return Math.min(c, tot);
+  }
+  if (!p.remote) {
+    p.pts.forEach(function (a) { if (isItemCleared(m[a[0]])) c++; });
+    p.lines.forEach(function (a) { if (isItemCleared(m[a[0]])) c++; });
+    return Math.min(c, tot);
+  }
+  if (p.remote.src === 'rivers') {
+    p.pts.forEach(function (a) { if (isItemCleared(m[a[0]])) c++; });
+    p.lines.forEach(function (a) { if (isItemCleared(m[a[0]])) c++; });
+    (p.remote.list || []).forEach(function (r) { if (isItemCleared(m[r[1]])) c++; });
+    return Math.min(c, tot);
+  }
+  if (p.remote.src === 'states' && p.remote.info) {
+    var seenSt = {};
+    Object.keys(p.remote.info).forEach(function (k) {
+      var nm = p.remote.info[k][0];
+      if (!seenSt[nm]) { seenSt[nm] = 1; if (isItemCleared(m[nm])) c++; }
+    });
+    return Math.min(c, tot);
+  }
+  if (p.remote.src === 'grouping') {
+    var seenG = {};
+    groupingNames(p.remote.g).forEach(function (nm) { if (!seenG[nm]) { seenG[nm] = 1; if (isItemCleared(m[nm])) c++; } });
+    p.pts.forEach(function (a) { if (!seenG[a[0]]) { seenG[a[0]] = 1; if (isItemCleared(m[a[0]])) c++; } });
+    p.lines.forEach(function (a) { if (!seenG[a[0]]) { seenG[a[0]] = 1; if (isItemCleared(m[a[0]])) c++; } });
+    return Math.min(c, tot);
+  }
+  Object.keys(m).forEach(function (k) { if (isItemCleared(m[k])) c++; });
+  return Math.min(c, tot);
+}
+function pageProg(p, statAll) {
+  var total = pageTotal(p), cleared = pageCleared(p, statAll);
+  return {
+    cleared: cleared,
+    total: total,
+    pct: exactPct(cleared, total),
+    pctLabel: fmtPct(cleared, total),
+    bar: barPct(cleared, total),
+    done: total > 0 && cleared >= total
+  };
+}
+function rollupPages(pages, statAll) {
+  var cleared = 0, total = 0, doneCh = 0, totalCh = 0;
+  pages.forEach(function (p) {
+    var pr = pageProg(p, statAll);
+    if (!pr.total) return;
+    totalCh++;
+    cleared += pr.cleared;
+    total += pr.total;
+    if (pr.done) doneCh++;
+  });
+  return {
+    cleared: cleared,
+    total: total,
+    doneCh: doneCh,
+    totalCh: totalCh,
+    pct: exactPct(cleared, total),
+    pctLabel: fmtPct(cleared, total),
+    bar: barPct(cleared, total),
+    done: total > 0 && cleared >= total
+  };
+}
+function countOf(p) { return pageTotal(p) || ''; }
 
 var cache = {};
 function loadLocal(key) {   // bundled copy in data/geo/<key>.js (works offline and from file://)
@@ -429,10 +556,15 @@ function scopeBounds() {   // the area a chosen state / continent covers on this
   });
   return b[0] > b[2] ? null : L.latLngBounds([b[0], b[1]], [b[2], b[3]]);
 }
-function scopeOpts() {   // regions that actually have items on this page (respecting the type chips), with counts
+function scopeOpts() {   // regions that actually have items on this page (respecting the type chips), with counts & cleared progress
   var p = cur; if (!RG || !p || !p.items) return null;
-  var cnt = {}, tot = 0;
-  p.items.forEach(function (it) { if (hidden[it.t]) return; tot++; (it.rk || []).forEach(function (k) { cnt[k] = (cnt[k] || 0) + 1; }); });
+  var cnt = {}, clr = {}, tot = 0, totClr = 0, statAll = store.get('stat', {});
+  p.items.forEach(function (it) {
+    if (hidden[it.t]) return;
+    var ok = isSyllabusItem(p, it) && isItemCleared(itemStatOf(it, statAll));
+    tot++; if (ok) totClr++;
+    (it.rk || []).forEach(function (k) { cnt[k] = (cnt[k] || 0) + 1; if (ok) clr[k] = (clr[k] || 0) + 1; });
+  });
   var keys = Object.keys(cnt), pick = function (pre) { return keys.filter(function (k) { return k.indexOf(pre) === 0; }); };
   var nm = function (k) { var t = k.charAt(0), c = k.slice(2); return t === 's' ? RG.states[c] : t === 'c' || t === 'x' ? RG.cont[c] : t === 'o' ? RG.oceans[c] : t === 'z' ? RG.zones[c] : c; };
   var byName = function (a, b) { return nm(a).localeCompare(nm(b)); }, byOrd = function (O) { return function (a, b) { return O.indexOf(a.slice(2)) - O.indexOf(b.slice(2)); }; };
@@ -445,15 +577,21 @@ function scopeOpts() {   // regions that actually have items on this page (respe
     if ((cnt['n:India'] || 0) >= 8 && pick('s:').length >= 2) G.push(['ভারতের রাজ্য', pick('s:').sort(byName)]);
   }
   G = G.filter(function (g) { return g[1].length; });
-  return G.reduce(function (s, g) { return s + g[1].length; }, 0) < 2 ? null : { G: G, cnt: cnt, nm: nm, tot: tot };
+  return G.reduce(function (s, g) { return s + g[1].length; }, 0) < 2 ? null : { G: G, cnt: cnt, clr: clr, nm: nm, tot: tot, totClr: totClr };
 }
 function checkScope() { if (!scope) return; var o = scopeOpts(); if (!o || !o.cnt[scope]) scope = ''; }
 function scopeHtml() {
   var o = scopeOpts(); if (!o) return '';
   var all = o.G[0][1][0].charAt(0) === 'z' ? 'সব রাজ্য' : cur.world ? 'সারা বিশ্ব' : 'সারা ভারত';
+  var fmtOpt = function (c, t) {
+    if (!c) return '(' + t + ')';
+    return c >= t ? '(' + c + '/' + t + ' · 100% ✓)' : '(' + c + '/' + t + ' · ' + fmtPct(c, t) + ')';
+  };
   return '<div class="seg scope"><span>অঞ্চল:</span><select id="scope" aria-label="অঞ্চল বেছে নাও — শুধু সেই রাজ্য / মহাদেশের জায়গা দেখাবে ও কুইজে আসবে">' +
-    '<option value="">' + all + ' (' + o.tot + ')</option>' + o.G.map(function (g) {
-      return '<optgroup label="' + esc(g[0]) + '">' + g[1].map(function (k) { return '<option value="' + esc(k) + '"' + (k === scope ? ' selected' : '') + '>' + esc(o.nm(k)) + ' (' + o.cnt[k] + ')</option>'; }).join('') + '</optgroup>';
+    '<option value="">' + all + ' ' + fmtOpt(o.totClr, o.tot) + '</option>' + o.G.map(function (g) {
+      return '<optgroup label="' + esc(g[0]) + '">' + g[1].map(function (k) {
+        return '<option value="' + esc(k) + '"' + (k === scope ? ' selected' : '') + '>' + esc(o.nm(k)) + ' ' + fmtOpt(o.clr[k] || 0, o.cnt[k]) + '</option>';
+      }).join('') + '</optgroup>';
     }).join('') + '</select></div>';
 }
 function setScope(v) {
@@ -1060,14 +1198,33 @@ function select(it, fly) {
   var rows = panel.querySelectorAll('.row'); for (var i = 0; i < rows.length; i++) rows[i].classList.toggle('on', +rows[i].dataset.i === it.i);
   panel.scrollTop = 0;
 }
+function itemStatOf(it, statAll) {
+  if (!it || !it.p) return null;
+  var all = statAll || store.get('stat', {});
+  var pid = (it.p._srcMap && it.p._srcMap[it.n]) || it.p.id;
+  return all[pid] ? all[pid][it.n] : null;
+}
 function fillList(q) {
   var Lst = $('#list'); if (!Lst) return; q = (q || '').toLowerCase();
+  var statAll = store.get('stat', {});
   var its = cur.items.filter(visible).filter(function (it) { return !q || (it.n + ' ' + it.s + ' ' + it.d + (it.dt ? ' ' + (it.dt.old || '') + ' ' + (it.dt.books || []).map(function (b) { return b.t; }).join(' ') : '')).toLowerCase().indexOf(q) >= 0; }).sort(function (a, b) { return a.n.localeCompare(b.n); });
-  Lst.innerHTML = its.map(function (it) { return '<div class="row' + (it === sel ? ' on' : '') + '" data-act="sel" tabindex="0" role="button" data-i="' + it.i + '"><i style="background:' + colorOf(it) + '"></i><div><b>' + esc(it.n) + (nBooks(it) ? ' <span class="nb">' + nBooks(it) + ' books</span>' : '') + '</b><small>' + esc((it.dt && it.dt.era ? it.dt.era + ' · ' : '') + it.s) + '</small><p>' + esc(it.d) + factsHtml(it) + '</p></div></div>'; }).join('') || '<div class="empty">কিছু পাওয়া যায়নি</div>';
+  Lst.innerHTML = its.map(function (it) {
+    var ok = isSyllabusItem(cur, it) && isItemCleared(itemStatOf(it, statAll));
+    return '<div class="row' + (it === sel ? ' on' : '') + (ok ? ' cleared' : '') + '" data-act="sel" tabindex="0" role="button" data-i="' + it.i + '"><i style="background:' + colorOf(it) + '"></i><div><b>' + esc(it.n) + (ok ? ' <span class="ck" title="Quiz-এ Cleared">✓</span>' : '') + (nBooks(it) ? ' <span class="nb">' + nBooks(it) + ' books</span>' : '') + '</b><small>' + esc((it.dt && it.dt.era ? it.dt.era + ' · ' : '') + it.s) + '</small><p>' + esc(it.d) + factsHtml(it) + '</p></div></div>';
+  }).join('') || '<div class="empty">কিছু পাওয়া যায়নি</div>';
 }
 function chipsHtml() {
   var p = cur; if (!p.types) return '';
-  return '<div class="chips">' + Object.keys(p.types).map(function (k) { var n = p.items.filter(function (i) { return i.t === k && inScope(i); }).length; return n ? '<button class="chip' + (hidden[k] ? ' off' : '') + '" data-act="chip" data-t="' + k + '"><i style="background:' + p.types[k][1] + '"></i>' + esc(p.types[k][0]) + ' <b>' + n + '</b></button>' : ''; }).join('') + '</div>';
+  var statAll = store.get('stat', {});
+  return '<div class="chips">' + Object.keys(p.types).map(function (k) {
+    var list = p.items.filter(function (i) { return i.t === k && inScope(i); }), n = list.length;
+    if (!n) return '';
+    var clr = 0;
+    list.forEach(function (it) { if (isSyllabusItem(p, it) && isItemCleared(itemStatOf(it, statAll))) clr++; });
+    var full = clr >= n && isSyllabusItem(p, list[0]);
+    var label = clr > 0 ? (clr + '/' + n + (full ? ' ✓' : '')) : String(n);
+    return '<button class="chip' + (hidden[k] ? ' off' : '') + (full ? ' done' : '') + '" data-act="chip" data-t="' + k + '"><i style="background:' + p.types[k][1] + '"></i>' + esc(p.types[k][0]) + ' <b>' + label + '</b></button>';
+  }).join('') + '</div>';
 }
 function fold(key, title, body, defOpen) {   // a section with a ＋/− header; state remembered per section kind
   var st = store.get('fold', {}), open = st[key] == null ? defOpen !== false : st[key];
@@ -1121,35 +1278,77 @@ function printMap(kind) {   // num: numbered pins + answer key · dot: unnamed d
 }
 
 /* ---------------- quiz ---------------- */
-// per-place memory of right/wrong answers → weak places come back more often
+// per-place memory of right/wrong/latest answers: [rightCount, wrongCount, lastOk (1|0)]
 function statsOf(pid) { var s = store.get('stat', {}); return s[pid] || {}; }
 function recStat(it, ok) {
-  if (!it || !it.p || it.p.group === 'mix') return;
-  var s = store.get('stat', {}), m = s[it.p.id] = s[it.p.id] || {}, r = m[it.n] = m[it.n] || [0, 0];
-  if (ok) r[0]++; else r[1]++; store.set('stat', s);
+  if (!it || !it.p) return;
+  if (!isSyllabusItem(it.p, it)) return;
+  var pid = (it.p._srcMap && it.p._srcMap[it.n]) || (it.p.group !== 'mix' && !it.p._sec ? it.p.id : null);
+  if (!pid) return;
+  var s = store.get('stat', {}), m = s[pid] = s[pid] || {}, prev = m[it.n] || [0, 0, 0];
+  m[it.n] = [prev[0] + (ok ? 1 : 0), prev[1] + (ok ? 0 : 1), ok ? 1 : 0];
+  store.set('stat', s);
 }
 function weakItems() {
-  var st = statsOf(cur.id);
-  return cur.items.filter(visible).filter(function (it) { var r = st[it.n]; return r && r[1] > 0 && r[1] >= r[0] * 0.5; });
+  var statAll = store.get('stat', {});
+  return cur.items.filter(visible).filter(function (it) {
+    if (!isSyllabusItem(cur, it)) return false;
+    var r = itemStatOf(it, statAll);
+    return r && !isItemCleared(r);
+  });
 }
-function prioritise(items) {   // random order, but places you got wrong float to the front
-  var st = statsOf(cur.id);
-  return items.map(function (it) { var r = st[it.n] || [0, 0]; return { it: it, k: Math.random() + r[1] * 0.6 - r[0] * 0.25 }; })
-    .sort(function (a, b) { return b.k - a.k; }).map(function (x) { return x.it; });
+function remItems() {
+  var statAll = store.get('stat', {});
+  return cur.items.filter(visible).filter(function (it) {
+    return isSyllabusItem(cur, it) && !isItemCleared(itemStatOf(it, statAll));
+  });
+}
+function prioritise(items) {   // wrong first, then uncleared, then already-cleared
+  var statAll = store.get('stat', {});
+  return items.map(function (it) {
+    var r = itemStatOf(it, statAll);
+    var cleared = isItemCleared(r);
+    var tier = (r && !cleared) ? 2 : (!cleared ? 1 : 0);
+    return { it: it, tier: tier, k: Math.random() };
+  }).sort(function (a, b) { return (b.tier - a.tier) || (b.k - a.k); }).map(function (x) { return x.it; });
 }
 function quizSetup() {
-  var GI = window.GEO_ICON, best = store.get('best', {}), vis = cur.items.filter(visible), pts = vis.filter(function (i) { return i.k === 'pt'; }), ordPool = vis.filter(function (i) { return i.k === 'pt' || (isRiverPage(cur) && i.k === 'line'); }), n = vis.length, weak = weakItems().length;
-  var card = function (k, iconName, t, d, dis) { var b = best[bestKey(k)]; return '<button class="qmode" data-act="qstart" data-kind="' + k + '"' + (dis ? ' disabled' : '') + '><span class="qm-ic">' + (GI ? GI.svg(iconName, 18) : '') + '</span><div><b>' + t + '</b><small>' + d + '</small></div><em>' + (b != null ? 'Best ' + b + '%' : '') + '</em></button>'; };
-  panel.innerHTML = '<h3>Quiz Contest</h3><p class="intro">' + esc(cur.title) + ' — ' + n + ' places। 70%+ score করলে এই Chapter Complete হবে।</p>' + chipsHtml() + scopeHtml() +
-    '<div class="seg"><span>Questions:</span>' + [10, 20, 0].map(function (c) { return '<button data-act="qn" data-n="' + c + '"' + (qCount === c ? ' class="on"' : '') + '>' + (c || 'All') + '</button>'; }).join('') + '</div>' +
-    card('find', 'mapPin', 'Map-এ খুঁজে বের করো', 'নাম দেওয়া থাকবে — map-এ ঠিক জায়গাটায় click করো।') +
-    card('name', 'target', 'এটা কোন জায়গা?', 'একটা জায়গা highlight হবে — 4 options থেকে সঠিক নাম বাছো (1–4)।') +
-    card('pin', 'compass', 'Blank Map-এ Pin বসাও', 'কোনো marker নেই — ঠিক জায়গায় click করো, distance দেখাবে।', !pts.length) +
-    card('order', 'route', 'North→South / West→East সাজাও', 'UPSC Prelims pattern — 4টি জায়গা সঠিক ক্রমে সাজাও।', ordPool.length < 4) +
+  var GI = window.GEO_ICON, statAll = store.get('stat', {});
+  var vis = cur.items.filter(visible), pts = vis.filter(function (i) { return i.k === 'pt'; });
+  var ordPool = vis.filter(function (i) { return i.k === 'pt' || (isRiverPage(cur) && i.k === 'line'); });
+  var visSyl = vis.filter(function (it) { return isSyllabusItem(cur, it); });
+  var visClr = visSyl.filter(function (it) { return isItemCleared(itemStatOf(it, statAll)); }).length;
+  var ptsClr = pts.filter(function (it) { return isSyllabusItem(cur, it) && isItemCleared(itemStatOf(it, statAll)); }).length;
+  var chProg = pageProg(cur, statAll);
+  var isFiltered = visSyl.length < chProg.total || !!scope;
+  var weak = weakItems().length, rem = remItems().length;
+  var scopeLabel = '';
+  if (scope) {
+    var so = scopeOpts();
+    scopeLabel = so ? so.nm(scope) : scope;
+  }
+  var card = function (k, iconName, t, d, dis, meta) {
+    return '<button class="qmode" data-act="qstart" data-kind="' + k + '"' + (dis ? ' disabled' : '') + '><span class="qm-ic">' + (GI ? GI.svg(iconName, 18) : '') + '</span><div><b>' + t + '</b><small>' + d + '</small></div><em>' + (meta || '') + '</em></button>';
+  };
+  var progBox = '<div class="qprog">' +
+    '<div class="qp-row"><span>Chapter Progress (' + esc(cur.title) + ')</span><b class="' + (chProg.done ? 'pass' : '') + '">' + chProg.cleared + '/' + chProg.total + ' · ' + chProg.pctLabel + (chProg.done ? ' ✓' : '') + '</b></div>' +
+    '<div class="qp-bar' + (chProg.done ? ' done' : '') + '"><i style="width:' + chProg.bar + '%"></i></div>' +
+    (isFiltered && visSyl.length > 0
+      ? '<div class="qp-row sub"><span>' + (scopeLabel ? esc(scopeLabel) : 'Filtered Selection') + '</span><b class="' + (visClr >= visSyl.length ? 'pass' : '') + '">' + visClr + '/' + visSyl.length + ' · ' + fmtPct(visClr, visSyl.length) + (visClr >= visSyl.length ? ' ✓' : '') + '</b></div>' +
+        '<div class="qp-bar sub' + (visClr >= visSyl.length ? ' done' : '') + '"><i style="width:' + barPct(visClr, visSyl.length) + '%"></i></div>'
+      : '') +
+    '<p class="qp-note">' + (chProg.done ? 'এই Chapter-এর সব ' + chProg.total + 'টি জায়গা 100% Complete হয়েছে ✓' : 'সব ' + chProg.total + 'টি জায়গা সঠিকভাবে clear করলে এই Chapter 100% Complete হবে।') + '</p></div>';
+  panel.innerHTML = '<h3>Quiz Contest</h3>' + progBox + chipsHtml() + scopeHtml() +
+    '<div class="seg"><span>Questions:</span>' + [10, 20, 0].map(function (c) { return '<button data-act="qn" data-n="' + c + '"' + (qCount === c ? ' class="on"' : '') + '>' + (c || 'All (' + vis.length + ')') + '</button>'; }).join('') + '</div>' +
+    (rem > 0 && rem < visSyl.length ? card('rem', 'target', 'বাকি জায়গাগুলো Clear করো (' + rem + ' বাকি)', 'যেগুলো এখনো clear হয়নি শুধু সেগুলো নিয়ে quiz — 100% complete করতে।', false, rem + ' left') : '') +
+    card('find', 'mapPin', 'Map-এ খুঁজে বের করো', 'নাম দেওয়া থাকবে — map-এ ঠিক জায়গাটায় click করো।', !vis.length, visClr + '/' + visSyl.length) +
+    card('name', 'target', 'এটা কোন জায়গা?', 'একটা জায়গা highlight হবে — 4 options থেকে সঠিক নাম বাছো (1–4)।', !vis.length, visClr + '/' + visSyl.length) +
+    card('pin', 'compass', 'Blank Map-এ Pin বসাও', 'কোনো marker নেই — ঠিক জায়গায় click করো, distance দেখাবে।', !pts.length, pts.length ? ptsClr + '/' + pts.length : '') +
+    card('order', 'route', 'North→South / West→East সাজাও', 'UPSC Prelims pattern — 4টি জায়গা সঠিক ক্রমে সাজাও।', ordPool.length < 4, ordPool.length >= 4 ? ordPool.length + ' pts' : '') +
     (cur.items.filter(visible).filter(nBooks).length >= 4 ? card('book', 'bookMarked', 'এই বইটি কার লেখা?', 'বইয়ের নাম ও সাল দেওয়া থাকবে — 4 জন লেখক থেকে বাছো।') : '') +
     (cur.items.filter(visible).filter(function (x) { return x.dt && x.dt.old && oldClue(x); }).length >= 4 ? card('old', 'hourglass', 'পুরনো নাম → আজকের জায়গা', 'ইতিহাসের নাম দেওয়া থাকবে — আজকের জায়গাটা বাছো।') : '') +
-    card('weak', 'shuffle', 'Weak Places Practice' + (weak ? ' (' + weak + ')' : ''), weak ? 'আগে যেগুলো ভুল করেছ শুধু সেগুলো।' : 'এখনো কোনো weak place নেই।', !weak) +
-    (weak ? '<button class="qacts-link" data-act="qreset">Weak list reset করো</button>' : '');
+    card('weak', 'shuffle', 'ভুলগুলো আবার প্র্যাকটিস' + (weak ? ' (' + weak + ')' : ''), weak ? 'আগে যেগুলো ভুল করেছ শুধু সেগুলো।' : 'এখনো কোনো ভুল বাকি নেই।', !weak, weak ? weak + ' wrong' : '') +
+    (chProg.cleared > 0 || weak ? '<button class="qacts-link" data-act="qreset">এই Chapter-এর Progress reset করো</button>' : '');
 }
 function mkOrder(items) {
   var gap = cur.world ? (scope ? 0.8 : 2) : (scope ? 0.12 : 0.45);   // a single state is small: allow closer places
@@ -1171,10 +1370,11 @@ function quizStart(kind, pool, bks0) {
   clearTimeout(autoT);
   var label = kind, partial = !!pool;
   if (kind === 'weak') { kind = 'name'; pool = weakItems(); partial = true; }
+  else if (kind === 'rem') { kind = 'name'; pool = remItems(); partial = true; }
   var bks = null;
   if ((kind === 'old' || kind === 'book') && pool && bks0 && bks0.length === pool.length) { bks = bks0; }   // replay of the missed questions only
   else if (kind === 'old') {
-    var olds = shuffle(cur.items.filter(visible).filter(function (x) { return x.dt && x.dt.old && oldClue(x); })); if (olds.length < 4) return;
+    var olds = prioritise(cur.items.filter(visible).filter(function (x) { return x.dt && x.dt.old && oldClue(x); })); if (olds.length < 4) return;
     if (qCount) olds = olds.slice(0, qCount);
     pool = olds; bks = olds.map(function (x) { return { t: oldClue(x), old: true }; });
   }
@@ -1194,7 +1394,11 @@ function quizStart(kind, pool, bks0) {
     for (var i = 0; i < want * 3 && qs.length < want; i++) { var o = mkOrder(items); if (o) qs.push(o); }
     if (!qs.length) return;
   } else if (kind === 'book' || kind === 'old') qs = pool;
-  else { qs = pool ? shuffle(items.slice()) : prioritise(items); if (!pool && qCount) qs = qs.slice(0, qCount); }
+  else {
+    qs = pool ? shuffle(items.slice()) : prioritise(items);
+    if (label === 'rem' && qCount) qs = qs.slice(0, qCount);
+    else if (!pool && qCount) qs = qs.slice(0, qCount);
+  }
   Q = { kind: kind, label: label, partial: partial, bks: bks, wrongBk: [], qs: qs, i: 0, ok: 0, streak: 0, bestStreak: 0, wrong: [], t0: Date.now(), lock: false, km: 0 };
   setLabels(false);
   fit(); clearInterval(tick);
@@ -1250,6 +1454,7 @@ function orderCheck(skipped) {
 function answer(ok, extra, noStat) {
   if (!Q || Q.lock) return; Q.lock = true; var it = Q.cur, GI = window.GEO_ICON;
   if (!noStat) recStat(it, ok);
+  renderSideMe();
   if (ok) { Q.ok++; Q.streak++; Q.bestStreak = Math.max(Q.bestStreak, Q.streak); } else { Q.streak = 0; Q.wrong.push(it); if (Q.bks) Q.wrongBk.push(Q.bk); }
   var fb = $('#fb'); if (fb) fb.innerHTML = '<div class="fb ' + (ok ? 'ok' : 'no') + '"><b>' + (ok ? 'Correct!' : 'Wrong') + '</b> ' + (extra || '') + '<div class="fbn">' + esc(it.n) + ' <small>' + esc(it.s) + '</small></div><p>' + esc(it.d) + '</p></div><button class="next" data-act="qnext">' + (Q.i + 1 < Q.qs.length ? 'Next Question →' : 'See Result →') + '</button>';
   var bar = panel.querySelector('.qbar'); if (bar) { bar.children[1].innerHTML = (GI ? GI.svg('check', 13) : '') + ' ' + Q.ok; bar.children[2].innerHTML = (GI ? GI.svg('flame', 13) : '') + ' ' + Q.streak; }
@@ -1258,16 +1463,6 @@ function answer(ok, extra, noStat) {
 function geoDay(offsetDays) {
   var d = new Date(Date.now() + (offsetDays || 0) * 864e5);
   return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
-}
-var PASS_MARK = 70;
-function pageBest(pid, bestMap) {
-  var best = bestMap || store.get('best', {}), mx = null, pre = pid + ':';
-  Object.keys(best).forEach(function (k) {
-    if (k.indexOf(pre) === 0 && typeof best[k] === 'number') {
-      if (mx === null || best[k] > mx) mx = best[k];
-    }
-  });
-  return mx;
 }
 function geoStreak() {
   var s = store.get('streak', { day: '', n: 0 });
@@ -1281,32 +1476,34 @@ function bumpGeoStreak() {
   }
 }
 function geoStats() {
-  var best = store.get('best', {});
+  var statAll = store.get('stat', {});
   var pages = GEO.pages.filter(function (p) { return p.group !== 'mix' && !p._sec; });
-  var done = 0, sum = 0, att = 0, next = null;
-  pages.forEach(function (p) {
-    var b = pageBest(p.id, best);
-    if (b !== null) { att++; sum += b; if (b >= PASS_MARK) done++; }
-    if (!next && (b === null || b < PASS_MARK)) next = p;
-  });
+  var roll = rollupPages(pages, statAll);
+  var next = null;
+  for (var i = 0; i < pages.length; i++) {
+    if (!pageProg(pages[i], statAll).done) { next = pages[i]; break; }
+  }
   return {
-    total: pages.length,
-    done: done,
-    pct: pages.length ? Math.round(done / pages.length * 100) : 0,
-    avg: att ? Math.round(sum / att) : 0,
-    att: att,
+    totalCh: roll.totalCh,
+    doneCh: roll.doneCh,
+    total: roll.total,
+    cleared: roll.cleared,
+    pct: roll.pct,
+    pctLabel: roll.pctLabel,
+    bar: roll.bar,
+    done: roll.done,
     streak: geoStreak(),
     next: next || pages[0],
-    best: best
+    stat: statAll
   };
 }
 function renderSideMe() {
   var el = $('#sideMe'); if (!el) return;
   var GI = window.GEO_ICON, st = geoStats();
   el.innerHTML =
-    '<div class="me-top"><b>Progress</b><span>' + st.pct + '%</span></div>' +
-    '<div class="bar"><i style="width:' + st.pct + '%"></i></div>' +
-    '<div class="me-bot"><span>' + st.done + '/' + st.total + ' Done</span><span>' + (GI ? GI.svg('flame', 11) : '') + ' ' + st.streak + 'd · Avg ' + st.avg + '%</span></div>';
+    '<div class="me-top"><b>Progress</b><span>' + st.pctLabel + '</span></div>' +
+    '<div class="bar"><i style="width:' + st.bar + '%"></i></div>' +
+    '<div class="me-bot"><span>' + st.cleared + '/' + st.total + ' Cleared</span><span>' + (GI ? GI.svg('flame', 11) : '') + ' ' + st.streak + 'd · ' + st.doneCh + '/' + st.totalCh + ' Ch</span></div>';
 }
 function startSectionQuiz(groupKey) {
   var g = GROUPS.filter(function (x) { return x[0] === groupKey; })[0];
@@ -1314,36 +1511,37 @@ function startSectionQuiz(groupKey) {
   if (!ps.length) return;
   var sid = 'sec-' + groupKey;
   if (!GEO.byId[sid]) {
-    var pts = [], seen = {};
-    var addPt = function (n, la, ln, s, d, title) {
+    var pts = [], seen = {}, srcMap = {};
+    var addPt = function (n, la, ln, s, d, title, pid) {
       var k = String(n).toLowerCase() + '|' + Math.round(la * 10) + '|' + Math.round(ln * 10);
       if (seen[k]) return; seen[k] = 1;
+      srcMap[n] = pid;
       pts.push([n, la, ln, s || '', (d || '') + ' — [' + title + ']']);
     };
     ps.forEach(function (p) {
-      (p.pts || []).forEach(function (a) { addPt(a[0], a[1], a[2], a[3], a[4], p.title); });
+      (p.pts || []).forEach(function (a) { addPt(a[0], a[1], a[2], a[3], a[4], p.title, p.id); });
       if (isRiverPage(p)) {
         var rnet = GEO.RIVER_NET[p.id] || {};
         (p.lines || []).forEach(function (a) {
           var meta = rnet[a[0]], c = a[1], mid = c && c.length ? c[c.length >> 1] : null;
           var pt = (meta && meta.anchor) || mid || (meta && meta.src);
-          if (pt) addPt(a[0], pt[0], pt[1], a[2], a[3], p.title);
+          if (pt) addPt(a[0], pt[0], pt[1], a[2], a[3], p.title, p.id);
         });
         ((p.remote && p.remote.list) || []).forEach(function (r) {
           var meta = rnet[r[1]];
           var pt = meta && (meta.anchor || (meta.src && meta.mouth ? [(meta.src[0] + meta.mouth[0]) / 2, (meta.src[1] + meta.mouth[1]) / 2] : meta.src));
-          if (pt) addPt(r[1], pt[0], pt[1], r[2], r[3], p.title);
+          if (pt) addPt(r[1], pt[0], pt[1], r[2], r[3], p.title, p.id);
         });
       }
     });
     if (pts.length >= 4) {
       GEO.add({
-        id: sid, group: groupKey, _sec: true,
+        id: sid, group: groupKey, _sec: true, _srcMap: srcMap,
         title: (g ? g[2] : groupKey) + ' — Section Quiz',
         bn: (g ? g[1] : '') + ' · Section Exam',
         world: ps.some(function (p) { return !!p.world; }),
         color: '#0f766e',
-        intro: 'এই Section-এর সব Chapter মিলিয়ে Mixed Exam। 70%+ score করো!',
+        intro: 'এই Section-এর সব Chapter মিলিয়ে Mixed Exam — প্রতিটি সঠিক উত্তর মূল Chapter-এর Progress-এ যোগ হবে।',
         pts: pts
       });
     } else {
@@ -1356,20 +1554,34 @@ function startSectionQuiz(groupKey) {
 
 function quizNext() { if (!Q) return; clearTimeout(autoT); Q.i++; if (Q.i >= Q.qs.length) quizEnd(); else quizAsk(); }
 function quizEnd() {
-  clearInterval(tick); clearTimeout(autoT); var n = Q.qs.length, pc = Math.min(100, Math.round(Q.ok / n * 100)), secs = Math.round((Date.now() - Q.t0) / 1000);
-  var best = store.get('best', {}), key = bestKey(Q.kind), rec = !Q.partial && (best[key] == null || pc > best[key]);
-  if (rec) { best[key] = pc; store.set('best', best); }
+  clearInterval(tick); clearTimeout(autoT); var n = Q.qs.length, pc = exactPct(Q.ok, n), secs = Math.round((Date.now() - Q.t0) / 1000);
   bumpGeoStreak();
-  var GI = window.GEO_ICON, passed = pc >= PASS_MARK;
-  var badgeIc = GI ? GI.svg(passed ? 'trophy' : 'target', 28) : '';
-  var wrong = Q.wrong, kind = Q.kind, again = Q.label === 'weak' ? 'weak' : kind;
+  var statAll = store.get('stat', {});
+  var chProg = pageProg(cur, statAll);
+  var visSyl = cur.items.filter(visible).filter(function (it) { return isSyllabusItem(cur, it); });
+  var visClr = visSyl.filter(function (it) { return isItemCleared(itemStatOf(it, statAll)); }).length;
+  var isFiltered = visSyl.length < chProg.total || !!scope;
+  var GI = window.GEO_ICON;
+  var badgeIc = GI ? GI.svg(chProg.done ? 'trophy' : 'target', 28) : '';
+  var wrong = Q.wrong, kind = Q.kind, again = (Q.label === 'weak' || Q.label === 'rem') ? Q.label : kind;
   var flat = kind === 'order' ? wrong.reduce(function (a, s) { return a.concat(s.items); }, []) : wrong;
   lastQ = { kind: kind, wrong: flat, bks: Q.bks ? Q.wrongBk : null }; Q = null; render(); buildNav(); renderSideMe();
+  var remLeft = remItems().length;
   var row = function (it) { return it.order ? '<div class="row on"><i style="background:#d63f3f"></i><div><b>' + esc(it.n) + '</b><small>' + esc(it.s) + '</small><p>' + esc(it.d) + '</p></div></div>'
     : '<div class="row" data-act="review" tabindex="0" role="button" data-i="' + it.i + '"><i style="background:#d63f3f"></i><div><b>' + esc(it.n) + '</b><small>' + esc(it.s) + '</small><p>' + esc(it.d) + '</p></div></div>'; };
-  panel.innerHTML = '<div class="score"><div class="med ' + (passed ? 'pass' : '') + '">' + badgeIc + '</div><div class="big">' + pc + '%</div><p>' + (n - wrong.length) + '/' + n + ' Correct · Time ' + Math.floor(secs / 60) + ':' + ('0' + secs % 60).slice(-2) + (passed ? ' · <b style="color:#15803d">Chapter Passed</b>' : ' · Pass mark 70%') + (rec ? ' · <b>New Best!</b>' : '') + '</p>' +
-    '<button class="btn" data-act="qstart" data-kind="' + again + '">Try Again</button> ' + (flat.length >= (kind === 'order' ? 4 : 1) ? '<button class="btn ghost" data-act="qwrong">Wrong Only (' + wrong.length + ')</button> ' : '') + '<button class="btn ghost" data-act="study">Back to Study</button></div>' +
-    (wrong.length ? '<h3>ভুল উত্তরগুলো</h3><div class="wrongs">' + wrong.map(row).join('') + '</div>' : '<p class="intro" style="text-align:center">একটাও ভুল হয়নি — দারুণ score!</p>');
+  panel.innerHTML = '<div class="score"><div class="med ' + (chProg.done ? 'pass' : '') + '">' + badgeIc + '</div><div class="big">' + (n - wrong.length) + '<small>/' + n + '</small></div>' +
+    '<p>Quiz Score: <b>' + pc + '%</b> · Time ' + Math.floor(secs / 60) + ':' + ('0' + secs % 60).slice(-2) + '</p>' +
+    '<div class="qprog end">' +
+      '<div class="qp-row"><span>Chapter Progress</span><b class="' + (chProg.done ? 'pass' : '') + '">' + chProg.cleared + '/' + chProg.total + ' · ' + chProg.pctLabel + (chProg.done ? ' ✓ Complete' : '') + '</b></div>' +
+      '<div class="qp-bar' + (chProg.done ? ' done' : '') + '"><i style="width:' + chProg.bar + '%"></i></div>' +
+      (isFiltered && visSyl.length > 0
+        ? '<div class="qp-row sub"><span>Current Filter / Region</span><b class="' + (visClr >= visSyl.length ? 'pass' : '') + '">' + visClr + '/' + visSyl.length + ' · ' + fmtPct(visClr, visSyl.length) + (visClr >= visSyl.length ? ' ✓' : '') + '</b></div>'
+        : '') +
+    '</div>' +
+    (remLeft > 0 ? '<button class="btn" data-act="qstart" data-kind="rem">বাকিগুলো Clear করো (' + remLeft + ')</button> ' : '<button class="btn" data-act="qstart" data-kind="' + again + '">Try Again</button> ') +
+    (flat.length >= (kind === 'order' ? 4 : 1) ? '<button class="btn ghost" data-act="qwrong">Wrong Only (' + wrong.length + ')</button> ' : '') +
+    '<button class="btn ghost" data-act="study">Back to Study</button></div>' +
+    (wrong.length ? '<h3>ভুল উত্তরগুলো</h3><div class="wrongs">' + wrong.map(row).join('') + '</div>' : '<p class="intro" style="text-align:center">' + (chProg.done ? 'দারুণ! পুরো Chapter 100% Complete হয়ে গেছে!' : 'এই Quiz-এ একটাও ভুল হয়নি! বাকিগুলো clear করলে Chapter 100% Complete হবে।') + '</p>');
 }
 function onItemClick(it) {
   if (mode === 'study') { select(it, false); return; }
@@ -1410,15 +1622,17 @@ function foldAllSvg(allOpen) {
   return '<svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" aria-hidden="true"><path d="M5.5 2.5h7a1 1 0 0 1 1 1v7"/><rect x="2.5" y="5.5" width="8" height="8" rx="1"/><path d="M4.5 9.5h4"/>' + (allOpen ? '' : '<path d="M6.5 7.5v4"/>') + '</svg>';
 }
 function buildNav() {
-  var best = store.get('best', {}), open = store.get('open', {}), subjOpen = store.get('subjOpen', {}), lastSub = '';
+  var statAll = store.get('stat', {}), open = store.get('open', {}), subjOpen = store.get('subjOpen', {}), lastSub = '';
   var GI = window.GEO_ICON;
   var h = '<a class="nav-home' + (!cur ? ' on' : '') + '" href="#/"><span class="ic">' + (GI ? GI.svg('home', 14) : '') + '</span><span>Home</span></a>';
-  var subjCounts = {};
+  var subjPages = {};
   GROUPS.forEach(function (g) {
     var ps = GEO.pages.filter(function (p) { return p.group === g[0] && !p._sec; });
-    if (!subjCounts[g[3]]) subjCounts[g[3]] = { d: 0, t: 0 };
-    ps.forEach(function (p) { subjCounts[g[3]].t++; if ((pageBest(p.id, best) || 0) >= PASS_MARK) subjCounts[g[3]].d++; });
+    if (!subjPages[g[3]]) subjPages[g[3]] = [];
+    subjPages[g[3]] = subjPages[g[3]].concat(ps);
   });
+  var subjRolls = {};
+  Object.keys(subjPages).forEach(function (sk) { subjRolls[sk] = rollupPages(subjPages[sk], statAll); });
   GROUPS.forEach(function (g) {
     var ps = GEO.pages.filter(function (p) { return p.group === g[0] && !p._sec; }); if (!ps.length) return;
     if (g[3] !== lastSub) {
@@ -1426,19 +1640,19 @@ function buildNav() {
       lastSub = g[3];
       var S = SUBJECTS.filter(function (s) { return s[0] === g[3]; })[0];
       var sOpen = subjOpen[g[3]] !== false || (cur && cur.group && GROUPS.some(function (x) { return x[0] === cur.group && x[3] === g[3]; }));
-      var sc = subjCounts[g[3]] || { d: 0, t: 0 };
-      h += '<div class="sgrp' + (sOpen ? '' : ' shut') + '" data-s="' + g[3] + '"><button class="subj" aria-expanded="' + sOpen + '">' +
+      var sr = subjRolls[g[3]] || { cleared: 0, total: 0, pctLabel: '0%', doneCh: 0, totalCh: 0 };
+      h += '<div class="sgrp' + (sOpen ? '' : ' shut') + '" data-s="' + g[3] + '"><button class="subj" aria-expanded="' + sOpen + '" title="' + sr.cleared + '/' + sr.total + ' Cleared · ' + sr.doneCh + '/' + sr.totalCh + ' Chapters 100%">' +
         (GI ? '<span class="sic">' + GI.subj(g[3], 14) + '</span>' : '') +
-        '<span class="stx">' + (S ? S[1] : g[3]) + '</span><small>' + sc.d + '/' + sc.t + '</small><i>' + (sOpen ? '−' : '＋') + '</i></button>';
+        '<span class="stx">' + (S ? S[1] : g[3]) + '</span><small>' + sr.pctLabel + '</small><i>' + (sOpen ? '−' : '＋') + '</i></button>';
     }
-    var gDone = ps.filter(function (p) { return (pageBest(p.id, best) || 0) >= PASS_MARK; }).length;
+    var gRoll = rollupPages(ps, statAll);
     var isOpen = open[g[0]] || (cur && cur.group === g[0]);
-    h += '<div class="grp' + (isOpen ? '' : ' shut') + '" data-g="' + g[0] + '"><button><span class="gtx">' + g[1] + '</span><small>' + gDone + '/' + ps.length + '</small><i>' + (isOpen ? '−' : '＋') + '</i></button><div class="links">' + ps.map(function (p) {
-      var b = pageBest(p.id, best), pass = b !== null && b >= PASS_MARK;
-      return '<a href="#/' + p.id + '" data-id="' + p.id + '"' + (cur === p ? ' class="on"' : '') + '>' +
+    h += '<div class="grp' + (isOpen ? '' : ' shut') + '" data-g="' + g[0] + '"><button title="' + gRoll.cleared + '/' + gRoll.total + ' Cleared · ' + gRoll.doneCh + '/' + gRoll.totalCh + ' Chapters 100%"><span class="gtx">' + g[1] + '</span><small>' + gRoll.pctLabel + '</small><i>' + (isOpen ? '−' : '＋') + '</i></button><div class="links">' + ps.map(function (p) {
+      var pr = pageProg(p, statAll);
+      return '<a href="#/' + p.id + '" data-id="' + p.id + '"' + (cur === p ? ' class="on"' : '') + ' title="' + pr.cleared + '/' + pr.total + ' Cleared">' +
         '<span class="ic">' + (GI ? GI.page(p, 14) : '') + '</span>' +
         '<span class="tx">' + esc(p.title) + '<small>' + esc(p.bn || '') + '</small></span>' +
-        (pass ? '<span class="st pass">' + (GI ? GI.svg('check', 11) : '') + b + '%</span>' : (b !== null ? '<span class="st">' + b + '%</span>' : '')) + '</a>';
+        (pr.done ? '<span class="st pass">' + (GI ? GI.svg('check', 11) : '') + '100%</span>' : (pr.cleared > 0 ? '<span class="st">' + pr.pctLabel + '</span>' : '')) + '</a>';
     }).join('') + '</div></div>';
   });
   if (lastSub) h += '</div>';
@@ -1459,25 +1673,27 @@ function syncHomeAll() {
   b.title = open ? 'Collapse All' : 'Expand All'; b.setAttribute('aria-label', b.title);
 }
 function renderHome() {
-  var GI = window.GEO_ICON, st = geoStats(), best = st.best;
+  var GI = window.GEO_ICON, st = geoStats(), statAll = st.stat;
   var savedShut = store.get('hshut2', null);
   var h = '<div class="hero">' +
-    '<div class="hero-t"><h1>GeoOnline Map Atlas</h1><p>Chapter-wise পড়ো, Quiz Contest-এ 70%+ score করে Progress complete করো</p></div>' +
+    '<div class="hero-t"><h1>GeoOnline Map Atlas</h1><p>প্রতিটি Chapter-এর সব জায়গা 100% clear করো — Micro থেকে Macro পর্যন্ত Exact Progress</p></div>' +
     '<div class="hero-r"><div class="stats">' +
-    '<div><b>' + st.pct + '%</b><span>Progress</span></div>' +
-    '<div><b>' + st.done + '/' + st.total + '</b><span>Chapters</span></div>' +
-    '<div><b>' + st.avg + '%</b><span>Avg Score</span></div>' +
+    '<div><b>' + st.pctLabel + '</b><span>Progress</span></div>' +
+    '<div><b>' + st.doneCh + '/' + st.totalCh + '</b><span>Chapters</span></div>' +
+    '<div><b>' + st.cleared.toLocaleString() + '/' + st.total.toLocaleString() + '</b><span>Cleared</span></div>' +
     '<div><b>' + st.streak + 'd</b><span>Streak</span></div>' +
     '</div>' +
-    (st.next ? '<a class="btn cta" href="#/' + st.next.id + '"><span>' + (st.done ? 'Continue' : 'শুরু করো') + ': ' + esc(st.next.title) + '</span>' + (GI ? GI.svg('arrowRight', 14) : '→') + '</a>' : '') +
+    (st.next ? '<a class="btn cta" href="#/' + st.next.id + '"><span>' + (st.cleared ? 'Continue' : 'শুরু করো') + ': ' + esc(st.next.title) + '</span>' + (GI ? GI.svg('arrowRight', 14) : '→') + '</a>' : '') +
     '<button id="homeFoldAll" type="button" class="fold-all" title="Expand All" aria-label="Expand All"></button></div></div>';
 
-  var subjStats = {};
+  var subjPages = {};
   GROUPS.forEach(function (g) {
     var ps = GEO.pages.filter(function (p) { return p.group === g[0] && !p._sec; });
-    if (!subjStats[g[3]]) subjStats[g[3]] = { d: 0, t: 0 };
-    ps.forEach(function (p) { subjStats[g[3]].t++; if ((pageBest(p.id, best) || 0) >= PASS_MARK) subjStats[g[3]].d++; });
+    if (!subjPages[g[3]]) subjPages[g[3]] = [];
+    subjPages[g[3]] = subjPages[g[3]].concat(ps);
   });
+  var subjRolls = {};
+  Object.keys(subjPages).forEach(function (sk) { subjRolls[sk] = rollupPages(subjPages[sk], statAll); });
 
   var lastSub = '', gi = 0;
   GROUPS.forEach(function (g) {
@@ -1485,31 +1701,30 @@ function renderHome() {
     if (g[3] !== lastSub) {
       lastSub = g[3];
       var S = SUBJECTS.filter(function (s) { return s[0] === g[3]; })[0];
-      var ss = subjStats[g[3]] || { d: 0, t: 0 }, sp = ss.t ? Math.round(ss.d / ss.t * 100) : 0;
+      var sr = subjRolls[g[3]] || { cleared: 0, total: 0, pctLabel: '0%', bar: 0, doneCh: 0, totalCh: 0 };
       if (S) {
         h += '<div class="hsubj">' +
           '<span class="hsubj-ic">' + (GI ? GI.subj(S[0], 15) : '') + '</span>' +
           '<h2>' + S[1] + '</h2><small class="hsubj-en">' + S[2] + '</small>' +
-          '<span class="hsubj-prog"><span class="mbar"><i style="width:' + sp + '%"></i></span><b>' + ss.d + '/' + ss.t + ' · ' + sp + '%</b></span></div>';
+          '<span class="hsubj-prog" title="' + sr.doneCh + '/' + sr.totalCh + ' Chapters 100% Complete"><span class="mbar"><i style="width:' + sr.bar + '%"></i></span><b>' + sr.cleared.toLocaleString() + '/' + sr.total.toLocaleString() + ' · ' + sr.pctLabel + '</b></span></div>';
       }
     }
-    var gDone = ps.filter(function (p) { return (pageBest(p.id, best) || 0) >= PASS_MARK; }).length;
-    var gPct = Math.round(gDone / ps.length * 100);
+    var gRoll = rollupPages(ps, statAll);
     var isShut = savedShut ? !!savedShut[g[0]] : gi > 0;
     gi++;
     h += '<section class="hsec' + (isShut ? ' shut' : '') + '" data-h="' + g[0] + '">' +
       '<h3 class="fold-h"><button type="button" class="fold-t" data-hx="' + g[0] + '" aria-expanded="' + (!isShut) + '">' +
-      '<span class="ft-title">' + g[1] + '</span><small>' + g[2] + ' · ' + gDone + '/' + ps.length + ' (' + gPct + '%)</small><i aria-hidden="true">' + (isShut ? '＋' : '−') + '</i></button>' +
+      '<span class="ft-title">' + g[1] + '</span><small>' + g[2] + ' · ' + gRoll.cleared + '/' + gRoll.total + ' (' + gRoll.pctLabel + ') · ' + gRoll.doneCh + '/' + gRoll.totalCh + ' Ch</small><i aria-hidden="true">' + (isShut ? '＋' : '−') + '</i></button>' +
       (g[0] !== 'mix' ? '<button type="button" class="sec-qz" data-secquiz="' + g[0] + '" title="এই Section-এর সব Chapter মিলিয়ে Quiz">Section Quiz ' + (GI ? GI.svg('arrowUpRight', 12) : '') + '</button>' : '') +
       '</h3>' +
       '<div class="cards">' + ps.map(function (p) {
-        var b = pageBest(p.id, best), pass = b !== null && b >= PASS_MARK, pctVal = b || 0;
-        return '<a class="tile' + (pass ? ' done' : '') + '" href="#/' + p.id + '">' +
-          '<span class="tile-ic">' + (pass && GI ? GI.svg('check', 14) : (GI ? GI.page(p, 15) : '')) + '</span>' +
-          '<span class="tile-name"><b>' + esc(p.title) + '</b><small>' + esc(p.bn || '') + ' · ' + countOf(p) + ' places</small></span>' +
+        var pr = pageProg(p, statAll);
+        return '<a class="tile' + (pr.done ? ' done' : '') + '" href="#/' + p.id + '">' +
+          '<span class="tile-ic">' + (pr.done && GI ? GI.svg('check', 14) : (GI ? GI.page(p, 15) : '')) + '</span>' +
+          '<span class="tile-name"><b>' + esc(p.title) + '</b><small>' + esc(p.bn || '') + ' · ' + pr.cleared + '/' + pr.total + ' cleared</small></span>' +
           '<span class="tile-meta">' +
-          '<span class="tbar"><i style="width:' + pctVal + '%"></i></span>' +
-          '<small class="tile-ct' + (pass ? ' pass' : '') + '">' + (pass ? b + '%' : (b !== null ? b + '%' : '0%')) + '</small>' +
+          '<span class="tbar"><i style="width:' + pr.bar + '%"></i></span>' +
+          '<small class="tile-ct' + (pr.done ? ' pass' : '') + '">' + pr.pctLabel + '</small>' +
           '<span class="tile-qz" data-quiz="' + p.id + '">Quiz ' + (GI ? GI.svg('arrowUpRight', 11) : '→') + '</span></span></a>';
       }).join('') + '</div></section>';
   });
@@ -1562,12 +1777,12 @@ function buildMix() {
   [['mix-in', 'India Geography Mega Challenge', 'পুরো ভারতের ভূগোল — সব বিষয় মিলিয়ে', false, function (p) { return !p.world && !isCul(p) && !isBk(p); }],
    ['mix-w', 'World Geography Mega Challenge', 'পুরো বিশ্বের ভূগোল — সব বিষয় মিলিয়ে', true, function (p) { return p.world && !isCul(p) && !isBk(p); }],
    ['mix-cul', 'Art, Culture & History Mega Challenge', 'শিল্প-সংস্কৃতি ও ইতিহাস — সব বিষয় মিলিয়ে', false, isCul]].forEach(function (m) {
-    var pts = [], seen = {}, reg = [];
+    var pts = [], seen = {}, reg = [], srcMap = {};
     GEO.pages.forEach(function (p) { if (p.group === 'mix' || !m[4](p)) return; var R = regRec(p); p.pts.forEach(function (a, i) {
       var k = String(a[0]).toLowerCase().replace(/\(.*?\)|[^a-z]/g, '') + '|' + Math.round(a[1] * 10) + '|' + Math.round(a[2] * 10);
-      if (seen[k]) return; seen[k] = 1; pts.push([a[0], a[1], a[2], a[3], (a[4] || '') + ' — [' + p.title + ']']); reg.push(R && R.pts ? R.pts[i] : '-'); }); });
+      if (seen[k]) return; seen[k] = 1; srcMap[a[0]] = p.id; pts.push([a[0], a[1], a[2], a[3], (a[4] || '') + ' — [' + p.title + ']']); reg.push(R && R.pts ? R.pts[i] : '-'); }); });
     if (RG && pts.length) RG.p[m[0]] = { pts: reg.join(' '), n: [pts.length, 0, 0] };   // regions travel with the copied pins
-    if (pts.length) GEO.add({ id: m[0], group: 'mix', title: m[1], bn: m[2], icon: '', world: m[3], color: '#7b2cbf', intro: 'সব map-এর জায়গা একসঙ্গে — Exam style random quiz। Quiz mode-এ গিয়ে খেলো।', pts: pts });
+    if (pts.length) GEO.add({ id: m[0], group: 'mix', _srcMap: srcMap, title: m[1], bn: m[2], icon: '', world: m[3], color: '#7b2cbf', intro: 'সব map-এর জায়গা একসঙ্গে — Exam style random quiz। প্রতিটি সঠিক উত্তর মূল Chapter-এ যোগ হবে।', pts: pts });
   });
 }
 function gsearch(q) {
@@ -1605,7 +1820,7 @@ panel.addEventListener('click', function (e) {
   else if (a === 'qnext') quizNext();
   else if (a === 'ord') orderPick(+t.dataset.i);
   else if (a === 'ordreset') { if (Q && !Q.lock) { Q.pick = []; quizPanel(); } }
-  else if (a === 'qreset') { var s = store.get('stat', {}); delete s[cur.id]; store.set('stat', s); quizSetup(); }
+  else if (a === 'qreset') { if (confirm('এই Chapter-এর Quiz Progress reset করবে?')) { var s = store.get('stat', {}); delete s[cur.id]; store.set('stat', s); buildNav(); quizSetup(); } }
   else if (a === 'qskip') { if (Q && !Q.lock) reveal(); }
   else if (a === 'qhint') { var hEl = $('#hint') || panel.querySelector('.hint'); if (hEl && Q) { var ty = Q.cur.p.types && Q.cur.p.types[Q.cur.t] ? Q.cur.p.types[Q.cur.t][0] : ''; hEl.textContent = 'Hint: ' + ([Q.kind === 'name' ? '' : Q.cur.s, ty].filter(Boolean).join(' · ') || 'No hint available'); } }
   else if (a === 'qquit') { var done = Q ? Q.i + (Q.lock ? 1 : 0) : 0; if (done > 0) { Q.qs = Q.qs.slice(0, done); quizEnd(); } else setMode('quiz'); }

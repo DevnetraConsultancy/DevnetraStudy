@@ -211,5 +211,5 @@ GEO.add({
   id: 'w-countries', group: 'w-hum', title: 'Countries of the World', bn: 'বিশ্বের দেশ', icon: '🌍', world: true,
   intro: 'দেশে ক্লিক করো — নাম ও অঞ্চল দেখাবে। কুইজে ফাঁকা বিশ্ব-ম্যাপে দেশ চিনতে হবে। (ভারতের সীমানা সরকারি মানচিত্র অনুযায়ী বসানো; খুব ছোট দ্বীপরাষ্ট্র বাদ)',
   types: { asia: ['Asia', '#e4572e'], europe: ['Europe', '#1565c0'], africa: ['Africa', '#f9a825'], northamerica: ['North America', '#7b2cbf'], southamerica: ['South America', '#2e7d32'], oceania: ['Oceania', '#ad1457'] },
-  remote: { src: 'countries', n: 175 }
+  remote: { src: 'countries', n: 176 }
 });

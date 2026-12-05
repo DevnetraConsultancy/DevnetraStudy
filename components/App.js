@@ -14,7 +14,7 @@ const CFG = {
   units: UNITS,
   name: ['Math Champion', 'SSC Quantitative Aptitude'],
   title: 'Math Champion',
-  sub: 'Chapter-wise পড়ো, Quiz Contest-এ 70%+ score করে Progress complete করো',
+  sub: 'সব Question Type 100% clear করে Chapter, Section ও পুরো Math complete করো',
   dock: 'math',
 };
 
