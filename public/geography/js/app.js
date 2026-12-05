@@ -976,7 +976,7 @@ function bPopHtml() {
 function bSave() { store.set('bstyle', bst); }
 function initBoundsUI() {
   var btn = $('#bBtn'), pop = $('#bPop');
-  var open = function (on) { pop.classList.toggle('on', on); btn.classList.toggle('on', on); if (on) pop.innerHTML = bPopHtml(); };
+  var open = function (on) { if (on) closePrintPop(); pop.classList.toggle('on', on); btn.classList.toggle('on', on); if (on) pop.innerHTML = bPopHtml(); };
   btn.onclick = function (e) { e.stopPropagation(); open(!pop.classList.contains('on')); };
   document.addEventListener('click', function (e) { if (!e.target.closest('#bPop') && !e.target.closest('#bBtn')) open(false); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') open(false); });
@@ -1234,11 +1234,6 @@ function renderPanel() {
   if (mode === 'quiz') { if (Q) quizPanel(); else quizSetup(); return; }
   var ex = extHtml(), ch = chipsHtml();
   panel.innerHTML = fold('intro', 'Overview', '<p class="intro">' + esc(cur.intro || '') + '</p>') + (ex ? fold('ext', 'Empire Extent', ex) : '') + (ch ? fold('chips', 'Filter by Type', ch) : '') +
-    fold('print', 'Print / Blank Map Practice', '<p class="intro">Map paper-এ print বা PDF করো (Print dialog-এ "Save as PDF")।</p><div class="prow">' +
-      '<button data-act="print" data-k="num">Numbered Map<small>Next page-এ Answer Key</small></button>' +
-      '<button data-act="print" data-k="dot">Dots Only<small>নাম লিখে practice</small></button>' +
-      '<button data-act="print" data-k="blank">Blank Outline<small>শুধু border</small></button>' +
-      '<button data-act="print" data-k="named">Named Sheet<small>Revision sheet</small></button></div>', false) +
     scopeHtml() + '<input id="q" class="find" placeholder="এই page-এ Search করো… (' + cur.items.filter(inScope).length + ')"><div id="list" class="list"></div>';
   fillList('');
   $('#q').addEventListener('input', function (e) { fillList(e.target.value); });
@@ -1275,6 +1270,284 @@ function printMap(kind) {   // num: numbered pins + answer key · dot: unnamed d
   };
   window.addEventListener('afterprint', done);
   setTimeout(function () { window.print(); setTimeout(done, 400); }, 700);   // give the outline base a moment to draw; some browsers never fire afterprint
+}
+
+/* ---------------- top-bar Print popover (beside Style) ---------------- */
+var closePrintPop = function () {};
+function initPrintUI() {
+  var btn = $('#pBtn'), pop = $('#pPop');
+  if (!btn || !pop) return;
+  var open = function (on) {
+    pop.classList.toggle('on', on);
+    btn.classList.toggle('on', on);
+    if (on) {
+      var bp = $('#bPop'), bb = $('#bBtn');
+      if (bp) bp.classList.remove('on');
+      if (bb) bb.classList.remove('on');
+      pop.innerHTML = '<div class="bhead"><b>Print / Blank Map Practice</b><button type="button" data-px="close" aria-label="বন্ধ">✕</button></div>' +
+        '<p class="pp-intro">Map paper-এ print বা PDF করো (Print dialog-এ "Save as PDF")।</p>' +
+        '<div class="prow">' +
+          '<button type="button" data-pk="num">Numbered Map<small>Next page-এ Answer Key</small></button>' +
+          '<button type="button" data-pk="dot">Dots Only<small>নাম লিখে practice</small></button>' +
+          '<button type="button" data-pk="blank">Blank Outline<small>শুধু border</small></button>' +
+          '<button type="button" data-pk="named">Named Sheet<small>Revision sheet</small></button>' +
+        '</div>';
+    }
+  };
+  closePrintPop = function () { open(false); };
+  btn.onclick = function (e) { e.stopPropagation(); open(!pop.classList.contains('on')); };
+  document.addEventListener('click', function (e) { if (!e.target.closest('#pPop') && !e.target.closest('#pBtn')) open(false); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') open(false); });
+  pop.addEventListener('click', function (e) {
+    e.stopPropagation();
+    var b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.px === 'close') { open(false); return; }
+    if (b.dataset.pk) { open(false); printMap(b.dataset.pk); }
+  });
+}
+
+/* ---------------- top-bar Info modal (UPSC · WBCS · SSC Master Sheet) ---------------- */
+var closeInfoModal = function () {};
+function autoChapterRecords(p) {
+  var recs = [];
+  if (!p || !p.items || !p.items.length) return recs;
+  var items = p.items.filter(function (it) { return isSyllabusItem(p, it); });
+
+  // 1. Census choropleth maps: automatic Top / Bottom / India average records
+  if (p.remote && p.remote.metric && GEO.CENSUS && GEO.CENSUS.metrics[p.remote.metric]) {
+    var CE = GEO.CENSUS, m = p.remote.metric, M = CE.metrics[m], fmt = function (v) { return Number(v).toLocaleString('en-IN'); };
+    var unit = m === 'pop' ? '' : (M.unit === '%' ? '%' : M.unit === '/km²' ? ' /km²' : '');
+    var ranked = Object.keys(CE.states).filter(function (k) { return CE.states[k][m] != null; })
+      .sort(function (a, b) { return CE.states[b][m] - CE.states[a][m]; });
+    var nmOf = function (k) { return (p.remote.info && p.remote.info[k] && p.remote.info[k][0]) || k; };
+    if (ranked.length) {
+      var hi = ranked[0], lo = ranked[ranked.length - 1];
+      recs.push(['Highest in India', nmOf(hi) + ' (' + fmt(CE.states[hi][m]) + unit + ')', 'Top 3: ' + ranked.slice(0, 3).map(function (k) { return nmOf(k) + ' (' + fmt(CE.states[k][m]) + unit + ')'; }).join(' · ')]);
+      recs.push(['Lowest in India', nmOf(lo) + ' (' + fmt(CE.states[lo][m]) + unit + ')', 'Bottom 3: ' + ranked.slice(-3).reverse().map(function (k) { return nmOf(k) + ' (' + fmt(CE.states[k][m]) + unit + ')'; }).join(' · ')]);
+      recs.push(['All-India Average (Census 2011)', fmt(CE.india[m]) + unit, M.label + ' — ' + ranked.length + ' States & UTs ranked.']);
+    }
+    return recs;
+  }
+
+  // 2. International Grouping maps: automatic Members / Observers / India status
+  if (p.remote && p.remote.src === 'grouping' && GEO.GROUPINGS && GEO.GROUPINGS[p.remote.g]) {
+    var GR = GEO.GROUPINGS[p.remote.g];
+    var mem = GR.members || [], obs = GR.observers || [], part = GR.partners || [], app = GR.applicants || [];
+    var indRole = mem.indexOf('India') >= 0 ? 'Full Member' : obs.indexOf('India') >= 0 ? 'Observer' : part.indexOf('India') >= 0 ? 'Dialogue / Partner' : app.indexOf('India') >= 0 ? 'Applicant' : 'Not a Member';
+    recs.push(['Total Members', mem.length + ' Member Countries', (obs.length ? obs.length + ' Observers' : '') + (part.length ? (obs.length ? ' · ' : '') + part.length + ' Partners' : '') + (app.length ? ' · ' + app.length + ' Applicants' : '') || 'Official full members shown on map.']);
+    recs.push(['India\'s Status', indRole, (GR.notes && GR.notes.India) || 'Check India\'s strategic engagement in this grouping.']);
+    if (obs.length) recs.push(['Observers (' + obs.length + ')', obs.slice(0, 6).join(', ') + (obs.length > 6 ? '…' : ''), 'Observer countries/states.']);
+    if (part.length) recs.push(['Partners (' + part.length + ')', part.slice(0, 6).join(', ') + (part.length > 6 ? '…' : ''), 'Dialogue / partner states.']);
+    return recs;
+  }
+
+  // 3. Smart Superlative & High-Yield Extractor for every chapter
+  var BUCKETS = [
+    ['Largest / Longest', /\b(largest|longest|biggest|widest|vastest)\b/i],
+    ['Smallest / Shortest / Lowest', /\b(smallest|shortest|lowest|driest|tiniest)\b/i],
+    ['Highest / Tallest / Deepest', /\b(highest|tallest|deepest|wettest)\b/i],
+    ['Man-Made / Artificial', /\b(man-made|manmade|artificial|canal|barrage|reservoir|dam|dockyard|constructed|built by)\b/i],
+    ['Oldest / First / Only', /\b(oldest|earliest|first|1st|only\s+(?:active|floating|natural|riverine|mixed|country|state|indian|site|lake|national))\b/i],
+    ['UNESCO / Ramsar / Special Record', /\b(unesco|ramsar|world heritage|montreux|gi tag|biosphere|capital of|sorrow of|niagara|ruhr|granar)\b/i]
+  ];
+  var used = {};
+  BUCKETS.forEach(function (bk) {
+    var hits = [];
+    items.forEach(function (it) {
+      var txt = [it.d, it.s, it.dt && it.dt.idea, it.dt && it.dt.more].filter(Boolean).join(' · ');
+      if (bk[1].test(txt) && hits.length < 4) {
+        if (!used[bk[0] + '|' + it.n]) { used[bk[0] + '|' + it.n] = 1; hits.push(it); }
+      }
+    });
+    if (hits.length) {
+      var first = hits[0];
+      var sub = hits.length > 1
+        ? hits.map(function (x) { return x.n + (x.d ? ' — ' + x.d.slice(0, 95) + (x.d.length > 95 ? '…' : '') : ''); }).join(' | ')
+        : (first.d || first.s || '');
+      recs.push([bk[0], hits.map(function (x) { return x.n; }).slice(0, 3).join(' · '), sub]);
+    }
+  });
+  return recs;
+}
+function chapterDistributionHtml(p) {
+  if (!p || !p.items || !p.items.length) return '';
+  var items = p.items.filter(function (it) { return isSyllabusItem(p, it); });
+  var h = '';
+  // Category/type breakdown
+  if (p.types) {
+    var tRows = Object.keys(p.types).map(function (k) {
+      if (p.hideTypes && p.hideTypes.indexOf(k) >= 0) return null;
+      var c = items.filter(function (it) { return it.t === k; }).length;
+      return c ? [p.types[k][0], p.types[k][1], c] : null;
+    }).filter(Boolean).sort(function (a, b) { return b[2] - a[2]; });
+    if (tRows.length >= 2) {
+      h += '<div class="im-dist-box"><h4>Category Breakdown</h4><div class="im-pills">' +
+        tRows.map(function (r) { return '<span class="im-pill"><i style="background:' + r[1] + '"></i>' + esc(r[0]) + '<b>' + r[2] + '</b></span>'; }).join('') +
+        '</div></div>';
+    }
+  }
+  // Top States / Continents breakdown (high-yield for "maximum in which state?" questions)
+  if (RG) {
+    var cnt = {}, pre = p.world ? 'c:' : 's:';
+    items.forEach(function (it) {
+      (it.rk || []).forEach(function (k) { if (k.indexOf(pre) === 0) cnt[k] = (cnt[k] || 0) + 1; });
+    });
+    var keys = Object.keys(cnt).sort(function (a, b) { return cnt[b] - cnt[a]; }).slice(0, 10);
+    if (keys.length >= 2) {
+      var labelOf = function (k) { var code = k.slice(2); return pre === 's:' ? (RG.states[code] || code) : (RG.cont[code] || code); };
+      h += '<div class="im-dist-box"><h4>' + (p.world ? 'Continent Distribution' : 'Top States / UTs (Maximum Count)') + '</h4><div class="im-pills">' +
+        keys.map(function (k, idx) { return '<span class="im-pill' + (idx === 0 ? ' top' : '') + '">' + esc(labelOf(k)) + '<b>' + cnt[k] + '</b></span>'; }).join('') +
+        '</div></div>';
+    }
+  }
+  return h ? '<div class="im-dist">' + h + '</div>' : '';
+}
+function itemExtraSummary(it, p) {
+  var parts = [];
+  if (it.rn) {
+    var rn = it.rn;
+    if (rn.src && rn.mouth) parts.push('Flow: ' + rn.src[2] + ' → ' + rn.mouth[2]);
+    if (rn.parent) parts.push((rn.role === 'dist' ? 'Distributary of ' : rn.role === 'head' ? 'Headstream of ' : (rn.bank === 'L' ? 'Left-bank trib. of ' : rn.bank === 'R' ? 'Right-bank trib. of ' : 'Trib. of ')) + rn.parent);
+  }
+  if (it.d) parts.push(it.d);
+  if (it.dt) {
+    if (it.dt.old) parts.push('Old name: ' + it.dt.old);
+    if (it.dt.idea) parts.push('Core idea: ' + it.dt.idea);
+    if (it.dt.books && it.dt.books.length) parts.push('Works: ' + it.dt.books.map(function (b) { return b.t + (b.y ? ' (' + b.y + ')' : ''); }).join(', '));
+  }
+  if (it.x && it.x.length) parts.push(it.x.slice(0, 4).join(' · '));
+  return parts.join(' · ');
+}
+function buildInfoHtml(p) {
+  var cap = (window.GEO_INFO || {})[p.id] || null;
+  var items = (p.items || []).filter(function (it) { return isSyllabusItem(p, it); });
+  var records = cap && cap.records && cap.records.length ? cap.records : autoChapterRecords(p);
+  var sub = (cap && cap.sub) || ((p.bn ? p.bn + ' · ' : '') + 'UPSC · WBCS · SSC Complete One-Page Revision Sheet');
+  var statAll = store.get('stat', {});
+  var pr = pageProg(p, statAll);
+
+  var h = '<div class="im-box">' +
+    '<header class="im-head">' +
+      '<div class="im-ht">' +
+        '<h2 id="infoTitle">' + esc(p.title) + ' — Master Info Sheet</h2>' +
+        '<small>' + esc(sub) + ' · ' + items.length + ' items · Progress ' + pr.cleared + '/' + pr.total + ' (' + pr.pctLabel + ')</small>' +
+      '</div>' +
+      '<div class="im-acts">' +
+        '<input id="infoFind" type="search" placeholder="Search notes &amp; table…">' +
+        '<button type="button" class="im-btn" data-ix="print">Print / PDF</button>' +
+        '<button type="button" class="im-x" data-ix="close" aria-label="Close">✕</button>' +
+      '</div>' +
+    '</header>' +
+    '<div class="im-body" id="infoBody">';
+
+  if (p.intro) {
+    h += '<p class="im-intro">' + esc(p.intro) + '</p>';
+  }
+
+  if (records.length) {
+    h += '<section class="im-sec"><h3>Superlatives, Records &amp; Must-Know Facts <small>(Largest · Smallest · Highest · Man-Made · First)</small></h3>' +
+      '<div class="im-grid">' + records.map(function (r) {
+        return '<div class="im-card"><small>' + esc(r[0]) + '</small><b>' + esc(r[1]) + '</b>' + (r[2] ? '<p>' + esc(r[2]) + '</p>' : '') + '</div>';
+      }).join('') + '</div></section>';
+  }
+
+  if (cap && cap.tables && cap.tables.length) {
+    cap.tables.forEach(function (tb) {
+      h += '<section class="im-sec"><h3>' + esc(tb.title) + '</h3><div class="im-tw"><table class="im-tbl"><thead><tr>' +
+        tb.head.map(function (x) { return '<th>' + esc(x) + '</th>'; }).join('') +
+        '</tr></thead><tbody>' + tb.rows.map(function (row) {
+          return '<tr>' + row.map(function (c, ci) { return ci === 0 ? '<td><b>' + esc(c) + '</b></td>' : '<td>' + esc(c) + '</td>'; }).join('') + '</tr>';
+        }).join('') + '</tbody></table></div></section>';
+    });
+  }
+
+  if (cap && cap.traps && cap.traps.length) {
+    h += '<section class="im-sec"><h3>UPSC / SSC Exam Traps &amp; One-Liners</h3><ul class="im-traps">' +
+      cap.traps.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') +
+      '</ul></section>';
+  }
+
+  h += chapterDistributionHtml(p);
+
+  if (items.length) {
+    var sorted = items.slice().sort(function (a, b) {
+      var ta = p.types && p.types[a.t] ? p.types[a.t][0] : '';
+      var tb = p.types && p.types[b.t] ? p.types[b.t][0] : '';
+      return ta.localeCompare(tb) || a.n.localeCompare(b.n);
+    });
+    h += '<section class="im-sec"><h3>Complete Chapter Reference Table <small>(' + sorted.length + ' items — নাম click করলে map-এ যাবে)</small></h3>' +
+      '<div class="im-tw"><table class="im-tbl im-all" id="infoTbl"><thead><tr><th>#</th><th>Name</th>' +
+      (p.types ? '<th>Category</th>' : '') + '<th>Location / Meta</th><th>Complete Exam Notes</th></tr></thead><tbody>' +
+      sorted.map(function (it, idx) {
+        var cat = p.types && p.types[it.t] ? p.types[it.t][0] : '';
+        var loc = (it.dt && it.dt.era ? it.dt.era + ' · ' : '') + (it.s || '');
+        var note = itemExtraSummary(it, p);
+        return '<tr data-itxt="' + esc((it.n + ' ' + cat + ' ' + loc + ' ' + note).toLowerCase()) + '">' +
+          '<td>' + (idx + 1) + '</td>' +
+          '<td><button type="button" class="im-jump" data-ij="' + it.i + '">' + esc(it.n) + '</button></td>' +
+          (p.types ? '<td><span class="im-cat">' + esc(cat) + '</span></td>' : '') +
+          '<td>' + esc(loc) + '</td>' +
+          '<td>' + esc(note) + '</td></tr>';
+      }).join('') + '</tbody></table></div></section>';
+  }
+
+  h += '</div></div>';
+  return h;
+}
+function initInfoUI() {
+  var btn = $('#infoBtn'), modal = $('#infoModal');
+  if (!btn || !modal) return;
+  var open = function (on) {
+    if (on && !cur) return;
+    if (on) {
+      closePrintPop();
+      var bp = $('#bPop'), bb = $('#bBtn');
+      if (bp) bp.classList.remove('on');
+      if (bb) bb.classList.remove('on');
+      modal.innerHTML = cur.items ? buildInfoHtml(cur) : '<div class="im-box"><header class="im-head"><h2>Loading…</h2><button type="button" class="im-x" data-ix="close">✕</button></header><div class="im-body"><p class="im-intro">Map data load হচ্ছে…</p></div></div>';
+    }
+    modal.classList.toggle('on', on);
+    btn.classList.toggle('on', on);
+    modal.setAttribute('aria-hidden', !on);
+    document.body.classList.toggle('modal-open', on);
+  };
+  closeInfoModal = function () { open(false); };
+  btn.onclick = function () { open(!modal.classList.contains('on')); };
+  modal.addEventListener('click', function (e) {
+    if (e.target === modal) { open(false); return; }
+    var x = e.target.closest('[data-ix]');
+    if (x) {
+      if (x.dataset.ix === 'close') open(false);
+      else if (x.dataset.ix === 'print') {
+        document.body.classList.add('printing-info');
+        var fin = function () { window.removeEventListener('afterprint', fin); document.body.classList.remove('printing-info'); };
+        window.addEventListener('afterprint', fin);
+        setTimeout(function () { window.print(); setTimeout(fin, 400); }, 100);
+      }
+      return;
+    }
+    var j = e.target.closest('[data-ij]');
+    if (j && cur && cur.items) {
+      var it = cur.items[+j.dataset.ij];
+      open(false);
+      if (it) { if (mode !== 'study') setMode('study'); select(it, true); }
+    }
+  });
+  modal.addEventListener('input', function (e) {
+    if (e.target.id !== 'infoFind') return;
+    var q = e.target.value.trim().toLowerCase();
+    var rows = modal.querySelectorAll('#infoTbl tbody tr');
+    for (var i = 0; i < rows.length; i++) {
+      rows[i].hidden = !!(q && rows[i].dataset.itxt.indexOf(q) < 0);
+    }
+    var cards = modal.querySelectorAll('.im-card');
+    for (var c = 0; c < cards.length; c++) {
+      cards[c].hidden = !!(q && cards[c].textContent.toLowerCase().indexOf(q) < 0);
+    }
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && modal.classList.contains('on')) open(false);
+  });
 }
 
 /* ---------------- quiz ---------------- */
@@ -1733,6 +2006,7 @@ function renderHome() {
   syncHomeAll();
 }
 function go() {
+  closePrintPop(); closeInfoModal();
   var m = location.hash.replace(/^#\/?/, '').split('/'), id = m[0], wantQuiz = m[1] === 'quiz', want = m[1] === 'at' ? decodeURIComponent(m[2] || '') : '';
   var p = GEO.byId[id] || null; cur = p; Q = null; clearInterval(tick); clearTimeout(autoT); mode = 'study'; hidden = {}; sel = null; scope = ''; setLabels(bst.esri);
   if (p && p.hideTypes) p.hideTypes.forEach(function (t) { hidden[t] = true; });
@@ -1896,6 +2170,8 @@ $('#tAdmin').checked = showAdmin; $('#tCities').checked = showCities;
 $('#tAdmin').onchange = function (e) { showAdmin = e.target.checked; store.set('showAdmin', showAdmin); drawNames(); };
 $('#tCities').onchange = function (e) { showCities = e.target.checked; store.set('showCities', showCities); drawNames(); };
 initBoundsUI();
+initPrintUI();
+initInfoUI();
 var closeNav = function () { document.body.classList.remove('nav'); };
 $('#burger').onclick = function () {
   if (window.innerWidth <= 900) {
