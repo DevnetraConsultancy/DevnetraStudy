@@ -10,12 +10,12 @@ var shuffle = function (a) { for (var i = a.length - 1; i > 0; i--) { var j = Ma
 
 // Subjects → groups (sidebar headings). Each group: [key, Bengali title, English subtitle, subject]
 var SUBJECTS = [
-  ['geo', '🌏 ভূগোল', 'Geography'],
-  ['ir', '🌐 বিশ্ব অ্যাটলাস ও আন্তর্জাতিক সম্পর্ক', 'World Atlas & International Relations'],
-  ['his', '🏛 ইতিহাস', 'History'],
-  ['cul', '🎨 শিল্প ও সংস্কৃতি', 'Art & Culture'],
-  ['bk', '📚 বই, লেখক ও দর্শন', 'Books, Authors & Philosophy'],
-  ['mix', '🎲 মেগা চ্যালেঞ্জ', 'Mixed Challenge']
+  ['geo', 'ভূগোল', 'Geography'],
+  ['ir', 'বিশ্ব অ্যাটলাস ও আন্তর্জাতিক সম্পর্ক', 'World Atlas & International Relations'],
+  ['his', 'ইতিহাস', 'History'],
+  ['cul', 'শিল্প ও সংস্কৃতি', 'Art & Culture'],
+  ['bk', 'বই, লেখক ও দর্শন', 'Books, Authors & Philosophy'],
+  ['mix', 'মেগা চ্যালেঞ্জ', 'Mixed Challenge']
 ];
 var GROUPS = [
   ['in-phy', 'ভারত · প্রাকৃতিক ভূগোল', 'India — Physical', 'geo'],
@@ -979,19 +979,23 @@ function setMode(m) {
   $('#mStudy').classList.toggle('on', m === 'study'); $('#mQuiz').classList.toggle('on', m === 'quiz');
   if (cur && cur.items) { render(); renderPanel(); }
 }
+function foldAllSvg(allOpen) {
+  return '<svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" aria-hidden="true"><path d="M5.5 2.5h7a1 1 0 0 1 1 1v7"/><rect x="2.5" y="5.5" width="8" height="8" rx="1"/><path d="M4.5 9.5h4"/>' + (allOpen ? '' : '<path d="M6.5 7.5v4"/>') + '</svg>';
+}
 function buildNav() {
   var best = store.get('best', {}), open = store.get('open', {}), subjOpen = store.get('subjOpen', {}), h = '', lastSub = '';
+  var GI = window.GEO_ICON;
   GROUPS.forEach(function (g) {
     var ps = GEO.pages.filter(function (p) { return p.group === g[0]; }); if (!ps.length) return;
     if (g[3] !== lastSub) {
       if (lastSub) h += '</div>';
       lastSub = g[3]; var S = SUBJECTS.filter(function (s) { return s[0] === g[3]; })[0], sOpen = subjOpen[g[3]] !== false || (cur && cur.group && GROUPS.some(function (x) { return x[0] === cur.group && x[3] === g[3]; }));
-      h += '<div class="sgrp' + (sOpen ? '' : ' shut') + '" data-s="' + g[3] + '"><button class="subj" aria-expanded="' + sOpen + '">' + (S ? S[1] : g[3]) + '<i>' + (sOpen ? '−' : '＋') + '</i></button>';
+      h += '<div class="sgrp' + (sOpen ? '' : ' shut') + '" data-s="' + g[3] + '"><button class="subj" aria-expanded="' + sOpen + '">' + (GI ? '<span class="sic">' + GI.subj(g[3], 14) + '</span>' : '') + '<span>' + (S ? S[1] : g[3]) + '</span><i>' + (sOpen ? '−' : '＋') + '</i></button>';
     }
     var isOpen = open[g[0]] || (cur && cur.group === g[0]);
     h += '<div class="grp' + (isOpen ? '' : ' shut') + '" data-g="' + g[0] + '"><button>' + g[1] + '<small>' + ps.length + '</small><i>' + (isOpen ? '−' : '＋') + '</i></button><div class="links">' + ps.map(function (p) {
       var b = Math.max(best[p.id + ':find'] || 0, best[p.id + ':name'] || 0, best[p.id + ':pin'] || 0, best[p.id + ':book'] || 0, best[p.id + ':old'] || 0);
-      return '<a href="#/' + p.id + '" data-id="' + p.id + '"' + (cur === p ? ' class="on"' : '') + '><span class="ic">' + (p.icon || '•') + '</span><span class="tx">' + esc(p.title) + '<small>' + esc(p.bn || '') + '</small></span>' + (b ? '<span class="st">★' + b + '</span>' : '') + '<span class="ct">' + countOf(p) + '</span></a>';
+      return '<a href="#/' + p.id + '" data-id="' + p.id + '"' + (cur === p ? ' class="on"' : '') + '><span class="ic">' + (GI ? GI.page(p, 14) : '') + '</span><span class="tx">' + esc(p.title) + '<small>' + esc(p.bn || '') + '</small></span>' + (b ? '<span class="st">' + b + '</span>' : '') + '<span class="ct">' + countOf(p) + '</span></a>';
     }).join('') + '</div></div>';
   });
   if (lastSub) h += '</div>';
@@ -1001,22 +1005,50 @@ function buildNav() {
 function syncAll() {   // one ＋/− toggle at the top of the sidebar: − when every heading is open
   var b = $('#navAll'); if (!b) return;
   var open = !$('#nav').querySelector('.sgrp.shut, .grp.shut');
-  var ic = '<svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" aria-hidden="true"><path d="M5.5 2.5h7a1 1 0 0 1 1 1v7"/><rect x="2.5" y="5.5" width="8" height="8" rx="1"/><path d="M4.5 9.5h4"/>' + (open ? '' : '<path d="M6.5 7.5v4"/>') + '</svg>'; b.innerHTML = ic; b.dataset.on = open ? '1' : '0';
+  b.innerHTML = foldAllSvg(open); b.dataset.on = open ? '1' : '0';
+  b.title = open ? 'সব বন্ধ করো (Collapse all)' : 'সব খোলো (Expand all)'; b.setAttribute('aria-label', b.title);
+}
+function syncHomeAll() {
+  var b = $('#homeFoldAll'); if (!b) return;
+  var open = !$('#home').querySelector('.hsec.shut');
+  b.innerHTML = foldAllSvg(open); b.dataset.on = open ? '1' : '0';
   b.title = open ? 'সব বন্ধ করো (Collapse all)' : 'সব খোলো (Expand all)'; b.setAttribute('aria-label', b.title);
 }
 function renderHome() {
+  var GI = window.GEO_ICON;
   var pages = GEO.pages.filter(function (p) { return p.group !== 'mix'; }), tot = pages.reduce(function (s, p) { return s + (Number(countOf(p)) || 0); }, 0);
-  var h = '<div class="hero"><img class="hlogo" src="assets/logo.svg" alt="GeoOnline"><h2>ম্যাপে পড়ো, <em>ম্যাপেই মনে রাখো।</em></h2><p>UPSC সিভিল সার্ভিস (IAS · IFS · IPS), ইন্ডিয়ান ফরেস্ট সার্ভিস, SSC CGL/CHSL ও রাজ্য PSC পরীক্ষার জন্য — ভূগোল, বিশ্ব অ্যাটলাস ও আন্তর্জাতিক সম্পর্ক, ইতিহাস এবং শিল্প-সংস্কৃতি, সব আলাদা আলাদা ইন্টারেক্টিভ ম্যাপে। প্রতিটা পাতায় কুইজ: ম্যাপে খুঁজে বের করো, নাম বলো, ফাঁকা ম্যাপে পিন বসাও, উত্তর→দক্ষিণ সাজাও।</p>' +
-    '<div class="stats"><div><b>' + pages.length + '</b><small>আলাদা ম্যাপ-পাতা</small></div><div><b>' + tot.toLocaleString('en-IN') + '+</b><small>চিহ্নিত জায়গা</small></div><div><b>5</b><small>রকম কুইজ</small></div></div></div>';
-  var lastSub = '';
+  var savedShut = store.get('hshut2', null);
+  var h = '<div class="hero">' +
+    '<div class="hero-t"><h2>GeoOnline ম্যাপ অ্যাটলাস</h2><p>UPSC · WBCS · SSC — ভূগোল, বিশ্ব অ্যাটলাস, ইতিহাস ও সংস্কৃতির ইন্টারেক্টিভ ম্যাপ ও কুইজ</p></div>' +
+    '<div class="hero-r"><div class="stats">' +
+    '<div><b>' + pages.length + '</b><span>ম্যাপ-পাতা</span></div>' +
+    '<div><b>' + tot.toLocaleString('en-IN') + '+</b><span>চিহ্নিত স্থান</span></div>' +
+    '<div><b>5</b><span>রকম কুইজ</span></div>' +
+    '</div><button id="homeFoldAll" type="button" class="fold-all" title="সব খোলো (Expand all)" aria-label="সব খোলো (Expand all)"></button></div></div>';
+  var lastSub = '', gi = 0;
   GROUPS.forEach(function (g) {
     var ps = GEO.pages.filter(function (p) { return p.group === g[0]; }); if (!ps.length) return;
-    if (g[3] !== lastSub) { lastSub = g[3]; var S = SUBJECTS.filter(function (s) { return s[0] === g[3]; })[0]; if (S) h += '<div class="hsubj"><h2>' + S[1] + '</h2><small>' + S[2] + '</small></div>'; }
-    var hs = store.get('hshut', {});
-    h += '<div class="hsec' + (hs[g[0]] ? ' shut' : '') + '" data-h="' + g[0] + '"><h3><button class="hx" data-hx="' + g[0] + '">' + (hs[g[0]] ? '＋' : '−') + '</button>' + g[1] + '<small>' + g[2] + '</small></h3><div class="cards">' + ps.map(function (p) { return '<a href="#/' + p.id + '"><span class="ct">' + countOf(p) + '</span><span class="ic">' + (p.icon || '•') + '</span><b>' + esc(p.title) + '</b><small>' + esc(p.bn || '') + '</small><br><span class="qz" data-quiz="' + p.id + '">🎯 কুইজ খেলো →</span></a>'; }).join('') + '</div></div>';
+    if (g[3] !== lastSub) {
+      lastSub = g[3];
+      var S = SUBJECTS.filter(function (s) { return s[0] === g[3]; })[0];
+      if (S) h += '<div class="hsubj">' + (GI ? '<span class="hsubj-ic">' + GI.subj(S[0], 15) + '</span>' : '') + '<h2>' + S[1] + '</h2><small>' + S[2] + '</small></div>';
+    }
+    var isShut = savedShut ? !!savedShut[g[0]] : gi > 0;
+    gi++;
+    h += '<section class="hsec' + (isShut ? ' shut' : '') + '" data-h="' + g[0] + '">' +
+      '<h3 class="fold-h"><button type="button" class="fold-t" data-hx="' + g[0] + '" aria-expanded="' + (!isShut) + '">' +
+      '<span>' + g[1] + '</span><small>' + g[2] + ' · ' + ps.length + '</small><i aria-hidden="true">' + (isShut ? '＋' : '−') + '</i></button></h3>' +
+      '<div class="cards">' + ps.map(function (p) {
+        return '<a class="tile" href="#/' + p.id + '">' +
+          '<span class="tile-ic">' + (GI ? GI.page(p, 15) : '') + '</span>' +
+          '<span class="tile-name"><b>' + esc(p.title) + '</b><small>' + esc(p.bn || '') + '</small></span>' +
+          '<span class="tile-meta"><small class="tile-ct">' + countOf(p) + ' স্থান</small>' +
+          '<span class="tile-qz" data-quiz="' + p.id + '">কুইজ ' + (GI ? GI.svg('arrowUpRight', 12) : '→') + '</span></span></a>';
+      }).join('') + '</div></section>';
   });
-  h += '<div class="hfoot">বেসম্যাপ ও লেবেল: Esri · নদীর রেখা ও দেশের সীমানা: Natural Earth (public domain)। ঐতিহাসিক সাম্রাজ্যের সীমানা: historical-basemaps, A. Ourednik (GPL-3.0) — আনুমানিক। বেসম্যাপে দেখানো আন্তর্জাতিক সীমানা সরবরাহকারীর নিজস্ব — ভারতের সরকারি মানচিত্রের সঙ্গে মিলিয়ে নিও। অবস্থানগুলো পড়াশোনার সুবিধার জন্য চিহ্নিত; পরীক্ষার আগে NCERT / অ্যাটলাসের সঙ্গে মিলিয়ে নেওয়া ভালো।<div class="copy">© 2026 <b>Devnetra Consultancy</b> · <a href="https://github.com/DevnetraConsultancy/GeoOnline" target="_blank" rel="noopener">MIT License</a></div></div>';
+  h += '<div class="hfoot">বেসম্যাপ: Esri · রেখা ও সীমানা: Natural Earth · ঐতিহাসিক সীমানা: A. Ourednik (GPL-3.0)।<span class="copy"> © 2026 <b>Devnetra Consultancy</b> · <a href="https://github.com/DevnetraConsultancy/GeoOnline" target="_blank" rel="noopener">MIT License</a></span></div>';
   $('#home').innerHTML = h; $('#ptitle').textContent = 'GeoOnline'; $('#psub').textContent = 'UPSC ম্যাপ অ্যাটলাস ও কুইজ';
+  syncHomeAll();
 }
 function go() {
   var m = location.hash.replace(/^#\/?/, '').split('/'), id = m[0], wantQuiz = m[1] === 'quiz', want = m[1] === 'at' ? decodeURIComponent(m[2] || '') : '';
@@ -1026,7 +1058,7 @@ function go() {
   $('#mStudy').classList.add('on'); $('#mQuiz').classList.remove('on');
   buildNav();
   if (!p) { layerG.clearLayers(); tmpG.clearLayers(); bgG.clearLayers(); stG.clearLayers(); inG.clearLayers(); extG.clearLayers(); refEl.innerHTML = ''; renderHome(); return; }
-  $('#ptitle').textContent = (p.icon ? p.icon + ' ' : '') + p.title; $('#psub').textContent = (p.bn || '') + ' · ' + countOf(p) + 'টি';
+  $('#ptitle').textContent = p.title; $('#psub').textContent = (p.bn || '') + ' · ' + countOf(p) + 'টি';
   layerG.clearLayers(); tmpG.clearLayers(); namesEl.innerHTML = '';
   map.invalidateSize(); fit(); loadBg(); drawExtent();
   var ready = function () {
@@ -1039,7 +1071,7 @@ function go() {
     if (want) { var it = p.items.filter(function (x) { return x.n === want; })[0]; if (it) setTimeout(function () { if (cur === p && mode === 'study') select(it, true); }, 200); }
   };
   if (p.remote && !p.built) {
-    panel.innerHTML = '<div class="loading">🌍 ম্যাপ ডেটা লোড হচ্ছে…</div>';
+    panel.innerHTML = '<div class="loading">ম্যাপ ডেটা লোড হচ্ছে…</div>';
     buildRemote(p).then(ready).catch(function () { if (cur === p) panel.innerHTML = '<div class="err"><b>ডেটা লোড করা গেল না।</b><br>এই পাতার রেখা/সীমানা ইন্টারনেট থেকে আসে (Natural Earth)। ইন্টারনেট সংযোগ দেখে পাতাটা রিফ্রেশ করো।</div>'; });
   } else { norm(p); ready(); }
 }
@@ -1138,8 +1170,34 @@ $('#nav').addEventListener('click', function (e) {
   var b = e.target.closest('.grp>button'); if (!b) return; var g = b.parentNode, s = store.get('open', {}), sh = g.classList.toggle('shut'); s[g.dataset.g] = !sh; store.set('open', s); b.querySelector('i').textContent = sh ? '＋' : '−';
 });
 $('#home').addEventListener('click', function (e) {
+  var fa = e.target.closest('#homeFoldAll');
+  if (fa) {
+    var wantOpen = fa.dataset.on !== '1', stAll = {};
+    $('#home').querySelectorAll('.hsec').forEach(function (sec) {
+      var id = sec.dataset.h, shut = !wantOpen;
+      sec.classList.toggle('shut', shut);
+      stAll[id] = shut;
+      var btn = sec.querySelector('[data-hx]');
+      if (btn) { btn.setAttribute('aria-expanded', !shut); var ic = btn.querySelector('i'); if (ic) ic.textContent = shut ? '＋' : '−'; }
+    });
+    store.set('hshut2', stAll);
+    syncHomeAll();
+    return;
+  }
   var hx = e.target.closest('[data-hx]');
-  if (hx) { var sec = hx.closest('.hsec'), st = store.get('hshut', {}), shut = sec.classList.toggle('shut'); st[hx.dataset.hx] = shut; store.set('hshut', st); hx.textContent = shut ? '＋' : '−'; return; } var q = e.target.closest('[data-quiz]'); if (q) { e.preventDefault(); location.hash = '#/' + q.dataset.quiz + '/quiz'; } });
+  if (hx) {
+    var sec = hx.closest('.hsec'), st = store.get('hshut2', null) || {};
+    if (!Object.keys(st).length) { $('#home').querySelectorAll('.hsec').forEach(function (s) { st[s.dataset.h] = s.classList.contains('shut'); }); }
+    var shut = sec.classList.toggle('shut');
+    st[hx.dataset.hx] = shut; store.set('hshut2', st);
+    hx.setAttribute('aria-expanded', !shut);
+    var ic2 = hx.querySelector('i'); if (ic2) ic2.textContent = shut ? '＋' : '−';
+    syncHomeAll();
+    return;
+  }
+  var q = e.target.closest('[data-quiz]');
+  if (q) { e.preventDefault(); e.stopPropagation(); location.hash = '#/' + q.dataset.quiz + '/quiz'; }
+});
 $('#mStudy').onclick = function () { if (cur) setMode('study'); };
 $('#mQuiz').onclick = function () { if (cur) setMode('quiz'); };
 $('#tNames').onchange = function (e) { showNames = e.target.checked; drawNames(); };
@@ -1148,7 +1206,18 @@ $('#tAdmin').onchange = function (e) { showAdmin = e.target.checked; store.set('
 $('#tCities').onchange = function (e) { showCities = e.target.checked; store.set('showCities', showCities); drawNames(); };
 initBoundsUI();
 var closeNav = function () { document.body.classList.remove('nav'); };
-$('#burger').onclick = function () { document.body.classList.toggle('nav'); };
+$('#burger').onclick = function () {
+  if (window.innerWidth <= 900) {
+    document.body.classList.toggle('nav');
+  } else {
+    var root = document.documentElement;
+    var hiding = root.classList.toggle('side-hide');
+    if (hiding) root.classList.remove('side-mini');
+    try { localStorage.setItem('dn-side', hiding ? 'hide' : 'full'); } catch (er) {}
+    window.dispatchEvent(new Event('resize'));
+    setTimeout(function () { if (map) map.invalidateSize(); }, 230);
+  }
+};
 $('#sideClose').onclick = closeNav;
 $('#scrim').onclick = closeNav;
 document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && document.body.classList.contains('nav')) closeNav(); });

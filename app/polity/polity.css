@@ -1,32 +1,19 @@
-/* /polity — builds on globals.css (shell, side, card, btn, tabs, opts …); everything new is .pol / .pl-* scoped. */
-.pol { --accent: #3d4fd6; --c: var(--accent); }
-.pol .logo-mark { background: var(--accent); font-size: 1.6rem; }
-.pol h1.pl-h1 { font-size: 1.25rem; font-weight: 800; margin: 0 0 .4rem; }
-
-/* Sidebar "ভাগ" groups: a ＋/− fold header (shared fold state with the home sections). */
-.pol .pl-navpart > .fold-t { display: flex; width: 100%; align-items: center; gap: .55rem; padding: .38rem .6rem; font-size: .86rem; font-weight: 600; border-radius: 9px; color: #f5efe2cc; margin-top: 2px; border: 0; }
-.pol .pl-navpart > .fold-t:hover { background: #ffffff12; }
-.pol .pl-navpart > .fold-t[aria-expanded="true"] { color: #fff; }
-.pol .pl-navpart > .fold-t .pl-dot { width: 10px; height: 10px; border-radius: 3px; flex: none; }
-.pol .pl-navpart > .fold-t small { margin-left: auto; font: 500 .72rem var(--mono); opacity: .7; color: inherit; }
-.pol .pl-navpart > .fold-t > i:last-child { margin-left: .35rem; }
-.pol .pl-navpart > button:not(.fold-t) { padding-left: 1.3rem; font-size: .86rem; }
-.pol .pl-navpart > button:not(.fold-t) em { width: 1.6rem; font-size: .72rem; opacity: .6; }
-.pol .pl-navpart > button:not(.fold-t) small { color: var(--yellow); opacity: 1; }
+/* /polity — builds on globals.css unified shell; everything new is .pol / .pl-* scoped. */
+.pol { --accent: #3b4cc0; --c: var(--accent); }
+.pol h1.pl-h1 { font-size: 1.25rem; font-weight: 700; margin: 0 0 .4rem; }
 
 .pl-mnav { display: none; }
 
 .pl-hero { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 1.6rem; align-items: center; }
-.pl-hero h1 { font-size: 2.1rem; font-weight: 800; }
+.pl-hero h1 { font-size: 2.1rem; font-weight: 700; }
 .pl-hero .lead { margin: .6rem 0 0; }
 .pl-hero .stats { grid-template-columns: 1fr 1fr; }
 .pl-quick { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: .9rem; margin: 2rem 0 .5rem; }
 .pl-parth { display: flex; align-items: center; gap: .7rem; flex-wrap: wrap; }
-.pl-parth span { color: #fff; font: 700 .8rem var(--mono); padding: .15rem .6rem; border-radius: 7px; border: 2px solid var(--line); }
-.pl-parth small { font: 500 .85rem var(--body); color: var(--mute); }
-.pl-chap.read { background: #f1faf4; }
-.pl-chap .chap-icon { font-size: .95rem; }
-.pl-disc { margin-top: 2.5rem; }
+.pl-parth .pl-ptag { color: #fff; font: 600 10.5px var(--mono); padding: 1px 6px; border-radius: 5px; border: 0; }
+.pl-parth small { font: 500 11px var(--mono); color: var(--mute); }
+.pl-chap.read { background: #f0fdf4; }
+.pl-disc { margin-top: 1rem; }
 
 .pl-crumb { font-size: .8rem !important; letter-spacing: .03em; }
 .pol .tabs { flex-wrap: wrap; }
@@ -169,11 +156,11 @@
 .pol .main .pl-quick { margin: .35rem 0 .3rem; }
 .pol .main .pl-quick .mode { display: flex; padding: .25rem .5rem; white-space: nowrap; overflow: hidden; }
 .pol .main .pl-quick .mode b { overflow: hidden; text-overflow: ellipsis; }
-.pol .pl-parth { font-size: .9rem; margin: .05rem 0; line-height: 1.25; }
-.pol .pl-parth .fold-t { padding: .1rem .15rem; gap: .45rem; }
-.pol .pl-parth span { font: 700 .66rem var(--mono); padding: .02rem .4rem; border-width: 1.5px; border-radius: 5px; }
-.pol .pl-parth small { font-size: .74rem; }
-.pol .fold-h + .grid { margin: .25rem 0 .45rem; }
+.pol .pl-parth { font-size: 13.5px; margin: 4px 0 0; line-height: 1.25; }
+.pol .pl-parth .fold-t { padding: 6px 2px; gap: 7px; }
+.pol .pl-parth .pl-ptag { font: 600 10.5px var(--mono); padding: 1px 6px; border: 0; border-radius: 5px; }
+.pol .pl-parth small { font-size: 11px; }
+.pol .fold-h + .grid { margin: 8px 0 10px; }
 .pol .main .pl-disc { margin: .45rem 0 0; font-size: .68rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
 /* chapter header + tabs */
@@ -301,20 +288,74 @@
 .pol .pl-day.now { outline-width: 2px; }
 
 @media (max-width: 900px) {
-  .pl-mnav { display: flex; gap: .4rem; overflow-x: auto; margin: -.2rem -1rem 1rem; padding: 0 1rem .4rem; }
-  .pl-mnav button { flex: none; border: 2px solid var(--line); border-radius: 99px; padding: .25rem .8rem; font-size: .85rem; background: var(--paper); white-space: nowrap; }
-  .pl-mnav button.on { background: var(--ink); color: #fff; }
-  .pl-hero, .pl-examgrid, .pl-res { grid-template-columns: 1fr; }
-  .pl-hero h1 { font-size: 2rem; }
+  .pl-examgrid, .pl-res { grid-template-columns: 1fr; }
   .pl-palette { position: static; }
   .pl-arts div { grid-template-columns: 1fr; gap: .1rem; }
   .pl-builder .pl-opt { grid-template-columns: 1fr; gap: .2rem; }
   .pl-srow { grid-template-columns: 1fr; gap: 0; }
   .chead { flex-wrap: wrap; }
-  .chead h1 { font-size: 1.7rem; }
   .pl-cases { grid-template-columns: 1fr; }
   .pol .pl-nhead { flex-direction: column; align-items: stretch; }
 }
 @media print {
-  .pl-mnav, .pl-toc, .pl-pn, .chead .btn, .fold-all { display: none !important; }
+  .pl-toc, .pl-pn, .chead .btn, .fold-all { display: none !important; }
 }
+
+/* ===== Devnetra Study Unified Overrides (Polity) ===== */
+.pol {
+  --side-bg: #161d33;
+  --side-mute: #94a3c8;
+  --accent: #3b4cc0;
+  --accent-soft: #eef2ff;
+  --c: var(--accent);
+}
+.pol .pl-navpart > .fold-t .pl-dot { width: 8px; height: 8px; border-radius: 2px; flex: none; }
+.pol .pl-navpart > button:not(.fold-t) { padding-left: 14px; font-size: 12px; }
+.pol .pl-navpart > button:not(.fold-t) em { width: 20px; font-size: 10.5px; opacity: .7; }
+.pol .pl-chk-sm { display: inline-flex; color: #34d399; opacity: 1 !important; }
+.pol .pl-navpart > button.on .pl-chk-sm { color: #ffffff; }
+
+.pol .pl-quick {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 7px;
+  margin: 4px 0 8px;
+}
+.pol .main .grid {
+  grid-template-columns: repeat(auto-fill, minmax(176px, 1fr));
+  gap: 8px;
+}
+.pol .main .chap { padding: 9px 10px; gap: 6px 8px; }
+.pol .pl-chap.read { background: #f0fdf4; border-color: #bbf7d0; }
+.pol .pl-chap.read .chap-icon { background: #dcfce7; color: #15803d; }
+.pol .pl-ptag {
+  color: #ffffff;
+  font: 600 10.5px var(--mono);
+  padding: 1px 6px;
+  border-radius: 5px;
+  border: 0;
+  flex: none;
+}
+.pol .main .pl-disc {
+  margin: 12px 0 0;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+  font-size: 11.5px;
+  white-space: normal;
+}
+.pol .pl-tw { border-width: 1px; border-color: var(--line); border-radius: 9px; }
+.pol .pl-table th { background: #1e293b; color: #f8fafc; }
+.pol .pl-intro { border-width: 1px; border-radius: 9px; }
+.pol .pl-filter button { border-width: 1px; border-color: var(--line2); }
+.pol .main .pl-day { box-shadow: none; }
+
+@media (max-width: 900px) {
+  .pol .pl-quick { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+  .pol .main .grid { grid-template-columns: repeat(auto-fill, minmax(154px, 1fr)); gap: 7px; }
+}
+@media (max-width: 520px) {
+  .pol .pl-quick { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+  .pol .main .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+  .pol .main .chap { padding: 8px; column-gap: 7px; }
+}
+

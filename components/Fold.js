@@ -25,8 +25,8 @@ export function useFolds(key, ids, defaultOpen = (i) => i === 0) {
 export function FoldAll({ f, className = '' }) {
   const t = f.allOpen ? 'সব বন্ধ করো (Collapse all)' : 'সব খোলো (Expand all)';
   return (
-    <button type="button" className={'fold-all ' + className} title={t} aria-label={t} onClick={() => f.setAll(!f.allOpen)}>
-      <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" aria-hidden="true">
+    <button type="button" className={'fold-all' + (className ? ' ' + className : '')} title={t} aria-label={t} onClick={() => f.setAll(!f.allOpen)}>
+      <svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="1.35" strokeLinecap="round" aria-hidden="true">
         <path d="M5.5 2.5h7a1 1 0 0 1 1 1v7" />
         <rect x="2.5" y="5.5" width="8" height="8" rx="1" />
         <path d="M4.5 9.5h4" />

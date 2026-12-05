@@ -1,6 +1,11 @@
 'use client';
-import SideDock from '../SideDock';
+import SideDock, { BurgerButton, DrawerCloseButton, useMobileDrawer } from '../SideDock';
 import { useFolds, FoldAll, FoldHead } from '../Fold';
+import { TabIcon } from '../StudyIcons';
+import {
+  ArrowLeft, ArrowRight, Bookmark, CalendarDays, Check, Circle, Flame,
+  Home as HomeIcon, Scale, ScrollText, Search as SearchIcon, Target, Timer,
+} from 'lucide-react';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { PARTS, CHAPTERS } from '../../lib/polity/chapters';
 
@@ -49,10 +54,21 @@ function sample(pool, n) {
   return shuffle(out);
 }
 
+const NAV_ITEMS = [
+  ['home', HomeIcon, 'হোম'],
+  ['practice', Target, 'অনুশীলন'],
+  ['mock', Timer, 'মক টেস্ট'],
+  ['pyq', ScrollText, 'PYQ'],
+  ['search', SearchIcon, 'খুঁজুন'],
+  ['review', Bookmark, 'ভুল ও বুকমার্ক'],
+  ['plan', CalendarDays, 'স্টাডি প্ল্যান'],
+];
+
 export default function PolityApp() {
   const [save, setSave] = useState(blank);
   const [ready, setReady] = useState(false);
   const [view, setViewRaw] = useState({ v: 'home' });
+  const { mobOpen, setMobOpen, closeMob, toggleBurger } = useMobileDrawer();
   const busy = useRef(false);
 
   useEffect(() => {
@@ -66,6 +82,7 @@ export default function PolityApp() {
     if (busy.current && !confirm('পরীক্ষা চলছে। ছেড়ে গেলে এই টেস্টের উত্তর সেভ হবে না। বেরিয়ে যাবে?')) return;
     busy.current = false;
     setViewRaw(v);
+    closeMob();
     window.scrollTo(0, 0);
   };
   const openCh = (id, tab = 'notes', sec) => { setView({ v: 'chap', id, tab, sec }); mut((n) => { n.last = id; }); };
@@ -75,66 +92,100 @@ export default function PolityApp() {
   const f = useFolds('polity', PARTS.map((p) => p.id));
   const ctx = { save, mut, setView, openCh, startQuiz, view, busy };
 
-  const NAV = [['home', '⌂', 'হোম'], ['practice', '🎯', 'অনুশীলন'], ['mock', '⏱', 'মক টেস্ট'], ['pyq', '📜', 'PYQ'], ['search', '🔎', 'খুঁজুন'], ['review', '🔖', 'ভুল ও বুকমার্ক'], ['plan', '🗓', 'স্টাডি প্ল্যান']];
   const ch = view.v === 'chap' ? CH[view.id] : null;
+  const navLabel = NAV_ITEMS.find(([v]) => v === view.v)?.[2];
+  const topTitle = ch ? `${ch.no}. ${ch.bn}` : view.v === 'quiz' ? (view.cfg?.title || 'কুইজ') : (view.v === 'home' ? 'পলিটি মাস্টার' : navLabel || 'পলিটি মাস্টার');
+  const topSub = ch ? ch.en : 'Indian Polity · UPSC & WBCS';
 
   return (
-    <div className="shell pol">
+    <div className={'shell pol' + (mobOpen ? ' nav-open' : '')}>
       <aside className="side">
-        <button className="logo" onClick={() => setView({ v: 'home' })}>
-          <span className="logo-mark">⚖</span>
-          <span>পলিটি<br />মাস্টার</span>
-        </button>
+        <div className="shead">
+          <button type="button" className="logo" onClick={() => setView({ v: 'home' })}>
+            <span className="logo-mark"><Scale size={17} strokeWidth={2} aria-hidden="true" /></span>
+            <span className="logo-tx"><b>পলিটি মাস্টার</b><small>Indian Polity · UPSC</small></span>
+          </button>
+          <FoldAll f={f} className="side-fa" />
+          <DrawerCloseButton onClick={closeMob} />
+        </div>
+
         <div className="me">
-          <div className="me-top"><b>{readN}/{CHAPTERS.length} অধ্যায়</b><span>🔥 {liveStreak(save)} দিন</span></div>
+          <div className="me-top">
+            <b>{readN}/{CHAPTERS.length} অধ্যায়</b>
+            <span><Flame size={12} strokeWidth={2} aria-hidden="true" /> {liveStreak(save)} দিন</span>
+          </div>
           <div className="bar"><i style={{ width: `${(readN / CHAPTERS.length) * 100}%` }} /></div>
           <div className="me-bot"><span>পড়া শেষ</span><span>{Math.round((readN / CHAPTERS.length) * 100)}%</span></div>
         </div>
+
         <nav>
-          {NAV.map(([v, i, t]) => (
-            <button key={v} className={view.v === v ? 'on' : ''} onClick={() => setView({ v })}><em>{i}</em>{t}</button>
+          {NAV_ITEMS.map(([v, Icon, t]) => (
+            <button key={v} type="button" className={view.v === v ? 'on' : ''} onClick={() => setView({ v })}>
+              <em><Icon size={14} strokeWidth={1.9} aria-hidden="true" /></em>
+              <span className="ntx">{t}</span>
+            </button>
           ))}
           {PARTS.map((p) => {
             const open = f.isOpen(p.id) || ch?.part === p.id;
             return (
-              <div key={p.id} className="pl-navpart">
+              <div key={p.id} className="pl-navpart nav-grp">
                 <button type="button" className="fold-t" aria-expanded={open} onClick={() => f.toggle(p.id)}>
-                  <i className="pl-dot" style={{ background: p.color }} />{p.bn}<small>{p.chapters.filter(([id]) => save.read[id]).length}/{p.chapters.length}</small><i aria-hidden="true">{open ? '−' : '＋'}</i>
+                  <i className="pl-dot" style={{ background: p.color }} />
+                  <span>{p.bn}</span>
+                  <small>{p.chapters.filter(([id]) => save.read[id]).length}/{p.chapters.length}</small>
+                  <i aria-hidden="true">{open ? '−' : '＋'}</i>
                 </button>
                 {open && p.chapters.map(([id, bn]) => (
-                  <button key={id} className={ch?.id === id ? 'on' : ''} onClick={() => openCh(id)}>
-                    <em>{CH[id].no}</em>{bn}{save.read[id] && <small>✓</small>}
+                  <button key={id} type="button" className={ch?.id === id ? 'on' : ''} onClick={() => openCh(id)}>
+                    <em>{String(CH[id].no).padStart(2, '0')}</em>
+                    <span className="ntx">{bn}</span>
+                    {save.read[id] && <small className="pl-chk-sm"><Check size={12} strokeWidth={2.4} aria-hidden="true" /></small>}
                   </button>
                 ))}
               </div>
             );
           })}
         </nav>
+
         <div className="side-foot">
           <div className="seg" title="প্রশ্নের ভাষা">
-            <button className={save.lang === 'bn' ? 'on' : ''} onClick={() => mut((n) => { n.lang = 'bn'; })}>প্রশ্ন বাংলা</button>
-            <button className={save.lang === 'en' ? 'on' : ''} onClick={() => mut((n) => { n.lang = 'en'; })}>Question English</button>
+            <button type="button" className={save.lang === 'bn' ? 'on' : ''} onClick={() => mut((n) => { n.lang = 'bn'; })}>বাংলা</button>
+            <button type="button" className={save.lang === 'en' ? 'on' : ''} onClick={() => mut((n) => { n.lang = 'en'; })}>English</button>
           </div>
-          <button className="link" onClick={() => { if (confirm('সব অগ্রগতি (পড়া, উত্তর, বুকমার্ক, টেস্টের ফল) মুছে ফেলবে? এটা ফেরানো যাবে না।')) setSave({ ...blank, lang: save.lang }); }}>অগ্রগতি মুছে ফেলো</button>
+          <button type="button" className="link" onClick={() => { if (confirm('সব অগ্রগতি (পড়া, উত্তর, বুকমার্ক, টেস্টের ফল) মুছে ফেলবে? এটা ফেরানো যাবে না।')) setSave({ ...blank, lang: save.lang }); }}>অগ্রগতি মুছে ফেলো</button>
         </div>
-        <SideDock current="polity" />
+        <SideDock current="polity" onMobileToggle={() => setMobOpen((v) => !v)} />
       </aside>
 
-      <main className="main">
-        <div className="pl-mnav">
-          {NAV.map(([v, i, t]) => <button key={v} className={view.v === v ? 'on' : ''} onClick={() => setView({ v })}>{i} {t}</button>)}
-        </div>
-        {!ready ? null
-          : view.v === 'chap' && ch ? <Chapter key={ch.id + (view.sec ?? '')} ch={ch} {...ctx} />
-          : view.v === 'quiz' ? <Quiz key={view.cfg.id} cfg={view.cfg} {...ctx} />
-          : view.v === 'practice' ? <Practice {...ctx} />
-          : view.v === 'mock' ? <Mock {...ctx} />
-          : view.v === 'pyq' ? <Pyq {...ctx} />
-          : view.v === 'search' ? <Search {...ctx} />
-          : view.v === 'review' ? <Review {...ctx} />
-          : view.v === 'plan' ? <Plan {...ctx} />
-          : <Home {...ctx} readN={readN} f={f} />}
-      </main>
+      <div className="dn-scrim" onClick={closeMob} aria-hidden="true" />
+
+      <div className="dn-col">
+        <header className="dn-top">
+          <BurgerButton onClick={toggleBurger} />
+          <div className="dn-ttl">
+            <strong>{topTitle}</strong>
+            <small>{topSub}</small>
+          </div>
+          {view.v !== 'home' && (
+            <button type="button" className="dn-topbtn" onClick={() => setView({ v: 'home' })}>
+              <ArrowLeft size={14} strokeWidth={2} aria-hidden="true" /> হোম
+            </button>
+          )}
+        </header>
+
+        <main className="main">
+          {!ready ? null
+            : view.v === 'chap' && ch ? <Chapter key={ch.id + (view.sec ?? '')} ch={ch} {...ctx} />
+            : view.v === 'quiz' ? <Quiz key={view.cfg.id} cfg={view.cfg} {...ctx} />
+            : view.v === 'practice' ? <Practice {...ctx} />
+            : view.v === 'mock' ? <Mock {...ctx} />
+            : view.v === 'pyq' ? <Pyq {...ctx} />
+            : view.v === 'search' ? <Search {...ctx} />
+            : view.v === 'review' ? <Review {...ctx} />
+            : view.v === 'plan' ? <Plan {...ctx} />
+            : <Home {...ctx} readN={readN} f={f} />}
+        </main>
+      </div>
     </div>
   );
 }
@@ -143,7 +194,6 @@ export default function PolityApp() {
 function Home({ save, openCh, setView, readN, f }) {
   const [meta] = useData('meta');
   const M = useMemo(() => Object.fromEntries((meta || []).map((m) => [m.id, m])), [meta]);
-  const totalQ = (meta || []).reduce((a, m) => a + m.n, 0);
   const totalPyq = (meta || []).reduce((a, m) => a + m.pyq, 0);
   const ans = Object.values(save.ans), c = ans.filter((a) => a.last).length;
   const acc = ans.length ? Math.round((c / ans.length) * 100) : 0;
@@ -153,48 +203,62 @@ function Home({ save, openCh, setView, readN, f }) {
     for (const k in save.ans) if (k.startsWith(id + ':')) { a++; if (save.ans[k].last) ok++; }
     return { a, ok };
   };
+  const QUICK = [
+    ['practice', Target, 'অনুশীলন', 'অধ্যায়, লেভেল, প্রশ্নসংখ্যা বেছে নাও'],
+    ['mock', Timer, 'মক টেস্ট', '100 প্রশ্ন · 2 ঘণ্টা · নেগেটিভ মার্কিং'],
+    ['pyq', ScrollText, 'PYQ', totalPyq ? `${totalPyq}টি UPSC PYQ` : 'UPSC PYQ'],
+    ['search', SearchIcon, 'খুঁজুন', 'Article নম্বর বা শব্দ'],
+    ['review', Bookmark, 'ভুল ও বুকমার্ক', 'ভুল প্রশ্ন আবার করো'],
+    ['plan', CalendarDays, 'স্টাডি প্ল্যান', '30 / 45 / 60 দিনের প্ল্যান'],
+  ];
   return (
     <>
-      <section className="pl-hero">
-        <div>
+      <section className="hero">
+        <div className="hero-t">
           <h1>ভারতীয় সংবিধান ও রাজনীতি</h1>
-          <div className="row">
-            <button className="btn big" onClick={() => openCh(next.id)}>{readN ? 'চালিয়ে যাও' : 'শুরু করো'} → {next.no}. {next.bn}</button>
-            <FoldAll f={f} />
-          </div>
+          <p>UPSC · WBCS · রাজ্য PSC — {CHAPTERS.length}টি অধ্যায়, ধারা, ঐতিহাসিক রায়, PYQ ও মক টেস্ট</p>
         </div>
-        <div className="stats">
-          <div><b>{readN}</b><span>অধ্যায় পড়া শেষ</span></div>
-          <div><b>{ans.length}</b><span>প্রশ্ন সমাধান</span></div>
-          <div><b>{acc}%</b><span>নির্ভুলতা</span></div>
-          <div><b>{liveStreak(save)}</b><span>দিনের স্ট্রিক</span></div>
+        <div className="hero-r">
+          <div className="stats">
+            <div><b>{readN}/{CHAPTERS.length}</b><span>অধ্যায়</span></div>
+            <div><b>{ans.length}</b><span>সমাধান</span></div>
+            <div><b>{acc}%</b><span>নির্ভুলতা</span></div>
+            <div><b>{liveStreak(save)}</b><span>স্ট্রিক</span></div>
+          </div>
+          <button type="button" className="btn cta" onClick={() => openCh(next.id)}>
+            <span>{readN ? 'চালিয়ে যাও' : 'শুরু করো'}: {next.no}. {next.bn}</span>
+            <ArrowRight size={14} strokeWidth={2} aria-hidden="true" />
+          </button>
+          <FoldAll f={f} />
         </div>
       </section>
 
       <div className="pl-quick">
-        {[['practice', '🎯', 'অনুশীলন', 'অধ্যায়, লেভেল, প্রশ্নসংখ্যা বেছে নাও'],
-          ['mock', '⏱', 'মক টেস্ট', '100 প্রশ্ন · 2 ঘণ্টা · নেগেটিভ মার্কিং'],
-          ['pyq', '📜', 'PYQ', totalPyq ? `${totalPyq}টি UPSC PYQ` : 'UPSC PYQ'],
-          ['search', '🔎', 'খুঁজুন', 'Article নম্বর বা শব্দ'],
-          ['review', '🔖', 'ভুল ও বুকমার্ক', 'ভুল প্রশ্ন আবার করো'],
-          ['plan', '🗓', 'স্টাডি প্ল্যান', '30 / 45 / 60 দিনের প্ল্যান']].map(([v, i, t, d]) => (
-          <button key={v} className="card mode" title={d} onClick={() => setView({ v })}><span className="mode-i">{i}</span><b>{t}</b></button>
+        {QUICK.map(([v, Icon, t, d]) => (
+          <button key={v} type="button" className="qpill" title={d} onClick={() => setView({ v })}>
+            <span className="qpill-ic"><Icon size={14} strokeWidth={1.9} aria-hidden="true" /></span>
+            <b>{t}</b>
+          </button>
         ))}
       </div>
 
       {PARTS.map((p, pi) => (
-        <section key={p.id}>
-          <FoldHead className="pl-parth" open={f.isOpen(p.id)} onToggle={() => f.toggle(p.id)}><span style={{ background: p.color }}>ভাগ {pi + 1}</span>{p.bn} <small>{p.en} · {p.chapters.length}</small></FoldHead>
+        <section key={p.id} className="dn-sec">
+          <FoldHead className="pl-parth" open={f.isOpen(p.id)} onToggle={() => f.toggle(p.id)}>
+            <span className="pl-ptag" style={{ background: p.color }}>ভাগ {pi + 1}</span>
+            <span>{p.bn}</span>
+            <small>{p.en} · {p.chapters.length}</small>
+          </FoldHead>
           {f.isOpen(p.id) && <div className="grid">
             {p.chapters.map(([id, bn, en]) => {
               const s = chStat(id), m = M[id];
               return (
-                <button key={id} className={'card chap pl-chap' + (save.read[id] ? ' read' : '')} style={{ '--c': p.color }} title={`${bn} — ${en}`} onClick={() => openCh(id)}>
-                  <span className="chap-icon">{save.read[id] ? '✓' : CH[id].no}</span>
+                <button key={id} type="button" className={'card chap pl-chap' + (save.read[id] ? ' read' : '')} style={{ '--c': p.color }} title={`${bn} — ${en}`} onClick={() => openCh(id)}>
+                  <span className="chap-icon chap-num">{save.read[id] ? <Check size={14} strokeWidth={2.5} aria-hidden="true" /> : String(CH[id].no).padStart(2, '0')}</span>
                   <span className="chap-name"><b>{bn}</b><small>{en}</small></span>
                   <span className="chap-meta">
                     <span className="bar"><i style={{ width: `${m?.n ? (Math.min(s.a, m.n) / m.n) * 100 : 0}%` }} /></span>
-                    <small>{m ? `${s.a}/${m.n} প্রশ্ন` : '…'}{s.a ? ` · ${Math.round((s.ok / s.a) * 100)}%` : ''}</small>
+                    <small>{m ? `${s.a}/${m.n}` : '…'}{s.a ? ` · ${Math.round((s.ok / s.a) * 100)}%` : ''}</small>
                   </span>
                 </button>
               );
@@ -208,7 +272,7 @@ function Home({ save, openCh, setView, readN, f }) {
 }
 
 // ---------------- Chapter ----------------
-const TABS = [['notes', '📖 নোটস'], ['articles', '§ ধারা'], ['cases', '⚖ রায়'], ['revise', '⚡ দ্রুত রিভিশন'], ['flash', '🃏 ফ্ল্যাশকার্ড'], ['quiz', '🎯 প্রশ্ন']];
+const TABS = [['notes', 'নোটস'], ['articles', 'ধারা'], ['cases', 'রায়'], ['revise', 'দ্রুত রিভিশন'], ['flash', 'ফ্ল্যাশকার্ড'], ['quiz', 'প্রশ্ন']];
 
 function Chapter({ ch, save, mut, view, setView, openCh, startQuiz }) {
   const [d, err] = useData(ch.id);
@@ -223,21 +287,25 @@ function Chapter({ ch, save, mut, view, setView, openCh, startQuiz }) {
   return (
     <div style={{ '--c': p.color }}>
       <div className="chead">
-        <span className="chap-icon">{ch.no}</span>
+        <span className="chap-icon chap-num">{String(ch.no).padStart(2, '0')}</span>
         <div>
           <p className="pl-crumb">{p.bn} · {p.en}</p>
           <h1>{ch.bn}</h1>
           <p>{ch.en}</p>
         </div>
         <span className="spacer" />
-        <button className={'btn' + (save.read[ch.id] ? '' : ' ghost')} onClick={() => mut((n) => { if (n.read[ch.id]) delete n.read[ch.id]; else n.read[ch.id] = today(); })}>
-          {save.read[ch.id] ? '✓ পড়া শেষ' : '○ পড়া শেষ চিহ্ন দাও'}
+        <button type="button" className={'btn' + (save.read[ch.id] ? '' : ' ghost')} onClick={() => mut((n) => { if (n.read[ch.id]) delete n.read[ch.id]; else n.read[ch.id] = today(); })}>
+          {save.read[ch.id] ? <><Check size={14} strokeWidth={2.4} aria-hidden="true" /> পড়া শেষ</> : <><Circle size={13} strokeWidth={2} aria-hidden="true" /> পড়া শেষ চিহ্ন দাও</>}
         </button>
       </div>
       <div className="tabs">
         {TABS.map(([t, l]) => {
           const cnt = d && { articles: d.articles?.length, cases: d.cases?.length, flash: d.flash?.length, quiz: d.mcqs?.length }[t];
-          return <button key={t} className={tab === t ? 'on' : ''} onClick={() => setTab(t)}>{l}{cnt ? <small className="pl-cnt">{cnt}</small> : null}</button>;
+          return (
+            <button key={t} type="button" className={tab === t ? 'on' : ''} onClick={() => setTab(t)}>
+              <TabIcon id={t} size={13} /> {l}{cnt ? <small className="pl-cnt">{cnt}</small> : null}
+            </button>
+          );
         })}
       </div>
       {!d ? <Loading err={err} />
@@ -248,9 +316,9 @@ function Chapter({ ch, save, mut, view, setView, openCh, startQuiz }) {
         : tab === 'flash' ? <Flash d={d} ch={ch} save={save} mut={mut} />
         : <ChQuiz d={d} ch={ch} save={save} startQuiz={startQuiz} view={view} />}
       <div className="row pl-pn">
-        {prev && <button className="btn ghost" onClick={() => openCh(prev.id)}>← {prev.no}. {prev.bn}</button>}
+        {prev && <button type="button" className="btn ghost" onClick={() => openCh(prev.id)}>← {prev.no}. {prev.bn}</button>}
         <span className="spacer" />
-        {next && <button className="btn" onClick={() => { if (!save.read[ch.id]) mut((n) => { n.read[ch.id] = today(); }); openCh(next.id); }}>{save.read[ch.id] ? '' : 'পড়া শেষ · '}পরের → {next.no}. {next.bn}</button>}
+        {next && <button type="button" className="btn" onClick={() => { if (!save.read[ch.id]) mut((n) => { n.read[ch.id] = today(); }); openCh(next.id); }}>{save.read[ch.id] ? '' : 'পড়া শেষ · '}পরের → {next.no}. {next.bn}</button>}
       </div>
     </div>
   );

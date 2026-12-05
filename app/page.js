@@ -53,26 +53,26 @@ const SUBJECTS = [
 
 export default function StudyHome() {
   return (
-    <main style={{ minHeight: '100vh', background: '#f8fafc', color: '#0f172a', padding: '40px 20px 64px', fontFamily: 'var(--f-body), system-ui, sans-serif' }}>
-      <div style={{ maxWidth: 960, margin: '0 auto' }}>
-        <header style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 12, marginBottom: 32 }}>
+    <main style={{ minHeight: '100vh', background: '#ffffff', color: '#0f172a', padding: '32px 18px 56px', fontFamily: 'var(--f-body), system-ui, sans-serif' }}>
+      <div style={{ maxWidth: 980, margin: '0 auto' }}>
+        <header style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 12, marginBottom: 24, paddingBottom: 16, borderBottom: '1px solid #e2e8f0' }}>
           <div>
-            <h1 style={{ fontFamily: 'var(--f-head), system-ui, sans-serif', fontSize: 'clamp(1.7rem, 3vw, 2.3rem)', fontWeight: 800, margin: 0, letterSpacing: '-0.02em' }}>
+            <h1 style={{ fontFamily: 'var(--f-body), system-ui, sans-serif', fontSize: 'clamp(1.45rem, 3vw, 1.9rem)', fontWeight: 700, margin: 0, letterSpacing: '-0.02em' }}>
               Devnetra Study
             </h1>
-            <p style={{ margin: '6px 0 0', color: '#475569', fontSize: '0.98rem' }}>
-              UPSC · WBCS · SSC — সব বিষয় এক জায়গায়
+            <p style={{ margin: '4px 0 0', color: '#64748b', fontSize: '0.92rem' }}>
+              UPSC · WBCS · SSC — সব বিষয় এক জায়গায়
             </p>
           </div>
           <a
             href="https://devnetra.vercel.app/"
-            style={{ padding: '9px 16px', borderRadius: 10, border: '1px solid #cbd5e1', background: '#ffffff', color: '#0f172a', textDecoration: 'none', fontWeight: 600, fontSize: '0.9rem' }}
+            style={{ padding: '7px 14px', borderRadius: 8, border: '1px solid #cbd5e1', background: '#ffffff', color: '#0f172a', textDecoration: 'none', fontWeight: 600, fontSize: '0.86rem' }}
           >
             ← Devnetra সব অ্যাপ
           </a>
         </header>
 
-        <section style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(270px, 1fr))', gap: 18 }}>
+        <section style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(260px, 1fr))', gap: 12 }}>
           {SUBJECTS.map((s) => (
             <a
               key={s.id}
@@ -80,25 +80,24 @@ export default function StudyHome() {
               style={{
                 display: 'flex',
                 flexDirection: 'column',
-                gap: 10,
-                padding: 20,
-                borderRadius: 16,
+                gap: 8,
+                padding: 16,
+                borderRadius: 12,
                 background: '#ffffff',
                 border: '1px solid #e2e8f0',
-                boxShadow: '0 1px 3px rgba(15,23,42,0.05)',
                 textDecoration: 'none',
                 color: 'inherit',
-                borderTop: `4px solid ${s.accent}`,
+                borderTop: `3px solid ${s.accent}`,
               }}
             >
-              <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-                <img src={s.icon} alt="" width={40} height={40} style={{ borderRadius: 10, objectFit: 'contain' }} />
+              <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+                <img src={s.icon} alt="" width={36} height={36} style={{ borderRadius: 9, objectFit: 'contain' }} />
                 <div>
-                  <div style={{ fontFamily: 'var(--f-head), system-ui, sans-serif', fontWeight: 700, fontSize: '1.12rem', lineHeight: 1.25 }}>{s.name}</div>
-                  <div style={{ fontSize: '0.8rem', color: '#64748b' }}>{s.sub}</div>
+                  <div style={{ fontFamily: 'var(--f-body), system-ui, sans-serif', fontWeight: 700, fontSize: '1.02rem', lineHeight: 1.25 }}>{s.name}</div>
+                  <div style={{ fontSize: '0.76rem', color: '#64748b' }}>{s.sub}</div>
                 </div>
               </div>
-              <p style={{ margin: 0, fontSize: '0.92rem', color: '#334155', lineHeight: 1.5 }}>{s.desc}</p>
+              <p style={{ margin: 0, fontSize: '0.86rem', color: '#334155', lineHeight: 1.5 }}>{s.desc}</p>
             </a>
           ))}
         </section>

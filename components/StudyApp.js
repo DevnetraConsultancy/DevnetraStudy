@@ -1,11 +1,13 @@
 'use client';
-import SideDock from './SideDock';
+import SideDock, { BurgerButton, DrawerCloseButton, useMobileDrawer } from './SideDock';
 import { useFolds, FoldAll, FoldHead } from './Fold';
+import { BadgeIcon, ChapterIcon, TabIcon } from './StudyIcons';
+import { ArrowLeft, ArrowRight, Brain, Calculator, Flame, Home as HomeIcon, Zap } from 'lucide-react';
 import { createContext, useContext, useEffect, useRef, useState } from 'react';
 import { pick } from '../lib/util';
 
 // Shared shell for generator-based subjects (Math, Reasoning).
-// cfg: { key, sections, mark, name: [line1, line2], dock, cls }
+// cfg: { key, sections, name: [title, sub], title, sub, dock, cls }
 const Cfg = createContext(null);
 const blank = { xp: 0, day: '', streak: 0, stats: {}, best: {}, read: {}, flags: {}, games: {} };
 const dstr = (d) => d.toLocaleDateString('en-CA');
@@ -25,14 +27,14 @@ const totals = (save) => {
 const liveStreak = (s) => (s.day === today() || s.day === yesterday() ? s.streak : 0);
 
 const makeBadges = (CHAPTERS) => [
-  { id: 'first', i: '🎯', n: 'প্রথম সঠিক উত্তর', t: (s) => totals(s).c >= 1 },
-  { id: 'combo', i: '🔥', n: 'টানা ৫টি সঠিক', t: (s) => !!s.flags.combo5 },
-  { id: 'c50', i: '💪', n: '৫০টি সঠিক উত্তর', t: (s) => totals(s).c >= 50 },
-  { id: 'c200', i: '🚀', n: '২০০টি সঠিক উত্তর', t: (s) => totals(s).c >= 200 },
-  { id: 'perfect', i: '💯', n: 'কুইজে ১০/১০', t: (s) => !!s.flags.perfect },
-  { id: 'streak3', i: '📅', n: '৩ দিনের স্ট্রিক', t: (s) => s.streak >= 3 },
-  { id: 'boss', i: '⚔️', n: 'প্রথম বস জয়', t: (s) => !!s.flags.boss },
-  { id: 'master', i: '👑', n: 'একটি অধ্যায় মাস্টার', t: (s) => CHAPTERS.some((ch) => chDone(s, ch) === ch.types.length) },
+  { id: 'first', n: 'প্রথম সঠিক উত্তর', t: (s) => totals(s).c >= 1 },
+  { id: 'combo', n: 'টানা ৫টি সঠিক', t: (s) => !!s.flags.combo5 },
+  { id: 'c50', n: '৫০টি সঠিক উত্তর', t: (s) => totals(s).c >= 50 },
+  { id: 'c200', n: '২০০টি সঠিক উত্তর', t: (s) => totals(s).c >= 200 },
+  { id: 'perfect', n: 'কুইজে ১০/১০', t: (s) => !!s.flags.perfect },
+  { id: 'streak3', n: '৩ দিনের স্ট্রিক', t: (s) => s.streak >= 3 },
+  { id: 'boss', n: 'প্রথম বস জয়', t: (s) => !!s.flags.boss },
+  { id: 'master', n: 'একটি অধ্যায় মাস্টার', t: (s) => CHAPTERS.some((ch) => chDone(s, ch) === ch.types.length) },
 ];
 
 // Mutates a draft of the save: one answered question.
@@ -48,10 +50,14 @@ function record(n, cid, tid, ok, xp) {
 
 export default function StudyApp({ cfg }) {
   const KEY = cfg.key, SECTIONS = cfg.sections;
-  const [ctx] = useState(() => { const CHAPTERS = SECTIONS.flatMap((s) => s.chapters); return { KEY: cfg.dock || KEY, CHAPTERS, SECTIONS, BADGES: makeBadges(CHAPTERS) }; });
+  const [ctx] = useState(() => {
+    const CHAPTERS = SECTIONS.flatMap((s) => s.chapters);
+    return { KEY: cfg.dock || KEY, cfg, CHAPTERS, SECTIONS, BADGES: makeBadges(CHAPTERS) };
+  });
   const { CHAPTERS, BADGES } = ctx;
   // One fold state for the home sections and the matching sidebar groups.
   const f = useFolds(cfg.dock || KEY, [...SECTIONS.map((s) => s.bn), 'weak', 'badges']);
+  const { mobOpen, setMobOpen, closeMob, toggleBurger } = useMobileDrawer();
   const [save, setSave] = useState(blank);
   const [ready, setReady] = useState(false);
   const [view, setView] = useState({ v: 'home' });
@@ -90,63 +96,107 @@ export default function StudyApp({ cfg }) {
   }, [toast]);
 
   const mut = (fn) => setSave((s) => { const n = structuredClone(s); fn(n); return n; });
-  const go = (id, tab = 'learn', type) => { setView({ v: 'chap', id, tab, type }); window.scrollTo(0, 0); };
+  const goHome = () => { setView({ v: 'home' }); closeMob(); window.scrollTo(0, 0); };
+  const go = (id, tab = 'learn', type) => { setView({ v: 'chap', id, tab, type }); closeMob(); window.scrollTo(0, 0); };
   const level = Math.floor(save.xp / XP_PER_LEVEL) + 1;
   const ch = view.v === 'chap' ? CHAPTERS.find((c) => c.id === view.id) : null;
+  const BrandIcon = cfg.dock === 'rsn' ? Brain : Calculator;
 
   return (
     <Cfg.Provider value={ctx}>
-    <div className={'shell study' + (cfg.cls ? ' ' + cfg.cls : '')}>
+    <div className={'shell study' + (cfg.cls ? ' ' + cfg.cls : '') + (mobOpen ? ' nav-open' : '')}>
       <aside className="side">
-        <button className="logo" onClick={() => setView({ v: 'home' })}>
-          <span className="logo-mark">{cfg.mark}</span>
-          <span>{cfg.name[0]}<br />{cfg.name[1]}</span>
-        </button>
+        <div className="shead">
+          <button type="button" className="logo" onClick={goHome}>
+            <span className="logo-mark"><BrandIcon size={17} strokeWidth={2} aria-hidden="true" /></span>
+            <span className="logo-tx"><b>{cfg.name[0]}</b><small>{cfg.name[1]}</small></span>
+          </button>
+          <FoldAll f={f} className="side-fa" />
+          <DrawerCloseButton onClick={closeMob} />
+        </div>
+
         <div className="me">
           <div className="me-top"><b>লেভেল {level}</b><span>{TITLES[Math.min(level - 1, TITLES.length - 1)]}</span></div>
           <div className="bar"><i style={{ width: `${((save.xp % XP_PER_LEVEL) / XP_PER_LEVEL) * 100}%` }} /></div>
-          <div className="me-bot"><span>⚡ {save.xp} XP</span><span>🔥 {liveStreak(save)} দিন</span></div>
+          <div className="me-bot">
+            <span><Zap size={12} strokeWidth={2} aria-hidden="true" /> {save.xp} XP</span>
+            <span><Flame size={12} strokeWidth={2} aria-hidden="true" /> {liveStreak(save)} দিন</span>
+          </div>
         </div>
+
         <nav>
-          <button className={view.v === 'home' ? 'on' : ''} onClick={() => setView({ v: 'home' })}><em>⌂</em>হোম</button>
+          <button type="button" className={view.v === 'home' ? 'on' : ''} onClick={goHome}>
+            <em><HomeIcon size={14} strokeWidth={1.9} aria-hidden="true" /></em>
+            <span className="ntx">হোম</span>
+          </button>
           {SECTIONS.map((s) => (
-            <div key={s.bn}>
-              <h5><button type="button" className="fold-t" aria-expanded={f.isOpen(s.bn)} onClick={() => f.toggle(s.bn)}>{s.bn}<i aria-hidden="true">{f.isOpen(s.bn) ? '−' : '＋'}</i></button></h5>
+            <div key={s.bn} className="nav-grp">
+              <h5>
+                <button type="button" className="fold-t" aria-expanded={f.isOpen(s.bn)} onClick={() => f.toggle(s.bn)}>
+                  <span>{s.bn}</span>
+                  <small>{s.chapters.length}</small>
+                  <i aria-hidden="true">{f.isOpen(s.bn) ? '−' : '＋'}</i>
+                </button>
+              </h5>
               {(f.isOpen(s.bn) || s.chapters.some((c) => c.id === ch?.id)) && s.chapters.map((c) => (
-                <button key={c.id} className={ch?.id === c.id ? 'on' : ''} onClick={() => go(c.id)}>
-                  <em style={{ color: c.color }}>{c.icon}</em>{c.bn}
+                <button key={c.id} type="button" className={ch?.id === c.id ? 'on' : ''} onClick={() => go(c.id)}>
+                  <em style={{ color: ch?.id === c.id ? 'currentColor' : c.color }}><ChapterIcon id={c.id} subject={cfg.dock} size={14} /></em>
+                  <span className="ntx">{c.bn}</span>
                   <small>{chDone(save, c)}/{c.types.length}</small>
                 </button>
               ))}
             </div>
           ))}
         </nav>
+
         <div className="side-foot">
           <div className="seg" title="প্রশ্নের ভাষা">
-            <button className={lang === 'en' ? 'on' : ''} onClick={() => setLang('en')}>প্রশ্ন English</button>
-            <button className={lang === 'bn' ? 'on' : ''} onClick={() => setLang('bn')}>প্রশ্ন বাংলা</button>
+            <button type="button" className={lang === 'en' ? 'on' : ''} onClick={() => setLang('en')}>English</button>
+            <button type="button" className={lang === 'bn' ? 'on' : ''} onClick={() => setLang('bn')}>বাংলা</button>
           </div>
-          <button className="link" onClick={() => { if (confirm('সব অগ্রগতি মুছে নতুন করে শুরু করবে? এটা ফেরানো যাবে না।')) setSave(blank); }}>অগ্রগতি মুছে ফেলো</button>
+          <button type="button" className="link" onClick={() => { if (confirm('সব অগ্রগতি মুছে নতুন করে শুরু করবে? এটা ফেরানো যাবে না।')) setSave(blank); }}>অগ্রগতি মুছে ফেলো</button>
         </div>
-        <SideDock current={cfg.dock} />
+        <SideDock current={cfg.dock} onMobileToggle={() => setMobOpen((v) => !v)} />
       </aside>
 
-      <main className="main">
-        {!ready ? null : ch ? (
-          <Chapter key={ch.id} ch={ch} view={view} setView={setView} save={save} mut={mut} lang={lang} />
-        ) : (
-          <Home save={save} go={go} level={level} f={f} />
-        )}
-      </main>
+      <div className="dn-scrim" onClick={closeMob} aria-hidden="true" />
 
-      {toast && <div className="toast"><span>{toast.i}</span><div><small>নতুন ব্যাজ!</small><b>{toast.n}</b></div></div>}
+      <div className="dn-col">
+        <header className="dn-top">
+          <BurgerButton onClick={toggleBurger} />
+          <div className="dn-ttl">
+            <strong>{ch ? ch.bn : cfg.title}</strong>
+            <small>{ch ? ch.en : cfg.name[1]}</small>
+          </div>
+          {ch && (
+            <button type="button" className="dn-topbtn" onClick={goHome}>
+              <ArrowLeft size={14} strokeWidth={2} aria-hidden="true" /> হোম
+            </button>
+          )}
+        </header>
+
+        <main className="main">
+          {!ready ? null : ch ? (
+            <Chapter key={ch.id} ch={ch} view={view} setView={setView} save={save} mut={mut} lang={lang} />
+          ) : (
+            <Home save={save} go={go} level={level} f={f} />
+          )}
+        </main>
+      </div>
+
+      {toast && (
+        <div className="toast">
+          <span className="toast-ic"><BadgeIcon id={toast.id} size={20} /></span>
+          <div><small>নতুন ব্যাজ!</small><b>{toast.n}</b></div>
+        </div>
+      )}
     </div>
     </Cfg.Provider>
   );
 }
 
 function Home({ save, go, level, f }) {
-  const { CHAPTERS, SECTIONS, BADGES } = useContext(Cfg);
+  const { cfg, CHAPTERS, SECTIONS, BADGES } = useContext(Cfg);
   const t = totals(save), acc = t.c + t.w ? Math.round((t.c / (t.c + t.w)) * 100) : 0;
   const weak = [];
   for (const ch of CHAPTERS) for (const ty of ch.types) {
@@ -157,27 +207,41 @@ function Home({ save, go, level, f }) {
   return (
     <>
       <section className="hero">
-        <div className="stats">
-          <div><b>{level}</b><span>লেভেল</span></div>
-          <div><b>{t.c}</b><span>সঠিক উত্তর</span></div>
-          <div><b>{acc}%</b><span>নির্ভুলতা</span></div>
-          <div><b>{liveStreak(save)}</b><span>দিনের স্ট্রিক</span></div>
+        <div className="hero-t">
+          <h1>{cfg.title}</h1>
+          <p>{cfg.sub}</p>
         </div>
-        <button className="btn big" onClick={() => go(next.id, t.c ? 'practice' : 'learn')}>{t.c ? 'চালিয়ে যাও' : 'শুরু করো'} → {next.bn}</button>
-        <FoldAll f={f} />
+        <div className="hero-r">
+          <div className="stats">
+            <div><b>{level}</b><span>লেভেল</span></div>
+            <div><b>{t.c}</b><span>সঠিক</span></div>
+            <div><b>{acc}%</b><span>নির্ভুলতা</span></div>
+            <div><b>{liveStreak(save)}</b><span>স্ট্রিক</span></div>
+          </div>
+          <button type="button" className="btn cta" onClick={() => go(next.id, t.c ? 'practice' : 'learn')}>
+            <span>{t.c ? 'চালিয়ে যাও' : 'শুরু করো'}: {next.bn}</span>
+            <ArrowRight size={14} strokeWidth={2} aria-hidden="true" />
+          </button>
+          <FoldAll f={f} />
+        </div>
       </section>
 
       {SECTIONS.map((s) => (
-        <section key={s.bn}>
-          <FoldHead open={f.isOpen(s.bn)} onToggle={() => f.toggle(s.bn)}>{s.bn}<small>{s.chapters.length}</small></FoldHead>
+        <section key={s.bn} className="dn-sec">
+          <FoldHead open={f.isOpen(s.bn)} onToggle={() => f.toggle(s.bn)}>
+            <span>{s.bn}</span><small>{s.chapters.length}</small>
+          </FoldHead>
           {f.isOpen(s.bn) && <div className="grid">
             {s.chapters.map((c) => {
               const d = chDone(save, c), n = c.types.length;
               return (
-                <button key={c.id} className="card chap" style={{ '--c': c.color }} onClick={() => go(c.id)}>
-                  <span className="chap-icon">{c.icon}</span>
+                <button key={c.id} type="button" className="card chap" style={{ '--c': c.color }} onClick={() => go(c.id)}>
+                  <span className="chap-icon"><ChapterIcon id={c.id} subject={cfg.dock} size={15} /></span>
                   <span className="chap-name"><b>{c.bn}</b><small>{c.en}</small></span>
-                  <span className="chap-meta"><span className="bar"><i style={{ width: `${(d / n) * 100}%` }} /></span><small>{d}/{n}{save.best[c.id] != null ? ` · কুইজ ${save.best[c.id]}/10` : ''}</small></span>
+                  <span className="chap-meta">
+                    <span className="bar"><i style={{ width: `${(d / n) * 100}%` }} /></span>
+                    <small>{d}/{n}{save.best[c.id] != null ? ` · ${save.best[c.id]}/10` : ''}</small>
+                  </span>
                 </button>
               );
             })}
@@ -186,39 +250,48 @@ function Home({ save, go, level, f }) {
       ))}
 
       {weak.length > 0 && (
-        <>
-          <FoldHead open={f.isOpen('weak')} onToggle={() => f.toggle('weak')}>দুর্বল জায়গা<small>{Math.min(weak.length, 6)}</small></FoldHead>
+        <section className="dn-sec">
+          <FoldHead open={f.isOpen('weak')} onToggle={() => f.toggle('weak')}>
+            <span>দুর্বল জায়গা</span><small>{Math.min(weak.length, 6)}</small>
+          </FoldHead>
           {f.isOpen('weak') && <div className="chips">
             {weak.slice(0, 6).map(({ ch, ty, s }) => (
-              <button key={ch.id + ty.id} className="chip" onClick={() => go(ch.id, 'practice', ty.id)}>
+              <button key={ch.id + ty.id} type="button" className="chip" onClick={() => go(ch.id, 'practice', ty.id)}>
                 <b>{ty.bn}</b><small>{ch.bn} · {s.c}/{s.c + s.w} সঠিক</small>
               </button>
             ))}
           </div>}
-        </>
+        </section>
       )}
 
-      <FoldHead open={f.isOpen('badges')} onToggle={() => f.toggle('badges')}>ব্যাজ<small>{BADGES.filter((b) => b.t(save)).length}/{BADGES.length}</small></FoldHead>
-      {f.isOpen('badges') && <div className="badges">
-        {BADGES.map((b) => (
-          <div key={b.id} className={'badge' + (b.t(save) ? ' got' : '')}><span>{b.i}</span><small>{b.n}</small></div>
-        ))}
-      </div>}
-
+      <section className="dn-sec">
+        <FoldHead open={f.isOpen('badges')} onToggle={() => f.toggle('badges')}>
+          <span>ব্যাজ</span><small>{BADGES.filter((b) => b.t(save)).length}/{BADGES.length}</small>
+        </FoldHead>
+        {f.isOpen('badges') && <div className="badges">
+          {BADGES.map((b) => (
+            <div key={b.id} className={'badge' + (b.t(save) ? ' got' : '')}>
+              <span className="badge-ic"><BadgeIcon id={b.id} size={15} /></span>
+              <small>{b.n}</small>
+            </div>
+          ))}
+        </div>}
+      </section>
     </>
   );
 }
 
-const ALL_TABS = [['learn', '📖 শেখো'], ['notes', '📝 নোটস'], ['sheet', '📋 সূত্র'], ['practice', '🎯 অনুশীলন'], ['games', '🎮 খেলা'], ['quiz', '⏱ কুইজ'], ['calc', '🧮 ক্যালকুলেটর']];
+const ALL_TABS = [['learn', 'শেখো'], ['notes', 'নোটস'], ['sheet', 'সূত্র'], ['practice', 'অনুশীলন'], ['games', 'খেলা'], ['quiz', 'কুইজ'], ['calc', 'ক্যালকুলেটর']];
 
 function Chapter({ ch, view, setView, save, mut, lang }) {
+  const { cfg } = useContext(Cfg);
   const d = chDone(save, ch);
   const TABS = ALL_TABS.filter(([k]) => (k !== 'calc' || ch.calcs?.length) && (k !== 'sheet' || ch.lessons.some((L) => L.formula || L.table)));
   return (
     <div style={{ '--c': ch.color }}>
       <div className="chbar">
         <header className="chead">
-          <span className="chap-icon">{ch.icon}</span>
+          <span className="chap-icon"><ChapterIcon id={ch.id} subject={cfg.dock} size={17} /></span>
           <div>
             <h1>{ch.bn}</h1>
             <p>{ch.en} · {d}/{ch.types.length} ধরন আয়ত্ত</p>
@@ -226,7 +299,9 @@ function Chapter({ ch, view, setView, save, mut, lang }) {
         </header>
         <div className="tabs">
           {TABS.map(([k, l]) => (
-            <button key={k} className={view.tab === k ? 'on' : ''} onClick={() => setView({ ...view, tab: k, type: undefined })}>{l}</button>
+            <button key={k} type="button" className={view.tab === k ? 'on' : ''} onClick={() => setView({ ...view, tab: k, type: undefined })}>
+              <TabIcon id={k} size={13} /> {l}
+            </button>
           ))}
         </div>
       </div>

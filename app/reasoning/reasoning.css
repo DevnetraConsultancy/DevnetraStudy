@@ -1,7 +1,11 @@
-/* /reasoning — builds on globals.css (same shell, cards, tabs, games as /math); only the accent changes. */
-.rsn { --accent: #0d9488; --c: var(--accent); }
-.rsn .logo-mark { background: var(--accent); font-size: 1.7rem; }
-.rsn .seg .on { background: var(--accent); }
+/* /reasoning — builds on globals.css unified shell; distinct deep charcoal-teal sidebar + teal accent. */
+.rsn {
+  --side-bg: #132328;
+  --side-mute: #8bb0b5;
+  --accent: #0d9488;
+  --accent-soft: #f0fdfa;
+  --c: var(--accent);
+}
 /* Exam-style figure questions: problem figures + answer figures (a)–(d). */
 .rsn .qfig { max-width: 520px; }
 .rsn .qfig svg text { font-family: var(--body); }
