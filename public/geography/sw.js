@@ -2,7 +2,7 @@
    - app shell + data: network first (always the latest deploy), cached copy when offline
    - map tiles (Esri): cache-first, so India/Asia tiles downloaded once never wait on the network again
    - "pack" message: pre-downloads the India + Asia tile set for one basemap */
-const VER = 'v12';
+const VER = 'v13';
 const APP = 'geo-app-' + VER, TILES = 'geo-tiles-v1', PACK = 'geo-pack-v1', IMGS = 'geo-img-v1', TILE_MAX = 6000, IMG_MAX = 400;
 const CORE_GEO = ['data/geo/states.js', 'data/geo/borders.js', 'data/geo/clabels.js', 'data/geo/cities.js', 'data/geo/countries.js'];   // countries = offline basemap
 

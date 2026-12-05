@@ -59,16 +59,77 @@ var BASES = {
 };
 var LABELS = 'https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}';
 var REMOTE = GEO.REMOTE || {};
-var BG = { 'in-rivercities': 'in-rivers', 'in-dams': 'in-rivers', 'in-falls': 'in-rivers', 'w-rivercities': 'w-rivers', 'w-falls': 'w-rivers' };
+var BG = {
+  'in-rivercities': 'in-rivers', 'in-dams': 'in-rivers', 'in-falls': 'in-rivers', 'in-sources': 'in-rivers',
+  'w-rivercities': 'w-rivers', 'w-falls': 'w-rivers', 'w-dams': 'w-rivers',
+  'sec-in-phy': 'in-rivers', 'sec-w-phy': 'w-rivers'
+};
 
-var map, baseL, labelL, layerG, tmpG, bgG, stG, namesEl, panel = $('#panel');
+var map, baseL, labelL, layerG, tmpG, bgG, stG, flowG, rvBar, namesEl, panel = $('#panel');
 var cur = null, mode = 'study', sel = null, hidden = {}, showNames = true, Q = null, lastQ = null, qCount = 10, tick = null, autoT = null;
+var rvFlow = store.get('rvFlow', true), rvArrows = store.get('rvArrows', true);
+var isRiverPage = function (p) { return !!(p && GEO.RIVER_NET && GEO.RIVER_NET[p.id]); };
+
+function segLen(c) {
+  var L = 0;
+  for (var i = 1; i < c.length; i++) L += Math.hypot(c[i][0] - c[i - 1][0], c[i][1] - c[i - 1][1]);
+  return L;
+}
+function orientRiverSegs(segs, mouthPt) {
+  if (!segs || !segs.length || !mouthPt) return segs;
+  var n = segs.length, pts = [], i, j, d;
+  for (i = 0; i < n; i++) { pts.push(segs[i][0], segs[i][segs[i].length - 1]); }
+  var N = 2 * n, M = N, adj = [];
+  for (i = 0; i <= N; i++) adj.push([]);
+  for (i = 0; i < n; i++) {
+    var w = Math.max(0.01, segLen(segs[i]));
+    adj[2 * i].push([2 * i + 1, w]); adj[2 * i + 1].push([2 * i, w]);
+  }
+  for (i = 0; i < N; i++) {
+    var si = i >> 1, bestJ = -1, bestD = Infinity;
+    for (j = 0; j < N; j++) {
+      if ((j >> 1) === si) continue;
+      d = Math.hypot(pts[i][0] - pts[j][0], pts[i][1] - pts[j][1]);
+      if (d < 1.2) adj[i].push([j, d * 5 + 0.005]);
+      if (d < bestD) { bestD = d; bestJ = j; }
+    }
+    if (bestJ >= 0 && bestD >= 1.2) { adj[i].push([bestJ, bestD * 6]); adj[bestJ].push([i, bestD * 6]); }
+  }
+  var minMD = Infinity, bestM = 0;
+  for (i = 0; i < N; i++) {
+    d = Math.hypot(pts[i][0] - mouthPt[0], pts[i][1] - mouthPt[1]);
+    if (d < minMD) { minMD = d; bestM = i; }
+  }
+  for (i = 0; i < N; i++) {
+    d = Math.hypot(pts[i][0] - mouthPt[0], pts[i][1] - mouthPt[1]);
+    if (i === bestM || d <= minMD + 0.6) adj[M].push([i, d * 4]);
+  }
+  var dist = [], vis = [];
+  for (i = 0; i <= N; i++) { dist.push(Infinity); vis.push(false); }
+  dist[M] = 0;
+  for (var iter = 0; iter <= N; iter++) {
+    var u = -1, bd = Infinity;
+    for (i = 0; i <= N; i++) if (!vis[i] && dist[i] < bd) { bd = dist[i]; u = i; }
+    if (u < 0) break;
+    vis[u] = true;
+    for (i = 0; i < adj[u].length; i++) {
+      var e = adj[u][i];
+      if (dist[u] + e[1] < dist[e[0]]) dist[e[0]] = dist[u] + e[1];
+    }
+  }
+  return segs.map(function (c, idx) { return dist[2 * idx] < dist[2 * idx + 1] ? c.slice().reverse() : c; });
+}
 
 /* ---------------- data prep ---------------- */
 function setAnchor(it) {
+  var rn = it.p && GEO.RIVER_NET && GEO.RIVER_NET[it.p.id] && GEO.RIVER_NET[it.p.id][it.n] || null;
+  if (rn) it.rn = rn;
   if (it.k === 'pt') it.a = L.latLng(it.lat, it.lng);
-  else if (it.k === 'line') { var best = it.c[0]; it.c.forEach(function (s) { if (s.length > best.length) best = s; }); var m = best[best.length >> 1]; it.a = L.latLng(m[0], m[1]); }
-  else { var c = polyCenter(it.geo); it.a = L.latLng(c[0], c[1]); }
+  else if (it.k === 'line') {
+    if (rn && rn.mouth && !it._ori) { it.c = orientRiverSegs(it.c, rn.mouth); it._ori = true; }
+    if (rn && rn.anchor) { it.a = L.latLng(rn.anchor[0], rn.anchor[1]); return; }
+    var best = it.c[0]; it.c.forEach(function (s) { if (s.length > best.length) best = s; }); var m = best[best.length >> 1]; it.a = L.latLng(m[0], m[1]);
+  } else { var c = polyCenter(it.geo); it.a = L.latLng(c[0], c[1]); }
 }
 function polyCenter(g) {
   var best = [0, 0], ba = -1, polys = g.type === 'Polygon' ? [g.coordinates] : g.coordinates;
@@ -119,7 +180,7 @@ function countryKeys(nm, contName) {   // polygon pages (countries, groupings): 
 }
 function zoneKeys(k) { var c = RG && RG.stkey[k]; return c && RG.zone[c] ? ['z:' + RG.zone[c]] : null; }
 function finish(p) { p.items.forEach(function (it, i) { it.i = i; it.p = p; setAnchor(it); }); }
-function countOf(p) { return p.remote && !p.built ? ((p.remote.n || (p.remote.list ? p.remote.list.length : 0)) + p.pts.length || '') : (p.items ? p.items.length : p.pts.length + p.lines.length); }
+function countOf(p) { return p.remote && !p.built ? ((p.remote.n || (p.remote.list ? p.remote.list.length : 0)) + p.pts.length + p.lines.length || '') : (p.items ? p.items.length : p.pts.length + p.lines.length); }
 
 var cache = {};
 function loadLocal(key) {   // bundled copy in data/geo/<key>.js (works offline and from file://)
@@ -300,14 +361,26 @@ function initMap() {
   map.createPane('lbl').style.zIndex = 300; map.getPane('lbl').style.pointerEvents = 'none';
   map.createPane('bnd').style.zIndex = 355; map.getPane('bnd').style.pointerEvents = 'none';
   map.createPane('refl').style.zIndex = 390; map.getPane('refl').style.pointerEvents = 'none';
+  map.createPane('flow').style.zIndex = 435; map.getPane('flow').style.pointerEvents = 'none';
   namesEl = document.createElement('div'); namesEl.id = 'names'; map.getPane('names').appendChild(namesEl);
   refEl = document.createElement('div'); refEl.id = 'refl'; map.getPane('refl').appendChild(refEl);
+  rvBar = document.createElement('div'); rvBar.id = 'rvbar'; rvBar.setAttribute('aria-label', 'River flow controls');
+  document.getElementById('map').appendChild(rvBar);
+  L.DomEvent.disableClickPropagation(rvBar); L.DomEvent.disableScrollPropagation(rvBar);
+  rvBar.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-rv]'); if (!b) return;
+    var a = b.dataset.rv;
+    if (a === 'flow') { rvFlow = !rvFlow; store.set('rvFlow', rvFlow); renderRiverFlow(); }
+    else if (a === 'arrows') { rvArrows = !rvArrows; store.set('rvArrows', rvArrows); renderRiverFlow(); }
+    else if (a === 'clear') clearRiverSel();
+  });
   bRend = L.canvas({ pane: 'bnd', padding: 0.3 }); inG = L.layerGroup().addTo(map); extG = L.layerGroup().addTo(map);
-  stG = L.layerGroup().addTo(map); bgG = L.layerGroup().addTo(map); layerG = L.featureGroup().addTo(map); tmpG = L.layerGroup().addTo(map);
+  stG = L.layerGroup().addTo(map); bgG = L.layerGroup().addTo(map); layerG = L.featureGroup().addTo(map); flowG = L.layerGroup().addTo(map); tmpG = L.layerGroup().addTo(map);
   map.createPane('offbase').style.zIndex = 210; map.getPane('offbase').style.pointerEvents = 'none';
   if (navigator.onLine === false) setBase('offline', true); else setBase(store.get('base', 'physical'));
   map.on('zoomstart', function () { namesEl.style.opacity = 0; refEl.style.opacity = 0; });
   map.on('zoomend moveend', drawNames);
+  map.on('zoomend', function () { if (isRiverPage(cur) && mode === 'study' && !printing) renderRiverFlow(); });
   map.on('click', onMapClick);
   map.setView([22.5, 82], 5);
   if (bst.esri) setLabels(true);
@@ -400,10 +473,10 @@ function baseStyle(it) {
   return { color: '#fff', weight: 1, fillColor: c, fillOpacity: q ? 0.6 : 0.55 };
 }
 function render() {
-  layerG.clearLayers(); tmpG.clearLayers(); map.closePopup();
+  layerG.clearLayers(); tmpG.clearLayers(); if (flowG) flowG.clearLayers(); map.closePopup();
   document.body.classList.toggle('pin', !!(Q && Q.kind === 'pin'));
   if (Q && Q.kind === 'order') { layerG.clearLayers(); }
-  if (!cur || !cur.items) { drawNames(); return; }
+  if (!cur || !cur.items) { drawNames(); updateRvBar(null); return; }
   var noDraw = Q && (Q.kind === 'pin' || Q.kind === 'order');
   ['poly', 'line', 'pt'].forEach(function (kind) {
     cur.items.forEach(function (it) {
@@ -417,13 +490,255 @@ function render() {
       } else it.L = L.geoJSON(it.geo, { style: Object.assign({ bubblingMouseEvents: false }, st) });
       var hit = it.H || it.L;
       hit.on('click', function (e) { L.DomEvent.stop(e); onItemClick(it); });
-      hit.on('mouseover', function () { if (Q && (Q.lock || (Q.kind === 'name' && it === Q.cur))) return; if (it.k === 'pt') it.L.setStyle({ radius: 9 }); else if (it.k === 'line') it.L.setStyle({ weight: st.weight + 3 }); else it.L.setStyle({ fillOpacity: 0.8 }); });
-      hit.on('mouseout', function () { if (Q && (Q.lock || (Q.kind === 'name' && it === Q.cur))) return; if (it === sel) return; if (it.k === 'pt') it.L.setStyle({ radius: st.radius }); else if (it.k === 'line') it.L.setStyle({ weight: st.weight }); else it.L.setStyle({ fillOpacity: st.fillOpacity }); });
+      hit.on('mouseover', function () { if (Q && (Q.lock || (Q.kind === 'name' && it === Q.cur))) return; if (isRiverPage(cur) && mode === 'study' && sel) return; if (it.k === 'pt') it.L.setStyle({ radius: 9 }); else if (it.k === 'line') it.L.setStyle({ weight: st.weight + 3 }); else it.L.setStyle({ fillOpacity: 0.8 }); });
+      hit.on('mouseout', function () { if (Q && (Q.lock || (Q.kind === 'name' && it === Q.cur))) return; if (isRiverPage(cur) && mode === 'study' && sel) return; if (it === sel) return; if (it.k === 'pt') it.L.setStyle({ radius: st.radius }); else if (it.k === 'line') it.L.setStyle({ weight: st.weight }); else it.L.setStyle({ fillOpacity: st.fillOpacity }); });
       if (mode === 'study') hit.bindTooltip(esc(it.n), { sticky: true, className: 'tt', direction: 'top', offset: [0, -6] });
       it.L.addTo(layerG); if (it.H) it.H.addTo(layerG);
     });
   });
   drawNames();
+  renderRiverFlow();
+}
+
+/* ---------------- animated river flow, arrows & tributary/distributary basin ---------------- */
+var RV_COL = {
+  main: '#0369a1',
+  head: '#0284c7',
+  L: '#059669',
+  R: '#7c3aed',
+  D: '#ea580c',
+  sub: '#0d9488',
+  parent: '#475569'
+};
+function riverBasin(it) {
+  var empty = { main: it, heads: [], tribsL: [], tribsR: [], dists: [], subTribs: [], parents: [], roleOf: {} };
+  if (!it || !cur || !cur.items || !isRiverPage(cur)) return empty;
+  var byN = {}, kids = {};
+  cur.items.forEach(function (x) {
+    byN[x.n] = x;
+    if (x.rn && x.rn.parent) (kids[x.rn.parent] = kids[x.rn.parent] || []).push(x);
+  });
+  var roleOf = {}; roleOf[it.n] = 'main';
+  // Walk upstream headstreams recursively (e.g. Brahmaputra <- Siang <- Yarlung Tsangpo)
+  var heads = [], hq = (kids[it.n] || []).filter(function (x) { return x.rn && x.rn.bank === 'H'; });
+  while (hq.length) {
+    var h = hq.shift(); if (roleOf[h.n]) continue;
+    roleOf[h.n] = 'head'; heads.push(h);
+    (kids[h.n] || []).forEach(function (c) { if (c.rn && c.rn.bank === 'H' && !roleOf[c.n]) hq.push(c); });
+  }
+  // Direct left-bank & right-bank tributaries and distributaries
+  var tribsL = [], tribsR = [], dists = [];
+  (kids[it.n] || []).forEach(function (x) {
+    if (roleOf[x.n]) return;
+    var b = x.rn && x.rn.bank;
+    if (b === 'L') { roleOf[x.n] = 'L'; tribsL.push(x); }
+    else if (b === 'R') { roleOf[x.n] = 'R'; tribsR.push(x); }
+    else if (b === 'D') { roleOf[x.n] = 'D'; dists.push(x); }
+  });
+  // Second-order sub-tributaries (e.g. Chambal -> Yamuna -> Ganga; Damodar -> Hooghly -> Ganga; Jhelum/Ravi -> Chenab -> Indus)
+  var subTribs = [], sq = tribsL.concat(tribsR, dists, heads).slice();
+  while (sq.length) {
+    var curNode = sq.shift();
+    (kids[curNode.n] || []).forEach(function (c) {
+      if (roleOf[c.n]) return;
+      roleOf[c.n] = c.rn && c.rn.bank === 'D' ? 'D' : 'sub';
+      if (roleOf[c.n] === 'D') dists.push(c); else subTribs.push(c);
+      sq.push(c);
+    });
+  }
+  // Parent chain (so clicking Chambal shows Yamuna -> Ganga, or clicking Hooghly shows Ganga)
+  var parents = [], pn = it.rn && it.rn.parent, guard = 0;
+  while (pn && byN[pn] && !roleOf[pn] && guard++ < 4) {
+    var par = byN[pn]; roleOf[par.n] = 'parent'; parents.push(par);
+    pn = par.rn && par.rn.parent;
+  }
+  return { main: it, heads: heads, tribsL: tribsL, tribsR: tribsR, dists: dists, subTribs: subTribs, parents: parents, roleOf: roleOf };
+}
+function drawFlowArrows(segs, color, spacingPx, size, singleMid) {
+  if (!rvArrows || !flowG || !map) return;
+  var z = map.getZoom(), sz = size || 12;
+  segs.forEach(function (c) {
+    if (!c || c.length < 2) return;
+    var pts = c.map(function (ll) { return map.latLngToContainerPoint(ll); });
+    var total = 0, acc = [0];
+    for (var i = 1; i < pts.length; i++) {
+      total += Math.hypot(pts[i].x - pts[i - 1].x, pts[i].y - pts[i - 1].y);
+      acc.push(total);
+    }
+    if (total < (singleMid ? 22 : 28)) return;
+    var targets = [];
+    if (singleMid) {
+      targets.push(total * 0.5);
+    } else {
+      var step = Math.max(58, spacingPx || 88);
+      var count = Math.min(10, Math.max(1, Math.floor(total / step)));
+      for (var k = 1; k <= count; k++) targets.push((k / (count + 1)) * total);
+    }
+    targets.forEach(function (td) {
+      var lo = 0, hi = acc.length - 1;
+      while (lo < hi - 1) { var mid = (lo + hi) >> 1; if (acc[mid] <= td) lo = mid; else hi = mid; }
+      var segD = acc[hi] - acc[lo] || 1, f = (td - acc[lo]) / segD;
+      var lat = c[lo][0] + (c[hi][0] - c[lo][0]) * f, lng = c[lo][1] + (c[hi][1] - c[lo][1]) * f;
+      // Compute smooth local tangent over ~10px window so sharp kinks don't twist arrowheads
+      var i0 = Math.max(0, lo - 1), i1 = Math.min(pts.length - 1, hi + 1);
+      var dx = pts[i1].x - pts[i0].x, dy = pts[i1].y - pts[i0].y;
+      if (Math.hypot(dx, dy) < 2) { dx = pts[hi].x - pts[lo].x; dy = pts[hi].y - pts[lo].y; }
+      var deg = Math.atan2(dy, dx) * 180 / Math.PI;
+      var html = '<svg width="' + sz + '" height="' + sz + '" viewBox="0 0 12 12" style="transform:rotate(' + deg.toFixed(1) + 'deg)"><path d="M1.5 1.8 L10.8 6 L1.5 10.2 L4.2 6 Z" fill="' + color + '" stroke="#ffffff" stroke-width="1.15" stroke-linejoin="round"/></svg>';
+      L.marker([lat, lng], {
+        pane: 'flow', interactive: false, keyboard: false,
+        icon: L.divIcon({ className: 'rv-arr', html: html, iconSize: [sz, sz], iconAnchor: [sz / 2, sz / 2] })
+      }).addTo(flowG);
+    });
+  });
+}
+function addFlowTrack(it, color, weight, speedCls, dashArr, haloColor) {
+  if (!it || !it.c || !flowG) return;
+  if (haloColor) L.polyline(it.c, { pane: 'flow', color: haloColor, weight: weight + 4.5, opacity: 0.34, interactive: false, lineCap: 'round', lineJoin: 'round' }).addTo(flowG);
+  L.polyline(it.c, { pane: 'flow', color: color, weight: weight, opacity: 0.96, interactive: false, lineCap: 'round', lineJoin: 'round' }).addTo(flowG);
+  if (rvFlow) {
+    L.polyline(it.c, { pane: 'flow', color: '#ffffff', weight: Math.max(1.6, weight * 0.44), opacity: 0.9, dashArray: dashArr || '7 13', interactive: false, lineCap: 'round', className: speedCls || 'rv-pulse' }).addTo(flowG);
+  }
+}
+function updateRvBar(basin) {
+  if (!rvBar) return;
+  if (!cur || !isRiverPage(cur) || mode !== 'study' || printing) { rvBar.classList.remove('on'); return; }
+  var GI = window.GEO_ICON;
+  var h = '<div class="rvb-top">' +
+    '<button type="button" class="rvb-btn' + (rvFlow ? ' on' : '') + '" data-rv="flow" title="Toggle animated water flow">' + (GI ? GI.svg('waves', 13) : '') + ' Flow ' + (rvFlow ? 'ON' : 'OFF') + '</button>' +
+    '<button type="button" class="rvb-btn' + (rvArrows ? ' on' : '') + '" data-rv="arrows" title="Toggle downstream direction arrows">' + (GI ? GI.svg('navigation', 12) : '') + ' Arrows ' + (rvArrows ? 'ON' : 'OFF') + '</button>';
+  if (basin && sel) {
+    h += '<button type="button" class="rvb-btn clear" data-rv="clear" title="Show all rivers">' + (GI ? GI.svg('x', 12) : '✕') + ' Reset</button>';
+  }
+  h += '</div>';
+  if (basin && sel) {
+    var keys = [['Main', RV_COL.main]];
+    if (basin.heads.length) keys.push(['Headstream', RV_COL.head]);
+    if (basin.tribsL.length) keys.push(['Left-bank Trib.', RV_COL.L]);
+    if (basin.tribsR.length) keys.push(['Right-bank Trib.', RV_COL.R]);
+    if (basin.subTribs.length) keys.push(['Sub-tributary', RV_COL.sub]);
+    if (basin.dists.length) keys.push(['Distributary', RV_COL.D]);
+    if (basin.parents.length) keys.push(['Parent River', RV_COL.parent]);
+    h += '<div class="rvb-leg">' + keys.map(function (k) { return '<span><i style="background:' + k[1] + '"></i>' + k[0] + '</span>'; }).join('') +
+      '<span class="rvb-ep"><b class="s">S</b>Origin <b class="m">M</b>Mouth</span></div>';
+  } else {
+    h += '<div class="rvb-hint">যেকোনো নদীতে click করো — Tributary, Distributary ও Flow direction দেখতে</div>';
+  }
+  rvBar.innerHTML = h;
+  rvBar.classList.add('on');
+}
+function clearRiverSel() {
+  if (sel && sel.L) sel.L.setStyle(baseStyle(sel));
+  sel = null; tmpG.clearLayers(); map.closePopup();
+  var dc = $('#dcard'); if (dc) dc.remove();
+  var rows = panel.querySelectorAll('.row'); for (var i = 0; i < rows.length; i++) rows[i].classList.remove('on');
+  renderRiverFlow();
+  drawNames();
+}
+function renderRiverFlow() {
+  if (!flowG) return;
+  flowG.clearLayers();
+  if (!cur || !cur.items || !isRiverPage(cur) || mode !== 'study' || printing) { updateRvBar(null); return; }
+  if (sel && sel.k === 'line') {
+    var B = riverBasin(sel);
+    // Dim unrelated rivers cleanly so the selected basin stands out
+    cur.items.forEach(function (it) {
+      if (!it.L || it.k !== 'line') return;
+      if (B.roleOf[it.n]) it.L.setStyle({ opacity: 0.08, weight: 1.5 });
+      else it.L.setStyle({ color: colorOf(it), opacity: 0.18, weight: 1.6 });
+    });
+    // Draw parent river(s) first (bottom-most of active basin)
+    B.parents.forEach(function (p) {
+      addFlowTrack(p, RV_COL.parent, 3.0, 'rv-pulse-slow', '6 14');
+      drawFlowArrows(p.c, RV_COL.parent, 125, 11, false);
+    });
+    // Sub-tributaries
+    B.subTribs.forEach(function (s) {
+      addFlowTrack(s, RV_COL.sub, 2.6, 'rv-pulse-slow', '6 14');
+      drawFlowArrows(s.c, RV_COL.sub, 120, 10, false);
+    });
+    // Headstreams, Left-bank, Right-bank, Distributaries
+    B.heads.forEach(function (h) {
+      addFlowTrack(h, RV_COL.head, 3.4, 'rv-pulse', '7 13');
+      drawFlowArrows(h.c, RV_COL.head, 95, 12, false);
+    });
+    B.tribsL.forEach(function (t) {
+      addFlowTrack(t, RV_COL.L, 3.4, 'rv-pulse', '7 13');
+      drawFlowArrows(t.c, RV_COL.L, 95, 12, false);
+    });
+    B.tribsR.forEach(function (t) {
+      addFlowTrack(t, RV_COL.R, 3.4, 'rv-pulse', '7 13');
+      drawFlowArrows(t.c, RV_COL.R, 95, 12, false);
+    });
+    B.dists.forEach(function (d) {
+      addFlowTrack(d, RV_COL.D, 3.6, 'rv-pulse', '7 13');
+      drawFlowArrows(d.c, RV_COL.D, 85, 12, false);
+    });
+    // Selected main river on top with warm amber halo + fast crisp white water flow
+    addFlowTrack(sel, RV_COL.main, 4.8, 'rv-pulse-fast', '9 13', '#f59e0b');
+    drawFlowArrows(sel.c, RV_COL.main, 80, 14, false);
+    // Source (S) and Mouth/Confluence (M) badges on the selected river
+    if (sel.rn && sel.rn.src) {
+      L.marker([sel.rn.src[0], sel.rn.src[1]], {
+        pane: 'flow', interactive: false, keyboard: false,
+        icon: L.divIcon({ className: 'rv-ep rv-ep-s', html: '<span>S</span>', iconSize: [20, 20], iconAnchor: [10, 10] })
+      }).addTo(flowG);
+    }
+    if (sel.rn && sel.rn.mouth) {
+      L.marker([sel.rn.mouth[0], sel.rn.mouth[1]], {
+        pane: 'flow', interactive: false, keyboard: false,
+        icon: L.divIcon({ className: 'rv-ep rv-ep-m', html: '<span>M</span>', iconSize: [20, 20], iconAnchor: [10, 10] })
+      }).addTo(flowG);
+    }
+    updateRvBar(B);
+  } else {
+    // Overview mode: restore normal colors + gentle global water pulse & 1 midpoint direction arrow per visible river
+    cur.items.forEach(function (it) {
+      if (!it.L || it.k !== 'line') return;
+      it.L.setStyle(baseStyle(it));
+      if (rvFlow) {
+        L.polyline(it.c, { pane: 'flow', color: '#ffffff', weight: 1.5, opacity: 0.62, dashArray: '5 15', interactive: false, lineCap: 'round', className: 'rv-pulse-all' }).addTo(flowG);
+      }
+      if (rvArrows) {
+        var best = it.c[0]; it.c.forEach(function (s) { if (s.length > best.length) best = s; });
+        drawFlowArrows([best], colorOf(it), 999, 10, true);
+      }
+    });
+    updateRvBar(null);
+  }
+}
+function riverDetailHtml(it) {
+  if (!it || !it.rn || !isRiverPage(cur)) return '';
+  var rn = it.rn, B = riverBasin(it), GI = window.GEO_ICON;
+  var roleLabel = rn.role === 'main' ? 'Main River' :
+    rn.role === 'head' ? ('Headstream of ' + rn.parent) :
+    rn.role === 'dist' ? ('Distributary of ' + rn.parent) :
+    (rn.bank === 'L' ? 'Left-Bank Tributary of ' : rn.bank === 'R' ? 'Right-Bank Tributary of ' : 'Tributary of ') + rn.parent;
+  var roleColor = rn.role === 'main' ? RV_COL.main : rn.role === 'head' ? RV_COL.head : rn.role === 'dist' ? RV_COL.D : (rn.bank === 'L' ? RV_COL.L : RV_COL.R);
+  var h = '<div class="rv-net">' +
+    '<div class="rv-role"><i style="background:' + roleColor + '"></i><span>' + esc(roleLabel) + '</span></div>';
+  if (rn.src && rn.mouth) {
+    h += '<div class="rv-flow-strip">' +
+      '<div><b class="s">S</b><span>' + esc(rn.src[2]) + '</span></div>' +
+      '<div class="rv-fa">' + (GI ? GI.svg('arrowRight', 13) : '→') + '</div>' +
+      '<div><b class="m">M</b><span>' + esc(rn.mouth[2]) + '</span></div></div>';
+  }
+  var pills = function (title, color, list, extraNames) {
+    if (!list.length && (!extraNames || !extraNames.length)) return '';
+    return '<div class="rv-grp"><small><i style="background:' + color + '"></i>' + title + '</small><div class="rv-pills">' +
+      list.map(function (x) { return '<button type="button" class="rv-pill" data-act="rjump" data-i="' + x.i + '" style="--rc:' + color + '">' + esc(x.n) + '</button>'; }).join('') +
+      (extraNames || []).map(function (nm) { return '<span class="rv-pill ghost">' + esc(nm) + '</span>'; }).join('') +
+      '</div></div>';
+  };
+  var oth = rn.other || {};
+  h += pills('Headstreams / Upper Course', RV_COL.head, B.heads, oth.H);
+  h += pills('Left-Bank Tributaries', RV_COL.L, B.tribsL, oth.L);
+  h += pills('Right-Bank Tributaries', RV_COL.R, B.tribsR, oth.R);
+  h += pills('Distributaries', RV_COL.D, B.dists, oth.D);
+  if (B.parents.length) {
+    h += pills(rn.role === 'dist' ? 'Branches from' : 'Flows into (Parent River)', RV_COL.parent, B.parents, null);
+  }
+  return h + '</div>';
 }
 function drawNames() {
   if (!namesEl) return; namesEl.innerHTML = ''; namesEl.style.opacity = 1;
@@ -706,6 +1021,7 @@ function detailHtml(it, open) {
     '<div class="dmeta">' + [D.era, D.place || it.s, ty].filter(Boolean).map(esc).join(' · ') + '</div>';
   if (M && M[1]) h += '<figure class="dimg"><img src="assets/img/' + esc(M[1]) + '" alt="' + esc(it.n) + '" loading="lazy" onerror="this.parentNode.remove()">' + (M[2] ? '<figcaption>' + (M[3] ? '<a href="https://commons.wikimedia.org/wiki/File:' + encodeURIComponent(M[3]) + '" target="_blank" rel="noopener">' + esc(M[2]) + '</a>' : esc(M[2])) + ' (resized)</figcaption>' : '') + '</figure>';
   if (it.d) h += '<p class="dnote">' + esc(it.d) + '</p>';
+  h += riverDetailHtml(it);
   if (D.old) h += '<p class="dold"><b>পুরনো / অন্য নাম</b>' + esc(D.old) + '</p>';
   if (D.idea) h += '<p class="didea"><b>মূল ভাবনা</b>' + esc(D.idea) + '</p>';
   if (D.more) h += '<p class="dmore">' + esc(D.more) + '</p>';
@@ -730,7 +1046,11 @@ function factsHtml(it) { return it.x ? '<span class="facts">' + it.x.map(esc).jo
 function select(it, fly) {
   if (sel && sel.L) sel.L.setStyle(baseStyle(sel));
   tmpG.clearLayers(); sel = it;
-  ring(it, '#ffc53d');
+  if (isRiverPage(cur) && mode === 'study' && it.k === 'line') {
+    renderRiverFlow();
+  } else {
+    ring(it, '#ffc53d');
+  }
   var D = it.dt, extra = '';
   if (D && D.books && D.books.length) extra += '<div class="pbooks">' + D.books.map(function (b, i) { return '<a href="#" data-pb="' + i + '">' + esc(b.t) + (b.y ? ' <em>' + esc(b.y) + '</em>' : '') + '</a>'; }).join('') + '</div>';
   L.popup({ offset: [0, -6], autoPan: !fly, maxWidth: 280 }).setLatLng(it.a).setContent('<b>' + esc(it.n) + '</b><small>' + esc(it.s) + (D && D.era ? ' · ' + esc(D.era) : '') + '</small>' + extra + '<span class="pside">Details পাশের panel-এ দেখো</span>').openOn(map);
@@ -773,7 +1093,7 @@ function printMap(kind) {   // num: numbered pins + answer key · dot: unnamed d
   if (printing || !cur || !cur.items) return; printing = true;
   var vis = cur.items.filter(visible), base0 = curBase, prG = L.layerGroup(), view = [map.getCenter(), map.getZoom()];
   document.body.classList.add('printing', 'pr-' + kind);
-  setLabels(false); setBase('offline', true); sel = null; tmpG.clearLayers(); map.closePopup();
+  setLabels(false); setBase('offline', true); sel = null; tmpG.clearLayers(); if (flowG) flowG.clearLayers(); updateRvBar(null); map.closePopup();
   if (kind === 'blank') map.removeLayer(layerG);
   if (kind === 'num') vis.forEach(function (it, i) {
     L.marker(it.a, { interactive: false, keyboard: false, icon: L.divIcon({ className: 'pnum', html: String(i + 1), iconSize: null }) }).addTo(prG);
@@ -794,7 +1114,7 @@ function printMap(kind) {   // num: numbered pins + answer key · dot: unnamed d
     document.body.classList.remove('printing', 'pr-' + kind); key.remove(); ttl.remove(); map.removeLayer(prG);
     if (!map.hasLayer(layerG)) layerG.addTo(map);
     setBase(base0, true); setLabels(mode === 'study' && bst.esri);
-    map.invalidateSize(); map.setView(view[0], view[1]); drawNames();
+    map.invalidateSize(); map.setView(view[0], view[1]); drawNames(); renderRiverFlow();
   };
   window.addEventListener('afterprint', done);
   setTimeout(function () { window.print(); setTimeout(done, 400); }, 700);   // give the outline base a moment to draw; some browsers never fire afterprint
@@ -818,14 +1138,14 @@ function prioritise(items) {   // random order, but places you got wrong float t
     .sort(function (a, b) { return b.k - a.k; }).map(function (x) { return x.it; });
 }
 function quizSetup() {
-  var GI = window.GEO_ICON, best = store.get('best', {}), pts = cur.items.filter(visible).filter(function (i) { return i.k === 'pt'; }), n = cur.items.filter(visible).length, weak = weakItems().length;
+  var GI = window.GEO_ICON, best = store.get('best', {}), vis = cur.items.filter(visible), pts = vis.filter(function (i) { return i.k === 'pt'; }), ordPool = vis.filter(function (i) { return i.k === 'pt' || (isRiverPage(cur) && i.k === 'line'); }), n = vis.length, weak = weakItems().length;
   var card = function (k, iconName, t, d, dis) { var b = best[bestKey(k)]; return '<button class="qmode" data-act="qstart" data-kind="' + k + '"' + (dis ? ' disabled' : '') + '><span class="qm-ic">' + (GI ? GI.svg(iconName, 18) : '') + '</span><div><b>' + t + '</b><small>' + d + '</small></div><em>' + (b != null ? 'Best ' + b + '%' : '') + '</em></button>'; };
   panel.innerHTML = '<h3>Quiz Contest</h3><p class="intro">' + esc(cur.title) + ' — ' + n + ' places। 70%+ score করলে এই Chapter Complete হবে।</p>' + chipsHtml() + scopeHtml() +
     '<div class="seg"><span>Questions:</span>' + [10, 20, 0].map(function (c) { return '<button data-act="qn" data-n="' + c + '"' + (qCount === c ? ' class="on"' : '') + '>' + (c || 'All') + '</button>'; }).join('') + '</div>' +
     card('find', 'mapPin', 'Map-এ খুঁজে বের করো', 'নাম দেওয়া থাকবে — map-এ ঠিক জায়গাটায় click করো।') +
     card('name', 'target', 'এটা কোন জায়গা?', 'একটা জায়গা highlight হবে — 4 options থেকে সঠিক নাম বাছো (1–4)।') +
     card('pin', 'compass', 'Blank Map-এ Pin বসাও', 'কোনো marker নেই — ঠিক জায়গায় click করো, distance দেখাবে।', !pts.length) +
-    card('order', 'route', 'North→South / West→East সাজাও', 'UPSC Prelims pattern — 4টি জায়গা সঠিক ক্রমে সাজাও।', pts.length < 4) +
+    card('order', 'route', 'North→South / West→East সাজাও', 'UPSC Prelims pattern — 4টি জায়গা সঠিক ক্রমে সাজাও।', ordPool.length < 4) +
     (cur.items.filter(visible).filter(nBooks).length >= 4 ? card('book', 'bookMarked', 'এই বইটি কার লেখা?', 'বইয়ের নাম ও সাল দেওয়া থাকবে — 4 জন লেখক থেকে বাছো।') : '') +
     (cur.items.filter(visible).filter(function (x) { return x.dt && x.dt.old && oldClue(x); }).length >= 4 ? card('old', 'hourglass', 'পুরনো নাম → আজকের জায়গা', 'ইতিহাসের নাম দেওয়া থাকবে — আজকের জায়গাটা বাছো।') : '') +
     card('weak', 'shuffle', 'Weak Places Practice' + (weak ? ' (' + weak + ')' : ''), weak ? 'আগে যেগুলো ভুল করেছ শুধু সেগুলো।' : 'এখনো কোনো weak place নেই।', !weak) +
@@ -864,8 +1184,9 @@ function quizStart(kind, pool, bks0) {
     pairs = shuffle(pairs); if (qCount) pairs = pairs.slice(0, qCount);
     pool = pairs.map(function (x) { return x[0]; }); bks = pairs.map(function (x) { return x[1]; });
   }
-  var items = pool || cur.items.filter(visible).filter(function (it) { return (kind !== 'pin' && kind !== 'order') || it.k === 'pt'; });
-  if (kind === 'order') items = items.filter(function (it) { return it.k === 'pt'; });
+  var canOrd = function (it) { return it.k === 'pt' || (isRiverPage(cur) && it.k === 'line'); };
+  var items = pool || cur.items.filter(visible).filter(function (it) { return kind === 'pin' ? it.k === 'pt' : kind === 'order' ? canOrd(it) : true; });
+  if (kind === 'order') items = items.filter(canOrd);
   if (!items.length || (kind === 'order' && items.length < 4)) return;
   var qs;
   if (kind === 'order') {
@@ -917,6 +1238,7 @@ function orderPick(i) {
 function orderCheck(skipped) {
   var c = Q.cur, ok = !skipped && Q.pick.every(function (o, i) { return o === c.ans[i]; });
   c.ans.forEach(function (o, i) {
+    if (o.k === 'line' && o.c) L.polyline(o.c, { color: ok ? '#1f9d7a' : '#0369a1', weight: 4, opacity: 0.9, interactive: false }).addTo(tmpG);
     L.circleMarker(o.a, { radius: 9, color: '#fff', weight: 2, fillColor: ok ? '#1f9d7a' : '#16324f', fillOpacity: 1, interactive: false }).addTo(tmpG);
     tag(o, (i + 1) + '. ' + o.n, ok ? 'ok' : '');
     recStat(o, ok);
@@ -993,12 +1315,26 @@ function startSectionQuiz(groupKey) {
   var sid = 'sec-' + groupKey;
   if (!GEO.byId[sid]) {
     var pts = [], seen = {};
+    var addPt = function (n, la, ln, s, d, title) {
+      var k = String(n).toLowerCase() + '|' + Math.round(la * 10) + '|' + Math.round(ln * 10);
+      if (seen[k]) return; seen[k] = 1;
+      pts.push([n, la, ln, s || '', (d || '') + ' — [' + title + ']']);
+    };
     ps.forEach(function (p) {
-      (p.pts || []).forEach(function (a) {
-        var k = String(a[0]).toLowerCase() + '|' + Math.round(a[1] * 10) + '|' + Math.round(a[2] * 10);
-        if (seen[k]) return; seen[k] = 1;
-        pts.push([a[0], a[1], a[2], a[3], (a[4] || '') + ' — [' + p.title + ']']);
-      });
+      (p.pts || []).forEach(function (a) { addPt(a[0], a[1], a[2], a[3], a[4], p.title); });
+      if (isRiverPage(p)) {
+        var rnet = GEO.RIVER_NET[p.id] || {};
+        (p.lines || []).forEach(function (a) {
+          var meta = rnet[a[0]], c = a[1], mid = c && c.length ? c[c.length >> 1] : null;
+          var pt = (meta && meta.anchor) || mid || (meta && meta.src);
+          if (pt) addPt(a[0], pt[0], pt[1], a[2], a[3], p.title);
+        });
+        ((p.remote && p.remote.list) || []).forEach(function (r) {
+          var meta = rnet[r[1]];
+          var pt = meta && (meta.anchor || (meta.src && meta.mouth ? [(meta.src[0] + meta.mouth[0]) / 2, (meta.src[1] + meta.mouth[1]) / 2] : meta.src));
+          if (pt) addPt(r[1], pt[0], pt[1], r[2], r[3], p.title);
+        });
+      }
     });
     if (pts.length >= 4) {
       GEO.add({
@@ -1048,6 +1384,7 @@ function onItemClick(it) {
   answer(ok, ok ? '' : 'তুমি ক্লিক করেছ: <b>' + esc(it.n) + '</b>');
 }
 function onMapClick(e) {
+  if (mode === 'study' && sel && isRiverPage(cur)) { clearRiverSel(); return; }
   if (mode !== 'quiz' || !Q || Q.lock || Q.kind !== 'pin') return;
   var it = Q.cur, km = map.distance(e.latlng, it.a) / 1000, T = cur.world ? 400 : 100, ok = km <= T; Q.km += km;
   L.circleMarker(e.latlng, { radius: 6, color: '#fff', weight: 2, fillColor: ok ? '#1f9d7a' : '#d63f3f', fillOpacity: 1, interactive: false }).addTo(tmpG);
@@ -1187,9 +1524,9 @@ function go() {
   document.body.classList.toggle('home', !p); document.body.classList.remove('nav');
   $('#mStudy').classList.add('on'); $('#mQuiz').classList.remove('on');
   buildNav();
-  if (!p) { layerG.clearLayers(); tmpG.clearLayers(); bgG.clearLayers(); stG.clearLayers(); inG.clearLayers(); extG.clearLayers(); refEl.innerHTML = ''; renderHome(); return; }
+  if (!p) { layerG.clearLayers(); tmpG.clearLayers(); if (flowG) flowG.clearLayers(); updateRvBar(null); bgG.clearLayers(); stG.clearLayers(); inG.clearLayers(); extG.clearLayers(); refEl.innerHTML = ''; renderHome(); return; }
   $('#ptitle').textContent = p.title; $('#psub').textContent = (p.bn || '') + ' · ' + countOf(p) + ' places';
-  layerG.clearLayers(); tmpG.clearLayers(); namesEl.innerHTML = '';
+  layerG.clearLayers(); tmpG.clearLayers(); if (flowG) flowG.clearLayers(); updateRvBar(null); namesEl.innerHTML = '';
   map.invalidateSize(); fit(); loadBg(); drawExtent();
   var ready = function () {
     if (cur !== p) return;
@@ -1260,7 +1597,8 @@ panel.addEventListener('click', function (e) {
   else if (a === 'chip') { hidden[t.dataset.t] = !hidden[t.dataset.t]; sel = null; checkScope(); render(); renderPanel(); }
   else if (a === 'ext') { extSel[cur.id] = +t.dataset.i; drawExtent(); var ex = panel.querySelector('.ext'); if (ex) ex.outerHTML = extHtml(); }
   else if (a === 'fold') { var sec = t.parentNode, shut = sec.classList.toggle('shut'), fs = store.get('fold', {}); fs[sec.dataset.fold] = !shut; store.set('fold', fs); t.querySelector('i').textContent = shut ? '＋' : '−'; t.setAttribute('aria-expanded', !shut); }
-  else if (a === 'dclose') { var dc = $('#dcard'); if (dc) dc.remove(); }
+  else if (a === 'dclose') { if (isRiverPage(cur) && sel) clearRiverSel(); else { var dc = $('#dcard'); if (dc) dc.remove(); } }
+  else if (a === 'rjump') { var rIt = cur && cur.items && cur.items[+t.dataset.i]; if (rIt) select(rIt, true); }
   else if (a === 'qn') { qCount = +t.dataset.n; quizSetup(); }
   else if (a === 'qstart') quizStart(t.dataset.kind);
   else if (a === 'qwrong') { if (lastQ) quizStart(lastQ.kind, lastQ.wrong, lastQ.bks); }

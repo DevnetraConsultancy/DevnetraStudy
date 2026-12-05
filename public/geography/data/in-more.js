@@ -1,8 +1,8 @@
 /* ============ INDIA — extra pages: sources, geo-heritage, species, elephants, transport, institutes, borders, hill stations ============ */
 
 GEO.add({
- id:'in-sources', group:'in-phy', title:'River Origins & Confluences', bn:'নদীর উৎস ও সঙ্গম', icon:'💧', world:false,
- intro:'কোন নদী কোথা থেকে উঠেছে আর কোথায় কোন নদী মিশেছে — প্রয়াগ, ত্রিবেণী, ব-দ্বীপের মুখ। পরীক্ষায় "X ও Y কোথায় মেলে" প্রশ্ন খুব আসে।',
+ id:'in-sources', group:'in-phy', title:'River Origins & Confluences', bn:'নদীর উৎস ও সঙ্গম', icon:'', world:false,
+ intro:'কোন নদী কোথা থেকে উঠেছে আর কোথায় কোন নদী মিশেছে — Panch Prayag, Triveni ও Delta mouth। Exam-এ "X ও Y কোথায় মেলে" প্রশ্ন খুব আসে।',
  types:{origin:['Origin (source)','#1565c0'], confluence:['Confluence / bifurcation','#e4572e'], prayag:['Panch Prayag & Himalayan prayags','#7b2cbf']},
  pts:[
   ['Gaumukh — Bhagirathi (Ganga) source',30.925,79.081,'Uttarakhand','Snout of Gangotri glacier; Bhagirathi rises here and becomes Ganga at Devprayag.','origin'],

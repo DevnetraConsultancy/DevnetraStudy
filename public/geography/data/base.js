@@ -9,8 +9,8 @@ GEO.REMOTE = {
 
 /* ======================= INDIA — RIVERS ======================= */
 GEO.add({
-  id: 'in-rivers', group: 'in-phy', title: 'Rivers of India', bn: 'ভারতের নদনদী', icon: '🏞', world: false,
-  intro: 'নদীর রেখায় ক্লিক করলে উৎস, রাজ্য, উপনদী ও বাঁধ দেখাবে। রং = নদী-ব্যবস্থা।',
+  id: 'in-rivers', group: 'in-phy', title: 'Rivers of India', bn: 'ভারতের নদনদী', icon: '', world: false,
+  intro: 'যেকোনো নদীতে click করো — উৎস, মুখ, Flow direction, Left/Right Tributary ও Distributary live animation-এ দেখতে পাবে। রং = River system।',
   types: {
     indus: ['Indus system', '#7b2cbf'], ganga: ['Ganga system', '#1565c0'], brahma: ['Brahmaputra & NE', '#00897b'],
     east: ['Peninsular — east-flowing (Bay of Bengal)', '#e4572e'], west: ['West-flowing (Arabian Sea)', '#ad1457']
@@ -37,7 +37,7 @@ GEO.add({
       ['=yarlung', 'Yarlung Tsangpo', 'Tibet (China)', 'Upper Brahmaputra: rises at Chemayungdung glacier near Mansarovar; flows east; Great Bend around Namcha Barwa; mega-dam at Medog under construction.', 'brahma'],
       ['=dihang', 'Siang (Dihang)', 'Arunachal Pradesh', 'Tsangpo enters India near Gelling/Tuting as Siang; Pasighat; joins Dibang & Lohit to form Brahmaputra near Sadiya.', 'brahma'],
       ['=brahmaputra', 'Brahmaputra', 'Assam; Bangladesh', 'Braided river; Majuli island; Dibrugarh, Tezpur, Guwahati; Jamuna in Bangladesh → joins Padma → Meghna. Tributaries: Subansiri, Kameng, Manas (N); Dhansiri, Kopili (S).', 'brahma'],
-      ['luhit', 'Lohit', 'Arunachal Pradesh, Assam', 'Enters India near Kibithu; Parshuram Kund; Dhola–Sadiya (Bhupen Hazarika) bridge — India\'s longest river bridge.', 'brahma'],
+      ['luhit', 'Lohit', 'Arunachal Pradesh, Assam', 'Enters India near Kibithu; Parshuram Kund; Dhola–Sadiya (Bhupen Hazarika Setu, 9.15 km) — among India\'s longest river bridges.', 'brahma'],
       ['mamas', 'Manas', 'Bhutan; Assam', 'Largest river system of Bhutan; flows through Manas National Park; right-bank tributary of Brahmaputra.', 'brahma'],
       ['balak', 'Barak', 'Manipur, Mizoram, Assam; Bangladesh', 'Rises in Manipur hills; Silchar; splits into Surma & Kushiyara → Meghna; Tipaimukh project; NW-16.', 'brahma'],
       ['kaladan', 'Kaladan', 'Mizoram; Myanmar', 'Kaladan Multi-Modal Transit Transport Project links Sittwe port (Myanmar) to Mizoram.', 'brahma'],
@@ -134,8 +134,8 @@ GEO.add({
 
 /* ======================= WORLD — RIVERS ======================= */
 GEO.add({
-  id: 'w-rivers', group: 'w-phy', title: 'Major Rivers of the World', bn: 'বিশ্বের প্রধান নদী', icon: '🌊', world: true,
-  intro: 'নদীর রেখায় ক্লিক করো — কোন দেশ দিয়ে যায়, কোথায় পড়ে, কোন শহর তীরে। রং = মহাদেশ।',
+  id: 'w-rivers', group: 'w-phy', title: 'Major Rivers of the World', bn: 'বিশ্বের প্রধান নদী', icon: '', world: true,
+  intro: 'যেকোনো নদীতে click করো — উৎস, মুখ, Flow direction ও Tributary live animation-এ দেখো। রং = Continent।',
   types: { asia: ['Asia', '#e4572e'], eur: ['Europe', '#1565c0'], afr: ['Africa', '#f9a825'], nam: ['North America', '#7b2cbf'], sam: ['South America', '#2e7d32'], oce: ['Oceania', '#ad1457'] },
   remote: {
     src: 'rivers',
@@ -190,8 +190,7 @@ GEO.add({
       ['=rio grande', 'Rio Grande', 'USA, Mexico', 'Forms the US–Mexico border from El Paso to the Gulf of Mexico.', 'nam', [25, -108, 38, -96]],
       ['=columbia', 'Columbia', 'Canada, USA', 'Largest North American river flowing into the Pacific; Grand Coulee dam.', 'nam'],
       ['=yukon', 'Yukon', 'Canada, USA (Alaska)', 'Flows across Alaska into the Bering Sea; Klondike gold rush.', 'nam'],
-      ['=mackenzie', 'Mackenzie', 'Canada', 'Longest river of Canada; Great Slave Lake to the Arctic (Beaufort Sea).', 'nam'],
-      ['st. lawrence', 'St. Lawrence', 'Canada, USA', 'Drains the Great Lakes to the Atlantic; Montreal & Quebec; St Lawrence Seaway.', 'nam'],
+      ['=mackenzie', 'Mackenzie', 'Canada', 'Longest river of Canada; Great Slave Lake to the Arctic (Beaufort Sea).', 'nam', [58, -140, 72, -110]],
       ['amazonas|amazon|solimões|solimoes', 'Amazon', 'Peru, Colombia, Brazil', 'Largest river by discharge and basin; rises in Peruvian Andes (Marañón–Ucayali); Manaus at Rio Negro confluence; flows along the Equator.', 'sam'],
       ['=madeira', 'Madeira', 'Bolivia, Brazil', 'Largest tributary of the Amazon.', 'sam'],
       ['paraná|parana', 'Paraná', 'Brazil, Paraguay, Argentina', 'Itaipu dam (Brazil–Paraguay); joins Uruguay river to form Río de la Plata (Buenos Aires, Montevideo).', 'sam'],
@@ -201,7 +200,10 @@ GEO.add({
       ['=murray', 'Murray', 'Australia', 'Australian Alps to the Southern Ocean near Adelaide; Murray–Darling basin — Australia\'s food bowl.', 'oce'],
       ['=darling|barwon', 'Darling', 'Australia', 'Longest tributary of the Murray; joins at Wentworth.', 'oce']
     ]
-  }
+  },
+  lines: [
+    ['St. Lawrence', [[44.23,-76.48],[44.34,-76.02],[44.59,-75.68],[44.84,-75.31],[45.01,-74.73],[45.25,-74.13],[45.41,-73.76],[45.51,-73.55],[45.75,-73.40],[46.04,-73.11],[46.23,-72.90],[46.34,-72.54],[46.53,-72.23],[46.67,-71.88],[46.75,-71.40],[46.81,-71.20],[46.96,-70.85],[47.18,-70.56],[47.46,-70.24],[47.76,-69.85],[48.14,-69.71],[48.46,-69.25],[48.65,-68.90]], 'Canada, USA', 'Drains the Great Lakes (Lake Ontario) past Montreal & Quebec City to the Gulf of St. Lawrence (Atlantic); St Lawrence Seaway.', 'nam']
+  ]
 });
 
 /* ======================= WORLD — COUNTRIES ======================= */

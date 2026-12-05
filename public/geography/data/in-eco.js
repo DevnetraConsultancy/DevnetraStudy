@@ -1,7 +1,7 @@
 /* India — Economic & Human geography data */
 GEO.add({
- id:'in-dams', group:'in-eco', title:'Dams & River Projects', bn:'বাঁধ ও নদী প্রকল্প', icon:'🌊', world:false,
- intro:'প্রতিটি বাঁধের সঙ্গে নদী + রাজ্য + জলাধারের নাম মিলিয়ে মনে রাখুন। UPSC-তে "কোন নদীর উপর" প্রশ্ন সবচেয়ে বেশি আসে।',
+ id:'in-dams', group:'in-eco', title:'Dams & River Projects', bn:'বাঁধ ও নদী প্রকল্প', icon:'', world:false,
+ intro:'প্রতিটি Dam-এর সাথে River + State + Reservoir-এর নাম মিলিয়ে মনে রাখো। UPSC/WBCS-এ "কোন নদীর উপর" প্রশ্ন সবচেয়ে বেশি আসে।',
  types:{him:['Himalayan rivers','#2f6fde'],pen:['Peninsular rivers','#e4572e'],bar:['Barrage / Anicut','#12a17a']},
  pts:[
   ['Bhakra Dam',31.411,76.433,'Himachal Pradesh','River: Sutlej. 226 m gravity dam; Gobind Sagar reservoir; benefits Punjab, Haryana, Rajasthan.','him'],
@@ -13,6 +13,7 @@ GEO.add({
   ['Baglihar Dam',33.16,75.33,'Jammu & Kashmir','River: Chenab (Ramban). Run-of-river; neutral expert verdict 2007 under Indus Waters Treaty.','him'],
   ['Salal Dam',33.14,74.81,'Jammu & Kashmir','River: Chenab (Reasi). First hydro project built by India in J&K under Indus Waters Treaty.','him'],
   ['Dul Hasti',33.37,75.80,'Jammu & Kashmir','River: Chenab (Kishtwar). 390 MW NHPC run-of-river project.','him'],
+  ['Uri Dam (I & II)',34.09,74.04,'Jammu & Kashmir','River: Jhelum (Baramulla). NHPC run-of-river hydro projects near the LoC.','him'],
   ['Kishanganga Project',34.65,74.75,'Jammu & Kashmir','River: Kishanganga (Neelum), Jhelum tributary; Gurez–Bandipora; disputed by Pakistan under IWT.','him'],
   ['Tehri Dam',30.378,78.48,'Uttarakhand','River: Bhagirathi (near Bhilangana confluence). Tallest dam in India (260.5 m).','him'],
   ['Ramganga (Kalagarh) Dam',29.52,78.76,'Uttarakhand','River: Ramganga. Lies on the edge of Corbett National Park.','him'],
@@ -75,8 +76,10 @@ GEO.add({
   ['Maithon Dam',23.78,86.81,'Jharkhand / West Bengal','River: Barakar. Damodar Valley Corporation; underground power station.','pen'],
   ['Panchet Dam',23.68,86.75,'Jharkhand / West Bengal','River: Damodar. Damodar Valley Corporation dam.','pen'],
   ['Tilaiya Dam',24.32,85.52,'Jharkhand','River: Barakar (Koderma). First dam of the Damodar Valley Corporation (1953).','pen'],
+  ['Konar Dam',23.94,85.77,'Jharkhand','River: Konar (Hazaribagh). Second of the 4 original Damodar Valley Corporation (DVC) dams (1955).','pen'],
   ['Teesta-III (Chungthang) Dam',27.60,88.65,'Sikkim','River: Teesta. 1200 MW project; dam washed away by South Lhonak GLOF, October 2023.','him'],
   ['Subansiri Lower Project',27.553,94.259,'Arunachal Pradesh / Assam','River: Subansiri at Gerukamukh. 2000 MW — India\'s largest hydro project; first units commissioned 2025–26, rest due by end-2026.','him'],
+  ['Ranganadi Dam',27.34,93.82,'Arunachal Pradesh','River: Ranganadi (Lower Subansiri). 405 MW NEEPCO hydro project; diverts water to Dikrong.','him'],
   ['Umiam (Barapani) Dam',25.66,91.89,'Meghalaya','River: Umiam, north of Shillong; first hydel project of the North-East region.','him'],
   ['Dumbur Dam',23.43,91.82,'Tripura','River: Gumti. Dumbur lake; displaced tribal population.','him'],
   ['Tipaimukh Dam (proposed)',24.23,93.02,'Manipur','River: Barak at Tuivai confluence. Proposed project; objections from Bangladesh and locals.','him']
@@ -654,8 +657,8 @@ GEO.add({
 });
 
 GEO.add({
- id:'in-rivercities', group:'in-hum', title:'Cities on River Banks', bn:'নদীর তীরের শহর', icon:'🏙️', world:false,
- intro:'কোন শহর কোন নদীর তীরে — প্রিলিমসের প্রিয় প্রশ্ন। সঙ্গম (confluence) শহরগুলো আলাদা করে মনে রাখুন, বিশেষ করে পঞ্চ প্রয়াগ।',
+ id:'in-rivercities', group:'in-hum', title:'Cities on River Banks', bn:'নদীর তীরের শহর', icon:'', world:false,
+ intro:'কোন শহর কোন নদীর তীরে — Prelims-এর প্রিয় প্রশ্ন। Confluence শহরগুলো আলাদা করে মনে রাখো, বিশেষ করে Panch Prayag।',
  types:{ganga:['Ganga system','#2f6fde'],indus:['Indus system','#7b4fbf'],brahma:['Brahmaputra & North-East','#12a17a'],pen:['Peninsular east-flowing','#e4572e'],west:['West-flowing rivers','#f2a900']},
  pts:[
   ['Badrinath',30.74,79.49,'Uttarakhand','River: Alaknanda.','ganga'],

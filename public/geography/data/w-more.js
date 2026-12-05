@@ -384,8 +384,8 @@ GEO.add({
 
 /* ======================= WORLD DAMS ======================= */
 GEO.add({
- id:'w-dams', group:'w-hum', title:'Major Dams of the World', bn:'বিশ্বের প্রধান বাঁধ', icon:'🧱', world:true,
- intro:'বাঁধ → নদী → দেশ — এই তিনটে মিলিয়ে মনে রাখো। খবরে থাকা বাঁধ (GERD, Rogun, Kakhovka) আলাদা রঙে।',
+ id:'w-dams', group:'w-hum', title:'Major Dams of the World', bn:'বিশ্বের প্রধান বাঁধ', icon:'', world:true,
+ intro:'Dam → River → Country — এই তিনটে মিলিয়ে মনে রাখো। Under-construction (Rogun) ও Destroyed (Kakhovka) বাঁধ আলাদা রঙে দেখানো আছে।',
  types:{op:['Operational','#1565c0'], uc:['Under construction','#f9a825'], gone:['Destroyed','#d63f3f']},
  pts:[
   ['Three Gorges Dam',30.82,111.0,'China','Yangtze; largest hydropower station in the world (22.5 GW).','op'],

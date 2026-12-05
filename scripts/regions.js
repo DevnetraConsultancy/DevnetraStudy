@@ -19,7 +19,8 @@
    Tokens: two-letter state code (WB) · country index (57) · ocean (~PA); several joined with '+'. */
 'use strict';
 const fs = require('fs'), vm = require('vm'), path = require('path');
-const ROOT = path.resolve(__dirname, '..');
+const REPO = path.resolve(__dirname, '..');
+const ROOT = fs.existsSync(path.join(REPO, 'public/geography/index.html')) ? path.join(REPO, 'public/geography') : REPO;
 const REPORT = process.argv.includes('--report');
 
 /* ---------- load the app's data exactly as the browser does ---------- */
