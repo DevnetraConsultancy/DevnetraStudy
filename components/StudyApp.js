@@ -1,23 +1,28 @@
 'use client';
 import SideDock, { BurgerButton, DrawerCloseButton, useMobileDrawer } from './SideDock';
 import { useFolds, FoldAll, FoldHead } from './Fold';
-import { BadgeIcon, ChapterIcon, TabIcon } from './StudyIcons';
-import { ArrowLeft, ArrowRight, Brain, Calculator, Flame, Home as HomeIcon, Zap } from 'lucide-react';
+import { BadgeIcon, ChapterIcon, TabIcon, UnitIcon } from './StudyIcons';
+import {
+  AlertTriangle, ArrowLeft, ArrowRight, ArrowUpRight, BookOpen, Brain, Calculator, Check,
+  Dices, Flame, Heart, Home as HomeIcon, Lightbulb, Printer, Puzzle, ShieldAlert,
+  Star, Swords, Target, Timer, Trophy, Zap,
+} from 'lucide-react';
 import { createContext, useContext, useEffect, useRef, useState } from 'react';
 import { pick } from '../lib/util';
 
 // Shared shell for generator-based subjects (Math, Reasoning).
-// cfg: { key, sections, name: [title, sub], title, sub, dock, cls }
+// cfg: { key, sections, units, name: [title, sub], title, sub, dock, cls }
 const Cfg = createContext(null);
 const blank = { xp: 0, day: '', streak: 0, stats: {}, best: {}, read: {}, flags: {}, games: {} };
 const dstr = (d) => d.toLocaleDateString('en-CA');
 const today = () => dstr(new Date());
 const yesterday = () => dstr(new Date(Date.now() - 864e5));
-const TITLES = ['শিক্ষানবিশ', 'শিক্ষার্থী', 'অনুশীলনকারী', 'যোদ্ধা', 'দক্ষ', 'বিশেষজ্ঞ', 'মাস্টার', 'চ্যাম্পিয়ন'];
-const XP_PER_LEVEL = 200;
-const LVL = { 1: 'সহজ', 2: 'মাঝারি', 3: 'কঠিন' };
+const PASS_MARK = 70;
+const LVL = { 1: 'Easy', 2: 'Medium', 3: 'Hard' };
 
 const mastered = (s) => !!s && s.c >= 5 && s.c / (s.c + s.w) >= 0.7;
+const chBestPct = (save, ch) => (save.best?.[ch.id] != null ? Math.round((save.best[ch.id] / QN) * 100) : null);
+const chPassed = (save, ch) => (chBestPct(save, ch) || 0) >= PASS_MARK;
 const chDone = (save, ch) => ch.types.filter((t) => mastered(save.stats[ch.id]?.[t.id])).length;
 const totals = (save) => {
   let c = 0, w = 0;
@@ -27,14 +32,14 @@ const totals = (save) => {
 const liveStreak = (s) => (s.day === today() || s.day === yesterday() ? s.streak : 0);
 
 const makeBadges = (CHAPTERS) => [
-  { id: 'first', n: 'প্রথম সঠিক উত্তর', t: (s) => totals(s).c >= 1 },
-  { id: 'combo', n: 'টানা ৫টি সঠিক', t: (s) => !!s.flags.combo5 },
-  { id: 'c50', n: '৫০টি সঠিক উত্তর', t: (s) => totals(s).c >= 50 },
-  { id: 'c200', n: '২০০টি সঠিক উত্তর', t: (s) => totals(s).c >= 200 },
-  { id: 'perfect', n: 'কুইজে ১০/১০', t: (s) => !!s.flags.perfect },
-  { id: 'streak3', n: '৩ দিনের স্ট্রিক', t: (s) => s.streak >= 3 },
-  { id: 'boss', n: 'প্রথম বস জয়', t: (s) => !!s.flags.boss },
-  { id: 'master', n: 'একটি অধ্যায় মাস্টার', t: (s) => CHAPTERS.some((ch) => chDone(s, ch) === ch.types.length) },
+  { id: 'first', n: 'First Correct Answer', t: (s) => totals(s).c >= 1 },
+  { id: 'combo', n: '5 Correct Streak', t: (s) => !!s.flags.combo5 },
+  { id: 'c50', n: '50 Correct Answers', t: (s) => totals(s).c >= 50 },
+  { id: 'c200', n: '200 Correct Answers', t: (s) => totals(s).c >= 200 },
+  { id: 'perfect', n: 'Quiz-এ 10/10', t: (s) => !!s.flags.perfect },
+  { id: 'streak3', n: '3 Day Streak', t: (s) => s.streak >= 3 },
+  { id: 'boss', n: 'First Boss Win', t: (s) => !!s.flags.boss },
+  { id: 'master', n: 'Chapter Quiz Passed', t: (s) => CHAPTERS.some((ch) => chPassed(s, ch)) },
 ];
 
 // Mutates a draft of the save: one answered question.
@@ -48,20 +53,36 @@ function record(n, cid, tid, ok, xp) {
   }
 }
 
+function examStats(save, chapters) {
+  let done = 0, att = 0, sum = 0;
+  for (const ch of chapters) {
+    const p = chBestPct(save, ch);
+    if (p !== null) { att++; sum += p; if (p >= PASS_MARK) done++; }
+  }
+  const total = chapters.length;
+  return {
+    total,
+    done,
+    pct: total ? Math.round((done / total) * 100) : 0,
+    avg: att ? Math.round(sum / att) : 0,
+    streak: liveStreak(save),
+  };
+}
+
 export default function StudyApp({ cfg }) {
   const KEY = cfg.key, SECTIONS = cfg.sections;
+  const UNITS = cfg.units || [{ id: 'all', bn: cfg.title, en: cfg.name[1], secs: SECTIONS.map((_, i) => i) }];
   const [ctx] = useState(() => {
     const CHAPTERS = SECTIONS.flatMap((s) => s.chapters);
-    return { KEY: cfg.dock || KEY, cfg, CHAPTERS, SECTIONS, BADGES: makeBadges(CHAPTERS) };
+    return { KEY: cfg.dock || KEY, cfg, CHAPTERS, SECTIONS, UNITS, BADGES: makeBadges(CHAPTERS) };
   });
   const { CHAPTERS, BADGES } = ctx;
-  // One fold state for the home sections and the matching sidebar groups.
-  const f = useFolds(cfg.dock || KEY, [...SECTIONS.map((s) => s.bn), 'weak', 'badges']);
+  const f = useFolds(cfg.dock || KEY, [...SECTIONS.map((s) => s.bn), ...UNITS.map((u) => 'u:' + u.id)], (i) => i === 0 || i >= SECTIONS.length);
   const { mobOpen, setMobOpen, closeMob, toggleBurger } = useMobileDrawer();
   const [save, setSave] = useState(blank);
   const [ready, setReady] = useState(false);
   const [view, setView] = useState({ v: 'home' });
-  const [lang, setLang] = useState('en');
+  const lang = 'en';
   const [toast, setToast] = useState(null);
   const prevBadges = useRef(null);
 
@@ -69,25 +90,20 @@ export default function StudyApp({ cfg }) {
     try {
       const s = JSON.parse(localStorage.getItem(KEY));
       if (s) setSave({ ...blank, ...s });
-      const l = localStorage.getItem(KEY + '-lang');
-      if (l) setLang(l);
     } catch {}
     setReady(true);
   }, []);
 
   useEffect(() => {
     if (!ready) return;
-    try {
-      localStorage.setItem(KEY, JSON.stringify(save));
-      localStorage.setItem(KEY + '-lang', lang);
-    } catch {}
+    try { localStorage.setItem(KEY, JSON.stringify(save)); } catch {}
     const now = BADGES.filter((b) => b.t(save)).map((b) => b.id);
     if (prevBadges.current) {
       const fresh = BADGES.find((b) => now.includes(b.id) && !prevBadges.current.includes(b.id));
       if (fresh) setToast(fresh);
     }
     prevBadges.current = now;
-  }, [save, lang, ready]);
+  }, [save, ready]);
 
   useEffect(() => {
     if (!toast) return;
@@ -98,9 +114,13 @@ export default function StudyApp({ cfg }) {
   const mut = (fn) => setSave((s) => { const n = structuredClone(s); fn(n); return n; });
   const goHome = () => { setView({ v: 'home' }); closeMob(); window.scrollTo(0, 0); };
   const go = (id, tab = 'learn', type) => { setView({ v: 'chap', id, tab, type }); closeMob(); window.scrollTo(0, 0); };
-  const level = Math.floor(save.xp / XP_PER_LEVEL) + 1;
+  const goSecQuiz = (sec) => { setView({ v: 'secquiz', sec }); closeMob(); window.scrollTo(0, 0); };
   const ch = view.v === 'chap' ? CHAPTERS.find((c) => c.id === view.id) : null;
+  const ov = examStats(save, CHAPTERS);
   const BrandIcon = cfg.dock === 'rsn' ? Brain : Calculator;
+
+  const topTitle = ch ? ch.bn : view.v === 'secquiz' ? `${view.sec.bn} — Section Quiz` : cfg.title;
+  const topSub = ch ? ch.en : view.v === 'secquiz' ? 'Mixed Exam across all chapters' : cfg.name[1];
 
   return (
     <Cfg.Provider value={ctx}>
@@ -116,45 +136,71 @@ export default function StudyApp({ cfg }) {
         </div>
 
         <div className="me">
-          <div className="me-top"><b>লেভেল {level}</b><span>{TITLES[Math.min(level - 1, TITLES.length - 1)]}</span></div>
-          <div className="bar"><i style={{ width: `${((save.xp % XP_PER_LEVEL) / XP_PER_LEVEL) * 100}%` }} /></div>
+          <div className="me-top"><b>Progress</b><span>{ov.pct}%</span></div>
+          <div className="bar"><i style={{ width: `${ov.pct}%` }} /></div>
           <div className="me-bot">
-            <span><Zap size={12} strokeWidth={2} aria-hidden="true" /> {save.xp} XP</span>
-            <span><Flame size={12} strokeWidth={2} aria-hidden="true" /> {liveStreak(save)} দিন</span>
+            <span>{ov.done}/{ov.total} Done</span>
+            <span><Flame size={11} strokeWidth={2} aria-hidden="true" /> {ov.streak}d · Avg {ov.avg}%</span>
           </div>
         </div>
 
         <nav>
           <button type="button" className={view.v === 'home' ? 'on' : ''} onClick={goHome}>
             <em><HomeIcon size={14} strokeWidth={1.9} aria-hidden="true" /></em>
-            <span className="ntx">হোম</span>
+            <span className="ntx">Home</span>
           </button>
-          {SECTIONS.map((s) => (
-            <div key={s.bn} className="nav-grp">
-              <h5>
-                <button type="button" className="fold-t" aria-expanded={f.isOpen(s.bn)} onClick={() => f.toggle(s.bn)}>
-                  <span>{s.bn}</span>
-                  <small>{s.chapters.length}</small>
-                  <i aria-hidden="true">{f.isOpen(s.bn) ? '−' : '＋'}</i>
+          {UNITS.map((u) => {
+            const uSecs = u.secs.map((idx) => SECTIONS[idx]).filter(Boolean);
+            const uChs = uSecs.flatMap((s) => s.chapters);
+            const uDone = uChs.filter((c) => chPassed(save, c)).length;
+            const uKey = 'u:' + u.id;
+            const uOpen = f.isOpen(uKey) || uChs.some((c) => c.id === ch?.id);
+            return (
+              <div key={u.id} className="nav-unit">
+                <button type="button" className="unit-btn" aria-expanded={uOpen} onClick={() => f.toggle(uKey)}>
+                  <span className="uic"><UnitIcon id={u.id} size={13} /></span>
+                  <span className="utx">{u.bn}</span>
+                  <small>{uDone}/{uChs.length}</small>
+                  <i aria-hidden="true">{uOpen ? '−' : '＋'}</i>
                 </button>
-              </h5>
-              {(f.isOpen(s.bn) || s.chapters.some((c) => c.id === ch?.id)) && s.chapters.map((c) => (
-                <button key={c.id} type="button" className={ch?.id === c.id ? 'on' : ''} onClick={() => go(c.id)}>
-                  <em style={{ color: ch?.id === c.id ? 'currentColor' : c.color }}><ChapterIcon id={c.id} subject={cfg.dock} size={14} /></em>
-                  <span className="ntx">{c.bn}</span>
-                  <small>{chDone(save, c)}/{c.types.length}</small>
-                </button>
-              ))}
-            </div>
-          ))}
+                {uOpen && uSecs.map((s) => {
+                  const sDone = s.chapters.filter((c) => chPassed(save, c)).length;
+                  const sOpen = f.isOpen(s.bn) || s.chapters.some((c) => c.id === ch?.id);
+                  return (
+                    <div key={s.bn} className="nav-grp">
+                      <h5>
+                        <button type="button" className="fold-t" aria-expanded={sOpen} onClick={() => f.toggle(s.bn)}>
+                          <span>{s.bn}</span>
+                          <small>{sDone}/{s.chapters.length}</small>
+                          <i aria-hidden="true">{sOpen ? '−' : '＋'}</i>
+                        </button>
+                      </h5>
+                      {sOpen && <div className="nav-links">
+                        {s.chapters.map((c) => {
+                          const p = chBestPct(save, c), pass = (p || 0) >= PASS_MARK;
+                          return (
+                            <button key={c.id} type="button" className={ch?.id === c.id ? 'on' : ''} onClick={() => go(c.id)}>
+                              <em style={{ color: ch?.id === c.id ? 'currentColor' : (pass ? '#34d399' : undefined) }}>
+                                <ChapterIcon id={c.id} subject={cfg.dock} size={13} />
+                              </em>
+                              <span className="ntx">{c.bn}</span>
+                              {pass
+                                ? <small className="nav-pass"><Check size={11} strokeWidth={2.5} aria-hidden="true" />{p}%</small>
+                                : p !== null ? <small>{p}%</small> : null}
+                            </button>
+                          );
+                        })}
+                      </div>}
+                    </div>
+                  );
+                })}
+              </div>
+            );
+          })}
         </nav>
 
         <div className="side-foot">
-          <div className="seg" title="প্রশ্নের ভাষা">
-            <button type="button" className={lang === 'en' ? 'on' : ''} onClick={() => setLang('en')}>English</button>
-            <button type="button" className={lang === 'bn' ? 'on' : ''} onClick={() => setLang('bn')}>বাংলা</button>
-          </div>
-          <button type="button" className="link" onClick={() => { if (confirm('সব অগ্রগতি মুছে নতুন করে শুরু করবে? এটা ফেরানো যাবে না।')) setSave(blank); }}>অগ্রগতি মুছে ফেলো</button>
+          <button type="button" className="link" onClick={() => { if (confirm('সব Quiz Progress ও Score reset করবে? এটা undo করা যাবে না।')) setSave(blank); }}>Progress Reset করো</button>
         </div>
         <SideDock current={cfg.dock} onMobileToggle={() => setMobOpen((v) => !v)} />
       </aside>
@@ -165,12 +211,12 @@ export default function StudyApp({ cfg }) {
         <header className="dn-top">
           <BurgerButton onClick={toggleBurger} />
           <div className="dn-ttl">
-            <strong>{ch ? ch.bn : cfg.title}</strong>
-            <small>{ch ? ch.en : cfg.name[1]}</small>
+            <strong>{topTitle}</strong>
+            <small>{topSub}</small>
           </div>
-          {ch && (
+          {view.v !== 'home' && (
             <button type="button" className="dn-topbtn" onClick={goHome}>
-              <ArrowLeft size={14} strokeWidth={2} aria-hidden="true" /> হোম
+              <ArrowLeft size={14} strokeWidth={2} aria-hidden="true" /> Home
             </button>
           )}
         </header>
@@ -178,16 +224,18 @@ export default function StudyApp({ cfg }) {
         <main className="main">
           {!ready ? null : ch ? (
             <Chapter key={ch.id} ch={ch} view={view} setView={setView} save={save} mut={mut} lang={lang} />
+          ) : view.v === 'secquiz' ? (
+            <SectionQuizView sec={view.sec} save={save} mut={mut} lang={lang} />
           ) : (
-            <Home save={save} go={go} level={level} f={f} />
+            <Home save={save} go={go} goSecQuiz={goSecQuiz} ov={ov} f={f} />
           )}
         </main>
       </div>
 
       {toast && (
         <div className="toast">
-          <span className="toast-ic"><BadgeIcon id={toast.id} size={20} /></span>
-          <div><small>নতুন ব্যাজ!</small><b>{toast.n}</b></div>
+          <span className="toast-ic"><BadgeIcon id={toast.id} size={18} /></span>
+          <div><small>New Badge!</small><b>{toast.n}</b></div>
         </div>
       )}
     </div>
@@ -195,15 +243,33 @@ export default function StudyApp({ cfg }) {
   );
 }
 
-function Home({ save, go, level, f }) {
-  const { cfg, CHAPTERS, SECTIONS, BADGES } = useContext(Cfg);
-  const t = totals(save), acc = t.c + t.w ? Math.round((t.c / (t.c + t.w)) * 100) : 0;
-  const weak = [];
-  for (const ch of CHAPTERS) for (const ty of ch.types) {
-    const s = save.stats[ch.id]?.[ty.id];
-    if (s && s.c + s.w >= 3 && s.c / (s.c + s.w) < 0.6) weak.push({ ch, ty, s });
-  }
-  const next = CHAPTERS.find((c) => chDone(save, c) < c.types.length) || CHAPTERS[0];
+function SectionQuizView({ sec, save, mut, lang }) {
+  const virtualCh = {
+    id: 'sec:' + sec.bn,
+    bn: sec.bn + ' — Section Quiz',
+    en: 'Mixed Quiz Contest',
+    color: 'var(--accent)',
+    types: sec.chapters.flatMap((c) => c.types),
+  };
+  return (
+    <div>
+      <div className="chbar">
+        <header className="chead">
+          <span className="chap-icon"><Timer size={17} strokeWidth={2} aria-hidden="true" /></span>
+          <div>
+            <h1>{sec.bn} — Section Quiz</h1>
+            <p>{sec.chapters.length} Chapters combined · 70%+ score target</p>
+          </div>
+        </header>
+      </div>
+      <Quiz key={virtualCh.id} ch={virtualCh} save={save} mut={mut} lang={lang} />
+    </div>
+  );
+}
+
+function Home({ save, go, goSecQuiz, ov, f }) {
+  const { cfg, CHAPTERS, SECTIONS, UNITS } = useContext(Cfg);
+  const next = CHAPTERS.find((c) => !chPassed(save, c)) || CHAPTERS[0];
   return (
     <>
       <section className="hero">
@@ -213,88 +279,99 @@ function Home({ save, go, level, f }) {
         </div>
         <div className="hero-r">
           <div className="stats">
-            <div><b>{level}</b><span>লেভেল</span></div>
-            <div><b>{t.c}</b><span>সঠিক</span></div>
-            <div><b>{acc}%</b><span>নির্ভুলতা</span></div>
-            <div><b>{liveStreak(save)}</b><span>স্ট্রিক</span></div>
+            <div><b>{ov.pct}%</b><span>Progress</span></div>
+            <div><b>{ov.done}/{ov.total}</b><span>Chapters</span></div>
+            <div><b>{ov.avg}%</b><span>Avg Score</span></div>
+            <div><b>{ov.streak}d</b><span>Streak</span></div>
           </div>
-          <button type="button" className="btn cta" onClick={() => go(next.id, t.c ? 'practice' : 'learn')}>
-            <span>{t.c ? 'চালিয়ে যাও' : 'শুরু করো'}: {next.bn}</span>
+          <button type="button" className="btn cta" onClick={() => go(next.id, 'learn')}>
+            <span>{ov.done ? 'Continue' : 'শুরু করো'}: {next.bn}</span>
             <ArrowRight size={14} strokeWidth={2} aria-hidden="true" />
           </button>
           <FoldAll f={f} />
         </div>
       </section>
 
-      {SECTIONS.map((s) => (
-        <section key={s.bn} className="dn-sec">
-          <FoldHead open={f.isOpen(s.bn)} onToggle={() => f.toggle(s.bn)}>
-            <span>{s.bn}</span><small>{s.chapters.length}</small>
-          </FoldHead>
-          {f.isOpen(s.bn) && <div className="grid">
-            {s.chapters.map((c) => {
-              const d = chDone(save, c), n = c.types.length;
+      {UNITS.map((u) => {
+        const uSecs = u.secs.map((idx) => SECTIONS[idx]).filter(Boolean);
+        const uChs = uSecs.flatMap((s) => s.chapters);
+        const uDone = uChs.filter((c) => chPassed(save, c)).length;
+        const uPct = uChs.length ? Math.round((uDone / uChs.length) * 100) : 0;
+        return (
+          <div key={u.id} className="dn-unit">
+            <div className="hsubj">
+              <span className="hsubj-ic"><UnitIcon id={u.id} size={14} /></span>
+              <h2>{u.bn}</h2>
+              <small className="hsubj-en">{u.en}</small>
+              <span className="hsubj-prog">
+                <span className="mbar"><i style={{ width: `${uPct}%` }} /></span>
+                <b>{uDone}/{uChs.length} · {uPct}%</b>
+              </span>
+            </div>
+
+            {uSecs.map((s) => {
+              const sDone = s.chapters.filter((c) => chPassed(save, c)).length;
+              const sPct = s.chapters.length ? Math.round((sDone / s.chapters.length) * 100) : 0;
               return (
-                <button key={c.id} type="button" className="card chap" style={{ '--c': c.color }} onClick={() => go(c.id)}>
-                  <span className="chap-icon"><ChapterIcon id={c.id} subject={cfg.dock} size={15} /></span>
-                  <span className="chap-name"><b>{c.bn}</b><small>{c.en}</small></span>
-                  <span className="chap-meta">
-                    <span className="bar"><i style={{ width: `${(d / n) * 100}%` }} /></span>
-                    <small>{d}/{n}{save.best[c.id] != null ? ` · ${save.best[c.id]}/10` : ''}</small>
-                  </span>
-                </button>
+                <section key={s.bn} className="dn-sec">
+                  <FoldHead open={f.isOpen(s.bn)} onToggle={() => f.toggle(s.bn)}
+                    extra={
+                      <button type="button" className="sec-qz" onClick={() => goSecQuiz(s)} title="এই Section-এর সব Chapter মিলিয়ে Quiz">
+                        Section Quiz <ArrowUpRight size={12} strokeWidth={2} aria-hidden="true" />
+                      </button>
+                    }>
+                    <span className="ft-title">{s.bn}</span>
+                    <small>{sDone}/{s.chapters.length} Done ({sPct}%)</small>
+                  </FoldHead>
+                  {f.isOpen(s.bn) && <div className="grid">
+                    {s.chapters.map((c) => {
+                      const p = chBestPct(save, c), pass = (p || 0) >= PASS_MARK, pctVal = p || 0;
+                      return (
+                        <div key={c.id} className={'card chap' + (pass ? ' done' : '')} style={{ '--c': c.color }}
+                          role="button" tabIndex={0}
+                          onClick={() => go(c.id, 'learn')}
+                          onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(c.id, 'learn'); } }}>
+                          <span className="chap-icon">
+                            {pass ? <Check size={14} strokeWidth={2.5} aria-hidden="true" /> : <ChapterIcon id={c.id} subject={cfg.dock} size={15} />}
+                          </span>
+                          <span className="chap-name"><b>{c.bn}</b><small>{c.en}</small></span>
+                          <span className="chap-meta">
+                            <span className="bar"><i style={{ width: `${pctVal}%` }} /></span>
+                            <small className={pass ? 'pass' : ''}>{pctVal}%</small>
+                            <button type="button" className="tile-qz" onClick={(e) => { e.stopPropagation(); go(c.id, 'quiz'); }}>
+                              Quiz <ArrowUpRight size={11} strokeWidth={2} aria-hidden="true" />
+                            </button>
+                          </span>
+                        </div>
+                      );
+                    })}
+                  </div>}
+                </section>
               );
             })}
-          </div>}
-        </section>
-      ))}
-
-      {weak.length > 0 && (
-        <section className="dn-sec">
-          <FoldHead open={f.isOpen('weak')} onToggle={() => f.toggle('weak')}>
-            <span>দুর্বল জায়গা</span><small>{Math.min(weak.length, 6)}</small>
-          </FoldHead>
-          {f.isOpen('weak') && <div className="chips">
-            {weak.slice(0, 6).map(({ ch, ty, s }) => (
-              <button key={ch.id + ty.id} type="button" className="chip" onClick={() => go(ch.id, 'practice', ty.id)}>
-                <b>{ty.bn}</b><small>{ch.bn} · {s.c}/{s.c + s.w} সঠিক</small>
-              </button>
-            ))}
-          </div>}
-        </section>
-      )}
-
-      <section className="dn-sec">
-        <FoldHead open={f.isOpen('badges')} onToggle={() => f.toggle('badges')}>
-          <span>ব্যাজ</span><small>{BADGES.filter((b) => b.t(save)).length}/{BADGES.length}</small>
-        </FoldHead>
-        {f.isOpen('badges') && <div className="badges">
-          {BADGES.map((b) => (
-            <div key={b.id} className={'badge' + (b.t(save) ? ' got' : '')}>
-              <span className="badge-ic"><BadgeIcon id={b.id} size={15} /></span>
-              <small>{b.n}</small>
-            </div>
-          ))}
-        </div>}
-      </section>
+          </div>
+        );
+      })}
     </>
   );
 }
 
-const ALL_TABS = [['learn', 'শেখো'], ['notes', 'নোটস'], ['sheet', 'সূত্র'], ['practice', 'অনুশীলন'], ['games', 'খেলা'], ['quiz', 'কুইজ'], ['calc', 'ক্যালকুলেটর']];
+const ALL_TABS = [['learn', 'Study'], ['notes', 'Notes'], ['sheet', 'Formula'], ['practice', 'Practice'], ['games', 'Games'], ['quiz', 'Quiz'], ['calc', 'Calculator']];
 
 function Chapter({ ch, view, setView, save, mut, lang }) {
   const { cfg } = useContext(Cfg);
-  const d = chDone(save, ch);
+  const p = chBestPct(save, ch), pass = (p || 0) >= PASS_MARK;
   const TABS = ALL_TABS.filter(([k]) => (k !== 'calc' || ch.calcs?.length) && (k !== 'sheet' || ch.lessons.some((L) => L.formula || L.table)));
   return (
     <div style={{ '--c': ch.color }}>
       <div className="chbar">
         <header className="chead">
-          <span className="chap-icon"><ChapterIcon id={ch.id} subject={cfg.dock} size={17} /></span>
+          <span className="chap-icon">
+            {pass ? <Check size={16} strokeWidth={2.5} aria-hidden="true" /> : <ChapterIcon id={ch.id} subject={cfg.dock} size={17} />}
+          </span>
           <div>
             <h1>{ch.bn}</h1>
-            <p>{ch.en} · {d}/{ch.types.length} ধরন আয়ত্ত</p>
+            <p>{ch.en} · {pass ? `Passed (${p}%)` : p !== null ? `Best Quiz ${p}% (70%+ needed)` : 'Quiz বাকি (70%+ to complete)'}</p>
           </div>
         </header>
         <div className="tabs">
@@ -329,8 +406,8 @@ function Solution({ q }) {
   if (!q.explain?.length) return <Steps steps={q.steps} />;
   return (
     <>
-      <div className="explain"><b>📖 বুঝিয়ে সমাধান</b>{q.explain.map((l, i) => <p key={i}>{l}</p>)}</div>
-      <details className="short"><summary>সংক্ষেপে ধাপগুলো</summary><Steps steps={q.steps} /></details>
+      <div className="explain"><b><BookOpen size={13} strokeWidth={2} aria-hidden="true" /> Step-by-Step Solution</b>{q.explain.map((l, i) => <p key={i}>{l}</p>)}</div>
+      <details className="short"><summary>Short Steps</summary><Steps steps={q.steps} /></details>
     </>
   );
 }
@@ -347,12 +424,12 @@ function Example({ ex, n, onDone }) {
   };
   return (
     <div className="example">
-      <small>উদাহরণ {n}</small>
+      <small>Example {n}</small>
       <p>{ex.q}</p>
       {ex.fig && <div className="qfig" dangerouslySetInnerHTML={{ __html: ex.fig }} />}
       <Steps steps={ex.steps} upto={shown} />
       {shown < ex.steps.length
-        ? <div className="row tight"><button className="btn" onClick={more}>{shown ? 'পরের ধাপ' : 'ধাপ দেখাও'}</button>{shown === 0 && <button className="link" onClick={() => { setShown(ex.steps.length); onDone(); }}>পুরো সমাধান</button>}</div>
+        ? <div className="row tight"><button className="btn" onClick={more}>{shown ? 'Next Step' : 'Step দেখাও'}</button>{shown === 0 && <button className="link" onClick={() => { setShown(ex.steps.length); onDone(); }}>Full Solution</button>}</div>
         : <p className="ok-line">✓</p>}
     </div>
   );
@@ -388,7 +465,7 @@ function Learn({ ch, save, mut, lang, toPractice }) {
       <div className="split">
         <article className="card lesson" key={i}>
           <div className="lhead"><h2>{L.t}</h2>{L.lvl && <span className={'tag l' + L.lvl}>{LLV[L.lvl]}</span>}<small>{i + 1}/{ch.lessons.length}</small></div>
-          <FoldHead open={f.isOpen('points')} onToggle={() => f.toggle('points')}>মূল কথা<small>{L.points.length}</small></FoldHead>
+          <FoldHead open={f.isOpen('points')} onToggle={() => f.toggle('points')}>Key Points<small>{L.points.length}</small></FoldHead>
           {f.isOpen('points') && <>
             <ul>{L.points.map((p, k) => <li key={k}>{p}</li>)}</ul>
             {L.fig && <div className="fig" dangerouslySetInnerHTML={{ __html: L.fig }} />}
@@ -396,19 +473,19 @@ function Learn({ ch, save, mut, lang, toPractice }) {
             {L.table && <div className="ftable">{L.table.map(([a, b]) => <div key={a}><code>{a}</code><span>{b}</span></div>)}</div>}
           </>}
           {L.explain && <>
-            <FoldHead open={f.isOpen('explain')} onToggle={() => f.toggle('explain')}>বুঝিয়ে বলা</FoldHead>
+            <FoldHead open={f.isOpen('explain')} onToggle={() => f.toggle('explain')}>Concept Explanation</FoldHead>
             {f.isOpen('explain') && <div className="explain lx">{L.explain.map((p, k) => <p key={k}>{p}</p>)}</div>}
           </>}
-          {exs.length > 0 && <FoldHead open={f.isOpen('ex')} onToggle={() => f.toggle('ex')}>উদাহরণ<small>{exs.length}</small></FoldHead>}
+          {exs.length > 0 && <FoldHead open={f.isOpen('ex')} onToggle={() => f.toggle('ex')}>Examples<small>{exs.length}</small></FoldHead>}
           {/* Examples stay mounted when folded so their progress (and the read/XP credit) is kept. */}
           <div hidden={!f.isOpen('ex')}>
             {exs.map((ex, k) => <Example key={k} ex={ex} n={k + 1} onDone={() => finish(k)} />)}
           </div>
           <div className="row">
-            {i > 0 && <button className="btn ghost" onClick={() => open(i - 1)}>← আগের</button>}
+            {i > 0 && <button className="btn ghost" onClick={() => open(i - 1)}>← Previous</button>}
             {i < ch.lessons.length - 1
-              ? <button className="btn ghost" onClick={() => open(i + 1)}>পরের পাঠ →</button>
-              : <button className="btn" onClick={toPractice}>অনুশীলন →</button>}
+              ? <button className="btn ghost" onClick={() => open(i + 1)}>Next Lesson →</button>
+              : <button className="btn" onClick={toPractice}>Practice →</button>}
           </div>
         </article>
         <TryPanel key={ch.id + i} ch={ch} pool={pool} mut={mut} lang={lang} />
@@ -438,7 +515,7 @@ function TryPanel({ ch, pool, mut, lang }) {
   return (
     <aside className="card try">
       <div className="qhead">
-        <b className="try-t">🎯 হাতে-কলমে</b>
+        <b className="try-t"><Target size={14} strokeWidth={2} aria-hidden="true" /> Quick Try</b>
         <span className="spacer" />
         <span className="tag">{score.c}/{score.n}</span>
       </div>
@@ -452,9 +529,9 @@ function TryPanel({ ch, pool, mut, lang }) {
       </div>
       {picked != null && (
         <div className={'result ' + (ok ? 'good' : 'bad')}>
-          <div className="rhead"><b>{ok ? `সঠিক · +${5 * q.lvl} XP` : 'ভুল'}</b><button className="btn" onClick={next}>পরেরটা →</button></div>
+          <div className="rhead"><b>{ok ? `সঠিক · +${5 * q.lvl} XP` : 'ভুল'}</b><button className="btn" onClick={next}>Next →</button></div>
           <Solution q={q} />
-          {q.trick && <div className="trick"><b>⚡ শর্টকাট</b>{q.trick}</div>}
+          {q.trick && <div className="trick"><b><Zap size={12} strokeWidth={2} aria-hidden="true" /> Shortcut</b>{q.trick}</div>}
         </div>
       )}
     </aside>
@@ -543,7 +620,7 @@ function Practice({ ch, save, mut, lang, start }) {
     <div className="two">
       <div className="list">
         <div className="list-top">
-          <button className={tid === 'mix' ? 'on' : ''} onClick={() => setTid('mix')}><em>🎲</em>সব মিশিয়ে</button>
+          <button className={tid === 'mix' ? 'on' : ''} onClick={() => setTid('mix')}><em><Dices size={13} strokeWidth={2} aria-hidden="true" /></em>Mix All</button>
           <FoldAll f={f} />
         </div>
         {[1, 2, 3].filter((lv) => ch.types.some((t) => t.lvl === lv)).map((lv) => (
@@ -553,7 +630,7 @@ function Practice({ ch, save, mut, lang, start }) {
               const s = stats[t.id];
               return (
                 <button key={t.id} className={tid === t.id ? 'on' : ''} onClick={() => setTid(t.id)}>
-                  <em title="৫টি সঠিক ও ৭০% নির্ভুল হলে ⭐">{mastered(s) ? '⭐' : '○'}</em>{t.bn}
+                  <em title="5+ correct & 70% accuracy-তে Mastered">{mastered(s) ? <Star size={12} fill="currentColor" strokeWidth={2} aria-hidden="true" /> : '○'}</em>{t.bn}
                   <span className="pips">{[0, 1, 2, 3, 4].map((k) => <i key={k} className={s && s.c > k ? 'f' : ''} />)}</span>
                 </button>
               );
@@ -568,24 +645,24 @@ function Practice({ ch, save, mut, lang, start }) {
             <span className={'tag l' + q.lvl}>{LVL[q.lvl]}</span>
             <span className="tag">{q.name}</span>
             <span className="spacer" />
-            {combo >= 2 && <span className="combo">🔥 টানা {combo}</span>}
+            {combo >= 2 && <span className="combo"><Flame size={12} strokeWidth={2} aria-hidden="true" /> Combo {combo}</span>}
           </div>
           <Question q={q} lang={lang} picked={picked} onPick={answer} reveal={picked != null} />
 
           {picked == null && (
             hint
-              ? <div className="hint"><b>ইঙ্গিত:</b> {q.steps[0]}</div>
-              : <button className="link" onClick={() => setHint(true)}>💡 ইঙ্গিত (XP অর্ধেক)</button>
+              ? <div className="hint"><b>Hint:</b> {q.steps[0]}</div>
+              : <button className="link" onClick={() => setHint(true)}><Lightbulb size={13} strokeWidth={2} aria-hidden="true" /> Hint (50% XP)</button>
           )}
 
           {picked != null && (
             <div className={'result ' + (ok ? 'good' : 'bad')}>
               <div className="rhead">
-                <b>{ok ? `সঠিক · +${gain} XP` : `ভুল · উত্তর ${q.ans}`}</b>
-                <button className="btn" onClick={() => next()}>পরের প্রশ্ন <kbd>Enter</kbd></button>
+                <b>{ok ? `সঠিক · +${gain} XP` : `ভুল · Answer ${q.ans}`}</b>
+                <button className="btn" onClick={() => next()}>Next Question <kbd>Enter</kbd></button>
               </div>
               <Solution q={q} />
-              {q.trick && <div className="trick"><b>⚡ শর্টকাট</b>{q.trick}</div>}
+              {q.trick && <div className="trick"><b><Zap size={12} strokeWidth={2} aria-hidden="true" /> Shortcut</b>{q.trick}</div>}
             </div>
           )}
         </div>
@@ -595,10 +672,10 @@ function Practice({ ch, save, mut, lang, start }) {
 }
 
 const MODES = [
-  { id: 'order', i: '🧩', n: 'ধাপ সাজাও', d: 'এলোমেলো সমাধানের ধাপগুলো ঠিক ক্রমে সাজাও' },
-  { id: 'blitz', i: '⚡', n: 'সত্যি না মিথ্যা', d: '60 সেকেন্ড · উত্তরটা ঠিক কিনা বলো' },
-  { id: 'attack', i: '⏱', n: 'টাইম অ্যাটাক', d: '90 সেকেন্ড · ভুল হলে −5 সেকেন্ড · কম্বো গুণক' },
-  { id: 'boss', i: '⚔️', n: 'বস ব্যাটল', d: 'কঠিন প্রশ্ন · 3টি প্রাণ · বসকে 5 বার আঘাত করো' },
+  { id: 'order', Icon: Puzzle, n: 'Step Order', d: 'এলোমেলো solution steps গুলো ঠিক order-এ সাজাও' },
+  { id: 'blitz', Icon: Zap, n: 'True or False', d: '60 sec · Answer টা ঠিক কিনা দ্রুত বলো' },
+  { id: 'attack', Icon: Timer, n: 'Time Attack', d: '90 sec · ভুল হলে −5 sec · combo multiplier' },
+  { id: 'boss', Icon: Swords, n: 'Boss Battle', d: 'Hard questions · 3 lives · Boss-কে 5 বার hit করো' },
 ];
 const newQ = (ch, lv) => {
   const pool = lv ? ch.types.filter((t) => t.lvl >= lv) : ch.types;
@@ -614,8 +691,8 @@ function Games({ ch, save, mut, lang }) {
     <div className="modes">
       {MODES.map((m) => (
         <button key={m.id} className="card mode" onClick={() => setMode(m.id)}>
-          <span className="mode-i">{m.i}</span><b>{m.n}</b><small>{m.d}</small>
-          {best(m.id) != null && <span className="tag">সেরা {best(m.id)}</span>}
+          <span className="mode-i"><m.Icon size={20} strokeWidth={1.9} aria-hidden="true" /></span><b>{m.n}</b><small>{m.d}</small>
+          {best(m.id) != null && <span className="tag">Best {best(m.id)}</span>}
         </button>
       ))}
     </div>
@@ -623,7 +700,7 @@ function Games({ ch, save, mut, lang }) {
   const P = { ch, mut, lang, saveBest };
   return (
     <div>
-      <button className="link back" onClick={() => setMode(null)}>← সব খেলা</button>
+      <button className="link back" onClick={() => setMode(null)}>← All Games</button>
       {mode === 'order' && <OrderGame {...P} />}
       {mode === 'blitz' && <Blitz {...P} />}
       {mode === 'attack' && <Attack {...P} />}
@@ -662,12 +739,12 @@ function OrderGame({ ch, mut, lang, saveBest }) {
   const next = () => { setG(make()); setGot([]); setMiss(0); };
   return (
     <div className="card qcard">
-      <div className="qhead"><span className="tag">🧩 সমাধান {solved}</span><span className="spacer" /><span className="tag">ভুল {miss}</span></div>
+      <div className="qhead"><span className="tag"><Puzzle size={12} strokeWidth={2} aria-hidden="true" /> Solved {solved}</span><span className="spacer" /><span className="tag">Miss {miss}</span></div>
       <p className="qtext small">{g.q[lang]}</p>
       {g.q.fig && <div className="qfig" dangerouslySetInnerHTML={{ __html: g.q.fig }} />}
-      <ol className="steps built">{got.map((j) => <li key={j}>{g.q.steps[j]}</li>)}{!done && <li className="slot">পরের ধাপ কোনটা?</li>}</ol>
+      <ol className="steps built">{got.map((j) => <li key={j}>{g.q.steps[j]}</li>)}{!done && <li className="slot">Next step কোনটা?</li>}</ol>
       {!done && <div className="pieces">{g.sh.filter((j) => !got.includes(j)).map((j) => <button key={j} className={'piece' + (bad === j ? ' wrong' : '')} onClick={() => tap(j)}>{g.q.steps[j]}</button>)}</div>}
-      {done && <div className="result good"><div className="rhead"><b>✓ উত্তর: {g.q.ans} · +{xp} XP</b><button className="btn" onClick={next}>পরের পাজল →</button></div>{g.q.trick && <div className="trick"><b>⚡ শর্টকাট</b>{g.q.trick}</div>}</div>}
+      {done && <div className="result good"><div className="rhead"><b>✓ Answer: {g.q.ans} · +{xp} XP</b><button className="btn" onClick={next}>Next Puzzle →</button></div>{g.q.trick && <div className="trick"><b><Zap size={12} strokeWidth={2} aria-hidden="true" /> Shortcut</b>{g.q.trick}</div>}</div>}
     </div>
   );
 }
@@ -689,7 +766,7 @@ function GameOver({ title, score, extra, again }) {
       <div className="score">{score}</div>
       <h2>{title}</h2>
       {extra && <p>{extra}</p>}
-      <button className="btn big" onClick={again}>আবার খেলো</button>
+      <button className="btn big" onClick={again}>Play Again</button>
     </div>
   );
 }
@@ -708,14 +785,14 @@ function Blitz({ ch, mut, lang, saveBest }) {
     mut((d) => record(d, ch.id, c.q.tid, ok, 0));
     setC(mk1());
   };
-  if (!run) return <GameOver title="সময় শেষ" score={`${sc.ok}/${sc.n}`} extra={`+${sc.ok * 3} XP`} again={() => { setSc({ ok: 0, n: 0 }); setLeft(60); setC(mk1()); setRun(true); }} />;
+  if (!run) return <GameOver title="Time Up" score={`${sc.ok}/${sc.n}`} extra={`+${sc.ok * 3} XP`} again={() => { setSc({ ok: 0, n: 0 }); setLeft(60); setC(mk1()); setRun(true); }} />;
   return (
     <div className={'card qcard flash-' + flash} onAnimationEnd={() => setFlash('')}>
-      <div className="qhead"><span className="tag">✓ {sc.ok}/{sc.n}</span><span className="spacer" /><span className={'timer' + (left < 10 ? ' low' : '')}>⏱ {left}</span></div>
+      <div className="qhead"><span className="tag">✓ {sc.ok}/{sc.n}</span><span className="spacer" /><span className={'timer' + (left < 10 ? ' low' : '')}><Timer size={13} strokeWidth={2} aria-hidden="true" /> {left}s</span></div>
       <p className="qtext small">{c.q[lang]}</p>
       {c.q.fig && <div className="qfig" dangerouslySetInnerHTML={{ __html: c.q.fig }} />}
-      <div className="claim">উত্তর কি <b>{c.shown}</b>?</div>
-      <div className="tf"><button className="opt yes" onClick={() => say(true)}>✓ সত্যি</button><button className="opt no" onClick={() => say(false)}>✗ মিথ্যা</button></div>
+      <div className="claim">Answer কি <b>{c.shown}</b>?</div>
+      <div className="tf"><button className="opt yes" onClick={() => say(true)}>✓ True</button><button className="opt no" onClick={() => say(false)}>✗ False</button></div>
     </div>
   );
 }
@@ -734,10 +811,10 @@ function Attack({ ch, mut, lang, saveBest }) {
     mut((d) => record(d, ch.id, q.tid, ok, 0));
     setQ(newQ(ch));
   };
-  if (!run) return <GameOver title="টাইম অ্যাটাক শেষ" score={pts} extra={`+${Math.round(pts / 5)} XP`} again={() => { setPts(0); setCombo(0); setLeft(90); setQ(newQ(ch)); setRun(true); }} />;
+  if (!run) return <GameOver title="Time Attack শেষ" score={pts} extra={`+${Math.round(pts / 5)} XP`} again={() => { setPts(0); setCombo(0); setLeft(90); setQ(newQ(ch)); setRun(true); }} />;
   return (
     <div className={'card qcard flash-' + flash} onAnimationEnd={() => setFlash('')}>
-      <div className="qhead"><span className="tag">{pts} পয়েন্ট</span>{combo >= 2 && <span className="combo">🔥 ×{1 + Math.min(combo, 4) * 0.5}</span>}<span className="spacer" /><span className={'timer' + (left < 15 ? ' low' : '')}>⏱ {Math.max(0, left)}</span></div>
+      <div className="qhead"><span className="tag">{pts} pts</span>{combo >= 2 && <span className="combo"><Flame size={12} strokeWidth={2} aria-hidden="true" /> ×{1 + Math.min(combo, 4) * 0.5}</span>}<span className="spacer" /><span className={'timer' + (left < 15 ? ' low' : '')}><Timer size={13} strokeWidth={2} aria-hidden="true" /> {Math.max(0, left)}s</span></div>
       <Question key={q.en} q={q} lang={lang} picked={null} onPick={answer} reveal={false} />
     </div>
   );
@@ -765,15 +842,17 @@ function Boss({ ch, mut, lang, saveBest }) {
   return (
     <div className="card qcard">
       <div className="boss">
-        <span className="boss-face">{hp === 0 ? '💥' : '👾'}</span>
+        <span className="boss-face">{hp === 0 ? <Trophy size={20} strokeWidth={2} aria-hidden="true" /> : <ShieldAlert size={20} strokeWidth={2} aria-hidden="true" />}</span>
         <div className="bar hp"><i style={{ width: `${hp * 20}%` }} /></div>
-        <span className="lives">{'❤️'.repeat(lives)}{'🤍'.repeat(3 - lives)}</span>
+        <span className="lives" aria-label={`${lives} lives left`}>
+          {[0, 1, 2].map((k) => <Heart key={k} size={15} strokeWidth={2} fill={k < lives ? '#ef4444' : 'none'} color={k < lives ? '#ef4444' : '#cbd5e1'} aria-hidden="true" />)}
+        </span>
       </div>
-      {over && <h2 className="center-t">{hp === 0 ? 'বস হেরে গেছে! +100 XP' : 'প্রাণ শেষ — আবার চেষ্টা করো'}</h2>}
+      {over && <h2 className="center-t">{hp === 0 ? 'Boss Defeated! +100 XP' : 'Lives শেষ — আবার চেষ্টা করো'}</h2>}
       <Question q={q} lang={lang} picked={picked} onPick={answer} reveal={picked != null} />
       {picked != null && (
         <div className={'result ' + (picked === q.ans ? 'good' : 'bad')}>
-          <div className="rhead"><b>{picked === q.ans ? '💥 আঘাত!' : `ভুল · উত্তর ${q.ans}`}</b>{over ? <button className="btn" onClick={again}>আবার লড়ো</button> : <button className="btn" onClick={next}>পরের আঘাত →</button>}</div>
+          <div className="rhead"><b>{picked === q.ans ? 'Direct Hit!' : `ভুল · Answer ${q.ans}`}</b>{over ? <button className="btn" onClick={again}>Fight Again</button> : <button className="btn" onClick={next}>Next Hit →</button>}</div>
           <Solution q={q} />
         </div>
       )}
@@ -787,7 +866,7 @@ function Notes({ ch, practice }) {
   const [f, setF] = useState('');
   // Sections and every pattern card fold with ＋/−. Concept and the pattern list start open, each pattern closed.
   const fo = useFolds(KEY + ':notes:' + ch.id, ['concept', 'pats', 'mistakes', 'revise', ...(N?.patterns || []).map((_, k) => 'p' + k)], (k) => k < 2);
-  if (!N) return <div className="card center"><p>এই অধ্যায়ের নোটস তৈরি হচ্ছে।</p></div>;
+  if (!N) return <div className="card center"><p>এই chapter-এর Notes তৈরি হচ্ছে।</p></div>;
   const pats = N.patterns.filter((p) => !f || (p.name + ' ' + p.identify).toLowerCase().includes(f.toLowerCase()));
   const print = () => {
     fo.setAll(true);
@@ -801,9 +880,9 @@ function Notes({ ch, practice }) {
   );
   return (
     <div className="notes">
-      <div className="notes-bar"><input placeholder="প্যাটার্ন খোঁজো…" value={f} onChange={(e) => setF(e.target.value)} /><button className="btn ghost" onClick={print}>🖨 PDF / প্রিন্ট</button><FoldAll f={fo} /></div>
-      {sec('concept', 'মূল ধারণা', N.concept)}
-      <FoldHead open={fo.isOpen('pats')} onToggle={() => fo.toggle('pats')}>প্রশ্নের প্যাটার্ন<small>{N.patterns.length}</small></FoldHead>
+      <div className="notes-bar"><input placeholder="Pattern খোঁজো…" value={f} onChange={(e) => setF(e.target.value)} /><button className="btn ghost" onClick={print}><Printer size={13} strokeWidth={2} aria-hidden="true" /> PDF / Print</button><FoldAll f={fo} /></div>
+      {sec('concept', 'Core Concept', N.concept)}
+      <FoldHead open={fo.isOpen('pats')} onToggle={() => fo.toggle('pats')}>Question Patterns<small>{N.patterns.length}</small></FoldHead>
       {fo.isOpen('pats') && <div className="pats">
         {pats.map((p) => {
           const k = N.patterns.indexOf(p), id = 'p' + k, op = fo.isOpen(id) || !!f;
@@ -815,25 +894,25 @@ function Notes({ ch, practice }) {
                 </button>
               </h3>
               {op && <>
-                <p className="idf"><b>চিনবে:</b> {p.identify}</p>
+                <p className="idf"><b>Identify:</b> {p.identify}</p>
                 <ol className="meth">{p.method.map((m, j) => <li key={j}>{m}</li>)}</ol>
                 {p.shortcut && <div className="formulas"><code>{p.shortcut}</code></div>}
-                {p.trap && <p className="trap"><b>⚠ ফাঁদ:</b> {p.trap}</p>}
+                {p.trap && <p className="trap"><b><AlertTriangle size={12} strokeWidth={2} aria-hidden="true" /> Exam Trap:</b> {p.trap}</p>}
                 <details>
-                  <summary>উদাহরণ ও সমাধান</summary>
+                  <summary>Example &amp; Solution</summary>
                   <p className="exq">{p.ex.q}</p>
                   {p.ex.fig && <div className="qfig" dangerouslySetInnerHTML={{ __html: p.ex.fig }} />}
                   <Steps steps={p.ex.steps} />
                 </details>
-                {p.types?.length > 0 && <button className="link" onClick={() => practice(p.types[0])}>🎯 এটা অনুশীলন করো</button>}
+                {p.types?.length > 0 && <button className="link" onClick={() => practice(p.types[0])}><Target size={13} strokeWidth={2} aria-hidden="true" /> Practice This</button>}
               </>}
             </section>
           );
         })}
       </div>}
       <div className="two-even">
-        {sec('mistakes', 'সাধারণ ভুল', N.mistakes)}
-        {sec('revise', 'শেষ মুহূর্তের রিভিশন', N.revise, 'rev')}
+        {sec('mistakes', 'Common Mistakes', N.mistakes)}
+        {sec('revise', 'Quick Revision', N.revise, 'rev')}
       </div>
     </div>
   );
@@ -872,52 +951,56 @@ function Quiz({ ch, save, mut, lang }) {
 
   if (st === 'idle') return (
     <div className="card center done-card">
-      <p>{QN} প্রশ্ন · {QTIME / 60} মিনিট{save.best[ch.id] != null ? ` · সেরা ${save.best[ch.id]}/${QN}` : ''}</p>
-      <button className="btn big" onClick={begin}>শুরু করো</button>
+      <p>{QN} Questions · {QTIME / 60} min · Pass mark {PASS_MARK}%{save.best[ch.id] != null ? ` · Best ${Math.round((save.best[ch.id] / QN) * 100)}%` : ''}</p>
+      <button className="btn big" onClick={begin}>Start Quiz</button>
     </div>
   );
 
-  if (st === 'done') return (
-    <div>
-      <div className="card center done-card">
-        <div className="score">{score}<small>/{QN}</small></div>
-        <p>+{score * 15} XP · {Math.floor((QTIME - left) / 60)} মি {(QTIME - left) % 60} সে</p>
-        <button className="btn big" onClick={begin}>নতুন কুইজ</button>
+  if (st === 'done') {
+    const pct = Math.round((score / QN) * 100);
+    const passed = pct >= PASS_MARK;
+    return (
+      <div>
+        <div className="card center done-card">
+          <div className="score">{score}<small>/{QN}</small></div>
+          <p><b>{passed ? `Chapter Passed ✓ (${pct}%)` : `Score ${pct}% — Pass করতে 70%+ লাগবে`}</b> · +{score * 15} XP · {Math.floor((QTIME - left) / 60)}m {(QTIME - left) % 60}s</p>
+          <button className="btn big" onClick={begin}>New Quiz</button>
+        </div>
+        <h2>Solutions</h2>
+        {qs.map((q, k) => {
+          const ok = ans[k] === q.ans;
+          return (
+            <details key={k} className={'card review ' + (ok ? 'good' : 'bad')} open={!ok}>
+              <summary><b>{ok ? '✓' : '✗'} Q{k + 1}</b> {q[lang]}</summary>
+              {q.fig && <div className="qfig" dangerouslySetInnerHTML={{ __html: q.fig }} />}
+              <p>Your Answer: <b>{ans[k] ?? 'Skipped'}</b> · Correct: <b>{q.ans}</b></p>
+              <Solution q={q} />
+              {q.trick && <div className="trick"><b><Zap size={12} strokeWidth={2} aria-hidden="true" /> Shortcut / Note</b>{q.trick}</div>}
+            </details>
+          );
+        })}
       </div>
-      <h2>সমাধান</h2>
-      {qs.map((q, k) => {
-        const ok = ans[k] === q.ans;
-        return (
-          <details key={k} className={'card review ' + (ok ? 'good' : 'bad')} open={!ok}>
-            <summary><b>{ok ? '✓' : '✗'} প্রশ্ন {k + 1}</b> {q[lang]}</summary>
-            {q.fig && <div className="qfig" dangerouslySetInnerHTML={{ __html: q.fig }} />}
-            <p>তোমার উত্তর: <b>{ans[k] ?? 'দাওনি'}</b> · সঠিক উত্তর: <b>{q.ans}</b></p>
-            <Solution q={q} />
-            {q.trick && <div className="trick"><b>⚡ শর্টকাট / সাবধান</b>{q.trick}</div>}
-          </details>
-        );
-      })}
-    </div>
-  );
+    );
+  }
 
   const q = qs[i];
   return (
     <div className="card qcard">
       <div className="qhead">
-        <span className="tag">প্রশ্ন {i + 1}/{QN}</span>
+        <span className="tag">Q {i + 1}/{QN}</span>
         <span className={'tag l' + q.lvl}>{LVL[q.lvl]}</span>
         <span className="spacer" />
-        <span className={'timer' + (left < 60 ? ' low' : '')}>⏱ {String(Math.floor(left / 60)).padStart(2, '0')}:{String(left % 60).padStart(2, '0')}</span>
+        <span className={'timer' + (left < 60 ? ' low' : '')}><Timer size={13} strokeWidth={2} aria-hidden="true" /> {String(Math.floor(left / 60)).padStart(2, '0')}:{String(left % 60).padStart(2, '0')}</span>
       </div>
       <Question q={q} lang={lang} picked={ans[i]} onPick={(o) => setAns({ ...ans, [i]: o })} reveal={false} />
       <div className="dots">
         {qs.map((_, k) => <button key={k} className={(k === i ? 'cur ' : '') + (ans[k] != null ? 'done' : '')} onClick={() => setI(k)}>{k + 1}</button>)}
       </div>
       <div className="row">
-        <button className="btn ghost" disabled={i === 0} onClick={() => setI(i - 1)}>← আগের</button>
-        {i < QN - 1 && <button className="btn ghost" onClick={() => setI(i + 1)}>পরের →</button>}
+        <button className="btn ghost" disabled={i === 0} onClick={() => setI(i - 1)}>← Prev</button>
+        {i < QN - 1 && <button className="btn ghost" onClick={() => setI(i + 1)}>Next →</button>}
         <span className="spacer" />
-        <button className="btn" onClick={() => { if (Object.keys(ans).length === QN || confirm('কিছু প্রশ্নের উত্তর দাওনি। তবু জমা দেবে?')) finish(); }}>জমা দাও</button>
+        <button className="btn" onClick={() => { if (Object.keys(ans).length === QN || confirm('কিছু question বাকি আছে। Submit করবে?')) finish(); }}>Submit Quiz</button>
       </div>
     </div>
   );
@@ -928,7 +1011,7 @@ function Calc({ ch }) {
   return (
     <div className="two">
       <div className="list">
-        {ch.calcs.map((c, k) => <button key={c.id} className={k === ci ? 'on' : ''} onClick={() => setCi(k)}><em>🧮</em>{c.name}</button>)}
+        {ch.calcs.map((c, k) => <button key={c.id} className={k === ci ? 'on' : ''} onClick={() => setCi(k)}><em><Calculator size={13} strokeWidth={2} aria-hidden="true" /></em>{c.name}</button>)}
       </div>
       <CalcForm key={ch.calcs[ci].id} c={ch.calcs[ci]} />
     </div>

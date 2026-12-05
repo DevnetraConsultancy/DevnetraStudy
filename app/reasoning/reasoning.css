@@ -2,6 +2,7 @@
 .rsn {
   --side-bg: #132328;
   --side-mute: #8bb0b5;
+  --side-sub: #5eead4;
   --accent: #0d9488;
   --accent-soft: #f0fdfa;
   --c: var(--accent);

@@ -6,12 +6,12 @@ import { Home, Menu, PanelLeftClose, PanelLeftOpen, X } from 'lucide-react';
 // Collapsed states live on <html class="side-mini"> / <html class="side-hide"> under localStorage 'dn-side',
 // shared across Geography, Math, Polity, Reasoning and Static GK.
 export const DN_APPS = [
-  { id: 'home', href: 'https://devnetra.vercel.app/', t: 'Devnetra — সব অ্যাপ' },
-  { id: 'geo', href: '/geography/', t: 'GeoOnline ম্যাপ', icon: '/icons/geoonline.webp' },
-  { id: 'math', href: '/math', t: 'অঙ্ক চ্যাম্পিয়ন', icon: '/icons/math.svg' },
-  { id: 'polity', href: '/polity', t: 'পলিটি মাস্টার', icon: '/icons/polity.svg' },
-  { id: 'rsn', href: '/reasoning', t: 'রিজনিং মাস্টার', icon: '/icons/reasoning.svg' },
-  { id: 'sgk', href: '/static-gk', t: 'স্ট্যাটিক জিকে', icon: '/icons/sgk.svg' },
+  { id: 'home', href: 'https://devnetra.vercel.app/', t: 'Devnetra — সব Apps' },
+  { id: 'geo', href: '/geography/', t: 'GeoOnline Map Atlas', icon: '/icons/geoonline.webp' },
+  { id: 'math', href: '/math', t: 'Math Champion', icon: '/icons/math.svg' },
+  { id: 'polity', href: '/polity', t: 'Polity Master', icon: '/icons/polity.svg' },
+  { id: 'rsn', href: '/reasoning', t: 'Reasoning Master', icon: '/icons/reasoning.svg' },
+  { id: 'sgk', href: '/static-gk', t: 'Static GK', icon: '/icons/sgk.svg' },
 ];
 
 export function useMobileDrawer() {
@@ -42,7 +42,7 @@ export function useMobileDrawer() {
 
 export function BurgerButton({ onClick }) {
   return (
-    <button type="button" className="dn-burger" onClick={onClick} aria-label="সাইডবার মেনু টগল করো" title="মেনু (Ctrl+B)">
+    <button type="button" className="dn-burger" onClick={onClick} aria-label="Toggle sidebar menu" title="Menu (Ctrl+B)">
       <Menu size={18} strokeWidth={2} aria-hidden="true" />
     </button>
   );
@@ -50,7 +50,7 @@ export function BurgerButton({ onClick }) {
 
 export function DrawerCloseButton({ onClick }) {
   return (
-    <button type="button" className="dn-sclose" onClick={onClick} aria-label="মেনু বন্ধ করো">
+    <button type="button" className="dn-sclose" onClick={onClick} aria-label="Close menu">
       <X size={17} strokeWidth={2} aria-hidden="true" />
     </button>
   );
@@ -93,15 +93,15 @@ export default function SideDock({ current, onMobileToggle }) {
   return (
     <>
       <div className="dn-dock">
-        <div className="dn-apps" aria-label="Devnetra Study অ্যাপ">
+        <div className="dn-apps" aria-label="Devnetra Study Apps">
           {DN_APPS.map((a) => (
             <a key={a.id} href={a.href} title={a.t} aria-label={a.t} className={a.id === current ? 'on' : ''}>
               {a.icon ? <img src={a.icon} alt="" /> : <Home size={16} strokeWidth={1.85} aria-hidden="true" />}
             </a>
           ))}
         </div>
-        <button type="button" className="dn-toggle" onClick={toggleMini} title={mini ? 'সাইডবার বড় করো (Ctrl+B)' : 'সাইডবার ছোট করো (Ctrl+B)'} aria-label="সাইডবার ছোট/বড় করো">
-          {mini ? <PanelLeftOpen size={15} strokeWidth={1.85} aria-hidden="true" /> : <><PanelLeftClose size={15} strokeWidth={1.85} aria-hidden="true" /><span>ছোট করো</span></>}
+        <button type="button" className="dn-toggle" onClick={toggleMini} title={mini ? 'Sidebar Expand করো (Ctrl+B)' : 'Sidebar Collapse করো (Ctrl+B)'} aria-label="Toggle sidebar">
+          {mini ? <PanelLeftOpen size={15} strokeWidth={1.85} aria-hidden="true" /> : <><PanelLeftClose size={15} strokeWidth={1.85} aria-hidden="true" /><span>Collapse</span></>}
         </button>
       </div>
       <div className="dn-copy">© 2026 Devnetra Consultancy</div>

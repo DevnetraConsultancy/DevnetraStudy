@@ -103,20 +103,12 @@
 .sgk {
   --side-bg: #1d1a2e;
   --side-mute: #a39ec2;
+  --side-sub: #c4b5fd;
   --accent: #6d28d9;
   --accent-soft: #f5f3ff;
   --c: var(--accent);
 }
-.sgk .sg-navcat > .fold-t .pl-dot { width: 8px; height: 8px; border-radius: 2px; flex: none; }
-.sgk .sg-navcat > button:not(.fold-t) { padding-left: 14px; font-size: 12px; }
 .sgk .sg-cat-ic { display: inline-flex; align-items: center; flex: none; }
-.sgk .sg-quick {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 7px;
-  margin: 4px 0 8px;
-  max-width: 560px;
-}
 .sgk .sg-input, .sgk .sg-input.big { border: 1px solid var(--line2); box-shadow: none; }
 .sgk .sg-flash { border: 1px solid var(--line2); box-shadow: none; }
 .sgk .sg-pills button { border-width: 1px; border-color: var(--line2); }

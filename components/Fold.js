@@ -23,7 +23,7 @@ export function useFolds(key, ids, defaultOpen = (i) => i === 0) {
 
 // The same icon as GeoOnline's sidebar toggle: stacked squares with − (collapse) or ＋ (expand).
 export function FoldAll({ f, className = '' }) {
-  const t = f.allOpen ? 'সব বন্ধ করো (Collapse all)' : 'সব খোলো (Expand all)';
+  const t = f.allOpen ? 'Collapse All' : 'Expand All';
   return (
     <button type="button" className={'fold-all' + (className ? ' ' + className : '')} title={t} aria-label={t} onClick={() => f.setAll(!f.allOpen)}>
       <svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="1.35" strokeLinecap="round" aria-hidden="true">

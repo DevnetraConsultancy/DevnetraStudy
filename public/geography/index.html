@@ -19,33 +19,38 @@
   <div class="shead">
     <a class="brand" href="#/">
       <img class="logo" src="assets/logo.svg" alt="">
-      <span><b>GeoOnline</b><small>UPSC ম্যাপ অ্যাটলাস</small></span>
+      <span><b>GeoOnline</b><small>UPSC Map Atlas</small></span>
     </a>
-    <button id="navAll" type="button" title="সব খোলো" aria-label="সব খোলো"></button>
-    <button id="sideClose" type="button" aria-label="মেনু বন্ধ করো"><svg class="lu" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+    <button id="navAll" type="button" title="Expand All" aria-label="Expand All"></button>
+    <button id="sideClose" type="button" aria-label="Close menu"><svg class="lu" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
   </div>
+  <div id="sideMe" class="me"></div>
   <div class="gsearch">
-    <input id="gq" type="search" aria-label="যেকোনো জায়গা খোঁজো" placeholder="যেকোনো জায়গা খোঁজো… (e.g. Zoji La)" autocomplete="off">
+    <input id="gq" type="search" aria-label="Search any place" placeholder="যেকোনো জায়গা Search করো… (e.g. Zoji La)" autocomplete="off">
     <div id="gres"></div>
   </div>
   <nav id="nav"></nav>
+  <div class="side-foot">
+    <button id="geoReset" type="button" class="link">Progress Reset করো</button>
+  </div>
   <footer class="sfoot"><span class="copy">© 2026 Devnetra Consultancy</span></footer>
 </aside>
 
 <div id="scrim" aria-hidden="true"></div>
 <main id="main">
   <header id="top">
-    <button id="burger" type="button" aria-label="সাইডবার মেনু টগল করো" title="মেনু (Ctrl+B)"><svg class="lu" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg></button>
+    <button id="burger" type="button" aria-label="Toggle sidebar menu" title="Menu (Ctrl+B)"><svg class="lu" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg></button>
     <div class="ttl"><h1 id="ptitle">GeoOnline</h1><small id="psub"></small></div>
+    <a id="topHome" class="dn-topbtn" href="#/"><svg class="lu" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg> Home</a>
     <div class="modes">
-      <button id="mStudy" class="on"><svg class="lu" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg> পড়ো</button>
-      <button id="mQuiz"><svg class="lu" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg> কুইজ</button>
+      <button id="mStudy" class="on"><svg class="lu" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg> Study</button>
+      <button id="mQuiz"><svg class="lu" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg> Quiz</button>
     </div>
     <div class="tools">
-      <label class="tg"><input type="checkbox" id="tNames" checked><span>নাম</span></label>
-      <label class="tg" title="দেশ ও রাজ্যের নাম, সমুদ্র"><input type="checkbox" id="tAdmin" checked><span>দেশ/রাজ্য</span></label>
-      <label class="tg" title="শহর ও নগর"><input type="checkbox" id="tCities"><span>শহর</span></label>
-      <div class="bwrap"><button id="bBtn" type="button" title="সীমানার রং, বেধ ও ধরন"><svg class="lu" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="21" x2="14" y1="4" y2="4"/><line x1="10" x2="3" y1="4" y2="4"/><line x1="21" x2="12" y1="12" y2="12"/><line x1="8" x2="3" y1="12" y2="12"/><line x1="21" x2="16" y1="20" y2="20"/><line x1="12" x2="3" y1="20" y2="20"/><line x1="14" x2="14" y1="2" y2="6"/><line x1="8" x2="8" y1="10" y2="14"/><line x1="16" x2="16" y1="18" y2="22"/></svg> সীমানা</button><div id="bPop" class="bpop"></div></div>
+      <label class="tg"><input type="checkbox" id="tNames" checked><span>Names</span></label>
+      <label class="tg" title="Countries, States & Seas"><input type="checkbox" id="tAdmin" checked><span>Borders</span></label>
+      <label class="tg" title="Cities & Towns"><input type="checkbox" id="tCities"><span>Cities</span></label>
+      <div class="bwrap"><button id="bBtn" type="button" title="Boundary style"><svg class="lu" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="21" x2="14" y1="4" y2="4"/><line x1="10" x2="3" y1="4" y2="4"/><line x1="21" x2="12" y1="12" y2="12"/><line x1="8" x2="3" y1="12" y2="12"/><line x1="21" x2="16" y1="20" y2="20"/><line x1="12" x2="3" y1="20" y2="20"/><line x1="14" x2="14" y1="2" y2="6"/><line x1="8" x2="8" y1="10" y2="14"/><line x1="16" x2="16" y1="18" y2="22"/></svg> Style</button><div id="bPop" class="bpop"></div></div>
       <select id="bsel" title="Basemap" aria-label="Basemap"></select>
     </div>
   </header>

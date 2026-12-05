@@ -2,17 +2,17 @@
    Collapsed state: <html class="side-mini"> or <html class="side-hide">, stored in localStorage 'dn-side'. */
 (function () {
   var APPS = [
-    ['home', 'https://devnetra.vercel.app/', 'Devnetra — সব অ্যাপ', ''],
-    ['geo', '/geography/', 'GeoOnline ম্যাপ', '/icons/geoonline.webp'],
-    ['math', '/math', 'অঙ্ক চ্যাম্পিয়ন', '/icons/math.svg'],
-    ['polity', '/polity', 'পলিটি মাস্টার', '/icons/polity.svg'],
-    ['rsn', '/reasoning', 'রিজনিং মাস্টার', '/icons/reasoning.svg'],
-    ['sgk', '/static-gk', 'স্ট্যাটিক জিকে', '/icons/sgk.svg']
+    ['home', 'https://devnetra.vercel.app/', 'Devnetra — সব Apps', ''],
+    ['geo', '/geography/', 'GeoOnline Map Atlas', '/icons/geoonline.webp'],
+    ['math', '/math', 'Math Champion', '/icons/math.svg'],
+    ['polity', '/polity', 'Polity Master', '/icons/polity.svg'],
+    ['rsn', '/reasoning', 'Reasoning Master', '/icons/reasoning.svg'],
+    ['sgk', '/static-gk', 'Static GK', '/icons/sgk.svg']
   ];
   var ic = function (n, s) { return window.GEO_ICON ? window.GEO_ICON.svg(n, s) : ''; };
   var side = document.getElementById('side'); if (!side) return;
   var dock = document.createElement('div'); dock.className = 'dn-dock';
-  var apps = '<div class="dn-apps" aria-label="Devnetra Study অ্যাপ">' + APPS.map(function (a) {
+  var apps = '<div class="dn-apps" aria-label="Devnetra Study Apps">' + APPS.map(function (a) {
     return '<a href="' + a[1] + '" title="' + a[2] + '" aria-label="' + a[2] + '"' + (a[0] === 'geo' ? ' class="on"' : '') + '>' +
       (a[3] ? '<img src="' + a[3] + '" alt="">' : ic('home', 16)) + '</a>';
   }).join('') + '</div>';
@@ -21,8 +21,8 @@
   var btn = dock.querySelector('.dn-toggle'), root = document.documentElement;
   function label() {
     var mini = root.classList.contains('side-mini');
-    btn.innerHTML = mini ? ic('panelOpen', 15) : ic('panelClose', 15) + '<span>ছোট করো</span>';
-    btn.title = (mini ? 'সাইডবার বড় করো' : 'সাইডবার ছোট করো') + ' (Ctrl+B)';
+    btn.innerHTML = mini ? ic('panelOpen', 15) : ic('panelClose', 15) + '<span>Collapse</span>';
+    btn.title = (mini ? 'Sidebar Expand করো' : 'Sidebar Collapse করো') + ' (Ctrl+B)';
     btn.setAttribute('aria-label', btn.title);
   }
   function toggleMini() {

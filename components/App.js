@@ -2,12 +2,19 @@
 import StudyApp from './StudyApp';
 import { SECTIONS } from '../lib/chapters';
 
+const UNITS = [
+  { id: 'arith', bn: 'পাটিগণিত ও সংখ্যা', en: 'Arithmetic & Numbers', secs: [0, 1, 2, 3] },
+  { id: 'adv', bn: 'বীজগণিত ও জ্যামিতি', en: 'Algebra, Trig & Geometry', secs: [4, 5] },
+  { id: 'data', bn: 'ডেটা, সম্ভাবনা ও সময়', en: 'Data, Probability & Misc', secs: [6, 7] },
+];
+
 const CFG = {
   key: 'onko-champion-v1',
   sections: SECTIONS,
-  name: ['অঙ্ক চ্যাম্পিয়ন', 'SSC Quantitative Aptitude'],
-  title: 'অঙ্ক চ্যাম্পিয়ন',
-  sub: 'SSC CGL · CHSL · WBCS — ধাপে ধাপে শেখা, অনুশীলন ও কুইজ',
+  units: UNITS,
+  name: ['Math Champion', 'SSC Quantitative Aptitude'],
+  title: 'Math Champion',
+  sub: 'Chapter-wise পড়ো, Quiz Contest-এ 70%+ score করে Progress complete করো',
   dock: 'math',
 };
 
