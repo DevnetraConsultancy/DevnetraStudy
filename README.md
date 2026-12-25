@@ -1,23 +1,208 @@
-# DevnetraStudy
+<div align="center">
 
-Unified static study platform by **Devnetra Consultancy** for UPSC, WBCS, SSC and competitive exams, deployed on Cloudflare Pages (`https://devnetra-study.pages.dev`).
+<img src="docs/logos/geoonline.png" width="88" height="88" alt="Devnetra Study logo">
 
-## Subjects & Routes
+# Devnetra Study
+
+**Five subjects for UPSC, WBCS and SSC, in one place.**
+
+<sub>Geography · Polity · Math · Reasoning · Static GK</sub>
+
+<br>
+
+<a href="https://devnetra-study.pages.dev/"><img src="docs/button.svg" alt="Open Devnetra Study" height="48"></a>
+
+[![Live](https://img.shields.io/badge/live-devnetra--study.pages.dev-0f766e?style=flat-square)](https://devnetra-study.pages.dev/)
+![subjects](https://img.shields.io/badge/subjects-5-0f766e?style=flat-square)
+![language](https://img.shields.io/badge/language-Bengali%20and%20English-0f766e?style=flat-square)
+![sign-in](https://img.shields.io/badge/sign--in-not%20needed-0f766e?style=flat-square)
+![Next.js](https://img.shields.io/badge/Next.js-static-000?style=flat-square&logo=nextdotjs&logoColor=white)
+[![Stars](https://img.shields.io/github/stars/DevnetraConsultancy/DevnetraStudy?style=flat-square&color=c9a24b)](https://github.com/DevnetraConsultancy/DevnetraStudy/stargazers)
+
+[**Open**](https://devnetra-study.pages.dev/) &nbsp;·&nbsp;
+[Subjects](#subjects) &nbsp;·&nbsp;
+[Gallery](#gallery) &nbsp;·&nbsp;
+[Privacy](#privacy) &nbsp;·&nbsp;
+[FAQ](#faq) &nbsp;·&nbsp;
+[Developers](#for-developers)
+
+<br>
+
+<img src="docs/showcase/geo-map.webp" alt="The Rivers of India map in GeoOnline, coloured by river system" width="100%">
+
+</div>
+
+<br>
+
+<table>
+<tr>
+<td width="33%" valign="top">
+
+### <picture><source media="(prefers-color-scheme: dark)" srcset="docs/icons/dark/book-open.svg"><img src="docs/icons/light/book-open.svg" width="20" height="20" align="absmiddle" alt=""></picture> Learn
+Notes, maps and worked examples for each chapter, in Bengali with the key terms in English.
+
+</td>
+<td width="33%" valign="top">
+
+### <picture><source media="(prefers-color-scheme: dark)" srcset="docs/icons/dark/target.svg"><img src="docs/icons/light/target.svg" width="20" height="20" align="absmiddle" alt=""></picture> Practise
+Quizzes sorted by chapter and level. Go one question type at a time, or mix them.
+
+</td>
+<td width="33%" valign="top">
+
+### <picture><source media="(prefers-color-scheme: dark)" srcset="docs/icons/dark/chart-column.svg"><img src="docs/icons/light/chart-column.svg" width="20" height="20" align="absmiddle" alt=""></picture> Track
+Each chapter shows how much you have cleared, so you know what is left.
+
+</td>
+</tr>
+</table>
+
+## Subjects
+
+| | Subject | What is inside |
+| --- | --- | --- |
+| <img src="docs/logos/geoonline.png" width="28" height="28" alt=""> | [**GeoOnline**](https://devnetra-study.pages.dev/geography/) | 234 chapters of maps: Indian and world geography, international relations, history, art and culture |
+| <img src="docs/logos/polity.png" width="28" height="28" alt=""> | [**Polity Master**](https://devnetra-study.pages.dev/polity) | 78 chapters and 1,606 questions, with notes, articles, landmark cases and flashcards |
+| <img src="docs/logos/math.png" width="28" height="28" alt=""> | [**Math Champion**](https://devnetra-study.pages.dev/math) | 45 chapters and 1,104 question types, with lessons, formulas and calculators |
+| <img src="docs/logos/reasoning.png" width="28" height="28" alt=""> | [**Reasoning Master**](https://devnetra-study.pages.dev/reasoning) | 38 chapters and 590 question types, verbal and non-verbal |
+| <img src="docs/logos/sgk.png" width="28" height="28" alt=""> | [**Static GK**](https://devnetra-study.pages.dev/static-gk) | 2,851 facts in 88 topics, with lists, flashcards and quizzes |
+
+## Gallery
+
+<table>
+<tr>
+<td width="50%"><img src="docs/showcase/geo-home.webp" alt="GeoOnline home page"><p align="center"><sub><b>GeoOnline</b> · 234 chapters of maps</sub></p></td>
+<td width="50%"><img src="docs/showcase/geo-quiz.webp" alt="Map quiz on a blank river map"><p align="center"><sub><b>Map quiz</b> · find the place on the map</sub></p></td>
+</tr>
+<tr>
+<td width="50%"><img src="docs/showcase/polity-notes.webp" alt="Polity notes on Directive Principles"><p align="center"><sub><b>Polity Master</b> · notes in short points</sub></p></td>
+<td width="50%"><img src="docs/showcase/polity-quiz.webp" alt="A Polity question with its explanation"><p align="center"><sub><b>Quiz</b> · the reason after each answer</sub></p></td>
+</tr>
+<tr>
+<td width="50%"><img src="docs/showcase/math-study.webp" alt="A lesson on square roots with a figure"><p align="center"><sub><b>Math Champion</b> · lessons with figures</sub></p></td>
+<td width="50%"><img src="docs/showcase/reasoning-study.webp" alt="A figure analogy lesson"><p align="center"><sub><b>Reasoning Master</b> · figure questions, from zero</sub></p></td>
+</tr>
+</table>
+
+<p align="center">
+  <img src="docs/showcase/gk-topic.webp" alt="A Static GK list of ancient books and authors" width="80%"><br>
+  <sub><b>Static GK</b> · searchable lists, with answers you can hide</sub>
+</p>
+
+## Privacy
+
+There is no account and no sign-in. Your progress is saved in your own browser.
+
+## FAQ
+
+<details>
+<summary><b>Do I need an account?</b></summary>
+<br>No. Open a subject and start.
+</details>
+
+<details>
+<summary><b>Where is my progress saved?</b></summary>
+<br>In the browser you study in. Clearing the site’s data, or moving to another browser or device, starts again from zero.
+</details>
+
+<details>
+<summary><b>Which exams is it for?</b></summary>
+<br>GeoOnline and Polity Master follow the UPSC syllabus. Math Champion is written for SSC. Reasoning Master and Static GK cover SSC, WBCS, railway and UPSC.
+</details>
+
+<details>
+<summary><b>Which language is it in?</b></summary>
+<br>Explanations are mostly in Bengali. Key terms, and many questions, are in English.
+</details>
+
+## For Developers
+
+A static Next.js site, hosted on Cloudflare Pages.
+
+```sh
+npm install
+npm run build       # static output in out/
+```
 
 | Subject | Route |
-|---|---|
+| --- | --- |
 | Hub | `/` |
-| Geography — GeoOnline Map Atlas | `/geography/` |
+| GeoOnline | `/geography/` |
 | Math Champion | `/math` |
 | Polity Master | `/polity` |
 | Reasoning Master | `/reasoning` |
 | Static GK | `/static-gk` |
 
-## Build locally
+## About
 
-```bash
-npm install
-npm run build
-```
+<table>
+  <tr>
+    <td width="170" align="center" valign="middle">
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="docs/brand/devnetra-logo-white-text.svg">
+        <img src="docs/brand/devnetra-logo-dark-text.svg" alt="Devnetra Consultancy" width="140">
+      </picture>
+    </td>
+    <td valign="middle">
+      <strong>Devnetra Consultancy</strong> designs and builds thoughtful, privacy-first software.<br>
+      Devnetra Study answers a simple question: why should exam preparation be spread over ten websites?<br><br>
+      <picture><source media="(prefers-color-scheme: dark)" srcset="docs/icons/dark/mail.svg"><img src="docs/icons/light/mail.svg" width="16" height="16" align="absmiddle" alt=""></picture> <a href="mailto:devnetraconsultancy@gmail.com">devnetraconsultancy@gmail.com</a> · support, feedback and partnerships
+    </td>
+  </tr>
+</table>
 
-Static output is generated into `out/`.
+### More from Devnetra
+
+<table>
+<tr><th colspan="3" align="left"><br>Browser Extensions</th></tr>
+<tr>
+<td width="64" align="center"><a href="https://github.com/DevnetraConsultancy/Kshan"><img src="docs/logos/kshan.png" width="36" height="36" alt="Kshan logo"></a></td>
+<td width="190"><a href="https://github.com/DevnetraConsultancy/Kshan"><b>Kshan</b></a></td>
+<td width="584">Screenshots of any area or a whole page, in one click</td>
+</tr>
+<tr>
+<td width="64" align="center"><a href="https://github.com/DevnetraConsultancy/Sutra-Fast-Bookmark-Manager"><img src="docs/logos/sutra.png" width="36" height="36" alt="Sutra logo"></a></td>
+<td width="190"><a href="https://github.com/DevnetraConsultancy/Sutra-Fast-Bookmark-Manager"><b>Sutra</b></a></td>
+<td width="584">A fast, private new tab with your bookmarks in groups</td>
+</tr>
+<tr>
+<td width="64" align="center"><a href="https://github.com/DevnetraConsultancy/Smriti-Auto-Fast-Browser-Form-Filler"><img src="docs/logos/smriti.png" width="36" height="36" alt="Smriti logo"></a></td>
+<td width="190"><a href="https://github.com/DevnetraConsultancy/Smriti-Auto-Fast-Browser-Form-Filler"><b>Smriti</b></a></td>
+<td width="584">A private form filler: one click fills the whole form</td>
+</tr>
+<tr><th colspan="3" align="left"><br>Windows Software</th></tr>
+<tr>
+<td width="64" align="center"><a href="https://github.com/DevnetraConsultancy/NDM-Nee-Download-Manager"><img src="docs/logos/ndm.png" width="36" height="36" alt="NDM logo"></a></td>
+<td width="190"><a href="https://github.com/DevnetraConsultancy/NDM-Nee-Download-Manager"><b>NDM</b></a></td>
+<td width="584">A download manager with parallel connections, video and torrents</td>
+</tr>
+<tr><th colspan="3" align="left"><br>Learning and Exams</th></tr>
+<tr>
+<td width="64" align="center"><a href="https://neeline.vercel.app"><img src="docs/logos/neeline.png" width="36" height="36" alt="NeeLine logo"></a></td>
+<td width="190"><a href="https://neeline.vercel.app"><b>NeeLine</b></a></td>
+<td width="584">All of history on one number line</td>
+</tr>
+<tr><th colspan="3" align="left"><br>Daily Life</th></tr>
+<tr>
+<td width="64" align="center"><a href="https://godwatch-theta.vercel.app"><img src="docs/logos/godwatch.png" width="36" height="36" alt="GodWatch logo"></a></td>
+<td width="190"><a href="https://godwatch-theta.vercel.app"><b>GodWatch</b></a></td>
+<td width="584">A daily habit tracker with streaks and analytics</td>
+</tr>
+<tr>
+<td width="64" align="center"><a href="https://familyvista.vercel.app"><img src="docs/logos/familyvista.png" width="36" height="36" alt="FamilyVista logo"></a></td>
+<td width="190"><a href="https://familyvista.vercel.app"><b>FamilyVista</b></a></td>
+<td width="584">Private family photo albums, shared by email</td>
+</tr>
+</table>
+
+See them all at [devnetra.vercel.app](https://devnetra.vercel.app).
+
+<div align="center">
+
+<br>
+
+If Devnetra Study helps you prepare, star the repository and tell a friend who is preparing too.
+
+<sub>© 2026 Devnetra Consultancy · Icons by <a href="https://lucide.dev">Lucide</a>, under the <a href="docs/icons/LICENSE.txt">ISC License</a></sub>
+
+</div>
