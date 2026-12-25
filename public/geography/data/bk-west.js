@@ -1,6 +1,6 @@
 // Books & philosophy — Western philosophy, ethics, political, economic & IR thought. Sources: Wikipedia, Britannica, Stanford Encyclopedia of Philosophy, IEP, Nobel Prize records, IGNOU PSIR material.
 GEO.add({
-  id: "bk-west", group: "bk-w", title: "Western Philosophy & Ethics", bn: "পাশ্চাত্য দর্শন ও নীতিশাস্ত্র", icon: "🦉", world: true,
+  id: "bk-west", group: "bk-w", title: "Western Philosophy & Ethics", bn: "পাশ্চাত্য দর্শন ও নীতিশাস্ত্র", world: true,
   intro: "প্রাচীন গ্রিস থেকে আধুনিক কাল পর্যন্ত পাশ্চাত্য দার্শনিকদের মানচিত্র — কে কোথায় ভাবতেন, কোন মতবাদের প্রতিষ্ঠাতা, কোন বই লিখেছেন (GS4 নীতিশাস্ত্র ও Essay-র জন্য)। কোনো দার্শনিকের পিনে ক্লিক করুন → বইয়ের তালিকা → বইয়ে ক্লিক করে সারাংশ ও মূল ধারণা দেখুন।",
   types: {
     ancient: ["Ancient Greek & Roman", "#c2185b"],
@@ -431,7 +431,7 @@ GEO.add({
 });
 
 GEO.add({
-  id: "bk-polthought", group: "bk-w", title: "Political, Economic & IR Thought", bn: "রাষ্ট্রচিন্তা, অর্থনীতি ও আন্তর্জাতিক সম্পর্ক", icon: "⚖️", world: true,
+  id: "bk-polthought", group: "bk-w", title: "Political, Economic & IR Thought", bn: "রাষ্ট্রচিন্তা, অর্থনীতি ও আন্তর্জাতিক সম্পর্ক", world: true,
   intro: "মাকিয়াভেলি, হবস, লক, রুশো থেকে মার্ক্স, কেইনস, রলস এবং ম্যাকিন্ডার-মর্গেনথাউ পর্যন্ত রাষ্ট্রচিন্তা, আইন, অর্থনীতি ও আন্তর্জাতিক সম্পর্কের চিন্তাবিদদের মানচিত্র (PSIR, IFS, GS2/GS4)। পিনে ক্লিক করুন → বইয়ের তালিকা → বইয়ে ক্লিক করে সারাংশ ও মূল ধারণা।",
   types: {
     early: ["Classical & Renaissance", "#8e24aa"],

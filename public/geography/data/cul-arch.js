@@ -2,7 +2,7 @@
 
 /* ======================= TEMPLE ARCHITECTURE ======================= */
 GEO.add({
-  id: 'cul-temples', group: 'cul-arch', title: 'Temple Architecture', bn: 'মন্দির স্থাপত্য', icon: '🛕', world: false,
+  id: 'cul-temples', group: 'cul-arch', title: 'Temple Architecture', bn: 'মন্দির স্থাপত্য', world: false,
   intro: 'নাগর (উত্তর, বক্ররেখ শিখর), দ্রাবিড় (দক্ষিণ, বিমান ও গোপুরম), বেসর (চালুক্য–হোয়সল মিশ্র) আর আঞ্চলিক শৈলী — রং দেখে শৈলী চেনো, ক্লিক করে রাজবংশ ও শতক মনে রাখো।',
   types: {
     nagara: ['Nagara (North Indian)', '#e4572e'],
@@ -80,7 +80,7 @@ GEO.add({
 
 /* ======================= BUDDHIST & JAIN ======================= */
 GEO.add({
-  id: 'cul-buddhist', group: 'cul-arch', title: 'Buddhist & Jain Sites', bn: 'বৌদ্ধ ও জৈন তীর্থ', icon: '☸', world: false,
+  id: 'cul-buddhist', group: 'cul-arch', title: 'Buddhist & Jain Sites', bn: 'বৌদ্ধ ও জৈন তীর্থ', world: false,
   intro: 'বুদ্ধের জীবনের আট মহাস্থান, স্তূপ, হিমালয়ের মঠ আর জৈন তীর্থ — কোন রাজা, কোন সংগীতি (council), কোন তীর্থঙ্কর, ক্লিক করে মিলিয়ে নাও।',
   types: { buddhist: ['Buddhist', '#f08a24'], jain: ['Jain', '#1f9d7a'], abroad: ['Outside India', '#7b2cbf'] },
   pts: [
@@ -138,7 +138,7 @@ GEO.add({
 
 /* ======================= CAVES & ROCK ART ======================= */
 GEO.add({
-  id: 'cul-caves', group: 'cul-arch', title: 'Rock-cut Caves & Rock Art', bn: 'গুহা স্থাপত্য ও প্রাগৈতিহাসিক শিল্প', icon: '🕳', world: false,
+  id: 'cul-caves', group: 'cul-arch', title: 'Rock-cut Caves & Rock Art', bn: 'গুহা স্থাপত্য ও প্রাগৈতিহাসিক শিল্প', world: false,
   intro: 'মৌর্য যুগের আজীবিক গুহা থেকে অজন্তা-ইলোরা, পল্লবদের রথ আর প্রাগৈতিহাসিক গুহাচিত্র — ধর্ম অনুযায়ী রং, কোন রাজবংশ কোন গুহা খুদিয়েছিল মনে রাখো।',
   types: { buddhist: ['Buddhist', '#f08a24'], hindu: ['Hindu (Brahmanical)', '#d1495b'], jain: ['Jain', '#1f9d7a'], mixed: ['Mixed / Ajivika', '#7b2cbf'], prehistoric: ['Prehistoric rock art', '#6d4c41'] },
   pts: [
@@ -171,7 +171,7 @@ GEO.add({
 
 /* ======================= FORTS, PALACES & STEPWELLS ======================= */
 GEO.add({
-  id: 'cul-forts', group: 'cul-arch', title: 'Forts, Palaces & Stepwells', bn: 'দুর্গ, প্রাসাদ ও বাওলি', icon: '🏰', world: false,
+  id: 'cul-forts', group: 'cul-arch', title: 'Forts, Palaces & Stepwells', bn: 'দুর্গ, প্রাসাদ ও বাওলি', world: false,
   intro: 'রাজস্থানের পাহাড়ি দুর্গ, শিবাজির মারাঠা দুর্গ (UNESCO 2025), দাক্ষিণাত্যের সুলতানি দুর্গ, রাজপ্রাসাদ আর জলাধার-বাওলি — কে বানিয়েছিল আর কোন যুদ্ধের জন্য বিখ্যাত, মনে রাখো।',
   types: { fort: ['Fort', '#8d2c1f'], palace: ['Palace', '#c77d00'], stepwell: ['Stepwell / Tank', '#1565c0'], city: ['Historic city / complex', '#2e7d32'] },
   pts: [
@@ -240,7 +240,7 @@ GEO.add({
 
 /* ======================= INDO-ISLAMIC ======================= */
 GEO.add({
-  id: 'cul-islamic', group: 'cul-arch', title: 'Indo-Islamic Architecture', bn: 'ইন্দো-ইসলামি স্থাপত্য', icon: '🕌', world: false,
+  id: 'cul-islamic', group: 'cul-arch', title: 'Indo-Islamic Architecture', bn: 'ইন্দো-ইসলামি স্থাপত্য', world: false,
   intro: 'দিল্লি সুলতানি (খিলান ও গম্বুজ), মুঘল (চারবাগ, দ্বি-গম্বুজ, পিয়েত্রা দুরা) আর আঞ্চলিক শৈলী — জৌনপুর, মালওয়া, গুজরাট, বাংলা, দাক্ষিণাত্য, কাশ্মীর, অবধ। নির্মাতা ও "প্রথম" তথ্যগুলো পরীক্ষায় বেশি আসে।',
   types: { sultanate: ['Delhi Sultanate', '#8d2c1f'], mughal: ['Mughal & Sur', '#c77d00'], provincial: ['Provincial (Deccan, Bengal, Gujarat, Malwa, Jaunpur, Kashmir, Awadh)', '#1565c0'] },
   pts: [
@@ -280,7 +280,7 @@ GEO.add({
 
 /* ======================= COLONIAL & MODERN ======================= */
 GEO.add({
-  id: 'cul-colonial', group: 'cul-arch', title: 'Colonial & Modern Architecture', bn: 'ঔপনিবেশিক ও আধুনিক স্থাপত্য', icon: '🏛', world: false,
+  id: 'cul-colonial', group: 'cul-arch', title: 'Colonial & Modern Architecture', bn: 'ঔপনিবেশিক ও আধুনিক স্থাপত্য', world: false,
   intro: 'পর্তুগিজ, ওলন্দাজ, দিনেমার, ফরাসি ও ব্রিটিশ যুগের গির্জা-দুর্গ, ইন্দো-স্যারাসেনিক ভবন আর স্বাধীনতার পরের আধুনিক স্থাপত্য — স্থপতির নাম মনে রাখো।',
   types: { european: ['Portuguese / Dutch / Danish / French', '#7b2cbf'], british: ['British & Indo-Saracenic', '#8d2c1f'], modern: ['Modern (post-1947)', '#1f9d7a'] },
   pts: [
@@ -315,7 +315,7 @@ GEO.add({
 
 /* ======================= PILGRIMAGE CENTRES ======================= */
 GEO.add({
-  id: 'cul-pilgrim', group: 'cul-arch', title: 'Pilgrimage Centres', bn: 'তীর্থক্ষেত্র', icon: '🪔', world: false,
+  id: 'cul-pilgrim', group: 'cul-arch', title: 'Pilgrimage Centres', bn: 'তীর্থক্ষেত্র', world: false,
   intro: '১২ জ্যোতির্লিঙ্গ, চারধাম ও ছোট চারধাম, শঙ্করাচার্যের চার মঠ, কুম্ভ, শক্তিপীঠ, শিখ তখত, সুফি দরগা ও গির্জা — আলাদা রঙে। কোন নদীর তীরে, সেটাও নোটে আছে।',
   types: {
     jyotirlinga: ['Jyotirlinga', '#d1495b'], chardham: ['Char Dham / Chota Char Dham / Shankara Matha', '#f08a24'], shakti: ['Shakti Peetha', '#ad1457'],

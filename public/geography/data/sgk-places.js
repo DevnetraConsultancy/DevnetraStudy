@@ -5,7 +5,7 @@
 
   /* ---------- National institutions: finance, academies, research, PSUs ---------- */
   GEO.add({
-    id: 'in-national', group: 'in-trans', title: 'National Institutions — HQs', bn: 'জাতীয় প্রতিষ্ঠানের সদর দপ্তর', icon: '🏢', world: false,
+    id: 'in-national', group: 'in-trans', title: 'National Institutions — HQs', bn: 'জাতীয় প্রতিষ্ঠানের সদর দপ্তর', world: false,
     intro: 'আর্থিক নিয়ন্ত্রক, প্রশিক্ষণ অ্যাকাডেমি, প্রতিরক্ষা ও গবেষণা সংস্থা, সাংবিধানিক সংস্থা এবং রাষ্ট্রায়ত্ত সংস্থার সদর দপ্তর — Static GK-র তালিকা থেকে।',
     types: { fin: ['Bank / regulator', '#1565c0'], acad: ['Training academy', '#6a1b9a'], res: ['Research / health / defence', '#2e7d32'], gov: ['Constitutional & policy body', '#c62828'], psu: ['Public sector enterprise', '#ef6c00'] },
     pts: [
@@ -41,7 +41,7 @@
 
   /* ---------- Famous battles with years ---------- */
   GEO.add({
-    id: 'his-battles-gk', group: 'his-med', title: 'Famous Battles with Years', bn: 'বিখ্যাত যুদ্ধ ও সাল', icon: '⚔️', world: true,
+    id: 'his-battles-gk', group: 'his-med', title: 'Famous Battles with Years', bn: 'বিখ্যাত যুদ্ধ ও সাল', world: true,
     intro: 'Static GK-র "যুদ্ধ ও সাল" তালিকা এক ম্যাপে — প্রাচীন থেকে আধুনিক, ভারত ও বিশ্ব। কে কার বিরুদ্ধে, ফল কী — নোটে।',
     types: { anc: ['Ancient', '#8d6e63'], med: ['Medieval / Mughal', '#c62828'], col: ['Colonial', '#1565c0'], mod: ['Modern & world', '#2e7d32'] },
     pts: [
@@ -77,7 +77,7 @@
 
   /* ---------- Monuments and their builders ---------- */
   GEO.add({
-    id: 'cul-builders', group: 'cul-arch', title: 'Monuments & Their Builders', bn: 'স্থাপত্য ও নির্মাতা', icon: '🏗️', world: false,
+    id: 'cul-builders', group: 'cul-arch', title: 'Monuments & Their Builders', bn: 'স্থাপত্য ও নির্মাতা', world: false,
     intro: 'কোন স্থাপত্য কে নির্মাণ করিয়েছিলেন — Static GK-র তালিকা ম্যাপে। ক্লিক করলে নির্মাতা ও বংশ।',
     types: { anc: ['Ancient & early medieval', '#8d6e63'], sul: ['Sultanate & Deccan', '#00897b'], mug: ['Mughal', '#c62828'], raj: ['Rajput & others', '#f9a825'], col: ['Colonial', '#1565c0'] },
     pts: [
@@ -115,7 +115,7 @@
 
   /* ---------- Buddhist councils & Sikh Gurus ---------- */
   GEO.add({
-    id: 'his-councils', group: 'his-pre', title: 'Buddhist Councils & Sikh Gurus\' Places', bn: 'বৌদ্ধ সংগীতি ও শিখ গুরুদের স্থান', icon: '☸️', world: false,
+    id: 'his-councils', group: 'his-pre', title: 'Buddhist Councils & Sikh Gurus\' Places', bn: 'বৌদ্ধ সংগীতি ও শিখ গুরুদের স্থান', world: false,
     intro: 'চারটি বৌদ্ধ সংগীতির স্থান ও পৃষ্ঠপোষক, এবং দশ শিখ গুরুর সঙ্গে যুক্ত শহর।',
     types: { bud: ['Buddhist council', '#f9a825'], sikh: ['Sikh Gurus', '#1565c0'] },
     pts: [
@@ -140,7 +140,7 @@
 
   /* ---------- Olympic host cities ---------- */
   GEO.add({
-    id: 'w-olympics', group: 'w-pol', title: 'Summer Olympic Host Cities', bn: 'গ্রীষ্মকালীন অলিম্পিকের আয়োজক শহর', icon: '🔥', world: true,
+    id: 'w-olympics', group: 'w-pol', title: 'Summer Olympic Host Cities', bn: 'গ্রীষ্মকালীন অলিম্পিকের আয়োজক শহর', world: true,
     intro: '১৮৯৬ এথেন্স থেকে ২০৩২ ব্রিসবেন — কোন শহরে কোন বছর, এবং ভারতের স্মরণীয় সাফল্য।',
     types: { past: ['Held', '#c62828'], future: ['Upcoming', '#1565c0'] },
     pts: [

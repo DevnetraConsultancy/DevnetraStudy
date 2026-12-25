@@ -5,7 +5,7 @@
   function extend(id, rows) { var p = GEO.byId[id]; if (p) rows.forEach(function (r) { p.pts.push(r); }); }
 
   GEO.add({
-    id: 'gk-science', group: G, title: 'Inventions & Discoveries — Where They Happened', bn: 'আবিষ্কার ও উদ্ভাবন: কোথায় হয়েছিল', icon: '💡', world: true,
+    id: 'gk-science', group: G, title: 'Inventions & Discoveries — Where They Happened', bn: 'আবিষ্কার ও উদ্ভাবন: কোথায় হয়েছিল', world: true,
     intro: 'Static GK-র উদ্ভাবক ও বিজ্ঞানীরা কোথায় কাজটি করেছিলেন — শহর বা গবেষণাগার।',
     types: { inv: ['Invention', '#ef6c00'], disc: ['Discovery / theory', '#1565c0'], med: ['Medicine', '#2e7d32'], india: ['In India', '#c62828'] },
     pts: [
@@ -66,7 +66,7 @@
   });
 
   GEO.add({
-    id: 'gk-art', group: G, title: 'Famous Artworks — Where to See Them', bn: 'বিখ্যাত চিত্র ও ভাস্কর্য: কোন মিউজিয়ামে', icon: '🖼️', world: true,
+    id: 'gk-art', group: G, title: 'Famous Artworks — Where to See Them', bn: 'বিখ্যাত চিত্র ও ভাস্কর্য: কোন মিউজিয়ামে', world: true,
     intro: 'Static GK-র চিত্রকর্ম ও ভাস্কর্য এখন কোন মিউজিয়াম বা ভবনে আছে।',
     types: { w: ['World', '#1565c0'], in: ['Indian', '#ef6c00'] },
     pts: [
@@ -96,7 +96,7 @@
   });
 
   GEO.add({
-    id: 'gk-founded', group: G, title: 'Where Organisations & Movements Were Founded', bn: 'সংগঠন ও আন্দোলন: কোথায় প্রতিষ্ঠিত', icon: '🧭', world: true,
+    id: 'gk-founded', group: G, title: 'Where Organisations & Movements Were Founded', bn: 'সংগঠন ও আন্দোলন: কোথায় প্রতিষ্ঠিত', world: true,
     intro: 'Static GK-র "প্রতিষ্ঠাতা" তালিকার প্রতিটি সংগঠন বা আন্দোলন কোথায় শুরু হয়েছিল।',
     types: { reform: ['Social & religious reform', '#6a1b9a'], pol: ['Political', '#c62828'], soc: ['Social movement / NGO', '#2e7d32'], world: ['World', '#1565c0'] },
     pts: [
@@ -144,7 +144,7 @@
   });
 
   GEO.add({
-    id: 'gk-companies', group: G, title: 'Companies & Tech — Headquarters', bn: 'কোম্পানি ও প্রযুক্তি: সদর দপ্তর', icon: '💻', world: true,
+    id: 'gk-companies', group: G, title: 'Companies & Tech — Headquarters', bn: 'কোম্পানি ও প্রযুক্তি: সদর দপ্তর', world: true,
     intro: 'Static GK-র প্রতিষ্ঠাতা তালিকার কোম্পানিগুলির সদর দপ্তর।',
     types: { w: ['World', '#1565c0'], in: ['Indian', '#ef6c00'] },
     pts: [
@@ -168,7 +168,7 @@
   });
 
   GEO.add({
-    id: 'gk-trophies', group: G, title: 'Trophies & Cups — Where They Began', bn: 'কাপ ও ট্রফি: কোথায় শুরু, কার নামে', icon: '🏆', world: true,
+    id: 'gk-trophies', group: G, title: 'Trophies & Cups — Where They Began', bn: 'কাপ ও ট্রফি: কোথায় শুরু, কার নামে', world: true,
     intro: 'Static GK-র কাপ ও ট্রফি — কোথায় শুরু হয়েছিল বা যাঁর নামে।',
     types: { in: ['India', '#ef6c00'], w: ['World', '#1565c0'] },
     pts: [
@@ -200,7 +200,7 @@
   });
 
   GEO.add({
-    id: 'gk-isro', group: G, title: 'ISRO Missions — Launch Sites & Control Centres', bn: 'ইসরোর অভিযান: উৎক্ষেপণস্থল ও নিয়ন্ত্রণ কেন্দ্র', icon: '🚀', world: true,
+    id: 'gk-isro', group: G, title: 'ISRO Missions — Launch Sites & Control Centres', bn: 'ইসরোর অভিযান: উৎক্ষেপণস্থল ও নিয়ন্ত্রণ কেন্দ্র', world: true,
     intro: 'Static GK-র মহাকাশ অভিযান কোথা থেকে উৎক্ষেপিত বা কোথা থেকে নিয়ন্ত্রিত। শ্রীহরিকোটার পিনগুলি দ্বীপের মধ্যে আলাদা করে রাখা হয়েছে।',
     types: { launch: ['Launched from', '#c62828'], ctrl: ['Built / controlled at', '#1565c0'] },
     pts: [
@@ -228,7 +228,7 @@
   });
 
   GEO.add({
-    id: 'gk-missiles', group: G, title: 'Indian Missiles — Developed & Tested', bn: 'ভারতের ক্ষেপণাস্ত্র: কোথায় তৈরি ও পরীক্ষা', icon: '🎯', world: false,
+    id: 'gk-missiles', group: G, title: 'Indian Missiles — Developed & Tested', bn: 'ভারতের ক্ষেপণাস্ত্র: কোথায় তৈরি ও পরীক্ষা', world: false,
     intro: 'DRDO-র ক্ষেপণাস্ত্র কোন গবেষণাগারে তৈরি আর কোথায় পরীক্ষা হয়। IGMDP (১৯৮৩) — নেতৃত্বে এ.পি.জে. আবদুল কালাম।',
     types: { lab: ['Developed at', '#1565c0'], test: ['Test range', '#c62828'] },
     pts: [
@@ -246,7 +246,7 @@
   });
 
   GEO.add({
-    id: 'gk-mottos', group: G, title: 'Mottos — Forces & Institutions', bn: 'আদর্শবাক্য: বাহিনী ও প্রতিষ্ঠানের সদর দপ্তর', icon: '🛡️', world: false,
+    id: 'gk-mottos', group: G, title: 'Mottos — Forces & Institutions', bn: 'আদর্শবাক্য: বাহিনী ও প্রতিষ্ঠানের সদর দপ্তর', world: false,
     intro: 'Static GK-র আদর্শবাক্য — প্রতিষ্ঠানের সদর দপ্তরে।',
     types: { force: ['Armed / police force', '#37474f'], inst: ['Institution', '#1565c0'] },
     pts: [
@@ -273,7 +273,7 @@
   });
 
   GEO.add({
-    id: 'gk-symbols', group: G, title: 'National Symbols of India — The Places', bn: 'জাতীয় প্রতীক: পেছনের জায়গা', icon: '🦚', world: true,
+    id: 'gk-symbols', group: G, title: 'National Symbols of India — The Places', bn: 'জাতীয় প্রতীক: পেছনের জায়গা', world: true,
     intro: 'জাতীয় প্রতীক, সংগীত ও পতাকার সঙ্গে যুক্ত জায়গা।',
     types: { s: ['Symbol & where it comes from', '#ef6c00'] },
     pts: [
@@ -293,7 +293,7 @@
   });
 
   GEO.add({
-    id: 'gk-religions', group: G, title: 'Religions — Founders\' Places & Holy Centres', bn: 'ধর্ম: প্রবর্তকের স্থান ও পবিত্র কেন্দ্র', icon: '🕉️', world: true,
+    id: 'gk-religions', group: G, title: 'Religions — Founders\' Places & Holy Centres', bn: 'ধর্ম: প্রবর্তকের স্থান ও পবিত্র কেন্দ্র', world: true,
     intro: 'Static GK-র ধর্ম, প্রবর্তক ও ধর্মগ্রন্থ — মানচিত্রে।',
     types: { r: ['Religion', '#6a1b9a'] },
     pts: [
@@ -312,7 +312,7 @@
   });
 
   GEO.add({
-    id: 'gk-slogans', group: G, title: 'Famous Slogans — Where They Were Raised', bn: 'বিখ্যাত স্লোগান: কোথায় উচ্চারিত', icon: '📣', world: true,
+    id: 'gk-slogans', group: G, title: 'Famous Slogans — Where They Were Raised', bn: 'বিখ্যাত স্লোগান: কোথায় উচ্চারিত', world: true,
     intro: 'স্বাধীনতা আন্দোলনের স্লোগান ও উক্তি — কোথায় প্রথম বলা হয়েছিল বা কার সঙ্গে যুক্ত।',
     types: { s: ['Slogan', '#c62828'] },
     pts: [
@@ -333,7 +333,7 @@
   });
 
   GEO.add({
-    id: 'gk-viceroys', group: G, title: 'Governors-General & Viceroys — Events on the Map', bn: 'গভর্নর জেনারেল ও ভাইসরয়: কার সময়ে কোথায় কী', icon: '👑', world: false,
+    id: 'gk-viceroys', group: G, title: 'Governors-General & Viceroys — Events on the Map', bn: 'গভর্নর জেনারেল ও ভাইসরয়: কার সময়ে কোথায় কী', world: false,
     intro: 'Static GK-র "কার সময়ে কোন ঘটনা" তালিকা — ঘটনাস্থলে।',
     types: { e: ['Event', '#1565c0'] },
     pts: [

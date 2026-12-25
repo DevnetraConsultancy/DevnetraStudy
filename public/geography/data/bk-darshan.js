@@ -2,7 +2,7 @@
 // Sources: Wikipedia, Britannica, Stanford Encyclopedia of Philosophy, Internet Encyclopedia of Philosophy, NCERT, IGNOU (BPY/MPY) material.
 // Dates of ancient Indian thinkers are mostly approximate; traditional vs scholarly datings are noted in `more`.
 GEO.add({
-  id: 'bk-astika', group: 'bk-dar', title: 'Āstika Darśanas (Orthodox Schools)', bn: 'আস্তিক দর্শন (ষড়দর্শন ও শৈব দর্শন)', icon: '🕉️', world: false,
+  id: 'bk-astika', group: 'bk-dar', title: 'Āstika Darśanas (Orthodox Schools)', bn: 'আস্তিক দর্শন (ষড়দর্শন ও শৈব দর্শন)', world: false,
   intro: 'বেদের প্রামাণ্য স্বীকারকারী ছয় আস্তিক দর্শন (ন্যায়, বৈশেষিক, সাংখ্য, যোগ, মীমাংসা, বেদান্ত) এবং শৈব ও শব্দ-দর্শনের সূত্রকার-ভাষ্যকারদের মানচিত্র। কোনো দার্শনিকে ক্লিক করুন → মূল মত (idea) → গ্রন্থতালিকা → গ্রন্থে ক্লিক করলে সারাংশ ও মূল পরিভাষা (প্রমাণ, পদার্থ, কার্যকারণবাদ, মোক্ষ)।',
   types: {
     nyaya: ['Nyāya–Vaiśeṣika (incl. Navya-Nyāya)', '#1e88e5'],
@@ -309,7 +309,7 @@ GEO.add({
 });
 
 GEO.add({
-  id: 'bk-nastika', group: 'bk-dar', title: 'Nāstika & Heterodox Schools', bn: 'নাস্তিক দর্শন (বৌদ্ধ, জৈন, চার্বাক, আজীবিক)', icon: '☸️', world: false,
+  id: 'bk-nastika', group: 'bk-dar', title: 'Nāstika & Heterodox Schools', bn: 'নাস্তিক দর্শন (বৌদ্ধ, জৈন, চার্বাক, আজীবিক)', world: false,
   intro: 'বেদের প্রামাণ্য অস্বীকারকারী নাস্তিক দর্শনের মানচিত্র — বৌদ্ধ (থেরবাদ, মধ্যমক, যোগাচার, বৌদ্ধ ন্যায়, বজ্রযান), জৈন, চার্বাক/লোকায়ত, আজীবিক এবং বুদ্ধের সমকালীন ছয় তীর্থিক। দার্শনিকে ক্লিক করুন → মূল মত → গ্রন্থ → সারাংশ ও মূল পরিভাষা।',
   types: {
     early: ['Early Buddhism & Theravada', '#f9a825'],

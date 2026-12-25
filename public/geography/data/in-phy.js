@@ -1,7 +1,7 @@
 /* India — Physical geography data (ranges, peaks, passes, lakes, falls, glaciers, coast, regions) */
 
 GEO.add({
- id:'in-ranges', group:'in-phy', title:'Mountain Ranges & Hills', bn:'পর্বতশ্রেণী ও পাহাড়', icon:'⛰️', world:false,
+ id:'in-ranges', group:'in-phy', title:'Mountain Ranges & Hills', bn:'পর্বতশ্রেণী ও পাহাড়', world:false,
  intro:'উত্তর থেকে দক্ষিণে ক্রম মনে রাখো: কারাকোরাম → লাদাখ → জাস্কর → হিমাদ্রি → পীর পঞ্জাল/ধৌলাধর → শিবালিক। রেখাগুলো পর্বতের মোটামুটি অক্ষ (crest) দেখায়।',
  types:{th:['Trans-Himalaya','#8e44ad'], him:['Himalaya','#e4572e'], ne:['Purvanchal / NE Hills','#16a085'], cen:['Central Highlands','#d68910'], pen:['Peninsular (Ghats & Deccan)','#2e86ab']},
  lines:[
@@ -63,7 +63,7 @@ GEO.add({
 });
 
 GEO.add({
- id:'in-peaks', group:'in-phy', title:'Mountain Peaks', bn:'পর্বতশৃঙ্গ', icon:'🗻', world:false,
+ id:'in-peaks', group:'in-phy', title:'Mountain Peaks', bn:'পর্বতশৃঙ্গ', world:false,
  intro:'প্রতিটি রাজ্য/পর্বতশ্রেণীর সর্বোচ্চ শৃঙ্গ UPSC-র প্রিয় প্রশ্ন — নাম, উচ্চতা আর কোন রেঞ্জে আছে একসঙ্গে মনে রাখো।',
  types:{kar:['Karakoram / Trans-Himalaya','#8e44ad'], him:['Himalaya','#e4572e'], ne:['North-East','#16a085'], cen:['Aravalli / Central','#d68910'], pen:['Ghats / Peninsular','#2e86ab'], isl:['Islands','#c2185b']},
  pts:[
@@ -113,7 +113,7 @@ GEO.add({
 });
 
 GEO.add({
- id:'in-passes', group:'in-phy', title:'Mountain Passes', bn:'গিরিপথ', icon:'🏔️', world:false,
+ id:'in-passes', group:'in-phy', title:'Mountain Passes', bn:'গিরিপথ', world:false,
  intro:'প্রতিটি গিরিপথ কোন রাজ্যে এবং কোন দুটি জায়গাকে যুক্ত করে — এটাই আসল প্রশ্ন। "La" মানে তিব্বতি ভাষায় গিরিপথ।',
  types:{lad:['Ladakh / J&K / PoK','#8e44ad'], hp:['Himachal Pradesh','#e4572e'], uk:['Uttarakhand','#d68910'], sk:['Sikkim','#c2185b'], ne:['Arunachal / North-East','#16a085'], pen:['Peninsular & Aravalli','#2e86ab']},
  pts:[
@@ -164,7 +164,7 @@ GEO.add({
 });
 
 GEO.add({
- id:'in-lakes', group:'in-phy', title:'Lakes', bn:'হ্রদ', icon:'💧', world:false,
+ id:'in-lakes', group:'in-phy', title:'Lakes', bn:'হ্রদ', world:false,
  intro:'হ্রদের ধরন (মিষ্টি জল / লবণাক্ত / লেগুন / ক্রেটার), রাজ্য আর Ramsar মর্যাদা — এই তিনটে দিয়ে মনে রাখো।',
  types:{fresh:['Freshwater','#2e86ab'], salt:['Saline / Brackish (inland)','#c2185b'], lagoon:['Coastal lagoon / backwater','#16a085'], crater:['Crater','#6d4c41'], high:['High-altitude','#8e44ad'], art:['Artificial / Reservoir','#d68910']},
  pts:[
@@ -223,7 +223,7 @@ GEO.add({
 });
 
 GEO.add({
- id:'in-falls', group:'in-phy', title:'Waterfalls', bn:'জলপ্রপাত', icon:'🌊', world:false,
+ id:'in-falls', group:'in-phy', title:'Waterfalls', bn:'জলপ্রপাত', world:false,
  intro:'জলপ্রপাত কোন নদীর উপর — সেটাই মূল প্রশ্ন (যেমন জগ → শরাবতী, ধুঁয়াধার → নর্মদা, চিত্রকোট → ইন্দ্রাবতী)।',
  pts:[
   ['Jog (Gersoppa) Falls',14.229,74.812,'Karnataka','Sharavathi river; 253 m plunge; four streams — Raja, Rani, Roarer, Rocket.'],
@@ -255,7 +255,7 @@ GEO.add({
 });
 
 GEO.add({
- id:'in-glaciers', group:'in-phy', title:'Glaciers', bn:'হিমবাহ', icon:'🧊', world:false,
+ id:'in-glaciers', group:'in-phy', title:'Glaciers', bn:'হিমবাহ', world:false,
  intro:'হিমবাহ থেকে কোন নদীর জন্ম — সেটাই মনে রাখো: গঙ্গোত্রী → ভাগীরথী, সিয়াচেন → নুব্রা, জেমু → তিস্তা, রিমো → শিয়ক।',
  types:{kar:['Karakoram','#8e44ad'], lad:['J&K / Ladakh Himalaya','#2e86ab'], hp:['Himachal','#e4572e'], uk:['Uttarakhand','#d68910'], sk:['Sikkim','#16a085']},
  pts:[
@@ -282,7 +282,7 @@ GEO.add({
 });
 
 GEO.add({
- id:'in-coast', group:'in-phy', title:'Islands, Channels, Gulfs & Capes', bn:'দ্বীপ, প্রণালী, উপসাগর ও অন্তরীপ', icon:'🏝️', world:false,
+ id:'in-coast', group:'in-phy', title:'Islands, Channels, Gulfs & Capes', bn:'দ্বীপ, প্রণালী, উপসাগর ও অন্তরীপ', world:false,
  intro:'চ্যানেলগুলো কোন দুটি দ্বীপকে আলাদা করে তা মনে রাখো: 10° → আন্দামান ও নিকোবর, 9° → মিনিকয় ও লাক্ষাদ্বীপ, 8° → মিনিকয় ও মালদ্বীপ।',
  types:{isl:['Island','#16a085'], ch:['Channel / Strait / Creek','#2e86ab'], gulf:['Gulf / Bay','#8e44ad'], cape:['Cape / Point','#e4572e']},
  pts:[
@@ -341,7 +341,7 @@ GEO.add({
 });
 
 GEO.add({
- id:'in-regions', group:'in-phy', title:'Plateaus, Plains, Deserts & Regions', bn:'মালভূমি, সমভূমি, মরুভূমি ও অঞ্চল', icon:'🗺️', world:false,
+ id:'in-regions', group:'in-phy', title:'Plateaus, Plains, Deserts & Regions', bn:'মালভূমি, সমভূমি, মরুভূমি ও অঞ্চল', world:false,
  intro:'চিহ্নগুলো অঞ্চলের মোটামুটি কেন্দ্র দেখায়। দোয়াব = দুই নদীর মাঝের জমি; পাঞ্জাবের দোয়াবগুলো পূর্ব থেকে পশ্চিমে: বিস্ত → বারি → রেচনা → চাজ → সিন্ধ সাগর।',
  types:{plat:['Plateau','#d68910'], plain:['Plain / Doab / Valley / Delta','#16a085'], des:['Desert / Rann / Badland','#e4572e'], coast:['Coastal plain','#2e86ab'], reg:['Named region','#8e44ad']},
  pts:[

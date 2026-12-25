@@ -1,8 +1,8 @@
 <div align="center">
 
-<img src="docs/logos/geoonline.png" width="88" height="88" alt="Devnetra Study logo">
+<img src="docs/logos/sentinel.png" width="88" height="88" alt="Sentinel logo">
 
-# Devnetra Study
+# Sentinel
 
 **Five subjects for UPSC, WBCS and SSC, in one place.**
 
@@ -10,7 +10,7 @@
 
 <br>
 
-<a href="https://devnetra-study.pages.dev/"><img src="docs/button.svg" alt="Open Devnetra Study" height="48"></a>
+<a href="https://devnetra-study.pages.dev/"><img src="docs/button.svg" alt="Open Sentinel" height="48"></a>
 
 [![Live](https://img.shields.io/badge/live-devnetra--study.pages.dev-0f766e?style=flat-square)](https://devnetra-study.pages.dev/)
 ![subjects](https://img.shields.io/badge/subjects-5-0f766e?style=flat-square)
@@ -28,7 +28,7 @@
 
 <br>
 
-<img src="docs/showcase/geo-map.webp" alt="The Rivers of India map in GeoOnline, coloured by river system" width="100%">
+<img src="docs/showcase/home.webp" alt="The Sentinel home page with its five subjects" width="100%">
 
 </div>
 
@@ -82,12 +82,11 @@ Each chapter shows how much you have cleared, so you know what is left.
 <td width="50%"><img src="docs/showcase/math-study.webp" alt="A lesson on square roots with a figure"><p align="center"><sub><b>Math Champion</b> · lessons with figures</sub></p></td>
 <td width="50%"><img src="docs/showcase/reasoning-study.webp" alt="A figure analogy lesson"><p align="center"><sub><b>Reasoning Master</b> · figure questions, from zero</sub></p></td>
 </tr>
+<tr>
+<td width="50%"><img src="docs/showcase/geo-map.webp" alt="The Rivers of India map in GeoOnline, coloured by river system"><p align="center"><sub><b>Rivers of India</b> · coloured by river system</sub></p></td>
+<td width="50%"><img src="docs/showcase/gk-topic.webp" alt="A Static GK list of ancient books and authors"><p align="center"><sub><b>Static GK</b> · searchable lists, with answers you can hide</sub></p></td>
+</tr>
 </table>
-
-<p align="center">
-  <img src="docs/showcase/gk-topic.webp" alt="A Static GK list of ancient books and authors" width="80%"><br>
-  <sub><b>Static GK</b> · searchable lists, with answers you can hide</sub>
-</p>
 
 ## Privacy
 
@@ -112,7 +111,7 @@ There is no account and no sign-in. Your progress is saved in your own browser.
 
 <details>
 <summary><b>Which language is it in?</b></summary>
-<br>Explanations are mostly in Bengali. Key terms, and many questions, are in English.
+<br>The home page opens in English and switches to Bengali with one click. Inside the subjects, explanations are mostly in Bengali; key terms, and many questions, are in English.
 </details>
 
 ## For Developers
@@ -126,7 +125,7 @@ npm run build       # static output in out/
 
 | Subject | Route |
 | --- | --- |
-| Hub | `/` |
+| Home, English and Bengali | `/` |
 | GeoOnline | `/geography/` |
 | Math Champion | `/math` |
 | Polity Master | `/polity` |
@@ -137,15 +136,15 @@ npm run build       # static output in out/
 
 <table>
   <tr>
-    <td width="170" align="center" valign="middle">
+    <td width="270" align="center" valign="middle">
       <picture>
-        <source media="(prefers-color-scheme: dark)" srcset="docs/brand/devnetra-logo-white-text.svg">
-        <img src="docs/brand/devnetra-logo-dark-text.svg" alt="Devnetra Consultancy" width="140">
+        <source media="(prefers-color-scheme: dark)" srcset="docs/brand/devnetra-main-white.svg">
+        <img src="docs/brand/devnetra-main-black.svg" alt="Devnetra Consultancy" width="240">
       </picture>
     </td>
     <td valign="middle">
       <strong>Devnetra Consultancy</strong> designs and builds thoughtful, privacy-first software.<br>
-      Devnetra Study answers a simple question: why should exam preparation be spread over ten websites?<br><br>
+      Sentinel answers a simple question: why should exam preparation be spread over ten websites?<br><br>
       <picture><source media="(prefers-color-scheme: dark)" srcset="docs/icons/dark/mail.svg"><img src="docs/icons/light/mail.svg" width="16" height="16" align="absmiddle" alt=""></picture> <a href="mailto:devnetraconsultancy@gmail.com">devnetraconsultancy@gmail.com</a> · support, feedback and partnerships
     </td>
   </tr>
@@ -156,11 +155,6 @@ npm run build       # static output in out/
 <table>
 <tr><th colspan="3" align="left"><br>Browser Extensions</th></tr>
 <tr>
-<td width="64" align="center"><a href="https://github.com/DevnetraConsultancy/Kshan"><img src="docs/logos/kshan.png" width="36" height="36" alt="Kshan logo"></a></td>
-<td width="190"><a href="https://github.com/DevnetraConsultancy/Kshan"><b>Kshan</b></a></td>
-<td width="584">Screenshots of any area or a whole page, in one click</td>
-</tr>
-<tr>
 <td width="64" align="center"><a href="https://github.com/DevnetraConsultancy/Sutra-Fast-Bookmark-Manager"><img src="docs/logos/sutra.png" width="36" height="36" alt="Sutra logo"></a></td>
 <td width="190"><a href="https://github.com/DevnetraConsultancy/Sutra-Fast-Bookmark-Manager"><b>Sutra</b></a></td>
 <td width="584">A fast, private new tab with your bookmarks in groups</td>
@@ -169,6 +163,16 @@ npm run build       # static output in out/
 <td width="64" align="center"><a href="https://github.com/DevnetraConsultancy/Smriti-Auto-Fast-Browser-Form-Filler"><img src="docs/logos/smriti.png" width="36" height="36" alt="Smriti logo"></a></td>
 <td width="190"><a href="https://github.com/DevnetraConsultancy/Smriti-Auto-Fast-Browser-Form-Filler"><b>Smriti</b></a></td>
 <td width="584">A private form filler: one click fills the whole form</td>
+</tr>
+<tr>
+<td width="64" align="center"><a href="https://github.com/DevnetraConsultancy/Kshan"><img src="docs/logos/kshan.png" width="36" height="36" alt="Kshan logo"></a></td>
+<td width="190"><a href="https://github.com/DevnetraConsultancy/Kshan"><b>Kshan</b></a></td>
+<td width="584">Screenshots of any area or a whole page, in one click</td>
+</tr>
+<tr>
+<td width="64" align="center"><a href="https://github.com/DevnetraConsultancy/Vismriti"><img src="docs/logos/vismriti.png" width="36" height="36" alt="Vismriti logo"></a></td>
+<td width="190"><a href="https://github.com/DevnetraConsultancy/Vismriti"><b>Vismriti</b></a></td>
+<td width="584">A cache cleaner that keeps you signed in</td>
 </tr>
 <tr><th colspan="3" align="left"><br>Windows Software</th></tr>
 <tr>
@@ -201,7 +205,7 @@ See them all at [devnetra.vercel.app](https://devnetra.vercel.app).
 
 <br>
 
-If Devnetra Study helps you prepare, star the repository and tell a friend who is preparing too.
+If Sentinel helps you prepare, star the repository and tell a friend who is preparing too.
 
 <sub>© 2026 Devnetra Consultancy · Icons by <a href="https://lucide.dev">Lucide</a>, under the <a href="docs/icons/LICENSE.txt">ISC License</a></sub>
 

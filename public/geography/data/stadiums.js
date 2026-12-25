@@ -1,7 +1,7 @@
 /* ============ Stadiums & sports venues — India and World (coords: Wikidata P625 / Wikipedia) ============ */
 
 GEO.add({
- id:'in-stadiums', group:'in-hum', title:'Stadiums & Sports Venues (India)', bn:'ভারতের স্টেডিয়াম ও ক্রীড়াক্ষেত্র', icon:'🏟', world:false,
+ id:'in-stadiums', group:'in-hum', title:'Stadiums & Sports Venues (India)', bn:'ভারতের স্টেডিয়াম ও ক্রীড়াক্ষেত্র', world:false,
  intro:'ভারতের প্রধান ক্রিকেট টেস্ট মাঠ, হকি ও ফুটবল স্টেডিয়াম এবং বহুমুখী ক্রীড়াঙ্গন। কোন স্টেডিয়াম কোন শহরে, পুরনো নাম কী, কোন বড় ইভেন্ট হয়েছে — পরীক্ষায় প্রায়ই আসে।',
  types:{ cricket:['Cricket','#2e7d32'], football:['Football','#1565c0'], hockey:['Hockey','#e4572e'], multi:['Multi-sport / athletics','#7b2cbf'], other:['Other (tennis, badminton, golf, racing…)','#8d6e63'] },
  pts:[
@@ -55,7 +55,7 @@ GEO.add({
  ] });
 
 GEO.add({
- id:'w-stadiums', group:'w-hum', title:'Famous Stadiums & Venues (World)', bn:'বিশ্বের বিখ্যাত স্টেডিয়াম ও ক্রীড়াক্ষেত্র', icon:'🏟', world:true,
+ id:'w-stadiums', group:'w-hum', title:'Famous Stadiums & Venues (World)', bn:'বিশ্বের বিখ্যাত স্টেডিয়াম ও ক্রীড়াক্ষেত্র', world:true,
  intro:'বিশ্বের বিখ্যাত ক্রিকেট মাঠ, ফুটবল স্টেডিয়াম, গ্র্যান্ড স্ল্যাম টেনিস কেন্দ্র, অলিম্পিক স্টেডিয়াম ও রেসিং সার্কিট। "Home of Cricket/Golf", বিশ্বকাপ ফাইনাল ও অলিম্পিক আয়োজক — পরীক্ষার প্রিয় প্রশ্ন।',
  types:{ cricket:['Cricket','#2e7d32'], football:['Football','#1565c0'], tennis:['Tennis (Grand Slams)','#c0ca33'], olympic:['Olympic / athletics','#7b2cbf'], other:['Other (golf, motor racing, rugby, arenas…)','#8d6e63'] },
  pts:[

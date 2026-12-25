@@ -3,7 +3,7 @@
 // or the most representative centre of a UNESCO ICH element. GI years are the financial year of registration.
 
 GEO.add({
- id:'cul-music', group:'cul-arts', title:'Classical Music: Gharanas, Maestros & Festivals', bn:'শাস্ত্রীয় সঙ্গীত: ঘরানা, শিল্পী ও উৎসব', icon:'🎼', world:false,
+ id:'cul-music', group:'cul-arts', title:'Classical Music: Gharanas, Maestros & Festivals', bn:'শাস্ত্রীয় সঙ্গীত: ঘরানা, শিল্পী ও উৎসব', world:false,
  intro:'হিন্দুস্তানি কণ্ঠ ও তবলা ঘরানার জন্মশহর, কর্ণাটকী সঙ্গীতের ত্রিমূর্তি ও পুরন্দর দাসের জন্মস্থান, বিখ্যাত সঙ্গীত উৎসব এবং পরীক্ষায় বারবার আসা শিল্পীদের জন্মস্থানে পিন।',
  types:{gharana:['Hindustani Gharana','#7b2cbf'], tabla:['Tabla Gharana','#f08a24'], carnatic:['Carnatic Composers','#e4572e'], festival:['Music Festival','#2e86ab'], maestro:['Maestro Birthplace','#1f9d7a']},
  pts:[
@@ -65,7 +65,7 @@ GEO.add({
 });
 
 GEO.add({
- id:'cul-gi', group:'cul-arts', title:'GI Tags of India (high-yield)', bn:'ভারতের জিআই ট্যাগ (গুরুত্বপূর্ণ)', icon:'🏷️', world:false,
+ id:'cul-gi', group:'cul-arts', title:'GI Tags of India (high-yield)', bn:'ভারতের জিআই ট্যাগ (গুরুত্বপূর্ণ)', world:false,
  intro:'ভৌগোলিক নির্দেশক (GI) পণ্য — কৃষিজ, খাদ্য, হস্তশিল্প, বস্ত্র ও শিল্পজাত — তাদের উৎসস্থলে পিন, সঙ্গে নিবন্ধনের অর্থবর্ষ। ভারতের প্রথম GI: দার্জিলিং চা (২০০৪–০৫); আইন: GI Act 1999 (কার্যকর ২০০৩), রেজিস্ট্রি চেন্নাইয়ে।',
  types:{agri:['Agricultural','#2e8b57'], food:['Foodstuff','#e4572e'], handicraft:['Handicraft','#8d6e63'], textile:['Textile & Handloom','#d1495b'], manufactured:['Manufactured','#2e86ab']},
  pts:[
@@ -179,7 +179,7 @@ GEO.add({
 });
 
 GEO.add({
- id:'cul-ich', group:'cul-arts', title:'UNESCO Intangible Cultural Heritage of India', bn:'ইউনেস্কো অধরা সাংস্কৃতিক ঐতিহ্য — ভারত', icon:'🏛️', world:false,
+ id:'cul-ich', group:'cul-arts', title:'UNESCO Intangible Cultural Heritage of India', bn:'ইউনেস্কো অধরা সাংস্কৃতিক ঐতিহ্য — ভারত', world:false,
  intro:'ইউনেস্কোর প্রতিনিধি তালিকায় ভারতের ১৬টি উপাদান (সর্বশেষ দীপাবলি, ডিসেম্বর ২০২৫, দিল্লির লালকেল্লায় ২০তম অধিবেশনে) — প্রতিটি সবচেয়ে প্রতিনিধিত্বমূলক স্থানে, সঙ্গে অন্তর্ভুক্তির বছর। ২০০৩ কনভেনশন; ভারতের কোনো উপাদান জরুরি সুরক্ষা তালিকায় নেই।',
  types:{performing:['Performing Arts','#7b2cbf'], ritual:['Ritual & Festival','#e4572e'], craft:['Traditional Craft','#8d6e63'], knowledge:['Knowledge & Oral Tradition','#2e86ab']},
  pts:[

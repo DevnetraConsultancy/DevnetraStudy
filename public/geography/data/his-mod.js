@@ -1,6 +1,6 @@
 // Modern India (1498 Europeans -> post-1947) — group 'his-mod'. Coordinates pin the actual site/town.
 GEO.add({
- id:'his-europeans', group:'his-mod', title:'European Trading Settlements & Forts', bn:'ইউরোপীয় বাণিজ্যকুঠি ও দুর্গ', icon:'⛵', world:false,
+ id:'his-europeans', group:'his-mod', title:'European Trading Settlements & Forts', bn:'ইউরোপীয় বাণিজ্যকুঠি ও দুর্গ', world:false,
  intro:'পর্তুগিজ (১৪৯৮) → ডাচ (১৬০৫) → ইংরেজ (১৬১৩) → ড্যানিশ (১৬২০) → ফরাসি (১৬৬৮) — কে কোথায় প্রথম কুঠি/দুর্গ বানাল, রঙ দেখে মিলিয়ে নাও।',
  types:{portuguese:['Portuguese','#2e7d32'], dutch:['Dutch','#ef6c00'], english:['English / British','#c62828'], french:['French','#1565c0'], danish:['Danish','#6a1b9a']},
  pts:[
@@ -88,7 +88,7 @@ GEO.add({
 });
 
 GEO.add({
- id:'his-british', group:'his-mod', title:'British Expansion: Battles & Treaties 1757–1857', bn:'ব্রিটিশ সম্প্রসারণ: যুদ্ধ ও সন্ধি', icon:'⚔', world:false,
+ id:'his-british', group:'his-mod', title:'British Expansion: Battles & Treaties 1757–1857', bn:'ব্রিটিশ সম্প্রসারণ: যুদ্ধ ও সন্ধি', world:false,
  intro:'কর্নাটক → বাংলা → মহীশূর → মারাঠা → শিখ → স্বত্ববিলোপ নীতি — যুদ্ধ, সন্ধি আর অধিগ্রহণ আলাদা রঙে সাল ধরে পড়ো।',
  types:{battle:['Battle / siege','#c62828'], treaty:['Treaty / subsidiary alliance','#1565c0'], 'annexation-capital':['Annexed state / capital','#6a1b9a']},
  pts:[
@@ -180,7 +180,7 @@ GEO.add({
 });
 
 GEO.add({
- id:'his-1857', group:'his-mod', title:'Revolt of 1857', bn:'১৮৫৭-র মহাবিদ্রোহ', icon:'🔥', world:false,
+ id:'his-1857', group:'his-mod', title:'Revolt of 1857', bn:'১৮৫৭-র মহাবিদ্রোহ', world:false,
  intro:'কেন্দ্র → নেতা → দমনকারী ব্রিটিশ সেনাপতি — তিনটে একসঙ্গে মনে রাখো (দিল্লি–নিকলসন, কানপুর–ক্যাম্পবেল, ঝাঁসি–হিউ রোজ)।',
  types:{'centre-leader':['Centre & leader','#c62828'], outbreak:['Outbreak / first sparks','#ef6c00'], suppression:['Suppression / end','#455a64']},
  pts:[
@@ -238,7 +238,7 @@ GEO.add({
 });
 
 GEO.add({
- id:'his-revolts', group:'his-mod', title:'Tribal, Peasant & Early Revolts', bn:'আদিবাসী, কৃষক ও প্রাথমিক বিদ্রোহ', icon:'🏹', world:false,
+ id:'his-revolts', group:'his-mod', title:'Tribal, Peasant & Early Revolts', bn:'আদিবাসী, কৃষক ও প্রাথমিক বিদ্রোহ', world:false,
  intro:'বিদ্রোহের নাম + নেতা + সাল + অঞ্চল — চতুষ্টয় মুখস্থ করো; ছোটনাগপুর আর উত্তর-পূর্বে আদিবাসী বিদ্রোহের ঘনত্ব ম্যাপে দেখো।',
  types:{tribal:['Tribal uprising','#2e7d32'], peasant:['Peasant movement','#8d6e63'], 'civil-religious':['Civil / religious / chieftain revolt','#ef6c00'], military:['Military mutiny','#455a64']},
  pts:[
@@ -308,7 +308,7 @@ GEO.add({
 });
 
 GEO.add({
- id:'his-reform', group:'his-mod', title:'Socio-Religious Reform & Education Centres', bn:'সমাজ-ধর্ম সংস্কার ও শিক্ষাকেন্দ্র', icon:'📚', world:false,
+ id:'his-reform', group:'his-mod', title:'Socio-Religious Reform & Education Centres', bn:'সমাজ-ধর্ম সংস্কার ও শিক্ষাকেন্দ্র', world:false,
  intro:'সংস্থা + প্রতিষ্ঠাতা + সাল + শহর — বাংলা, মহারাষ্ট্র, পাঞ্জাব, কেরলের সংস্কার আন্দোলন পাশাপাশি তুলনা করো।',
  types:{'reform-movement':['Reform movement / society','#6a1b9a'], 'education-press':['College / university / press','#00838f']},
  pts:[
@@ -366,7 +366,7 @@ GEO.add({
 });
 
 GEO.add({
- id:'his-freedom', group:'his-mod', title:'National Movement 1885–1947', bn:'জাতীয় আন্দোলন ১৮৮৫–১৯৪৭', icon:'🇮🇳', world:false,
+ id:'his-freedom', group:'his-mod', title:'National Movement 1885–1947', bn:'জাতীয় আন্দোলন ১৮৮৫–১৯৪৭', world:false,
  intro:'স্বদেশি (১৯০৫) → গান্ধীর আঞ্চলিক সত্যাগ্রহ (১৯১৭–১৮) → অসহযোগ → আইন অমান্য → ভারত ছাড়ো → INA — ধাপে ধাপে ম্যাপে ঘুরে দেখো।',
  types:{gandhian:['Gandhian movement','#ef6c00'], 'revolutionary-ina':['Revolutionary & INA','#6a1b9a'], 'partition-swadeshi':['Partition & Swadeshi','#2e7d32'], 'other-event':['Other event / conference','#1565c0']},
  pts:[
@@ -454,7 +454,7 @@ GEO.add({
 });
 
 GEO.add({
- id:'his-inc', group:'his-mod', title:'Indian National Congress Sessions', bn:'জাতীয় কংগ্রেসের অধিবেশন', icon:'🗳', world:false,
+ id:'his-inc', group:'his-mod', title:'Indian National Congress Sessions', bn:'জাতীয় কংগ্রেসের অধিবেশন', world:false,
  intro:'শহর → সাল → সভাপতি → মূল প্রস্তাব — একই শহরের সব অধিবেশন একটি পিনে; রঙ সবচেয়ে গুরুত্বপূর্ণ অধিবেশনের যুগ অনুযায়ী।',
  types:{'early-moderate':['Early / Moderate era (1885–1905)','#1565c0'], 'extremist-gandhian':['Extremist & early Gandhian era (1906–1919)','#c62828'], 'post-1920':['Mass-movement era (1920–1947)','#ef6c00'], other:['Muslim League / post-1947','#455a64']},
  pts:[
@@ -526,7 +526,7 @@ GEO.add({
 });
 
 GEO.add({
- id:'his-integration', group:'his-mod', title:'Integration of States & Formation of States', bn:'দেশীয় রাজ্যের সংযুক্তি ও রাজ্য গঠন', icon:'🗺', world:false,
+ id:'his-integration', group:'his-mod', title:'Integration of States & Formation of States', bn:'দেশীয় রাজ্যের সংযুক্তি ও রাজ্য গঠন', world:false,
  intro:'দেশীয় রাজ্য (প্যাটেল–ভি.পি. মেনন) → পর্তুগিজ/ফরাসি মুক্তি → ভাষাভিত্তিক পুনর্গঠন (১৯৫৬) → নতুন রাজ্য — রাজধানীর পিনে সাল আর আইন।',
  types:{'princely-integration':['Princely-state integration','#6a1b9a'], liberation:['Liberation of French/Portuguese enclaves','#2e7d32'], 'state-formation':['State / UT formation','#1565c0']},
  pts:[
@@ -610,7 +610,7 @@ GEO.add({
 });
 
 GEO.add({
- id:'his-wars', group:'his-mod', title:'Wars & Military Operations since 1947', bn:'১৯৪৭-পরবর্তী যুদ্ধ ও সামরিক অভিযান', icon:'🎖', world:false,
+ id:'his-wars', group:'his-mod', title:'Wars & Military Operations since 1947', bn:'১৯৪৭-পরবর্তী যুদ্ধ ও সামরিক অভিযান', world:false,
  intro:'যুদ্ধ/অভিযানের নাম + সাল + সেক্টর + পরমবীর চক্র বিজেতা — একসঙ্গে মনে রাখো; ১৯৪৭, ১৯৬২, ১৯৬৫, ১৯৭১, ১৯৯৯ আলাদা করে।',
  types:{'indo-pak':['India–Pakistan','#2e7d32'], 'indo-china':['India–China','#c62828'], 'other-operation':['Other operation','#1565c0']},
  pts:[

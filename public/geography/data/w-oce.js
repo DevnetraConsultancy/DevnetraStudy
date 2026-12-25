@@ -1,7 +1,7 @@
 /* World — Oceans & Human geography data. Format: [name, lat, lng, region, note, typeKey] */
 
 GEO.add({
- id:'w-straits', group:'w-oce', title:'Straits, Canals & Channels', bn:'প্রণালী, খাল ও চ্যানেল', icon:'⚓', world:true,
+ id:'w-straits', group:'w-oce', title:'Straits, Canals & Channels', bn:'প্রণালী, খাল ও চ্যানেল', world:true,
  intro:'প্রতিটি প্রণালীর জন্য দুটো জিনিস মনে রাখুন — কোন দুটো জলভাগকে যুক্ত করে এবং কোন দুটো স্থলভাগকে আলাদা করে। UPSC-তে এটাই সরাসরি আসে।',
  types:{strait:['Strait','#e4572e'],canal:['Canal','#2e86de'],channel:['Channel / Passage','#8e44ad']},
  pts:[
@@ -78,7 +78,7 @@ GEO.add({
 });
 
 GEO.add({
- id:'w-seas', group:'w-oce', title:'Seas, Gulfs & Bays', bn:'সাগর, উপসাগর ও খাঁড়ি', icon:'🌊', world:true,
+ id:'w-seas', group:'w-oce', title:'Seas, Gulfs & Bays', bn:'সাগর, উপসাগর ও খাঁড়ি', world:true,
  intro:'প্রতিটি সাগরের তীরবর্তী দেশগুলো ঘড়ির কাঁটার দিকে মনে রাখুন — Black Sea, Caspian, Red Sea, Baltic ও South China Sea থেকে প্রায়ই প্রশ্ন আসে।',
  types:{sea:['Sea','#1f78b4'],gulf:['Gulf','#e67e22'],bay:['Bay / Bight','#27ae60']},
  pts:[
@@ -171,7 +171,7 @@ GEO.add({
 });
 
 GEO.add({
- id:'w-currents', group:'w-oce', title:'Ocean Currents', bn:'সমুদ্রস্রোত (উষ্ণ ও শীতল)', icon:'🌀', world:true,
+ id:'w-currents', group:'w-oce', title:'Ocean Currents', bn:'সমুদ্রস্রোত (উষ্ণ ও শীতল)', world:true,
  intro:'নিয়ম: নিরক্ষরেখা থেকে মেরুর দিকে গেলে উষ্ণ স্রোত (মহাদেশের পূর্ব উপকূল), মেরু থেকে নিরক্ষরেখার দিকে এলে শীতল স্রোত (পশ্চিম উপকূল — পাশে মরুভূমি)। উষ্ণ ও শীতল স্রোতের মিলনস্থলে কুয়াশা ও মৎস্যক্ষেত্র।',
  types:{warm:['Warm current','#e63946'],cold:['Cold current','#1d6fd1']},
  pts:[
@@ -216,7 +216,7 @@ GEO.add({
 });
 
 GEO.add({
- id:'w-trenches', group:'w-oce', title:'Trenches, Ridges & Banks', bn:'সামুদ্রিক খাত, শৈলশিরা ও মগ্নচড়া', icon:'🕳️', world:true,
+ id:'w-trenches', group:'w-oce', title:'Trenches, Ridges & Banks', bn:'সামুদ্রিক খাত, শৈলশিরা ও মগ্নচড়া', world:true,
  intro:'খাত (Trench) তৈরি হয় অভিসারী পাত সীমানায় (subduction), শৈলশিরা (Ridge) অপসারী সীমানায়। মগ্নচড়া (Bank) = অগভীর মৎস্যক্ষেত্র।',
  types:{trench:['Trench / Deep','#6c3483'],ridge:['Ridge / Rise','#d35400'],bank:['Bank / Other feature','#16a085']},
  pts:[
@@ -260,7 +260,7 @@ GEO.add({
 });
 
 GEO.add({
- id:'w-parallels', group:'w-oce', title:'Latitudes, Meridians & Boundary Lines', bn:'অক্ষরেখা, দ্রাঘিমারেখা ও সীমারেখা', icon:'📏', world:true,
+ id:'w-parallels', group:'w-oce', title:'Latitudes, Meridians & Boundary Lines', bn:'অক্ষরেখা, দ্রাঘিমারেখা ও সীমারেখা', world:true,
  intro:'কর্কটক্রান্তি, নিরক্ষরেখা ও মকরক্রান্তি কোন কোন দেশের উপর দিয়ে গেছে — এটা UPSC-র প্রিয় প্রশ্ন। সীমারেখাগুলো আনুমানিক (approximate) ভাবে আঁকা।',
  types:{lat:['Latitude / Meridian','#f39c12'],boundary:['Boundary / Military line (approx.)','#c0392b']},
  lines:[
@@ -291,7 +291,7 @@ GEO.add({
 });
 
 GEO.add({
- id:'w-capitals', group:'w-hum', title:'Countries & Capitals', bn:'দেশ ও রাজধানী', icon:'🏛️', world:true,
+ id:'w-capitals', group:'w-hum', title:'Countries & Capitals', bn:'দেশ ও রাজধানী', world:true,
  intro:'রাজধানীর অবস্থান দিয়ে দেশ চিনুন। স্থলবেষ্টিত (landlocked) দেশ, ভারতের প্রতিবেশী এবং নদীতীরের রাজধানীগুলো বিশেষ ভাবে লক্ষ্য করুন।',
  types:{asia:['Asia','#e4572e'],europe:['Europe','#2e86de'],africa:['Africa','#27ae60'],namerica:['North & Central America','#8e44ad'],samerica:['South America','#f39c12'],oceania:['Oceania','#16a085']},
  pts:[
@@ -569,7 +569,7 @@ GEO.add({
 });
 
 GEO.add({
- id:'w-news', group:'w-hum', title:'Places in News & Geopolitical Hotspots', bn:'খবরের জায়গা ও ভূ-রাজনৈতিক হটস্পট', icon:'📰', world:true,
+ id:'w-news', group:'w-hum', title:'Places in News & Geopolitical Hotspots', bn:'খবরের জায়গা ও ভূ-রাজনৈতিক হটস্পট', world:true,
  intro:'UPSC Prelims-এ "Places in News" থেকে প্রতি বছর ম্যাপ-ভিত্তিক প্রশ্ন আসে — জায়গাটা কোন দেশে, কোন সাগর/নদীর পাশে, কোন দেশের সীমানায় — এটা দেখুন।',
  types:{conflict:['Conflict zone','#d62828'],disputed:['Disputed territory','#f77f00'],strategic:['Strategic port / base / corridor','#1d6fd1']},
  pts:[
@@ -659,7 +659,7 @@ GEO.add({
 });
 
 GEO.add({
- id:'w-resources', group:'w-hum', title:'World Minerals & Industrial Regions', bn:'বিশ্বের খনিজ ও শিল্পাঞ্চল', icon:'⛏️', world:true,
+ id:'w-resources', group:'w-hum', title:'World Minerals & Industrial Regions', bn:'বিশ্বের খনিজ ও শিল্পাঞ্চল', world:true,
  intro:'খনিজ → দেশ → নির্দিষ্ট খনি অঞ্চল, এই ক্রমে মনে রাখুন। Critical minerals (lithium, cobalt, nickel, rare earths) এখন UPSC-র হট টপিক।',
  types:{mineral:['Mineral / Mining','#b5651d'],oil:['Oil & Gas','#2d3436'],industry:['Industrial region','#6c5ce7']},
  pts:[

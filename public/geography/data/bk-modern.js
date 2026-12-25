@@ -1,6 +1,6 @@
 // Books & philosophy — Modern Indian thinkers, reformers & literature (1770–1990). Sources: Wikipedia, Britannica, NCERT (Themes in Indian History, Modern India), IGNOU, Sahitya Akademi, Bharatiya Jnanpith
 GEO.add({
-  id: 'bk-thinkers', group: 'bk-mod', title: 'Modern Indian Thinkers & Reformers', bn: 'আধুনিক ভারতের চিন্তাবিদ ও সমাজসংস্কারক', icon: '🕯️', world: false,
+  id: 'bk-thinkers', group: 'bk-mod', title: 'Modern Indian Thinkers & Reformers', bn: 'আধুনিক ভারতের চিন্তাবিদ ও সমাজসংস্কারক', world: false,
   intro: '১৭৭০–১৯৯০ সময়ের ভারতীয় সমাজসংস্কারক, জাতীয়তাবাদী ও চিন্তাবিদদের মানচিত্র। কোনো পিনে ক্লিক করুন → তাঁর পরিচয়, মূল ভাবনা ও বই/পত্রিকার তালিকা → বইয়ে ক্লিক করলে সারসংক্ষেপ ও প্রকাশকাল।',
   types: {
     reform: ['Social & religious reformers', '#e65100'],
@@ -466,7 +466,7 @@ GEO.add({
 });
 
 GEO.add({
-  id: 'bk-literature', group: 'bk-mod', title: 'Modern Indian Literature', bn: 'আধুনিক ভারতীয় সাহিত্য', icon: '📚', world: false,
+  id: 'bk-literature', group: 'bk-mod', title: 'Modern Indian Literature', bn: 'আধুনিক ভারতীয় সাহিত্য', world: false,
   intro: 'উনিশ–বিশ শতকের বাংলা, হিন্দি, উর্দু, দক্ষিণ ভারতীয়, মারাঠি-গুজরাটি, ওড়িয়া-অসমিয়া ও ইংরেজি ভাষার প্রধান সাহিত্যিকদের মানচিত্র। লেখকের পিনে ক্লিক করুন → জীবন, পুরস্কার (নোবেল, জ্ঞানপীঠ) ও বইয়ের তালিকা → বইয়ে ক্লিক করলে সারসংক্ষেপ।',
   types: {
     bengali: ['Bengali', '#e65100'],

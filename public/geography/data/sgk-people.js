@@ -4,7 +4,7 @@
   var G = 'gk-map';
 
   GEO.add({
-    id: 'gk-nobel', group: G, title: 'Nobel Laureates linked to India — Birthplaces', bn: 'নোবেলজয়ী ভারতীয় ও ভারত-যোগ: জন্মস্থান', icon: '🎖️', world: true,
+    id: 'gk-nobel', group: G, title: 'Nobel Laureates linked to India — Birthplaces', bn: 'নোবেলজয়ী ভারতীয় ও ভারত-যোগ: জন্মস্থান', world: true,
     intro: 'ভারতীয় ও ভারতের সঙ্গে যুক্ত নোবেলজয়ীরা কোথায় জন্মেছিলেন, আর নোবেল কোথায় দেওয়া হয়।',
     types: { sci: ['Science', '#1565c0'], lit: ['Literature', '#6a1b9a'], peace: ['Peace', '#2e7d32'], eco: ['Economics', '#ef6c00'], venue: ['Award venue', '#c62828'] },
     pts: [
@@ -27,7 +27,7 @@
   });
 
   GEO.add({
-    id: 'gk-firsts-people', group: G, title: 'Indian Firsts — Where They Were Born', bn: 'প্রথম ভারতীয় (পুরুষ ও মহিলা): জন্মস্থান', icon: '🥇', world: true,
+    id: 'gk-firsts-people', group: G, title: 'Indian Firsts — Where They Were Born', bn: 'প্রথম ভারতীয় (পুরুষ ও মহিলা): জন্মস্থান', world: true,
     intro: 'Static GK-র "ভারতে প্রথম" ও "প্রথম মহিলা" তালিকার মানুষেরা কোথায় জন্মেছিলেন।',
     types: { pol: ['Politics & constitution', '#c62828'], mil: ['Defence & services', '#37474f'], sport: ['Sport & adventure', '#2e7d32'], other: ['Science, arts & society', '#6a1b9a'] },
     pts: [
@@ -85,7 +85,7 @@
   });
 
   GEO.add({
-    id: 'gk-firsts-places', group: G, title: 'Firsts — Where They Happened', bn: 'ভারত ও বিশ্বের "প্রথম" — কোথায় ঘটেছিল', icon: '📍', world: true,
+    id: 'gk-firsts-places', group: G, title: 'Firsts — Where They Happened', bn: 'ভারত ও বিশ্বের "প্রথম" — কোথায় ঘটেছিল', world: true,
     intro: 'প্রথম রেলপথ, প্রথম সংবাদপত্র, প্রথম কারখানা, প্রথম রকেট — আর বিশ্বের প্রথম টেস্ট-টিউব শিশু, প্রথম হৃৎপিণ্ড প্রতিস্থাপন, প্রথম উপগ্রহ উৎক্ষেপণ।',
     types: { india: ['First in India', '#ef6c00'], world: ['First in the world', '#1565c0'] },
     pts: [
@@ -127,7 +127,7 @@
   });
 
   GEO.add({
-    id: 'gk-sportspeople', group: G, title: 'Sportspersons — Birthplaces & Nicknames', bn: 'খেলোয়াড়: জন্মস্থান, ডাকনাম ও আত্মজীবনী', icon: '🏅', world: true,
+    id: 'gk-sportspeople', group: G, title: 'Sportspersons — Birthplaces & Nicknames', bn: 'খেলোয়াড়: জন্মস্থান, ডাকনাম ও আত্মজীবনী', world: true,
     intro: 'Static GK-র খেলোয়াড়দের ডাকনাম ও আত্মজীবনী — কে কোথা থেকে।',
     types: { in: ['Indian', '#ef6c00'], w: ['World', '#1565c0'] },
     pts: [
@@ -161,7 +161,7 @@
   });
 
   GEO.add({
-    id: 'gk-writers', group: G, title: 'Writers & Their Books — Birthplaces', bn: 'লেখক ও বই: জন্মস্থান (ভারত ও বিশ্ব)', icon: '✍️', world: true,
+    id: 'gk-writers', group: G, title: 'Writers & Their Books — Birthplaces', bn: 'লেখক ও বই: জন্মস্থান (ভারত ও বিশ্ব)', world: true,
     intro: 'Static GK-র বই, আত্মজীবনী ও ছদ্মনামের লেখকেরা কোথায় জন্মেছিলেন — নোটে তাঁদের বই। (দার্শনিক ও প্রাচীন গ্রন্থ "বই, লেখক ও দর্শন" অংশে আছে।)',
     types: { in: ['Indian & South Asian', '#ef6c00'], w: ['World', '#1565c0'] },
     pts: [
@@ -241,7 +241,7 @@
   });
 
   GEO.add({
-    id: 'gk-pulitzer', group: G, title: 'Pulitzer Prize — Where the Stories Happened', bn: 'পুলিৎজার পুরস্কার: কোথায়, কেন', icon: '📰', world: true,
+    id: 'gk-pulitzer', group: G, title: 'Pulitzer Prize — Where the Stories Happened', bn: 'পুলিৎজার পুরস্কার: কোথায়, কেন', world: true,
     intro: 'পুলিৎজার কে দেয় (কলম্বিয়া বিশ্ববিদ্যালয়, নিউ ইয়র্ক), আর পুরস্কারজয়ী খবর বা ছবির ঘটনাস্থল — বিশেষ করে ভারত ও ভারতীয়দের।',
     types: { org: ['Pulitzer Board', '#6a1b9a'], india: ['Indian / Indian-origin winners', '#ef6c00'], w: ['Famous winners', '#1565c0'] },
     pts: [
@@ -262,7 +262,7 @@
   });
 
   GEO.add({
-    id: 'gk-awards', group: G, title: 'Awards — Who Gives Them & Where', bn: 'পুরস্কার: কে দেয়, কোথায় দেওয়া হয়', icon: '🏆', world: true,
+    id: 'gk-awards', group: G, title: 'Awards — Who Gives Them & Where', bn: 'পুরস্কার: কে দেয়, কোথায় দেওয়া হয়', world: true,
     intro: 'আন্তর্জাতিক ও ভারতীয় পুরস্কার কোন শহরে, কোন প্রতিষ্ঠান দেয়।',
     types: { film: ['Film, TV & music', '#c62828'], lit: ['Literature & journalism', '#6a1b9a'], sci: ['Science, maths & architecture', '#1565c0'], peace: ['Peace, environment & society', '#2e7d32'], india: ['Indian awards', '#ef6c00'] },
     pts: [
@@ -306,7 +306,7 @@
   });
 
   GEO.add({
-    id: 'gk-days', group: G, title: 'Important Days — The Places Behind Them', bn: 'গুরুত্বপূর্ণ দিবস: পেছনের জায়গা', icon: '📅', world: true,
+    id: 'gk-days', group: G, title: 'Important Days — The Places Behind Them', bn: 'গুরুত্বপূর্ণ দিবস: পেছনের জায়গা', world: true,
     intro: 'কোন দিবস কোন ঘটনা বা কার জন্মদিন থেকে — আর সেটা কোথায়।',
     types: { birth: ['Birthday of a person', '#6a1b9a'], event: ['Event', '#c62828'], world: ['International day', '#1565c0'] },
     pts: [

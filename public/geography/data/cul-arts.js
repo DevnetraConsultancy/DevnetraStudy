@@ -2,7 +2,7 @@
 // Pins mark the documented origin town / core centre of each art form.
 
 GEO.add({
- id:'cul-dance-classical', group:'cul-arts', title:'Classical Dances', bn:'শাস্ত্রীয় নৃত্য', icon:'💃', world:false,
+ id:'cul-dance-classical', group:'cul-arts', title:'Classical Dances', bn:'শাস্ত্রীয় নৃত্য', world:false,
  intro:'সঙ্গীত নাটক অকাদেমির ৮টি শাস্ত্রীয় নৃত্য (সংস্কৃতি মন্ত্রক ছৌ-সহ ৯টি ধরে) — প্রতিটির জন্মস্থানে পিন। কত্থকের তিন ঘরানা আলাদা করে দেওয়া।',
  types:{south:['South India','#e4572e'], east:['East India','#2e86ab'], north:['North India','#7b2cbf'], ne:['North-East','#1f9d7a']},
  pts:[
@@ -21,7 +21,7 @@ GEO.add({
 });
 
 GEO.add({
- id:'cul-dance-folk', group:'cul-arts', title:'Folk & Tribal Dances', bn:'লোক ও উপজাতি নৃত্য', icon:'🥁', world:false,
+ id:'cul-dance-folk', group:'cul-arts', title:'Folk & Tribal Dances', bn:'লোক ও উপজাতি নৃত্য', world:false,
  intro:'রাজ্য অনুযায়ী লোকনৃত্য — পরীক্ষায় "কোন নাচ কোন রাজ্যের" প্রশ্ন সবচেয়ে বেশি আসে। "(state-wide)" লেখা থাকলে নাচটা পুরো রাজ্যের, পিনটা শুধু সাংস্কৃতিক কেন্দ্র।',
  types:{north:['North','#e4572e'], west:['West','#f08a24'], central:['Central','#8d6e63'], east:['East','#2e86ab'], south:['South','#1f9d7a'], ne:['North-East','#7b2cbf']},
  pts:[
@@ -110,7 +110,7 @@ GEO.add({
 });
 
 GEO.add({
- id:'cul-painting', group:'cul-arts', title:'Painting Traditions & Schools', bn:'চিত্রকলার ধারা', icon:'🎨', world:false,
+ id:'cul-painting', group:'cul-arts', title:'Painting Traditions & Schools', bn:'চিত্রকলার ধারা', world:false,
  intro:'লোকচিত্র, মিনিয়েচার (মুঘল, রাজপুত, পাহাড়ি, দক্ষিণী) আর প্রাচীন ভিত্তিচিত্র — কোন ধারা কোথা থেকে, এক নজরে।',
  types:{folk:['Folk & Tribal','#e4572e'], mini:['Miniature / Court School','#7b2cbf'], mural:['Murals, Rock & Modern','#2e86ab']},
  pts:[
@@ -169,7 +169,7 @@ GEO.add({
 });
 
 GEO.add({
- id:'cul-crafts', group:'cul-arts', title:'GI Handicrafts & Handlooms', bn:'জিআই হস্তশিল্প ও তাঁত', icon:'🧵', world:false,
+ id:'cul-crafts', group:'cul-arts', title:'GI Handicrafts & Handlooms', bn:'জিআই হস্তশিল্প ও তাঁত', world:false,
  intro:'শাড়ি, এমব্রয়ডারি, ধাতু, মৃৎশিল্প, খেলনা — প্রতিটি পিন সেই শিল্পের আসল জন্মস্থানে। বেশিরভাগই GI ট্যাগ পাওয়া।',
  types:{tex:['Handloom & Silk','#d1495b'], emb:['Embroidery & Print','#f08a24'], metal:['Metal & Stone','#2e86ab'], pot:['Pottery, Wood & Toys','#8d6e63'], oth:['Others (cane, mat, tea…)','#1f9d7a']},
  pts:[
@@ -264,7 +264,7 @@ GEO.add({
 });
 
 GEO.add({
- id:'cul-fest', group:'cul-arts', title:'Fairs & Festivals', bn:'মেলা ও উৎসব', icon:'🎉', world:false,
+ id:'cul-fest', group:'cul-arts', title:'Fairs & Festivals', bn:'মেলা ও উৎসব', world:false,
  intro:'যেখানে উৎসব হয় ঠিক সেখানেই পিন — কুম্ভ, পুষ্কর, হর্নবিল থেকে নৃত্য-উৎসব পর্যন্ত। UNESCO তালিকাভুক্তগুলো নোটে লেখা।',
  types:{fair:['Fair / Mela','#f08a24'], relig:['Religious Festival','#d1495b'], tribal:['Tribal & Harvest','#1f9d7a'], music:['Music / Dance Festival','#7b2cbf']},
  pts:[
@@ -331,7 +331,7 @@ GEO.add({
 });
 
 GEO.add({
- id:'cul-perform', group:'cul-arts', title:'Theatre, Puppetry, Martial Arts & UNESCO ICH', bn:'নাট্য, পুতুলনাচ, মার্শাল আর্ট ও ইউনেস্কো ঐতিহ্য', icon:'🎭', world:false,
+ id:'cul-perform', group:'cul-arts', title:'Theatre, Puppetry, Martial Arts & UNESCO ICH', bn:'নাট্য, পুতুলনাচ, মার্শাল আর্ট ও ইউনেস্কো ঐতিহ্য', world:false,
  intro:'লোকনাট্য, পুতুলনাচ, দেশি মার্শাল আর্ট আর ইউনেস্কোর অধরা সাংস্কৃতিক ঐতিহ্য (ICH)। কুম্ভ, দুর্গাপূজা "মেলা ও উৎসব"-এ আর গরবা, কালবেলিয়া, ছৌ "লোকনৃত্য"-এ আছে।',
  types:{theatre:['Folk Theatre','#d1495b'], puppet:['Puppetry','#f08a24'], martial:['Martial Art','#2e86ab'], ich:['UNESCO Intangible Heritage','#7b2cbf']},
  pts:[
@@ -375,7 +375,7 @@ GEO.add({
 });
 
 GEO.add({
- id:'cul-lang', group:'cul-arts', title:'Classical & Scheduled Languages', bn:'ধ্রুপদী ও তফসিলভুক্ত ভাষা', icon:'🔤', world:false,
+ id:'cul-lang', group:'cul-arts', title:'Classical & Scheduled Languages', bn:'ধ্রুপদী ও তফসিলভুক্ত ভাষা', world:false,
  intro:'১১টি ধ্রুপদী ভাষা (২০২৪ পর্যন্ত) আর অষ্টম তফসিলের ২২টি ভাষা — প্রতিটি তার মূল রাজ্যের কেন্দ্রে পিন করা।',
  types:{classical:['Classical (+ Eighth Schedule)','#d1495b'], sched:['Eighth Schedule','#2e86ab'], other:['Other major (not scheduled)','#8d6e63']},
  pts:[

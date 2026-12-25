@@ -53,7 +53,7 @@ GEO.add({
 });
 
 GEO.add({
- id:'in-geo', group:'in-phy', title:'Caves, Beaches, Hot Springs & Geo-heritage', bn:'গুহা, সৈকত, উষ্ণ প্রস্রবণ ও ভূ-ঐতিহ্য', icon:'🕳', world:false,
+ id:'in-geo', group:'in-phy', title:'Caves, Beaches, Hot Springs & Geo-heritage', bn:'গুহা, সৈকত, উষ্ণ প্রস্রবণ ও ভূ-ঐতিহ্য', world:false,
  intro:'চুনাপাথরের গুহা, ব্লু ফ্ল্যাগ সৈকত, ভূতাপীয় উষ্ণ প্রস্রবণ আর জাতীয় ভূ-ঐতিহ্য স্থান — আলাদা রঙে।',
  types:{cave:['Cave','#6d4c41'], beach:['Beach (★ = Blue Flag)','#0288d1'], hot:['Hot spring / geothermal','#e4572e'], geo:['Geo-heritage / crater / fossil','#7b2cbf']},
  pts:[
@@ -113,7 +113,7 @@ GEO.add({
 });
 
 GEO.add({
- id:'in-species', group:'in-env', title:'Flagship Species & Special Habitats', bn:'বিশেষ প্রাণী ও তাদের আবাস', icon:'🦏', world:false,
+ id:'in-species', group:'in-env', title:'Flagship Species & Special Habitats', bn:'বিশেষ প্রাণী ও তাদের আবাস', world:false,
  intro:'"কোন প্রাণী কোথায় পাওয়া যায়" — সিংহ, চিতা, গণ্ডার, ডলফিন, অলিভ রিডলে, প্রবাল, ম্যানগ্রোভ। নাম = প্রাণী — জায়গা।',
  types:{mammal:['Mammal','#e4572e'], bird:['Bird','#2e7d32'], rept:['Reptile & marine','#0277bd'], reef:['Coral reef & mangrove','#00897b']},
  pts:[
@@ -173,7 +173,7 @@ GEO.add({
 });
 
 GEO.add({
- id:'in-elephant', group:'in-env', title:'Elephant Reserves & Corridors', bn:'হাতি সংরক্ষণ এলাকা', icon:'🐘', world:false,
+ id:'in-elephant', group:'in-env', title:'Elephant Reserves & Corridors', bn:'হাতি সংরক্ষণ এলাকা', world:false,
  intro:'Project Elephant (১৯৯২)। ভারতে ৩৩টি Elephant Reserve (Terai ER, UP — ২০২২)। হাতি = জাতীয় ঐতিহ্য প্রাণী (২০১০)। চিহ্নগুলো বড় ভূ-অঞ্চলের কেন্দ্র।',
  types:{reserve:['Elephant Reserve (landscape centre)','#6d4c41'], corridor:['Elephant corridor','#e4572e']},
  pts:[
@@ -211,7 +211,7 @@ GEO.add({
 });
 
 GEO.add({
- id:'in-airports', group:'in-trans', title:'Major Airports', bn:'প্রধান বিমানবন্দর', icon:'✈', world:false,
+ id:'in-airports', group:'in-trans', title:'Major Airports', bn:'প্রধান বিমানবন্দর', world:false,
  intro:'বিমানবন্দরের সরকারি নাম ও বিশেষত্ব — কার নামে নামকরণ, কোনটা সবচেয়ে উঁচু, কোনটা সৌরচালিত।',
  types:{intl:['International','#1565c0'], dom:['Domestic / strategic / NE','#e4572e']},
  pts:[
@@ -260,7 +260,7 @@ GEO.add({
 });
 
 GEO.add({
- id:'in-rail', group:'in-trans', title:'Railway Zones, Bridges & Tunnels', bn:'রেল জোন, সেতু ও সুড়ঙ্গ', icon:'🚆', world:false,
+ id:'in-rail', group:'in-trans', title:'Railway Zones, Bridges & Tunnels', bn:'রেল জোন, সেতু ও সুড়ঙ্গ', world:false,
  intro:'রেলওয়ের ১৮টি জোনের সদর দপ্তর, বিখ্যাত সেতু (চেনাব, পাম্বান, বগিবিল, অটল সেতু) ও সুড়ঙ্গ (অটল, সেলা, জোজিলা)।',
  types:{zone:['Railway zone HQ','#1565c0'], bridge:['Bridge','#e4572e'], tunnel:['Tunnel','#6d4c41'], infra:['Other infrastructure','#7b2cbf']},
  pts:[
@@ -304,7 +304,7 @@ GEO.add({
 });
 
 GEO.add({
- id:'in-corridors', group:'in-trans', title:'Corridors, Waterways & Expressways', bn:'করিডর, জলপথ ও এক্সপ্রেসওয়ে', icon:'🛣', world:false,
+ id:'in-corridors', group:'in-trans', title:'Corridors, Waterways & Expressways', bn:'করিডর, জলপথ ও এক্সপ্রেসওয়ে', world:false,
  intro:'রেখার প্রতিটি বাঁক একটা আসল শহরে — মাঝের অংশ সোজা দাগ (আনুমানিক)। DFC, জাতীয় জলপথ, সোনালি চতুর্ভুজ, এক্সপ্রেসওয়ে ও শিল্প করিডর।',
  types:{rail:['Rail corridor (DFC / HSR)','#7b2cbf'], road:['Highway / expressway','#e4572e'], water:['National Waterway','#1565c0'], ind:['Industrial node / smart city','#2e7d32']},
  lines:[
@@ -333,7 +333,7 @@ GEO.add({
 });
 
 GEO.add({
- id:'in-institutes', group:'in-hum', title:'Research Institutes & National HQs', bn:'গবেষণা প্রতিষ্ঠান ও সদর দপ্তর', icon:'🏛', world:false,
+ id:'in-institutes', group:'in-hum', title:'Research Institutes & National HQs', bn:'গবেষণা প্রতিষ্ঠান ও সদর দপ্তর', world:false,
  intro:'"কোন প্রতিষ্ঠান কোথায়" — বন, কৃষি, আবহাওয়া, মহাকাশ, সমুদ্র গবেষণা। একই শহরের কাছাকাছি প্রতিষ্ঠানগুলো এক চিহ্নে।',
  types:{forest:['Forestry & environment','#2e7d32'], agri:['Agriculture & commodity boards','#f9a825'], sci:['Earth, ocean & space science','#1565c0'], other:['Other national HQ','#7b2cbf']},
  pts:[
@@ -384,7 +384,7 @@ GEO.add({
 });
 
 GEO.add({
- id:'in-borders', group:'in-hum', title:'Borders, Neighbours & Extreme Points', bn:'সীমান্ত, প্রতিবেশী ও প্রান্তবিন্দু', icon:'🧭', world:false,
+ id:'in-borders', group:'in-hum', title:'Borders, Neighbours & Extreme Points', bn:'সীমান্ত, প্রতিবেশী ও প্রান্তবিন্দু', world:false,
  intro:'ভারতের চার প্রান্তবিন্দু, স্থলবন্দর/ICP, করিডর, কর্কটক্রান্তি (৮টি রাজ্য) ও প্রমাণ দ্রাঘিমা ৮২.৫° পূ. (৫টি রাজ্য)।',
  types:{ext:['Extreme point','#d1495b'], cross:['Border crossing / ICP','#1565c0'], choke:['Corridor / tri-junction / nearest point','#7b2cbf'], line:['Tropic / meridian','#e4572e']},
  lines:[
@@ -421,7 +421,7 @@ GEO.add({
 });
 
 GEO.add({
- id:'in-hillstations', group:'in-phy', title:'Hill Stations', bn:'শৈলশহর', icon:'⛰', world:false,
+ id:'in-hillstations', group:'in-phy', title:'Hill Stations', bn:'শৈলশহর', world:false,
  intro:'কোন শৈলশহর কোন পাহাড়ে — পশ্চিম হিমালয়, পূর্ব হিমালয়/উত্তর-পূর্ব, পশ্চিমঘাট, মধ্য ও পূর্বঘাট।',
  types:{hw:['Western Himalaya','#1565c0'], he:['Eastern Himalaya & NE','#00897b'], wg:['Western Ghats','#2e7d32'], ce:['Central India & Eastern Ghats','#e4572e']},
  pts:[

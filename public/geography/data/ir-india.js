@@ -1,6 +1,6 @@
 // India abroad — missions, consulates, projects, Indian Ocean (as of 2026). Sources: MEA "Indian Missions Abroad", Wikipedia "List of diplomatic missions of India"; coordinates from Wikipedia/Wikidata.
 
-GEO.add({ id: 'ir-missions', group: 'ir-india', title: 'Indian Embassies & High Commissions', bn: 'ভারতের দূতাবাস ও হাই কমিশন', icon: '🏛', world: true,
+GEO.add({ id: 'ir-missions', group: 'ir-india', title: 'Indian Embassies & High Commissions', bn: 'ভারতের দূতাবাস ও হাই কমিশন', world: true,
   intro: 'বিশ্বজুড়ে ভারতের দূতাবাস (Embassy), হাই কমিশন (কমনওয়েলথ দেশে) ও প্রতিনিধি অফিস — ২০২৬ অনুযায়ী (MEA তালিকা)। পরীক্ষার টিপ: কমনওয়েলথ দেশে রাষ্ট্রদূতের বদলে "হাই কমিশনার" থাকে; তাইপেই-তে "India Taipei Association" আর রামাল্লায় Representative Office — এগুলো স্বীকৃতি-নীতির প্রশ্নে আসে।',
   types: { hc: ['High Commission (Commonwealth)', '#c0392b'], emb: ['Embassy', '#1f618d'], rep: ['Representative Office / special', '#8e44ad'], pm: ['Permanent Mission (UN / multilateral)', '#16a085'] },
   pts: [
@@ -165,7 +165,7 @@ GEO.add({ id: 'ir-missions', group: 'ir-india', title: 'Indian Embassies & High 
   ]
 });
 
-GEO.add({ id: 'ir-consulates', group: 'ir-india', title: 'Indian Consulates & Assistant High Commissions', bn: 'ভারতের কনস্যুলেট ও সহকারী হাই কমিশন', icon: '🛂', world: true,
+GEO.add({ id: 'ir-consulates', group: 'ir-india', title: 'Indian Consulates & Assistant High Commissions', bn: 'ভারতের কনস্যুলেট ও সহকারী হাই কমিশন', world: true,
   intro: '২০২৬ সালে খোলা ভারতের কনস্যুলেট জেনারেল, কনস্যুলেট ও সহকারী হাই কমিশন (কমনওয়েলথ দেশে)। টিপ: আফগানিস্তানের হেরাত, জালালাবাদ, কান্দাহার, মাজার-ই-শরিফ এবং পাকিস্তানের করাচি কনস্যুলেট বন্ধ; সাম্প্রতিক নতুন পোস্ট — সিয়াটল, ব্রিসবেন, বোস্টন, লস অ্যাঞ্জেলেস, মার্সেই।',
   types: { cg: ['Consulate General', '#d35400'], ahc: ['Assistant High Commission (Commonwealth)', '#c0392b'], con: ['Consulate', '#7f8c8d'] },
   pts: [
@@ -236,7 +236,7 @@ GEO.add({ id: 'ir-consulates', group: 'ir-india', title: 'Indian Consulates & As
   ]
 });
 
-GEO.add({ id: 'ir-projects', group: 'ir-india', title: 'India\'s Projects & Connectivity Abroad', bn: 'বিদেশে ভারতের উন্নয়ন ও কৌশলগত প্রকল্প', icon: '🏗', world: true,
+GEO.add({ id: 'ir-projects', group: 'ir-india', title: 'India\'s Projects & Connectivity Abroad', bn: 'বিদেশে ভারতের উন্নয়ন ও কৌশলগত প্রকল্প', world: true,
   intro: 'প্রতিবেশ ও ভারত মহাসাগরে ভারতের বন্দর, সড়ক-রেল করিডর, জলবিদ্যুৎ ও কৌশলগত প্রকল্প — ২০২৬ অনুযায়ী অবস্থা (চালু / নির্মাণাধীন / স্থগিত)। টিপ: চাবাহার, কালাদান, INSTC, IMEC ও ত্রিপাক্ষিক মহাসড়ক — UPSC-তে বারবার আসে; হাম্বানটোটা (চীন) ও রূপপুর (রাশিয়া) ভারতের প্রকল্প নয়।',
   types: { port: ['Port', '#1f618d'], connect: ['Road / rail / corridor', '#d35400'], energy: ['Energy / hydropower', '#27ae60'], civic: ['Civic / infrastructure', '#8e44ad'], infra: ['Airport / infrastructure', '#7f8c8d'], defence: ['Defence access / facility', '#c0392b'] },
   pts: [
@@ -290,7 +290,7 @@ GEO.add({ id: 'ir-projects', group: 'ir-india', title: 'India\'s Projects & Conn
   ]
 });
 
-GEO.add({ id: 'ir-indianocean', group: 'ir-india', title: 'Indian Ocean: Chokepoints & Bases', bn: 'ভারত মহাসাগর: চোকপয়েন্ট ও ঘাঁটি', icon: '⚓', world: true,
+GEO.add({ id: 'ir-indianocean', group: 'ir-india', title: 'Indian Ocean: Chokepoints & Bases', bn: 'ভারত মহাসাগর: চোকপয়েন্ট ও ঘাঁটি', world: true,
   intro: 'ভারত মহাসাগরের প্রণালী/চোকপয়েন্ট, ভারতের নৌ-ঘাঁটি, চীনের "স্ট্রিং অব পার্লস" এবং অন্যান্য শক্তির ঘাঁটি — ২০২৬ অনুযায়ী। টিপ: ছয়, আট, নয় ও দশ ডিগ্রি চ্যানেল কোন দ্বীপগুলোকে আলাদা করে — প্রিলিমসে প্রায়ই আসে; ভারতের নীতি SAGAR (২০১৫) থেকে MAHASAGAR (২০২৫)।',
   types: { choke: ['Chokepoint / strait / channel', '#e67e22'], india: ['Indian naval / strategic', '#c0392b'], china: ['China ("String of Pearls")', '#8b0000'], other: ['US / France / UK / Japan / others', '#1f618d'] },
   pts: [

@@ -1,6 +1,6 @@
 /* India — Environment & Ecology datasets */
 GEO.add({
- id:'in-np', group:'in-env', title:'National Parks', bn:'জাতীয় উদ্যান', icon:'🐅', world:false,
+ id:'in-np', group:'in-env', title:'National Parks', bn:'জাতীয় উদ্যান', world:false,
  intro:'প্রতিটি পার্কের সঙ্গে রাজ্য + নদী + প্রধান প্রাণী মিলিয়ে মনে রাখো — UPSC ঠিক এই জোড়াগুলোই জিজ্ঞেস করে।',
  pts:[
   ['Jim Corbett NP',29.53,78.77,'Uttarakhand','India\'s first NP (1936, as Hailey NP); Ramganga river; Project Tiger launched here in 1973'],
@@ -112,7 +112,7 @@ GEO.add({
 });
 
 GEO.add({
- id:'in-tr', group:'in-env', title:'Tiger Reserves', bn:'ব্যাঘ্র প্রকল্প', icon:'🐯', world:false,
+ id:'in-tr', group:'in-env', title:'Tiger Reserves', bn:'ব্যাঘ্র প্রকল্প', world:false,
  intro:'মোট ৫৮টি টাইগার রিজার্ভ (২০২৫ পর্যন্ত)। প্রথম ৯টি (১৯৭৩), সবচেয়ে বড় (নাগার্জুনসাগর-শ্রীশৈলম), সবচেয়ে ছোট (বোর) আর নতুনগুলো আলাদা করে মনে রাখো।',
  pts:[
   ['Corbett TR',29.53,78.77,'Uttarakhand','One of the first 9 reserves (1973); highest tiger count of any reserve (2022 estimate); Ramganga'],
@@ -177,7 +177,7 @@ GEO.add({
 });
 
 GEO.add({
- id:'in-br', group:'in-env', title:'Biosphere Reserves', bn:'জীবমণ্ডল সংরক্ষণ', icon:'🌿', world:false,
+ id:'in-br', group:'in-env', title:'Biosphere Reserves', bn:'জীবমণ্ডল সংরক্ষণ', world:false,
  intro:'ভারতে ১৮টি বায়োস্ফিয়ার রিজার্ভ; এর মধ্যে ১৩টি UNESCO-MAB তালিকায় (২০২৫-এ কোল্ড ডেজার্ট যুক্ত)। প্রথম = নীলগিরি (১৯৮৬), বৃহত্তম = কচ্ছ।',
  types:{mab:['UNESCO MAB network','#2a9d8f'],non:['Not yet in MAB network','#e76f51']},
  pts:[
@@ -203,7 +203,7 @@ GEO.add({
 });
 
 GEO.add({
- id:'in-ramsar', group:'in-env', title:'Ramsar Wetlands', bn:'রামসার জলাভূমি', icon:'🦩', world:false,
+ id:'in-ramsar', group:'in-env', title:'Ramsar Wetlands', bn:'রামসার জলাভূমি', world:false,
  intro:'ভারতে ১০৩টি রামসার সাইট (১৫ অক্টোবর ২০২৬ পর্যন্ত; সবচেয়ে বেশি তামিলনাড়ুতে — ২০টি)। প্রথম = চিলিকা ও কেওলাদেও (১৯৮১), বৃহত্তম = সুন্দরবন, ক্ষুদ্রতম = রেণুকা। Montreux Record-এ: কেওলাদেও ও লোকটাক।',
  pts:[
   ['Chilika Lake',19.72,85.32,'Odisha','India\'s first Ramsar site (1981); largest brackish lagoon of Asia; Irrawaddy dolphin; Nalabana island'],
@@ -313,7 +313,7 @@ GEO.add({
 });
 
 GEO.add({
- id:'in-whs', group:'in-env', title:'UNESCO World Heritage Sites', bn:'বিশ্ব ঐতিহ্য স্থান', icon:'🏛️', world:false,
+ id:'in-whs', group:'in-env', title:'UNESCO World Heritage Sites', bn:'বিশ্ব ঐতিহ্য স্থান', world:false,
  intro:'ভারতে ৪৪টি বিশ্ব ঐতিহ্য স্থান (২০২৫): ৩৬ সাংস্কৃতিক, ৭ প্রাকৃতিক, ১ মিশ্র (কাঞ্চনজঙ্ঘা)। সর্বশেষ: মোইদাম (২০২৪), মারাঠা মিলিটারি ল্যান্ডস্কেপস (২০২৫)।',
  types:{cul:['Cultural','#d1495b'],nat:['Natural','#2a9d8f'],mix:['Mixed','#edae49']},
  pts:[
@@ -365,7 +365,7 @@ GEO.add({
 });
 
 GEO.add({
- id:'in-sanct', group:'in-env', title:'Wildlife & Bird Sanctuaries', bn:'অভয়ারণ্য ও পাখিরালয়', icon:'🦜', world:false,
+ id:'in-sanct', group:'in-env', title:'Wildlife & Bird Sanctuaries', bn:'অভয়ারণ্য ও পাখিরালয়', world:false,
  intro:'অভয়ারণ্যের ক্ষেত্রে "কোন প্রাণীর জন্য বিখ্যাত" সেটাই আসল প্রশ্ন — প্রাণী ও রাজ্য একসঙ্গে মনে রাখো।',
  types:{ws:['Wildlife Sanctuary','#b5651d'],bird:['Bird Sanctuary','#3a86ff'],other:['Marine / Elephant / Special reserve','#8338ec']},
  pts:[
@@ -418,7 +418,7 @@ GEO.add({
 });
 
 GEO.add({
- id:'in-veg', group:'in-env', title:'Natural Vegetation', bn:'স্বাভাবিক উদ্ভিদ', icon:'🌳', world:false,
+ id:'in-veg', group:'in-env', title:'Natural Vegetation', bn:'স্বাভাবিক উদ্ভিদ', world:false,
  intro:'বৃষ্টিপাত অনুযায়ী বন: >২০০ সেমি চিরহরিৎ, ১০০–২০০ আর্দ্র পর্ণমোচী, ৭০–১০০ শুষ্ক পর্ণমোচী, <৭০ কাঁটাঝোপ। প্রতিটি বিন্দু একটি প্রতিনিধি অঞ্চল।',
  types:{
   evergreen:['Tropical Evergreen','#1b5e20'],semi:['Semi-Evergreen','#4caf50'],moist:['Moist Deciduous','#8bc34a'],
@@ -484,7 +484,7 @@ GEO.add({
 });
 
 GEO.add({
- id:'in-soil', group:'in-env', title:'Soils of India', bn:'ভারতের মৃত্তিকা', icon:'🟤', world:false,
+ id:'in-soil', group:'in-env', title:'Soils of India', bn:'ভারতের মৃত্তিকা', world:false,
  intro:'ICAR শ্রেণিবিভাগ: পলি (সবচেয়ে বেশি, ~৪০%), কৃষ্ণ, লোহিত-হলুদ, ল্যাটেরাইট, মরু, লবণাক্ত, পিট ও বনজ মৃত্তিকা। প্রতিটি বিন্দু একটি প্রতিনিধি অঞ্চল — ফসলের সঙ্গে মিলিয়ে পড়ো।',
  types:{
   alluvial:['Alluvial','#d4a017'],black:['Black (Regur)','#4a4a6a'],red:['Red & Yellow','#c0392b'],laterite:['Laterite','#e67e22'],
@@ -531,7 +531,7 @@ GEO.add({
 });
 
 GEO.add({
- id:'in-climate', group:'in-env', title:'Climate & Rainfall', bn:'জলবায়ু ও বৃষ্টিপাত', icon:'🌦️', world:false,
+ id:'in-climate', group:'in-env', title:'Climate & Rainfall', bn:'জলবায়ু ও বৃষ্টিপাত', world:false,
  intro:'সবচেয়ে ভেজা, সবচেয়ে শুষ্ক, সবচেয়ে ঠান্ডা জায়গা; বৃষ্টিচ্ছায় অঞ্চল; স্থানীয় ঝড় (কালবৈশাখী, লু, আম্রবৃষ্টি) এবং কোপেন জলবায়ু বিভাগ (NCERT অনুযায়ী) এক জায়গায়।',
  types:{wet:['Heavy rainfall','#1976d2'],dry:['Dry / Hot / Rain-shadow','#e65100'],cold:['Cold extremes','#00acc1'],storm:['Local winds & storms','#8e24aa'],koppen:['Koppen type example','#43a047']},
  pts:[

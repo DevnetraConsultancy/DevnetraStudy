@@ -1,3 +1,5 @@
+/* Draws ✓ ✗ ⚡ and the other symbols in the lessons as Lucide icons. Built by scripts/symbols-font.py. */
+@font-face { font-family: 'Lucide Symbols'; src: url('/fonts/lucide-symbols.woff2') format('woff2'); font-display: block; unicode-range: U+23F1, U+2600, U+2696, U+26A0, U+26A1, U+2705, U+270F, U+2713-2715, U+2717, U+2718, U+274C, U+2B50, U+1F300-1FAFF; }
 :root {
   --bg: #f5efe2;
   --paper: #fffdf7;
@@ -11,9 +13,9 @@
   --yellow: #ffcf4a;
   --c: var(--accent);
   --sh: 4px 4px 0 var(--line);
-  --head: var(--f-head), var(--f-body), sans-serif;
-  --body: var(--f-body), system-ui, sans-serif;
-  --mono: var(--f-mono), ui-monospace, monospace;
+  --head: 'Lucide Symbols', var(--f-head), var(--f-body), sans-serif;
+  --body: 'Lucide Symbols', var(--f-body), system-ui, sans-serif;
+  --mono: 'Lucide Symbols', var(--f-mono), ui-monospace, monospace;
 }
 * { box-sizing: border-box; }
 html { background: var(--bg); }
@@ -617,7 +619,7 @@ html.side-mini .side nav h5 { display: none; }
 }
 
 /* ============================================================================
-   Devnetra Study Unified Design System (Math · Polity · Reasoning · Static GK)
+   Sentinel Unified Design System (Math · Polity · Reasoning · Static GK)
    Matches Geography (/geography/) in geometry, sidebar, topbar, icons & density.
    ============================================================================ */
 :root {
@@ -639,9 +641,9 @@ html.side-mini .side nav h5 { display: none; }
   --red: #dc2626;
   --yellow: #f59e0b;
   --sh: none;
-  --head: var(--f-body), system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --body: var(--f-body), system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --mono: var(--f-mono), ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  --head: 'Lucide Symbols', var(--f-body), system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --body: 'Lucide Symbols', var(--f-body), system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --mono: 'Lucide Symbols', var(--f-mono), ui-monospace, 'SFMono-Regular', Menlo, monospace;
 }
 
 html, body { background: #ffffff; color: var(--ink); }
@@ -1596,3 +1598,6 @@ svg { flex: none; }
   line-height: 1.4;
 }
 .qsetup .modes { margin-top: 4px; }
+
+/* Keep a gap between the inline label and its text */
+.shell .trick b { margin-inline-end: .45em; }

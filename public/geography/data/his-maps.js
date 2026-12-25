@@ -176,7 +176,7 @@
   ERAS.forEach(function (e, i) {
     GEO.REMOTE['hist-' + e[0]] = [RAW + e[0] + '.geojson'];
     GEO.add({
-      id: 'emp-' + e[0], group: 'his-maps', title: e[1], bn: e[2], icon: '🗺', world: false, view: [26, 72, 3.5],
+      id: 'emp-' + e[0], group: 'his-maps', title: e[1], bn: e[2], world: false, view: [26, 72, 3.5],
       intro: e[3] + ' সীমানাগুলো আনুমানিক — ঐতিহাসিক সীমানা কখনোই সুনির্দিষ্ট ছিল না।',
       types: { sa: ['South Asia', '#d1495b'], wa: ['West Asia & Middle East', '#2e86ab'], ca: ['Central Asia & Tibet', '#7b2cbf'], ea: ['East & South-East Asia', '#2a9d8f'], minor: ['Generic / minor labels', '#9e9e9e'] },
       hideTypes: ['minor'],

@@ -1,7 +1,7 @@
 // Prehistoric & Ancient India (up to c. 650 CE) — group 'his-pre'.
 // Coordinates pin the actual site / village / monument (Wikipedia, Wikidata, OSM, ASI-sourced).
 GEO.add({
- id:'his-paleo', group:'his-pre', title:'Palaeolithic & Mesolithic Sites', bn:'পুরা ও মধ্য প্রস্তর যুগের কেন্দ্র', icon:'🪨', world:false,
+ id:'his-paleo', group:'his-pre', title:'Palaeolithic & Mesolithic Sites', bn:'পুরা ও মধ্য প্রস্তর যুগের কেন্দ্র', world:false,
  intro:'নিম্ন → মধ্য → উচ্চ পুরাপ্রস্তর → মধ্যপ্রস্তর: কোন সাইটে কী পাওয়া গেছে (হাতকুঠার, টোবা ছাই, নর্মদা মানব, পশুপালনের প্রথম প্রমাণ) — রঙ দেখে যুগ চেনো।',
  types:{'lower-palaeolithic':['Lower Palaeolithic','#8d6e63'], 'middle-palaeolithic':['Middle Palaeolithic','#ef6c00'], 'upper-palaeolithic':['Upper Palaeolithic','#6a1b9a'], 'mesolithic':['Mesolithic','#2e7d32']},
  pts:[
@@ -63,7 +63,7 @@ GEO.add({
 });
 
 GEO.add({
- id:'his-neo', group:'his-pre', title:'Neolithic & Chalcolithic Sites', bn:'নব্যপ্রস্তর ও তাম্রপ্রস্তর যুগ', icon:'🌾', world:false,
+ id:'his-neo', group:'his-pre', title:'Neolithic & Chalcolithic Sites', bn:'নব্যপ্রস্তর ও তাম্রপ্রস্তর যুগ', world:false,
  intro:'নব্যপ্রস্তর = কৃষি, পশুপালন, গর্ত-বাসস্থান; তাম্রপ্রস্তর = আহার-বনাস, মালব, জোরওয়ে সংস্কৃতি। কোন সংস্কৃতি কোন নদী-উপত্যকায় — ম্যাপে মিলিয়ে নাও।',
  types:{'neolithic':['Neolithic','#8e6c3a'], 'chalcolithic':['Chalcolithic','#c0392b'], 'ocp-copper-hoard':['OCP / Copper Hoard / copper culture','#d35400'], 'abroad':['Abroad','#7f8c8d']},
  pts:[
@@ -135,7 +135,7 @@ GEO.add({
 });
 
 GEO.add({
- id:'his-ivc', group:'his-pre', title:'Harappan (Indus–Sarasvati) Civilisation', bn:'হরপ্পা সভ্যতা', icon:'🏺', world:false,
+ id:'his-ivc', group:'his-pre', title:'Harappan (Indus–Sarasvati) Civilisation', bn:'হরপ্পা সভ্যতা', world:false,
  intro:'সিন্ধু সভ্যতার কেন্দ্রগুলো নদীর ধারে — কোন নদী, কোন রাজ্য, কে খনন করেন আর কী আবিষ্কার (ডকইয়ার্ড, অগ্নিবেদি, লাঙল-ক্ষেত, গ্রেট বাথ) এক সঙ্গে মনে রাখো।',
  types:{'mature-harappan':['Mature Harappan (India)','#c0392b'], 'early-late-harappan':['Early / Late Harappan (India)','#e67e22'], 'port-dockyard':['Port / coastal trade post','#00838f'], 'abroad':['Harappan (abroad)','#7f8c8d']},
  pts:[
@@ -223,7 +223,7 @@ GEO.add({
 });
 
 GEO.add({
- id:'his-megalith', group:'his-pre', title:'Megalithic, Iron Age & Vedic-period Sites', bn:'মেগালিথিক, লৌহযুগ ও বৈদিক পর্ব', icon:'🗿', world:false,
+ id:'his-megalith', group:'his-pre', title:'Megalithic, Iron Age & Vedic-period Sites', bn:'মেগালিথিক, লৌহযুগ ও বৈদিক পর্ব', world:false,
  intro:'দক্ষিণে মেগালিথ সমাধি ও লোহা, উত্তরে PGW (চিত্রিত ধূসর মৃৎপাত্র) ও লোহা, তারপর NBPW নগর — বৈদিক নদী সরস্বতী-দৃষদ্বতী অঞ্চল ম্যাপে দেখে নাও।',
  types:{'megalithic':['Megalithic burial / Iron Age (south & centre)','#6a4c93'], 'pgw-iron':['PGW & early Iron Age','#607d8b'], 'nbpw-urban':['NBPW & early-historic town','#b5651d'], 'vedic-river':['Vedic river / region','#1565c0']},
  pts:[
@@ -279,7 +279,7 @@ GEO.add({
 });
 
 GEO.add({
- id:'his-mahajanapadas', group:'his-pre', title:'16 Mahajanapadas & Gana-sanghas', bn:'ষোড়শ মহাজনপদ ও গণসংঘ', icon:'👑', world:false,
+ id:'his-mahajanapadas', group:'his-pre', title:'16 Mahajanapadas & Gana-sanghas', bn:'ষোড়শ মহাজনপদ ও গণসংঘ', world:false,
  intro:'অঙ্গুত্তর নিকায়ের ১৬ মহাজনপদ — কোনটির রাজধানী কোথায় আর কোনগুলি গণসংঘ (বজ্জি, মল্ল, শাক্য)। অস্মকই একমাত্র বিন্ধ্যের দক্ষিণে।',
  types:{'kingdom':['Kingdom (monarchy)','#b5651d'], 'republic':['Republic (gana-sangha)','#2e7d32'], 'abroad':['Abroad','#7f8c8d']},
  pts:[
@@ -329,7 +329,7 @@ GEO.add({
 });
 
 GEO.add({
- id:'his-maurya', group:'his-pre', title:'Mauryan Empire & Ashokan Edicts', bn:'মৌর্য সাম্রাজ্য ও অশোকের লিপি', icon:'🦁', world:false,
+ id:'his-maurya', group:'his-pre', title:'Mauryan Empire & Ashokan Edicts', bn:'মৌর্য সাম্রাজ্য ও অশোকের লিপি', world:false,
  intro:'বৃহৎ শিলালিপি সাম্রাজ্যের সীমান্তে, গৌণ শিলালিপি দক্ষিণ ও মধ্য ভারতে, স্তম্ভলিপি গঙ্গা-উপত্যকায় — ম্যাপে এই নকশাটা দেখলেই মনে থাকবে।',
  types:{'major-rock-edict':['Major Rock Edict','#c62828'], 'minor-rock-edict':['Minor Rock Edict','#ef6c00'], 'pillar':['Pillar / Pillar Edict','#1565c0'], 'mauryan-site':['Mauryan site / monument','#6a1b9a'], 'abroad':['Abroad','#7f8c8d']},
  pts:[
@@ -419,7 +419,7 @@ GEO.add({
 });
 
 GEO.add({
- id:'his-postmaurya', group:'his-pre', title:'Post-Mauryan & Sangam Age', bn:'মৌর্যোত্তর ও সঙ্গম যুগ', icon:'🪙', world:false,
+ id:'his-postmaurya', group:'his-pre', title:'Post-Mauryan & Sangam Age', bn:'মৌর্যোত্তর ও সঙ্গম যুগ', world:false,
  intro:'উত্তর-পশ্চিমে ইন্দো-গ্রিক-শক-কুষাণ, দাক্ষিণাত্যে সাতবাহন, দক্ষিণে চের-চোল-পাণ্ড্য আর রোমান বাণিজ্যের বন্দর — শিল্পরীতি গান্ধার, মথুরা, অমরাবতী আলাদা করে চেনো।',
  types:{'indo-greek-saka-kushan':['Indo-Greek, Shaka & Kushana','#1565c0'], 'satavahana':['Satavahana, Kharavela & Deccan','#c62828'], 'sangam-kingdom':['Sangam kingdom capital','#2e7d32'], 'trade-port':['Trade port (Indo-Roman)','#00838f'], 'art-school':['Art school / stupa','#8e24aa']},
  pts:[
@@ -501,7 +501,7 @@ GEO.add({
 });
 
 GEO.add({
- id:'his-gupta', group:'his-pre', title:'Gupta & Post-Gupta India (c. 320–650 CE)', bn:'গুপ্ত ও গুপ্তোত্তর যুগ', icon:'🛕', world:false,
+ id:'his-gupta', group:'his-pre', title:'Gupta & Post-Gupta India (c. 320–650 CE)', bn:'গুপ্ত ও গুপ্তোত্তর যুগ', world:false,
  intro:'গুপ্ত লিপি (প্রয়াগ প্রশস্তি, মেহরৌলি স্তম্ভ, ভিতরি), প্রথম পাথরের মন্দির (দেওগড়, তিগাওয়া) আর হর্ষ-চালুক্য-পল্লব-বাকাটক-মৈত্রক রাজধানী — এক নজরে।',
  types:{'gupta-site-inscription':['Gupta site / inscription','#c62828'], 'gupta-temple':['Temple / cave art','#ef6c00'], 'post-gupta-capital':['Post-Gupta & regional capital','#1565c0'], 'university':['University / learning centre','#2e7d32']},
  pts:[

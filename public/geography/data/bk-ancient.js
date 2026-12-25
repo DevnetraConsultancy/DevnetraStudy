@@ -3,7 +3,7 @@
 
 /* ======================= VEDIC, EPIC & PURANIC ======================= */
 GEO.add({
-  id: "bk-vedic", group: "bk-in", title: "Vedic, Epic & Puranic Literature", bn: "বৈদিক, মহাকাব্য ও পৌরাণিক সাহিত্য", icon: "🕉", world: false,
+  id: "bk-vedic", group: "bk-in", title: "Vedic, Epic & Puranic Literature", bn: "বৈদিক, মহাকাব্য ও পৌরাণিক সাহিত্য", world: false,
   intro: "বৈদিক ঋষি, উপনিষদের দার্শনিক, মহাকাব্য ও স্মৃতিশাস্ত্রের রচয়িতারা (অধিকাংশই ঐতিহ্যগতভাবে আরোপিত)। কোনো পিনে ক্লিক করুন → পরিচয় ও মূল ভাবনা → গ্রন্থের তালিকা → গ্রন্থে ক্লিক করলে সারসংক্ষেপ।",
   types: {
     rv: ["Rigvedic seers", "#e65100"],
@@ -115,7 +115,7 @@ GEO.add({
 
 /* ======================= CLASSICAL SANSKRIT, PRAKRIT & PALI ======================= */
 GEO.add({
-  id: "bk-classical", group: "bk-in", title: "Classical Sanskrit, Prakrit & Pali Literature", bn: "ধ্রুপদী সংস্কৃত, প্রাকৃত ও পালি সাহিত্য", icon: "📜", world: false,
+  id: "bk-classical", group: "bk-in", title: "Classical Sanskrit, Prakrit & Pali Literature", bn: "ধ্রুপদী সংস্কৃত, প্রাকৃত ও পালি সাহিত্য", world: false,
   intro: "ব্যাকরণ, রাষ্ট্রনীতি, নাটক-কাব্য, কথাসাহিত্য, ইতিহাস, গণিত-জ্যোতির্বিদ্যা ও আয়ুর্বেদের প্রাচীন রচয়িতা। পিনে ক্লিক করুন → লেখকের পরিচয় → গ্রন্থের তালিকা → গ্রন্থে ক্লিক করলে সারসংক্ষেপ ও মূল শব্দ।",
   types: {
     grammar: ["Grammar, lexicon & aesthetics", "#6a1b9a"],
@@ -449,7 +449,7 @@ GEO.add({
 
 /* ======================= TAMIL SANGAM & SOUTH INDIAN CLASSICS ======================= */
 GEO.add({
-  id: "bk-south", group: "bk-in", title: "Tamil Sangam & South Indian Classics", bn: "তামিল সঙ্গম ও দক্ষিণ ভারতের ধ্রুপদী সাহিত্য", icon: "🪷", world: false,
+  id: "bk-south", group: "bk-in", title: "Tamil Sangam & South Indian Classics", bn: "তামিল সঙ্গম ও দক্ষিণ ভারতের ধ্রুপদী সাহিত্য", world: false,
   intro: "সঙ্গম যুগের কবি, তামিল মহাকাব্য, আলবার-নায়নার ভক্তকবি, কন্নড়, তেলুগু ও মালয়ালম সাহিত্যের আদি রচয়িতা। পিনে ক্লিক করুন → কবির পরিচয় → গ্রন্থ → সারসংক্ষেপ।",
   types: {
     sangam: ["Sangam & post-Sangam Tamil", "#e65100"],

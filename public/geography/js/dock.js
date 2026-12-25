@@ -2,7 +2,7 @@
    Collapsed state: <html class="side-mini"> or <html class="side-hide">, stored in localStorage 'dn-side'. */
 (function () {
   var APPS = [
-    ['home', 'https://devnetra.vercel.app/', 'Devnetra — সব Apps', ''],
+    ['home', '/', 'Sentinel — সব বিষয়', ''],
     ['geo', '/geography/', 'GeoOnline Map Atlas', '/icons/geoonline.webp'],
     ['math', '/math', 'Math Champion', '/icons/math.svg'],
     ['polity', '/polity', 'Polity Master', '/icons/polity.svg'],
@@ -12,7 +12,7 @@
   var ic = function (n, s) { return window.GEO_ICON ? window.GEO_ICON.svg(n, s) : ''; };
   var side = document.getElementById('side'); if (!side) return;
   var dock = document.createElement('div'); dock.className = 'dn-dock';
-  var apps = '<div class="dn-apps" aria-label="Devnetra Study Apps">' + APPS.map(function (a) {
+  var apps = '<div class="dn-apps" aria-label="Sentinel subjects">' + APPS.map(function (a) {
     return '<a href="' + a[1] + '" title="' + a[2] + '" aria-label="' + a[2] + '"' + (a[0] === 'geo' ? ' class="on"' : '') + '>' +
       (a[3] ? '<img src="' + a[3] + '" alt="">' : ic('home', 16)) + '</a>';
   }).join('') + '</div>';

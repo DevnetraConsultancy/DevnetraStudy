@@ -1,6 +1,6 @@
 /* World — Physical geography data */
 GEO.add({
- id:'w-ranges', group:'w-phy', title:'Mountain Ranges', bn:'পর্বতশ্রেণী', icon:'⛰️', world:true,
+ id:'w-ranges', group:'w-phy', title:'Mountain Ranges', bn:'পর্বতশ্রেণী', world:true,
  intro:'নবীন ভঙ্গিল (Alps, Himalaya, Andes, Rockies) বনাম প্রাচীন ভঙ্গিল (Ural, Appalachian) ও স্তূপ পর্বত (Vosges, Black Forest) — পার্থক্য মনে রাখো। রেখাগুলো পর্বতের আনুমানিক অক্ষ।',
  types:{as:['Asia','#e4572e'],eu:['Europe','#3b82f6'],af:['Africa','#f59e0b'],na:['North America','#10b981'],sa:['South America','#8b5cf6'],oc:['Oceania / Antarctica','#ec4899']},
  lines:[
@@ -71,7 +71,7 @@ GEO.add({
 });
 
 GEO.add({
- id:'w-peaks', group:'w-phy', title:'Peaks & Volcanoes', bn:'শৃঙ্গ ও আগ্নেয়গিরি', icon:'🌋', world:true,
+ id:'w-peaks', group:'w-phy', title:'Peaks & Volcanoes', bn:'শৃঙ্গ ও আগ্নেয়গিরি', world:true,
  intro:'Seven Summits, প্রতিটি পর্বতশ্রেণীর সর্বোচ্চ শৃঙ্গ এবং খবরে আসা সক্রিয় আগ্নেয়গিরি (Pacific Ring of Fire) — এই তিন ভাগে মনে রাখো।',
  types:{top:['Highest of continent / range','#e4572e'],act:['Active volcano','#f59e0b'],oth:['Other peak / dormant volcano','#3b82f6']},
  pts:[
@@ -176,7 +176,7 @@ GEO.add({
 });
 
 GEO.add({
- id:'w-lakes', group:'w-phy', title:'Lakes', bn:'হ্রদ', icon:'🏞️', world:true,
+ id:'w-lakes', group:'w-phy', title:'Lakes', bn:'হ্রদ', world:true,
  intro:'কোন হ্রদ কোন কোন দেশকে ছুঁয়েছে এবং superlatives (বৃহত্তম, গভীরতম, উচ্চতম, নিম্নতম) — UPSC-র প্রিয় প্রশ্ন।',
  types:{as:['Asia','#e4572e'],eu:['Europe','#3b82f6'],af:['Africa','#f59e0b'],na:['North America','#10b981'],sa:['South America','#8b5cf6'],oc:['Oceania / Antarctica','#ec4899']},
  pts:[
@@ -262,7 +262,7 @@ GEO.add({
 });
 
 GEO.add({
- id:'w-falls', group:'w-phy', title:'Waterfalls', bn:'জলপ্রপাত', icon:'💦', world:true,
+ id:'w-falls', group:'w-phy', title:'Waterfalls', bn:'জলপ্রপাত', world:true,
  intro:'জলপ্রপাত + নদী + দেশ — এই তিনটে একসাথে মনে রাখো (Angel–Churun, Victoria–Zambezi, Boyoma–Congo)।',
  pts:[
   ['Angel Falls',5.968,-62.536,'Venezuela','Highest uninterrupted waterfall (979 m); Churun river (Caroni basin) from Auyan-tepui.'],
@@ -288,7 +288,7 @@ GEO.add({
 });
 
 GEO.add({
- id:'w-deserts', group:'w-phy', title:'Deserts', bn:'মরুভূমি', icon:'🏜️', world:true,
+ id:'w-deserts', group:'w-phy', title:'Deserts', bn:'মরুভূমি', world:true,
  intro:'উষ্ণ মরুভূমি মহাদেশের পশ্চিম প্রান্তে (15°–30° অক্ষাংশ) এবং পাশে শীতল স্রোত — Atacama–Humboldt, Namib–Benguela, Sahara–Canary। শীতল মরুভূমি বৃষ্টিচ্ছায় বা মহাদেশের অভ্যন্তরে।',
  types:{hot:['Hot desert','#e4572e'],cold:['Cold / temperate desert','#3b82f6'],coast:['Coastal (cold-current) desert','#10b981']},
  pts:[
@@ -338,7 +338,7 @@ GEO.add({
 });
 
 GEO.add({
- id:'w-plateaus', group:'w-phy', title:'Plateaus, Plains & Basins', bn:'মালভূমি, সমভূমি ও অববাহিকা', icon:'🗻', world:true,
+ id:'w-plateaus', group:'w-phy', title:'Plateaus, Plains & Basins', bn:'মালভূমি, সমভূমি ও অববাহিকা', world:true,
  intro:'মালভূমির ধরন মনে রাখো — পর্বতবেষ্টিত (Tibet, Altiplano), লাভা (Deccan, Columbia), পাদদেশীয় (Patagonia)। প্রাচীন shield অঞ্চল খনিজে সমৃদ্ধ।',
  types:{plat:['Plateau','#e4572e'],plain:['Plain / Basin / Depression','#10b981'],shield:['Shield / Highland','#8b5cf6']},
  pts:[
@@ -410,7 +410,7 @@ GEO.add({
 });
 
 GEO.add({
- id:'w-grass', group:'w-phy', title:'Grasslands, Forests & Biomes', bn:'তৃণভূমি, অরণ্য ও বায়োম', icon:'🌾', world:true,
+ id:'w-grass', group:'w-phy', title:'Grasslands, Forests & Biomes', bn:'তৃণভূমি, অরণ্য ও বায়োম', world:true,
  intro:'নাতিশীতোষ্ণ তৃণভূমির স্থানীয় নাম — Prairies (উ. আমেরিকা), Pampas (আর্জেন্টিনা), Steppes (ইউরেশিয়া), Veld (দ. আফ্রিকা), Downs (অস্ট্রেলিয়া), Canterbury (নিউজিল্যান্ড), Pustaz (হাঙ্গেরি)।',
  types:{temp:['Temperate grassland','#f59e0b'],trop:['Tropical grassland / savanna','#e4572e'],forest:['Forest / wetland / other biome','#10b981']},
  pts:[
@@ -454,7 +454,7 @@ GEO.add({
 });
 
 GEO.add({
- id:'w-islands', group:'w-phy', title:'Islands & Island Groups', bn:'দ্বীপ ও দ্বীপপুঞ্জ', icon:'🏝️', world:true,
+ id:'w-islands', group:'w-phy', title:'Islands & Island Groups', bn:'দ্বীপ ও দ্বীপপুঞ্জ', world:true,
  intro:'ভারত মহাসাগরের কৌশলগত দ্বীপ (Diego Garcia, Agalega, Assumption, Sabang) ও দক্ষিণ/পূর্ব চীন সাগরের বিতর্কিত দ্বীপ (Spratly, Paracel, Senkaku) বারবার খবরে আসে।',
  types:{ind:['Indian Ocean & Persian Gulf','#e4572e'],pac:['Pacific Ocean & East Asian seas','#3b82f6'],atl:['Atlantic Ocean & Caribbean','#10b981'],arc:['Arctic','#8b5cf6'],med:['Mediterranean / Black / Baltic','#f59e0b']},
  pts:[
@@ -582,7 +582,7 @@ GEO.add({
 });
 
 GEO.add({
- id:'w-penin', group:'w-phy', title:'Peninsulas, Capes & Isthmuses', bn:'উপদ্বীপ, অন্তরীপ ও যোজক', icon:'📍', world:true,
+ id:'w-penin', group:'w-phy', title:'Peninsulas, Capes & Isthmuses', bn:'উপদ্বীপ, অন্তরীপ ও যোজক', world:true,
  intro:'মহাদেশগুলোর চরম বিন্দু (northernmost/southernmost cape) ও যোজক (Panama, Suez, Kra) — ম্যাপ-ভিত্তিক প্রশ্নে আসে।',
  types:{pen:['Peninsula','#e4572e'],cape:['Cape / extreme point','#3b82f6'],isth:['Isthmus','#10b981']},
  pts:[

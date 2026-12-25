@@ -2,11 +2,11 @@
 import { useEffect, useState } from 'react';
 import { Home, Menu, PanelLeftClose, PanelLeftOpen, X } from 'lucide-react';
 
-// Shared bottom of every Devnetra Study app sidebar: app switcher + collapse toggle (Ctrl+B).
+// Shared bottom of every Sentinel app sidebar: app switcher + collapse toggle (Ctrl+B).
 // Collapsed states live on <html class="side-mini"> / <html class="side-hide"> under localStorage 'dn-side',
 // shared across Geography, Math, Polity, Reasoning and Static GK.
 export const DN_APPS = [
-  { id: 'home', href: 'https://devnetra.vercel.app/', t: 'Devnetra — সব Apps' },
+  { id: 'home', href: '/', t: 'Sentinel — সব বিষয়' },
   { id: 'geo', href: '/geography/', t: 'GeoOnline Map Atlas', icon: '/icons/geoonline.webp' },
   { id: 'math', href: '/math', t: 'Math Champion', icon: '/icons/math.svg' },
   { id: 'polity', href: '/polity', t: 'Polity Master', icon: '/icons/polity.svg' },
@@ -93,7 +93,7 @@ export default function SideDock({ current, onMobileToggle }) {
   return (
     <>
       <div className="dn-dock">
-        <div className="dn-apps" aria-label="Devnetra Study Apps">
+        <div className="dn-apps" aria-label="Sentinel subjects">
           {DN_APPS.map((a) => (
             <a key={a.id} href={a.href} title={a.t} aria-label={a.t} className={a.id === current ? 'on' : ''}>
               {a.icon ? <img src={a.icon} alt="" /> : <Home size={16} strokeWidth={1.85} aria-hidden="true" />}

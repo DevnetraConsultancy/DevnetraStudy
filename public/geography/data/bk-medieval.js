@@ -1,7 +1,7 @@
 // Books & philosophy — medieval Indian authors (1000–1750) and foreign travellers' accounts of India.
 // Sources: Wikipedia, Britannica, NCERT (Themes in Indian History II; Our Pasts II), IGNOU MHI/BHIC, Sahitya Akademi.
 GEO.add({
-  id: 'bk-medieval', group: 'bk-in', title: 'Medieval Indian Authors (1000–1750)', bn: 'মধ্যযুগীয় ভারতের লেখক ও গ্রন্থ', icon: '📜', world: false,
+  id: 'bk-medieval', group: 'bk-in', title: 'Medieval Indian Authors (1000–1750)', bn: 'মধ্যযুগীয় ভারতের লেখক ও গ্রন্থ', world: false,
   intro: 'সুলতানি ও মুঘল দরবারের ইতিহাসগ্রন্থ, সুফি সাধক, ভক্তি ও সন্ত কবি এবং আঞ্চলিক ভাষার মধ্যযুগীয় সাহিত্য। মানচিত্রে লেখকের পিনে ক্লিক করুন → জীবন ও মূল ভাবনা → গ্রন্থ তালিকা → গ্রন্থে ক্লিক করে সারসংক্ষেপ দেখুন।',
   types: {
     sultanate: ['Sultanate & Deccani court writing', '#b71c1c'],
@@ -665,7 +665,7 @@ GEO.add({
 });
 
 GEO.add({
-  id: 'bk-travellers', group: 'bk-in', title: 'Foreign Travellers to India', bn: 'ভারতে বিদেশি পর্যটক ও তাঁদের বিবরণ', icon: '🧭', world: false,
+  id: 'bk-travellers', group: 'bk-in', title: 'Foreign Travellers to India', bn: 'ভারতে বিদেশি পর্যটক ও তাঁদের বিবরণ', world: false,
   intro: 'মেগাস্থিনিস থেকে বার্নিয়ের — বিদেশি পর্যটকরা ভারতের যে স্থানগুলির বর্ণনা দিয়েছেন সেখানে পিন রাখা হয়েছে। পর্যটকের পিনে ক্লিক করুন → কোন রাজত্বকালে এসেছিলেন → গ্রন্থ ও তার মূল তথ্য দেখুন।',
   types: {
     greek: ['Greek (ancient)', '#6d4c41'],

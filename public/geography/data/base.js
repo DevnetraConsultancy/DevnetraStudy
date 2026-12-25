@@ -85,7 +85,7 @@ GEO.add({
 
 /* ======================= INDIA — STATES ======================= */
 GEO.add({
-  id: 'in-states', group: 'in-hum', title: 'States & Union Territories', bn: 'রাজ্য ও কেন্দ্রশাসিত অঞ্চল', icon: '🗺', world: false,
+  id: 'in-states', group: 'in-hum', title: 'States & Union Territories', bn: 'রাজ্য ও কেন্দ্রশাসিত অঞ্চল', world: false,
   intro: 'রাজ্যে ক্লিক করো — রাজধানী, আয়তন ও র‍্যাঙ্ক, উপকূল, আন্তর্জাতিক সীমান্ত (কিমি), প্রতিবেশী রাজ্য দেখাবে। ভারত: ৩২,৮৭,২৬৩ বর্গকিমি · স্থলসীমান্ত ১৫,১০৬.৭ কিমি (বাংলাদেশ ৪০৯৬.৭, চীন ৩৪৮৮, পাকিস্তান ৩৩২৩, নেপাল ১৭৫১, মায়ানমার ১৬৪৩, ভুটান ৬৯৯, আফগানিস্তান ১০৬) · উপকূল ১১,০৯৮.৮১ কিমি (২০২৪ পুনর্মাপ; আগে ৭৫১৬.৬)। (২৮ রাজ্য + ৮ কেন্দ্রশাসিত অঞ্চল)',
   types: { st: ['State', '#2a9d8f'], ut: ['Union Territory', '#e76f51'] },
   remote: {
@@ -208,7 +208,7 @@ GEO.add({
 
 /* ======================= WORLD — COUNTRIES ======================= */
 GEO.add({
-  id: 'w-countries', group: 'w-hum', title: 'Countries of the World', bn: 'বিশ্বের দেশ', icon: '🌍', world: true,
+  id: 'w-countries', group: 'w-hum', title: 'Countries of the World', bn: 'বিশ্বের দেশ', world: true,
   intro: 'দেশে ক্লিক করো — নাম ও অঞ্চল দেখাবে। কুইজে ফাঁকা বিশ্ব-ম্যাপে দেশ চিনতে হবে। (ভারতের সীমানা সরকারি মানচিত্র অনুযায়ী বসানো; খুব ছোট দ্বীপরাষ্ট্র বাদ)',
   types: { asia: ['Asia', '#e4572e'], europe: ['Europe', '#1565c0'], africa: ['Africa', '#f9a825'], northamerica: ['North America', '#7b2cbf'], southamerica: ['South America', '#2e7d32'], oceania: ['Oceania', '#ad1457'] },
   remote: { src: 'countries', n: 176 }

@@ -6,8 +6,10 @@ const body = Hind_Siliguri({ subsets: ['bengali', 'latin'], weight: ['400', '500
 const mono = JetBrains_Mono({ subsets: ['latin'], weight: ['500', '700'], display: 'swap', preload: false, variable: '--f-mono' });
 
 export const metadata = {
-  title: 'Devnetra Study',
-  description: 'প্রতিযোগিতামূলক পরীক্ষার জন্য বিষয়ভিত্তিক শেখার অ্যাপ।',
+  metadataBase: new URL('https://devnetra-study.pages.dev'),
+  title: 'Sentinel',
+  description: 'Geography, polity, maths, reasoning and static GK for UPSC, WBCS and SSC.',
+  icons: { icon: '/icons/sentinel.svg', apple: '/icons/sentinel-128.png' },
 };
 
 export default function RootLayout({ children }) {

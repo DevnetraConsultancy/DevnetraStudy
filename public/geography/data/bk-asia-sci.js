@@ -1,7 +1,7 @@
 // Books & philosophy — Chinese, Japanese & Islamic/Persian thinkers; science, geography & world-changing books.
 // Sources: Wikipedia, Britannica, Stanford Encyclopedia of Philosophy, IEP, NCERT/IGNOU geography (geographical thought) texts.
 GEO.add({
-  id: 'bk-east', group: 'bk-w', title: 'Chinese, Japanese & Islamic Thinkers', bn: 'চীনা, জাপানি ও ইসলামি-পারসিক চিন্তাবিদ', icon: '☯️', world: true,
+  id: 'bk-east', group: 'bk-w', title: 'Chinese, Japanese & Islamic Thinkers', bn: 'চীনা, জাপানি ও ইসলামি-পারসিক চিন্তাবিদ', world: true,
   intro: "কনফুসিয়াস-লাওৎসে থেকে ইবনে সিনা, ইবনে খালদুন, রুমি ও আধুনিক এশীয় চিন্তাবিদ — কে কোথায় কী লিখেছেন। মানচিত্রে চিন্তাবিদের পিনে ক্লিক করুন → তাঁর বইয়ের তালিকা → বইয়ে ক্লিক করে সারাংশ ও মূল ধারণা দেখুন।",
   types: {
     china: ['Classical Chinese schools (Hundred Schools)', '#c62828'],
@@ -306,7 +306,7 @@ GEO.add({
 });
 
 GEO.add({
-  id: 'bk-science', group: 'bk-w', title: 'Science & Geographical Thought', bn: 'বিজ্ঞান ও ভৌগোলিক চিন্তাধারা', icon: '🔭', world: true,
+  id: 'bk-science', group: 'bk-w', title: 'Science & Geographical Thought', bn: 'বিজ্ঞান ও ভৌগোলিক চিন্তাধারা', world: true,
   intro: "ইউক্লিড-টলেমি থেকে নিউটন, ডারউইন, আইনস্টাইন এবং হামবোল্ট, রিটার, রাটজেল, ভিদাল দ্য লা ব্লাশ, ক্রিস্টালার-সহ ভূগোলের মডেল ও পরিবেশ-চিন্তার প্রধান বই। পিনে ক্লিক করুন → লেখকের বই → সারাংশ, মডেল ও মূল শব্দ দেখুন।",
   types: {
     ancient: ['Ancient & medieval science / geography', '#8d6e63'],

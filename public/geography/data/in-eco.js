@@ -87,7 +87,7 @@ GEO.add({
 });
 
 GEO.add({
- id:'in-minerals', group:'in-eco', title:'Minerals', bn:'খনিজ সম্পদ', icon:'⛏️', world:false,
+ id:'in-minerals', group:'in-eco', title:'Minerals', bn:'খনিজ সম্পদ', world:false,
  intro:'খনিজ বেল্ট ধরে মনে রাখুন: ছোটনাগপুর–ওড়িশা (লোহা, কয়লা, বক্সাইট), মধ্য ভারত (ম্যাঙ্গানিজ, তামা), রাজস্থান (দস্তা, তামা), কর্ণাটক (সোনা, লোহা)।',
  types:{
   iron:['Iron ore','#b23a48'],coal:['Coal','#333a45'],lignite:['Lignite','#8d6e63'],bauxite:['Bauxite','#e07a1f'],
@@ -201,7 +201,7 @@ GEO.add({
 });
 
 GEO.add({
- id:'in-energy', group:'in-eco', title:'Energy: Power Plants, Oil & Refineries', bn:'শক্তি সম্পদ', icon:'⚡', world:false,
+ id:'in-energy', group:'in-eco', title:'Energy: Power Plants, Oil & Refineries', bn:'শক্তি সম্পদ', world:false,
  intro:'পারমাণবিক কেন্দ্র (৭টি চালু সাইট) মুখস্থ রাখুন; তেলক্ষেত্র = অসম, গুজরাত, মুম্বই হাই, KG বেসিন, রাজস্থান।',
  types:{
   nuclear:['Nuclear plant (operating)','#d7263d'],nucp:['Nuclear plant (planned / under construction)','#f28b82'],
@@ -300,7 +300,7 @@ GEO.add({
 });
 
 GEO.add({
- id:'in-industry', group:'in-eco', title:'Industries', bn:'শিল্প কেন্দ্র', icon:'🏭', world:false,
+ id:'in-industry', group:'in-eco', title:'Industries', bn:'শিল্প কেন্দ্র', world:false,
  intro:'শিল্পের অবস্থান = কাঁচামাল + শক্তি + বাজার + বন্দর। ইস্পাত কারখানাগুলো কোন দেশের সহযোগিতায় তৈরি, সেটাও মনে রাখুন।',
  types:{
   steel:['Iron & steel','#b23a48'],alu:['Aluminium','#e07a1f'],nonfe:['Copper / zinc smelting','#c2703d'],
@@ -483,7 +483,7 @@ GEO.add({
 });
 
 GEO.add({
- id:'in-ports', group:'in-eco', title:'Ports & Inland Waterways', bn:'বন্দর ও জলপথ', icon:'⚓', world:false,
+ id:'in-ports', group:'in-eco', title:'Ports & Inland Waterways', bn:'বন্দর ও জলপথ', world:false,
  intro:'১২টি মেজর পোর্ট (কেন্দ্রের অধীনে) + ভাধবন (অনুমোদিত ১৩তম)। পশ্চিম থেকে পূর্ব উপকূল ধরে ক্রম মনে রাখুন।',
  types:{major:['Major port','#d7263d'],minor:['Non-major / private port','#2f6fde'],inland:['Inland waterway terminal','#12a17a']},
  pts:[
@@ -536,7 +536,7 @@ GEO.add({
 });
 
 GEO.add({
- id:'in-crops', group:'in-eco', title:'Agriculture & Crops', bn:'কৃষি ও ফসল', icon:'🌾', world:false,
+ id:'in-crops', group:'in-eco', title:'Agriculture & Crops', bn:'কৃষি ও ফসল', world:false,
  intro:'প্রতিটি ফসলের জলবায়ু ও মাটি মিলিয়ে পড়ুন — চা (পাহাড়ি ঢাল, বেশি বৃষ্টি), তুলো (কালো মাটি), গম (দোআঁশ, শীতল রবি)।',
  types:{
   rice:['Rice','#12a17a'],wheat:['Wheat','#d4a017'],cotton:['Cotton','#2f6fde'],jute:['Jute','#8a6d3b'],
@@ -610,7 +610,7 @@ GEO.add({
 });
 
 GEO.add({
- id:'in-capitals', group:'in-hum', title:'States & UTs — Capitals', bn:'রাজ্য ও রাজধানী', icon:'🏛️', world:false,
+ id:'in-capitals', group:'in-hum', title:'States & UTs — Capitals', bn:'রাজ্য ও রাজধানী', world:false,
  intro:'২৮টি রাজ্য + ৮টি কেন্দ্রশাসিত অঞ্চল। চণ্ডীগড় একসঙ্গে পাঞ্জাব, হরিয়ানা ও চণ্ডীগড় UT-র রাজধানী। হাইকোর্ট অন্য শহরে হলে সেটাও খেয়াল রাখুন।',
  types:{state:['State capital','#d7263d'],ut:['Union Territory capital','#2f6fde'],alt:['Second / seasonal capital','#f2a900']},
  pts:[
@@ -768,7 +768,7 @@ GEO.add({
 });
 
 GEO.add({
- id:'in-tribes', group:'in-hum', title:'Major Tribes', bn:'প্রধান উপজাতি', icon:'🪶', world:false,
+ id:'in-tribes', group:'in-hum', title:'Major Tribes', bn:'প্রধান উপজাতি', world:false,
  intro:'উপজাতি → রাজ্য → বিশেষ বৈশিষ্ট্য। ৭৫টি PVTG-র মধ্যে গুরুত্বপূর্ণগুলো চিহ্নিত; আন্দামানের জনজাতিগুলো প্রায়ই প্রশ্নে আসে।',
  types:{pvtg:['PVTG (Particularly Vulnerable Tribal Group)','#d7263d'],st:['Other tribe / community','#2f6fde']},
  pts:[
@@ -845,7 +845,7 @@ GEO.add({
 });
 
 GEO.add({
- id:'in-strategic', group:'in-hum', title:'Space, Defence & Strategic Locations', bn:'মহাকাশ, প্রতিরক্ষা ও কৌশলগত স্থান', icon:'🚀', world:false,
+ id:'in-strategic', group:'in-hum', title:'Space, Defence & Strategic Locations', bn:'মহাকাশ, প্রতিরক্ষা ও কৌশলগত স্থান', world:false,
  intro:'সাম্প্রতিক খবরে আসা জায়গা — ISRO কেন্দ্র, নৌঘাঁটি, সীমান্তের সংবেদনশীল বিন্দু, বড় বিজ্ঞান প্রকল্প।',
  types:{space:['Space (ISRO)','#7b4fbf'],defence:['Defence / missile / bases','#d7263d'],research:['Science & research','#12a17a'],geo:['Strategic / border point','#f2a900']},
  pts:[

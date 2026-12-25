@@ -5,7 +5,7 @@
 
   /* ======================= PRINCIPAL ORGANS + SPECIALIZED AGENCIES ======================= */
   GEO.add({
-    id: 'un-core', group: G, title: 'UN — Principal Organs & Specialized Agencies', bn: 'জাতিসংঘ: প্রধান অঙ্গ ও বিশেষায়িত সংস্থা', icon: '🕊️', world: true,
+    id: 'un-core', group: G, title: 'UN — Principal Organs & Specialized Agencies', bn: 'জাতিসংঘ: প্রধান অঙ্গ ও বিশেষায়িত সংস্থা', world: true,
     intro: 'জাতিসংঘ সনদের ৬টি প্রধান অঙ্গ এবং ১৫টি বিশেষায়িত সংস্থা (Specialized Agencies) — প্রতিটি আলাদা পিনে, সদর দপ্তরের শহরে। প্রতিষ্ঠার সাল ও মূল কাজ নোটে।',
     types: { organ: ['Principal organ (UN Charter)', '#0d47a1'], spec: ['Specialized agency', '#1e88e5'] },
     pts: [
@@ -35,7 +35,7 @@
 
   /* ======================= FUNDS, PROGRAMMES, OFFICES ======================= */
   GEO.add({
-    id: 'un-funds', group: G, title: 'UN — Funds, Programmes, Offices & Institutes', bn: 'জাতিসংঘ: তহবিল, কর্মসূচি, দপ্তর ও প্রশিক্ষণ প্রতিষ্ঠান', icon: '🤝', world: true,
+    id: 'un-funds', group: G, title: 'UN — Funds, Programmes, Offices & Institutes', bn: 'জাতিসংঘ: তহবিল, কর্মসূচি, দপ্তর ও প্রশিক্ষণ প্রতিষ্ঠান', world: true,
     intro: 'UNDP, UNICEF, UNHCR, UNEP-এর মতো তহবিল ও কর্মসূচি, সচিবালয়ের দপ্তর (OHCHR, UNODC, UNOOSA) এবং গবেষণা-প্রশিক্ষণ প্রতিষ্ঠান — প্রতিটি আলাদা পিনে।',
     types: { fund: ['Fund / Programme', '#00897b'], office: ['Secretariat office / UN office', '#6d4c41'], inst: ['Research & training institute', '#8e24aa'] },
     pts: [
@@ -70,7 +70,7 @@
 
   /* ======================= RELATED ORGANISATIONS, TREATY BODIES, COURTS ======================= */
   GEO.add({
-    id: 'un-related', group: G, title: 'UN — Related Organisations, Convention Secretariats & Tribunals', bn: 'জাতিসংঘ: সম্পর্কিত সংস্থা, কনভেনশন সচিবালয় ও আদালত', icon: '⚖️', world: true,
+    id: 'un-related', group: G, title: 'UN — Related Organisations, Convention Secretariats & Tribunals', bn: 'জাতিসংঘ: সম্পর্কিত সংস্থা, কনভেনশন সচিবালয় ও আদালত', world: true,
     intro: 'IAEA, WTO, IOM-এর মতো সম্পর্কিত সংস্থা; জলবায়ু-জীববৈচিত্র্য কনভেনশনের সচিবালয়; সমুদ্র আইন ও আন্তর্জাতিক অপরাধের আদালত।',
     types: { rel: ['Related organisation', '#c62828'], conv: ['Convention secretariat / panel', '#2e7d32'], court: ['Court / tribunal', '#37474f'], fin: ['Climate & environment fund', '#f9a825'] },
     pts: [
@@ -100,7 +100,7 @@
 
   /* ======================= REGIONAL COMMISSIONS, WHO REGIONS, UN IN INDIA ======================= */
   GEO.add({
-    id: 'un-regional', group: G, title: 'UN — Regional Commissions, WHO Regions & UN in India', bn: 'জাতিসংঘ: আঞ্চলিক কমিশন, WHO আঞ্চলিক দপ্তর ও ভারতে UN', icon: '🌐', world: true,
+    id: 'un-regional', group: G, title: 'UN — Regional Commissions, WHO Regions & UN in India', bn: 'জাতিসংঘ: আঞ্চলিক কমিশন, WHO আঞ্চলিক দপ্তর ও ভারতে UN', world: true,
     intro: 'ECOSOC-এর ৫টি আঞ্চলিক কমিশন, WHO-র ৬টি আঞ্চলিক অফিস, এবং ভারতে অবস্থিত জাতিসংঘের দপ্তর ও প্রতিষ্ঠান।',
     types: { rc: ['Regional commission (ECOSOC)', '#5e35b1'], who: ['WHO regional office', '#039be5'], india: ['UN in India', '#ef6c00'] },
     pts: [
@@ -130,7 +130,7 @@
 
   /* ======================= PEACEKEEPING ======================= */
   GEO.add({
-    id: 'un-peace', group: G, title: 'UN Peacekeeping Missions', bn: 'জাতিসংঘ শান্তিরক্ষা মিশন', icon: '🪖', world: true,
+    id: 'un-peace', group: G, title: 'UN Peacekeeping Missions', bn: 'জাতিসংঘ শান্তিরক্ষা মিশন', world: true,
     intro: 'চলতি শান্তিরক্ষা মিশনের সদর দপ্তর এবং ভারতের ঐতিহাসিক ভূমিকা। ভারত সবচেয়ে বেশি সেনা পাঠানো দেশগুলির একটি; ১৯৫০ থেকে ২ লক্ষ ৯০ হাজারের বেশি সেনা পাঠিয়েছে।',
     types: { now: ['Current mission (HQ)', '#1565c0'], india: ['India in peacekeeping (history)', '#ff8f00'] },
     pts: [
@@ -155,7 +155,7 @@
 
   /* ======================= CONFERENCES & TREATIES ======================= */
   GEO.add({
-    id: 'un-conf', group: G, title: 'UN & Global Conferences, Treaties and Summits', bn: 'জাতিসংঘ ও বিশ্ব সম্মেলন, চুক্তির শহর', icon: '📜', world: true,
+    id: 'un-conf', group: G, title: 'UN & Global Conferences, Treaties and Summits', bn: 'জাতিসংঘ ও বিশ্ব সম্মেলন, চুক্তির শহর', world: true,
     intro: 'জাতিসংঘের জন্ম থেকে জলবায়ু COP পর্যন্ত — কোন শহরে কোন চুক্তি বা সম্মেলন। ভারতে আয়োজিত UN সম্মেলনগুলিও আলাদা রঙে।',
     types: { birth: ['Birth of the UN & Bretton Woods', '#0d47a1'], env: ['Environment & climate', '#2e7d32'], trade: ['Trade, disarmament & other', '#6a1b9a'], india: ['Held in India', '#ef6c00'] },
     pts: [
@@ -200,7 +200,7 @@
 
   /* ======================= UNESCO IN INDIA: CREATIVE CITIES ======================= */
   GEO.add({
-    id: 'unesco-creative', group: G, title: 'UNESCO Creative Cities of India', bn: 'ইউনেস্কো ক্রিয়েটিভ সিটি (ভারত)', icon: '🎭', world: false,
+    id: 'unesco-creative', group: G, title: 'UNESCO Creative Cities of India', bn: 'ইউনেস্কো ক্রিয়েটিভ সিটি (ভারত)', world: false,
     intro: 'UNESCO Creative Cities Network (২০০৪)-এ ভারতের শহরগুলি — কোন শহর কোন ক্ষেত্রে। (World Heritage Sites ও Intangible Heritage আলাদা পাতায় আছে।)',
     types: { craft: ['Crafts & Folk Art', '#8d6e63'], music: ['Music', '#7b1fa2'], film: ['Film', '#c62828'], food: ['Gastronomy', '#ef6c00'], lit: ['Literature', '#1565c0'] },
     pts: [

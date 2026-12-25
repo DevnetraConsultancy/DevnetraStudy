@@ -3,7 +3,7 @@
 
 /* ======================= ISLAMIC WORLD ======================= */
 GEO.add({
- id:'his-islamic', group:'his-world', title:'Islamic World: Caliphates & Empires', bn:'ইসলামি বিশ্ব: খিলাফত ও সাম্রাজ্য', icon:'🕌', world:true,
+ id:'his-islamic', group:'his-world', title:'Islamic World: Caliphates & Empires', bn:'ইসলামি বিশ্ব: খিলাফত ও সাম্রাজ্য', world:true,
  intro:'রাশিদুন → উমাইয়া (দামাস্কাস) → আব্বাসীয় (বাগদাদ) → ফাতিমীয় (কায়রো) → অটোমান (ইস্তাম্বুল) — ক্রমটা মনে রাখো; গজনি, ঘুর, কাবুল, ফারগানা থেকেই ভারতে আক্রমণ এসেছিল।',
  types:{caliph:['Caliphate capital','#2e7d32'], dyn:['Dynasty / sultanate capital','#1565c0'], holy:['Holy city / shrine','#f9a825'], battle:['Battle','#c62828']},
  pts:[
@@ -132,7 +132,7 @@ GEO.add({
 
 /* ======================= MONGOLS & TIMURIDS ======================= */
 GEO.add({
- id:'his-mongols', group:'his-world', title:'Mongols, Timurids & Central Asian Powers', bn:'মঙ্গোল, তৈমুরীয় ও মধ্য এশিয়ার শক্তি', icon:'🏹', world:true,
+ id:'his-mongols', group:'his-world', title:'Mongols, Timurids & Central Asian Powers', bn:'মঙ্গোল, তৈমুরীয় ও মধ্য এশিয়ার শক্তি', world:true,
  intro:'চেঙ্গিস খানের অভিযান (১২১৯ ওত্রার) থেকে চার খানাত — ইউয়ান, ইলখানাত, চাগতাই, গোল্ডেন হোর্ড — রাজধানী সহ মনে রাখো; বাগদাদ (১২৫৮), আইন জালুত (১২৬০) আর তৈমুরের রাজধানী সমরখন্দ ইসলামি পাতায় আছে।',
  types:{cap:['Mongol / Timurid capital','#6a1b9a'], battle:['Campaign / battle','#c62828'], sack:['City sacked / destroyed','#ef6c00']},
  pts:[
@@ -213,7 +213,7 @@ GEO.add({
 
 /* ======================= SILK ROAD & TRADE ROUTES ======================= */
 GEO.add({
- id:'his-silk', group:'his-world', title:'Silk Road & Ancient Trade Routes', bn:'রেশম পথ ও প্রাচীন বাণিজ্যপথ', icon:'🐫', world:true,
+ id:'his-silk', group:'his-world', title:'Silk Road & Ancient Trade Routes', bn:'রেশম পথ ও প্রাচীন বাণিজ্যপথ', world:true,
  intro:'স্থলপথ: চাংআন → দুনহুয়াং → তারিম অববাহিকা (কাশগর) → পামির → মার্ভ/বুখারা → মেসোপটেমিয়া → ভূমধ্যসাগর। সমুদ্রপথ: লোহিত সাগরের বেরেনিকে থেকে মৌসুমি বায়ুতে মুজিরিস — কোথায় কী জিনিস, ভারতের যোগ কী, সেটাই প্রশ্ন।',
  types:{land:['Overland Silk Road','#8d6e63'], port:['Maritime route port','#0277bd'], centre:['Trade centre / emporium','#2e7d32']},
  pts:[
@@ -330,7 +330,7 @@ GEO.add({
 
 /* ======================= GREATER INDIA ======================= */
 GEO.add({
- id:'his-greaterindia', group:'his-world', title:'Indian Cultural Influence in South-East & East Asia', bn:'দক্ষিণ-পূর্ব ও পূর্ব এশিয়ায় ভারতীয় সংস্কৃতি', icon:'🛕', world:true,
+ id:'his-greaterindia', group:'his-world', title:'Indian Cultural Influence in South-East & East Asia', bn:'দক্ষিণ-পূর্ব ও পূর্ব এশিয়ায় ভারতীয় সংস্কৃতি', world:true,
  intro:'কোন মন্দির কোন রাজবংশের, হিন্দু না বৌদ্ধ — যেমন আঙ্কোর ভাট (বিষ্ণু, সূর্যবর্মন II), বরোবুদুর (বৌদ্ধ, শৈলেন্দ্র), প্রম্বানন (শিব) — এটাই প্রিলিমসের প্রিয় প্রশ্ন।',
  types:{hindu:['Hindu temple site','#e65100'], bud:['Buddhist site','#f9a825'], cap:['Kingdom capital / royal inscription','#6a1b9a']},
  pts:[
@@ -426,7 +426,7 @@ GEO.add({
 
 /* ======================= SPREAD OF BUDDHISM & TRAVELLERS ======================= */
 GEO.add({
- id:'his-buddhism', group:'his-world', title:'Spread of Buddhism & Foreign Travellers', bn:'বৌদ্ধধর্মের প্রসার ও বিদেশি পর্যটক', icon:'☸', world:true,
+ id:'his-buddhism', group:'his-world', title:'Spread of Buddhism & Foreign Travellers', bn:'বৌদ্ধধর্মের প্রসার ও বিদেশি পর্যটক', world:true,
  intro:'পর্যটক → কোন শাসকের সময় ভারতে এসেছিলেন — এই জোড়াটা মুখস্থ রাখো (ফা-হিয়েন: চন্দ্রগুপ্ত II, হিউয়েন সাং: হর্ষ, ইবন বতুতা: মুহম্মদ বিন তুঘলক, পায়েস: কৃষ্ণদেব রায়)। পিন বসানো পর্যটকের নিজের শহরে।',
  types:{bud:['Buddhist centre abroad','#f9a825'], trav:['Foreign traveller (home city)','#1565c0']},
  pts:[
@@ -519,7 +519,7 @@ GEO.add({
 
 /* ======================= WORLD HISTORY LANDMARKS ======================= */
 GEO.add({
- id:'his-worldhist', group:'his-world', title:'World History Landmarks', bn:'বিশ্ব ইতিহাসের গুরুত্বপূর্ণ স্থান', icon:'🌍', world:true,
+ id:'his-worldhist', group:'his-world', title:'World History Landmarks', bn:'বিশ্ব ইতিহাসের গুরুত্বপূর্ণ স্থান', world:true,
  intro:'GS-I বিশ্ব ইতিহাস: আমেরিকান ও ফরাসি বিপ্লব, দুই বিশ্বযুদ্ধ, উপনিবেশ ও চুক্তি, ঠান্ডা যুদ্ধ, জোটনিরপেক্ষ আন্দোলন — প্রতিটি ঘটনার সাল আর স্থান জোড়া করে পড়ো।',
  types:{anc:['Ancient civilisation','#8d6e63'], war:['Revolution / war','#c62828'], treaty:['Treaty / conference / colonial','#1565c0']},
  pts:[

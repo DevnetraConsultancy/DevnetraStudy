@@ -2,7 +2,7 @@
 // Marathas/Sikhs/regional states, Bhakti–Sufi centres, medieval battles. Coordinates checked against Wikipedia/Wikidata.
 
 GEO.add({
- id:'his-earlymed', group:'his-med', title:'Early Medieval Kingdoms (c. 650–1200)', bn:'আদি-মধ্যযুগের রাজ্য', icon:'👑', world:false,
+ id:'his-earlymed', group:'his-med', title:'Early Medieval Kingdoms (c. 650–1200)', bn:'আদি-মধ্যযুগের রাজ্য', world:false,
  intro:'ত্রিপাক্ষিক সংগ্রাম (পাল–প্রতিহার–রাষ্ট্রকূট) কনৌজ ঘিরে; দক্ষিণে চোল-চালুক্য-হোয়সল, উত্তরে রাজপুত — রাজবংশ ↔ রাজধানী ↔ মন্দির জোড়া মনে রাখো।',
  types:{tri:['Tripartite powers (Pala, Pratihara, Rashtrakuta)','#c62828'], south:['Southern dynasties (Chola, Chalukya, Pallava, Pandya, Hoysala, Kakatiya, Yadava, Ganga, Chera)','#1565c0'], raj:['Rajput kingdoms (Chauhan, Paramara, Chandela, Solanki, Kalachuri, Gahadavala)','#ef6c00'], east:['East, North-East & Kashmir','#2e7d32']},
  pts:[
@@ -145,7 +145,7 @@ GEO.add({
 });
 
 GEO.add({
- id:'his-sultanate', group:'his-med', title:'Delhi Sultanate & Regional Sultanates', bn:'দিল্লি সুলতানি ও আঞ্চলিক সুলতানি', icon:'🕌', world:false,
+ id:'his-sultanate', group:'his-med', title:'Delhi Sultanate & Regional Sultanates', bn:'দিল্লি সুলতানি ও আঞ্চলিক সুলতানি', world:false,
  intro:'দিল্লির শহরগুলোর ক্রম (কিলা রাই পিথোরা → সিরি → তুঘলকাবাদ → জাহানপনাহ → ফিরোজাবাদ), প্রাদেশিক সুলতানি আর বাহমনি ভেঙে পাঁচ দাক্ষিণাত্য সুলতানি — প্রিলিমসের প্রিয় প্রশ্ন।',
  types:{delhi:['Delhi Sultanate & Sur sites','#6a1b9a'], prov:['Provincial sultanates','#00838f'], deccan:['Bahmani & Deccan sultanates','#2e7d32'], battle:['Battle','#c62828']},
  pts:[
@@ -243,7 +243,7 @@ GEO.add({
 });
 
 GEO.add({
- id:'his-vijayanagara', group:'his-med', title:'Vijayanagara & South Indian States (1336–1700)', bn:'বিজয়নগর ও দক্ষিণের রাজ্য', icon:'🐘', world:false,
+ id:'his-vijayanagara', group:'his-med', title:'Vijayanagara & South Indian States (1336–1700)', bn:'বিজয়নগর ও দক্ষিণের রাজ্য', world:false,
  intro:'হাম্পি → পেনুকোন্ডা → চন্দ্রগিরি → ভেলোর: তালিকোটার (১৫৬৫) পর রাজধানী দক্ষিণে সরল; রায়চুর দোয়াবের লড়াই আর নায়ক রাজ্যগুলোর উত্থান মানচিত্রে দেখো।',
  types:{cap:['Vijayanagara capital / seat','#c62828'], battle:['Battle / captured fort','#6d4c41'], nayak:['Nayaka & successor states','#1565c0'], port:['Temple, matha & port','#2e7d32']},
  pts:[
@@ -320,7 +320,7 @@ GEO.add({
 });
 
 GEO.add({
- id:'his-mughal', group:'his-med', title:'Mughal Empire (1526–1757)', bn:'মুঘল সাম্রাজ্য', icon:'🏰', world:false,
+ id:'his-mughal', group:'his-med', title:'Mughal Empire (1526–1757)', bn:'মুঘল সাম্রাজ্য', world:false,
  intro:'যুদ্ধ (পানিপথ → খানুয়া → ঘাঘরা → চৌসা → কনৌজ), রাজধানী (আগ্রা, ফতেপুর সিক্রি, লাহোর, শাহজাহানাবাদ) আর আকবরের সুবা-রাজধানী একসঙ্গে দেখো।',
  types:{cap:['Capital city','#c62828'], battle:['Battle','#6d4c41'], subah:['Subah capital / province','#1565c0'], mon:['Monument site','#8e24aa']},
  pts:[
@@ -439,7 +439,7 @@ GEO.add({
 });
 
 GEO.add({
- id:'his-maratha', group:'his-med', title:'Marathas, Sikhs & 18th-century Regional States', bn:'মারাঠা, শিখ ও অষ্টাদশ শতকের আঞ্চলিক রাজ্য', icon:'🚩', world:false,
+ id:'his-maratha', group:'his-med', title:'Marathas, Sikhs & 18th-century Regional States', bn:'মারাঠা, শিখ ও অষ্টাদশ শতকের আঞ্চলিক রাজ্য', world:false,
  intro:'শিবাজির দুর্গ, পেশোয়া যুগের যুদ্ধ, খালসা ও বান্দা বাহাদুর, আর অওধ-হায়দরাবাদ-বাংলা-মাইসোরের উত্তরসূরি রাজ্য — মুঘল পতনের মানচিত্র।',
  types:{mar:['Maratha seat / fort','#ef6c00'], sikh:['Sikh','#1565c0'], reg:['Regional state','#2e7d32'], battle:['Battle / treaty','#c62828']},
  pts:[
@@ -573,7 +573,7 @@ GEO.add({
 });
 
 GEO.add({
- id:'his-bhakti', group:'his-med', title:'Bhakti & Sufi Centres', bn:'ভক্তি ও সুফি কেন্দ্র', icon:'🪔', world:false,
+ id:'his-bhakti', group:'his-med', title:'Bhakti & Sufi Centres', bn:'ভক্তি ও সুফি কেন্দ্র', world:false,
  intro:'সন্ত ↔ জন্মস্থান/সমাধি ↔ দর্শন (অদ্বৈত, বিশিষ্টাদ্বৈত, দ্বৈত) ↔ সুফি সিলসিলা (চিশতি, সুহরাওয়ার্দি, নকশবন্দি, ফিরদৌসি, ঋষি) — জোড়া মিলিয়ে পড়ো।',
  types:{north:['Bhakti — North & East','#ef6c00'], south:['Bhakti — South & Deccan (Alvar, Nayanar, Acharya, Varkari, Lingayat)','#c62828'], sufi:['Sufi dargah','#2e7d32'], sikh:['Sikh Guru sites','#1565c0']},
  pts:[
@@ -707,7 +707,7 @@ GEO.add({
 });
 
 GEO.add({
- id:'his-medbattles', group:'his-med', title:'Medieval Battles & Invasions (c. 712–1761)', bn:'মধ্যযুগের যুদ্ধ ও আক্রমণ', icon:'⚔', world:false,
+ id:'his-medbattles', group:'his-med', title:'Medieval Battles & Invasions (c. 712–1761)', bn:'মধ্যযুগের যুদ্ধ ও আক্রমণ', world:false,
  intro:'আরব (৭১২) → গজনি → ঘুরি → মোঙ্গল → তৈমুর; সঙ্গে খলজির রাজপুত ও দাক্ষিণাত্য অভিযান। তরাইন-তালিকোটা সুলতানি পৃষ্ঠায়, পানিপথ-খানুয়া মুঘল পৃষ্ঠায়, মারাঠা যুদ্ধ মারাঠা পৃষ্ঠায়।',
  types:{inv:['Arab, Turk, Mongol & Timurid invasions','#6d4c41'], raj:['Sultanate vs Rajput','#c62828'], mug:['Mughal era','#1565c0'], dec:['Deccan & South','#2e7d32']},
  pts:[

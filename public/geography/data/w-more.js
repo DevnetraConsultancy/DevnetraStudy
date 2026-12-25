@@ -2,7 +2,7 @@
 
 /* ======================= LOCAL WINDS ======================= */
 GEO.add({
- id:'w-winds', group:'w-phy', title:'Local Winds & Storms', bn:'স্থানীয় বায়ু ও ঝড়', icon:'🌬', world:true,
+ id:'w-winds', group:'w-phy', title:'Local Winds & Storms', bn:'স্থানীয় বায়ু ও ঝড়', world:true,
  intro:'প্রতিটা স্থানীয় বায়ু কোন দেশে/অঞ্চলে বয়, গরম না ঠান্ডা — এটাই প্রিলিমসে সরাসরি আসে। পিনটা সেই বায়ুর প্রধান অঞ্চলে বসানো।',
  types:{hot:['Hot / dry','#e4572e'], cold:['Cold','#1565c0'], other:['Rain-bearing / other','#2e7d32'], storm:['Tropical cyclone names','#7b2cbf']},
  pts:[
@@ -54,7 +54,7 @@ GEO.add({
 
 /* ======================= BIODIVERSITY HOTSPOTS ======================= */
 GEO.add({
- id:'w-hotspots', group:'w-phy', title:'Biodiversity Hotspots', bn:'জীববৈচিত্র্য হটস্পট', icon:'🦜', world:true,
+ id:'w-hotspots', group:'w-phy', title:'Biodiversity Hotspots', bn:'জীববৈচিত্র্য হটস্পট', world:true,
  intro:'Conservation International-এর ৩৬টি হটস্পট (Norman Myers-এর ধারণা: ≥১,৫০০ এন্ডেমিক উদ্ভিদ ও ≥৭০% আবাস নষ্ট)। ভারতে ৪টি: হিমালয়, ইন্দো-বার্মা, পশ্চিমঘাট–শ্রীলঙ্কা, সুন্দাল্যান্ড (নিকোবর)।',
  types:{afr:['Africa','#f9a825'], asia:['Asia–Pacific','#e4572e'], eur:['Europe & Central Asia','#1565c0'], nam:['North & Central America','#7b2cbf'], sam:['South America','#2e7d32']},
  pts:[
@@ -99,7 +99,7 @@ GEO.add({
 
 /* ======================= CLIMATE TYPES & RECORDS ======================= */
 GEO.add({
- id:'w-climate', group:'w-phy', title:'Climate Types & Weather Records', bn:'জলবায়ু অঞ্চল ও রেকর্ড', icon:'🌡', world:true,
+ id:'w-climate', group:'w-phy', title:'Climate Types & Weather Records', bn:'জলবায়ু অঞ্চল ও রেকর্ড', world:true,
  intro:'প্রতিটি জলবায়ু অঞ্চলের একটি আদর্শ শহর, আর পৃথিবীর উষ্ণতম, শীতলতম, শুষ্কতম, আর্দ্রতম, ঝোড়োতম জায়গা।',
  types:{koppen:['Climate type exemplar','#2a9d8f'], record:['Extreme / record','#d1495b']},
  pts:[
@@ -143,7 +143,7 @@ GEO.add({
 
 /* ======================= PLATE TECTONICS ======================= */
 GEO.add({
- id:'w-plates', group:'w-phy', title:'Plate Tectonics, Hotspots & Rifts', bn:'পাত সংস্থান ও আগ্নেয় অঞ্চল', icon:'🌐', world:true,
+ id:'w-plates', group:'w-phy', title:'Plate Tectonics, Hotspots & Rifts', bn:'পাত সংস্থান ও আগ্নেয় অঞ্চল', world:true,
  intro:'কোথায় পাত সরে যাচ্ছে (রিফট), কোথায় পাশাপাশি ঘষছে (ট্রান্সফর্ম ফল্ট), কোথায় একটা পাত অন্যটার নিচে ঢুকছে (রিং অব ফায়ার) — আর মাঝখানের হটস্পট।',
  types:{hot:['Hotspot / flood basalt','#e4572e'], rift:['Rift & divergent','#1565c0'], fault:['Transform fault','#00897b'], arc:['Subduction arc (Ring of Fire etc.)','#7b2cbf'], conv:['Continental collision','#f9a825']},
  pts:[
@@ -189,7 +189,7 @@ GEO.add({
 
 /* ======================= WORLD TRIBES ======================= */
 GEO.add({
- id:'w-tribes', group:'w-hum', title:'Tribes & Indigenous Peoples of the World', bn:'বিশ্বের উপজাতি', icon:'🪶', world:true,
+ id:'w-tribes', group:'w-hum', title:'Tribes & Indigenous Peoples of the World', bn:'বিশ্বের উপজাতি', world:true,
  intro:'কোন উপজাতি কোথায় থাকে, কী জীবিকা (পশুপালন, শিকার, যাযাবর) — ম্যাচিং প্রশ্নে বারবার আসে।',
  types:{afr:['Africa','#f9a825'], asia:['Asia','#e4572e'], arc:['Arctic & Europe','#1565c0'], amer:['Americas','#2e7d32'], oce:['Oceania','#ad1457']},
  pts:[
@@ -241,7 +241,7 @@ GEO.add({
 
 /* ======================= EPITHETS ======================= */
 GEO.add({
- id:'w-epithets', group:'w-hum', title:'Geographical Nicknames (Epithets)', bn:'ভৌগোলিক উপনাম', icon:'🏷', world:true,
+ id:'w-epithets', group:'w-hum', title:'Geographical Nicknames (Epithets)', bn:'ভৌগোলিক উপনাম', world:true,
  intro:'"Land of the Rising Sun" কোনটা? — এই ধরনের উপনাম SSC, রাজ্য PSC ও GK-তে খুব আসে। কুইজে নাম দেখে জায়গাটা চেনো।',
  types:{world:['World','#1565c0'], india:['India','#e4572e']},
  pts:[
@@ -323,7 +323,7 @@ GEO.add({
 
 /* ======================= INTERNATIONAL ORGANISATIONS ======================= */
 GEO.add({
- id:'w-orgs', group:'w-hum', title:'International Organisations — HQs', bn:'আন্তর্জাতিক সংস্থার সদর দপ্তর', icon:'🏛', world:true,
+ id:'w-orgs', group:'w-hum', title:'International Organisations — HQs', bn:'আন্তর্জাতিক সংস্থার সদর দপ্তর', world:true,
  intro:'কোন সংস্থার সদর দপ্তর কোন শহরে — প্রিলিমস ও SSC-র প্রিয় প্রশ্ন। এক শহরে অনেক সংস্থা থাকলে এক পিনে একসঙ্গে রাখা হয়েছে।',
  types:{un:['UN system','#1565c0'], reg:['Regional / intergovernmental','#e4572e'], oth:['Other (NGO, financial, sports, science)','#2e7d32']},
  pts:[
@@ -420,7 +420,7 @@ GEO.add({
 
 /* ======================= PORTS & SPACE CENTRES ======================= */
 GEO.add({
- id:'w-ports', group:'w-hum', title:'World Ports & Space Centres', bn:'বিশ্বের বন্দর ও মহাকাশ কেন্দ্র', icon:'🚀', world:true,
+ id:'w-ports', group:'w-hum', title:'World Ports & Space Centres', bn:'বিশ্বের বন্দর ও মহাকাশ কেন্দ্র', world:true,
  intro:'বিশ্বের প্রধান সমুদ্রবন্দর এবং রকেট উৎক্ষেপণ কেন্দ্র। নিরক্ষরেখার কাছে উৎক্ষেপণ কেন্দ্র (কৌরু) কেন সুবিধাজনক — তাও মনে রেখো।',
  types:{sea:['Seaport','#1565c0'], space:['Space centre','#e4572e']},
  pts:[
@@ -485,7 +485,7 @@ GEO.add({
 
 /* ======================= WORLD AGRICULTURE ======================= */
 GEO.add({
- id:'w-agri', group:'w-hum', title:'World Agriculture & Crop Belts', bn:'বিশ্বের কৃষি অঞ্চল', icon:'🌾', world:true,
+ id:'w-agri', group:'w-hum', title:'World Agriculture & Crop Belts', bn:'বিশ্বের কৃষি অঞ্চল', world:true,
  intro:'কোন ফসলের প্রধান অঞ্চল কোথায়, কোন দেশ শীর্ষে — বিশ্ব-ভূগোলের অর্থনৈতিক অংশ। পিনটা অঞ্চলের একটা প্রতিনিধি বিন্দু।',
  types:{cereal:['Cereals','#f9a825'], plant:['Plantation & beverage','#2e7d32'], fibre:['Fibre, oilseed & other','#7b2cbf'], live:['Livestock & dairy','#ad1457']},
  pts:[

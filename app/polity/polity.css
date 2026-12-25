@@ -301,7 +301,7 @@
   .pl-toc, .pl-pn, .chead .btn, .fold-all { display: none !important; }
 }
 
-/* ===== Devnetra Study Unified Overrides (Polity) ===== */
+/* ===== Sentinel Unified Overrides (Polity) ===== */
 .pol {
   --side-bg: #161d33;
   --side-mute: #94a3c8;
