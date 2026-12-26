@@ -1,4 +1,4 @@
-// Static GK places (from devnetra.vercel.app/static-gk) that were not yet on the atlas:
+// Static GK places (from devnetra.in/sentinel/static-gk) that were not yet on the atlas:
 // new themed pages + extra pins appended to existing pages. Rows: [name, lat, lng, place, note, type].
 (function () {
   function extend(id, rows) { var p = GEO.byId[id]; if (p) rows.forEach(function (r) { p.pts.push(r); }); }

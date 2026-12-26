@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="origin">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://devnetra.in/sentinel">
+<title>Sentinel has moved</title>
+<script>
+// Forwards to the same page on devnetra.in and takes the reader's saved progress along (see public/move.html).
+(function () {
+  var saved = {}, path = location.pathname.replace(/^\/sentinel(?=\/|$)/, '') || '/';
+  try { for (var i = 0; i < localStorage.length; i++) { var k = localStorage.key(i); saved[k] = localStorage.getItem(k); } } catch (e) {}
+  location.replace('https://devnetra.in/sentinel/move#' + encodeURIComponent(JSON.stringify({ path: path, hash: location.hash, saved: saved })));
+})();
+</script>
+</head>
+<body><p>Sentinel has moved to <a href="https://devnetra.in/sentinel">devnetra.in/sentinel</a>.</p></body>
+</html>

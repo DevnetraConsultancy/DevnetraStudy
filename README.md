@@ -10,16 +10,16 @@
 
 <br>
 
-<a href="https://devnetra-study.pages.dev/"><img src="docs/button.svg" alt="Open Sentinel" height="48"></a>
+<a href="https://devnetra.in/sentinel"><img src="docs/button.svg" alt="Open Sentinel" height="48"></a>
 
-[![Live](https://img.shields.io/badge/live-devnetra--study.pages.dev-0f766e?style=flat-square)](https://devnetra-study.pages.dev/)
+[![Live](https://img.shields.io/badge/live-devnetra.in%2Fsentinel-0f766e?style=flat-square)](https://devnetra.in/sentinel)
 ![subjects](https://img.shields.io/badge/subjects-5-0f766e?style=flat-square)
 ![language](https://img.shields.io/badge/language-Bengali%20and%20English-0f766e?style=flat-square)
 ![sign-in](https://img.shields.io/badge/sign--in-not%20needed-0f766e?style=flat-square)
 ![Next.js](https://img.shields.io/badge/Next.js-static-000?style=flat-square&logo=nextdotjs&logoColor=white)
 [![Stars](https://img.shields.io/github/stars/DevnetraConsultancy/DevnetraStudy?style=flat-square&color=c9a24b)](https://github.com/DevnetraConsultancy/DevnetraStudy/stargazers)
 
-[**Open**](https://devnetra-study.pages.dev/) &nbsp;·&nbsp;
+[**Open**](https://devnetra.in/sentinel) &nbsp;·&nbsp;
 [Subjects](#subjects) &nbsp;·&nbsp;
 [Gallery](#gallery) &nbsp;·&nbsp;
 [Privacy](#privacy) &nbsp;·&nbsp;
@@ -61,11 +61,11 @@ Each chapter shows how much you have cleared, so you know what is left.
 
 | | Subject | What is inside |
 | --- | --- | --- |
-| <img src="docs/logos/geoonline.png" width="28" height="28" alt=""> | [**GeoOnline**](https://devnetra-study.pages.dev/geography/) | 234 chapters of maps: Indian and world geography, international relations, history, art and culture |
-| <img src="docs/logos/polity.png" width="28" height="28" alt=""> | [**Polity Master**](https://devnetra-study.pages.dev/polity) | 78 chapters and 1,606 questions, with notes, articles, landmark cases and flashcards |
-| <img src="docs/logos/math.png" width="28" height="28" alt=""> | [**Math Champion**](https://devnetra-study.pages.dev/math) | 45 chapters and 1,104 question types, with lessons, formulas and calculators |
-| <img src="docs/logos/reasoning.png" width="28" height="28" alt=""> | [**Reasoning Master**](https://devnetra-study.pages.dev/reasoning) | 38 chapters and 590 question types, verbal and non-verbal |
-| <img src="docs/logos/sgk.png" width="28" height="28" alt=""> | [**Static GK**](https://devnetra-study.pages.dev/static-gk) | 2,851 facts in 88 topics, with lists, flashcards and quizzes |
+| <img src="docs/logos/geoonline.png" width="28" height="28" alt=""> | [**GeoOnline**](https://devnetra.in/sentinel/geography/) | 234 chapters of maps: Indian and world geography, international relations, history, art and culture |
+| <img src="docs/logos/polity.png" width="28" height="28" alt=""> | [**Polity Master**](https://devnetra.in/sentinel/polity) | 78 chapters and 1,606 questions, with notes, articles, landmark cases and flashcards |
+| <img src="docs/logos/math.png" width="28" height="28" alt=""> | [**Math Champion**](https://devnetra.in/sentinel/math) | 45 chapters and 1,104 question types, with lessons, formulas and calculators |
+| <img src="docs/logos/reasoning.png" width="28" height="28" alt=""> | [**Reasoning Master**](https://devnetra.in/sentinel/reasoning) | 38 chapters and 590 question types, verbal and non-verbal |
+| <img src="docs/logos/sgk.png" width="28" height="28" alt=""> | [**Static GK**](https://devnetra.in/sentinel/static-gk) | 2,851 facts in 88 topics, with lists, flashcards and quizzes |
 
 ## Gallery
 
@@ -116,7 +116,7 @@ There is no account and no sign-in. Your progress is saved in your own browser.
 
 ## For Developers
 
-A static Next.js site, hosted on Cloudflare Pages.
+A static Next.js site, served at devnetra.in/sentinel.
 
 ```sh
 npm install
@@ -125,12 +125,12 @@ npm run build       # static output in out/
 
 | Subject | Route |
 | --- | --- |
-| Home, English and Bengali | `/` |
-| GeoOnline | `/geography/` |
-| Math Champion | `/math` |
-| Polity Master | `/polity` |
-| Reasoning Master | `/reasoning` |
-| Static GK | `/static-gk` |
+| Home, English and Bengali | `/sentinel` |
+| GeoOnline | `/sentinel/geography/` |
+| Math Champion | `/sentinel/math` |
+| Polity Master | `/sentinel/polity` |
+| Reasoning Master | `/sentinel/reasoning` |
+| Static GK | `/sentinel/static-gk` |
 
 ## About
 
@@ -145,7 +145,7 @@ npm run build       # static output in out/
     <td valign="middle">
       <strong>Devnetra Consultancy</strong> designs and builds thoughtful, privacy-first software.<br>
       Sentinel answers a simple question: why should exam preparation be spread over ten websites?<br><br>
-      <picture><source media="(prefers-color-scheme: dark)" srcset="docs/icons/dark/mail.svg"><img src="docs/icons/light/mail.svg" width="16" height="16" align="absmiddle" alt=""></picture> <a href="mailto:devnetraconsultancy@gmail.com">devnetraconsultancy@gmail.com</a> · support, feedback and partnerships
+      <a href="https://devnetra.in/connect?product=Sentinel"><img src="docs/connect.svg" alt="Connect With Us" height="52"></a>
     </td>
   </tr>
 </table>
@@ -199,7 +199,7 @@ npm run build       # static output in out/
 </tr>
 </table>
 
-See them all at [devnetra.vercel.app](https://devnetra.vercel.app).
+See them all at [devnetra.in/products](https://devnetra.in/products).
 
 <div align="center">
 
