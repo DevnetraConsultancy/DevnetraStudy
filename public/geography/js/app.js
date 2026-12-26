@@ -12,13 +12,14 @@ var I = window.GEO_I18N, _ = I.t, num = I.num, fact = I.fact, EN = GEO.EN || { i
 var ic = function (n, s) { return window.GEO_ICON ? window.GEO_ICON.svg(n, s || 18) : ''; };
 var T = function (p) { return I.lang() === 'bn' && p.bn ? p.bn : p.title; };
 var nm = function (it) { return I.name(it.n); };
+var ABC = {}, byNm = function (a, b) { var l = I.lang(); return (ABC[l] = ABC[l] || new Intl.Collator(l)).compare(nm(a), nm(b)); };
 var tyName = function (s) { return I.lang() === 'bn' ? (BNT[s] || num(s)) : s; };
 var introOf = function (p) { return I.lang() === 'bn' ? p.intro || '' : EN.intro[p.id] || p.introEn || ''; };
 function srcPage(it) { var id = it.p && it.p._srcMap && it.p._srcMap[it.n]; return id && GEO.byId[id] || null; }
 function noteOf(it) {   // the note in the chosen language; mixed chapters also name the chapter it comes from
   var d = String(it.d || ''), sp = srcPage(it), m = sp && d.match(/^([\s\S]*?) — \[[^\]]*\]$/);
   if (m) d = m[1];
-  if (I.lang() === 'en' && it.p) d = EN.note[(sp || it.p).id + '|' + it.n] || d;
+  d = I.lang() === 'en' ? it.p && EN.note[(sp || it.p).id + '|' + it.n] || d : fact(d);
   return sp ? (d ? d + ' ' : '') + '(' + T(sp) + ')' : d;
 }
 
@@ -966,18 +967,18 @@ function riverDetailHtml(it) {
   if (!it || !it.rn || !isRiverPage(cur)) return '';
   var rn = it.rn, B = riverBasin(it);
   var roleLabel = rn.role === 'main' ? _('Main river', 'মূল নদী') :
-    rn.role === 'head' ? _('Headstream of ' + rn.parent, rn.parent + '-এর উৎসধারা') :
-    rn.role === 'dist' ? _('Distributary of ' + rn.parent, rn.parent + '-এর শাখানদী') :
-    rn.bank === 'L' ? _('Left-bank tributary of ' + rn.parent, rn.parent + '-এর বাম তীরের উপনদী') :
-    rn.bank === 'R' ? _('Right-bank tributary of ' + rn.parent, rn.parent + '-এর ডান তীরের উপনদী') : _('Tributary of ' + rn.parent, rn.parent + '-এর উপনদী');
+    rn.role === 'head' ? _('Headstream of ' + rn.parent, I.name(rn.parent) + '-এর উৎসধারা') :
+    rn.role === 'dist' ? _('Distributary of ' + rn.parent, I.name(rn.parent) + '-এর শাখানদী') :
+    rn.bank === 'L' ? _('Left-bank tributary of ' + rn.parent, I.name(rn.parent) + '-এর বাম তীরের উপনদী') :
+    rn.bank === 'R' ? _('Right-bank tributary of ' + rn.parent, I.name(rn.parent) + '-এর ডান তীরের উপনদী') : _('Tributary of ' + rn.parent, I.name(rn.parent) + '-এর উপনদী');
   var roleColor = rn.role === 'main' ? RV_COL.main : rn.role === 'head' ? RV_COL.head : rn.role === 'dist' ? RV_COL.D : (rn.bank === 'L' ? RV_COL.L : RV_COL.R);
   var h = '<div class="rv-net"><p class="rv-role"><i style="background:' + roleColor + '"></i>' + esc(roleLabel) + '</p>';
-  if (rn.src && rn.mouth) h += '<dl class="rv-ends"><div><dt>' + _('Source', 'উৎস') + '</dt><dd>' + esc(rn.src[2]) + '</dd></div><div><dt>' + _('Mouth', 'মোহনা') + '</dt><dd>' + esc(rn.mouth[2]) + '</dd></div></dl>';
+  if (rn.src && rn.mouth) h += '<dl class="rv-ends"><div><dt>' + _('Source', 'উৎস') + '</dt><dd>' + esc(I.name(rn.src[2])) + '</dd></div><div><dt>' + _('Mouth', 'মোহনা') + '</dt><dd>' + esc(I.name(rn.mouth[2])) + '</dd></div></dl>';
   var pills = function (title, color, list, extraNames) {
     if (!list.length && (!extraNames || !extraNames.length)) return '';
     return '<div class="rv-grp"><h4><i style="background:' + color + '"></i>' + title + '</h4><p>' +
-      list.map(function (x) { return '<button type="button" data-act="rjump" data-i="' + x.i + '">' + esc(x.n) + '</button>'; }).join('') +
-      (extraNames || []).map(function (nm) { return '<span>' + esc(nm) + '</span>'; }).join('') + '</p></div>';
+      list.map(function (x) { return '<button type="button" data-act="rjump" data-i="' + x.i + '">' + esc(nm(x)) + '</button>'; }).join('') +
+      (extraNames || []).map(function (x) { return '<span>' + esc(I.name(x)) + '</span>'; }).join('') + '</p></div>';
   };
   var oth = rn.other || {};
   h += pills(_('Headstreams', 'উৎসধারা'), RV_COL.head, B.heads, oth.H);
@@ -1276,7 +1277,7 @@ function extHtml() {
   var i = extIndex(), en = I.lang() === 'en';
   return '<div class="ext">' + E.map(function (e, k) {
     var lab = en ? EN.ext[cur.id + '|' + e.y] || e.label : num(e.label);
-    return '<button type="button" data-act="ext" data-i="' + k + '" aria-pressed="' + (k === i) + '"><span>' + esc(lab) + '</span><small>' + e.parts.map(function (x) { return '<i style="background:' + x[1] + '"></i>' + esc(x[0]); }).join(' ') + '</small></button>';
+    return '<button type="button" data-act="ext" data-i="' + k + '" aria-pressed="' + (k === i) + '"><span>' + esc(lab) + '</span><small>' + e.parts.map(function (x) { return '<i style="background:' + x[1] + '"></i>' + esc(I.name(x[0])); }).join(' ') + '</small></button>';
   }).join('') + '<button type="button" data-act="ext" data-i="-1" aria-pressed="' + (i < 0) + '"><span>' + _('None', 'কোনোটা নয়') + '</span></button><p class="src">' + _('Approximate extents from historical-basemaps (GPL-3.0). Check with the NCERT atlas before an exam.', 'আনুমানিক এলাকা, historical-basemaps (GPL-3.0) থেকে। পরীক্ষার আগে NCERT অ্যাটলাস মিলিয়ে নিও।') + '</p></div>';
 }
 /* ---------------- study ---------------- */
@@ -1296,7 +1297,7 @@ function loadMedia() {
 }
 function tourList() {
   if (!cur || !cur.items) return [];
-  return cur.items.filter(visible).sort(function (a, b) { return a.n.localeCompare(b.n); });
+  return cur.items.filter(visible).sort(byNm);
 }
 function tourStep(dir) {
   if (mode !== 'study' || !cur || !cur.items) return;
@@ -1313,22 +1314,22 @@ function detailHtml(it, open) {
   var h = '<article class="dcard" id="dcard"><div class="dtop"><button type="button" class="back" data-act="dclose">' + ic('chevronLeft', 18) + _('All places', 'সব জায়গা') + '</button>' +
     (tList.length > 1 && tIdx >= 0 ? '<span class="dpos">' + num(tIdx + 1) + ' / ' + num(tList.length) + '</span><button type="button" class="icb" data-act="tourprev" aria-label="' + _('Previous place', 'আগের জায়গা') + '" title="' + _('Previous place', 'আগের জায়গা') + ' (←)">' + ic('arrowLeft', 18) + '</button><button type="button" class="icb" data-act="tournext" aria-label="' + _('Next place', 'পরের জায়গা') + '" title="' + _('Next place', 'পরের জায়গা') + ' (→)">' + ic('arrowRight', 18) + '</button>' : '') + '</div>' +
     '<h2>' + esc(nm(it)) + (cleared ? learnedMark() : '') + '</h2>' +
-    '<p class="dmeta">' + [D.era, D.place || fact(it.s)].filter(Boolean).map(esc).join(', ') + (ty ? '<span class="dty"><i style="background:' + colorOf(it) + '"></i>' + esc(ty) + '</span>' : '') + '</p>';
+    '<p class="dmeta">' + [fact(D.era), fact(D.place || it.s)].filter(Boolean).map(esc).join(', ') + (ty ? '<span class="dty"><i style="background:' + colorOf(it) + '"></i>' + esc(ty) + '</span>' : '') + '</p>';
   if (M && M[1]) {
     var capTxt = M[2] ? esc(String(M[2]).replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#39;/g, "'")) : '';
-    h += '<figure class="dimg"><img src="assets/img/' + esc(M[1]) + '" alt="' + esc(it.n) + '" loading="lazy" onerror="this.parentNode.remove()">' + (capTxt ? '<figcaption>' + (M[3] ? '<a href="https://commons.wikimedia.org/wiki/File:' + encodeURIComponent(M[3]) + '" target="_blank" rel="noopener">' + capTxt + '</a>' : capTxt) + ' (resized)</figcaption>' : '') + '</figure>';
+    h += '<figure class="dimg"><img src="assets/img/' + esc(M[1]) + '" alt="' + esc(nm(it)) + '" loading="lazy" onerror="this.parentNode.remove()">' + (capTxt ? '<figcaption>' + (M[3] ? '<a href="https://commons.wikimedia.org/wiki/File:' + encodeURIComponent(M[3]) + '" target="_blank" rel="noopener">' + capTxt + '</a>' : capTxt) + ' (resized)</figcaption>' : '') + '</figure>';
   }
   var nt = noteOf(it);
   if (nt) h += '<p class="dnote">' + esc(nt) + '</p>';
   h += riverDetailHtml(it);
-  if (D.old) h += '<h3>' + _('Other names', 'অন্য নাম') + '</h3><p>' + esc(D.old) + '</p>';
-  if (D.idea) h += '<h3>' + _('Core idea', 'মূল ভাবনা') + '</h3><p>' + esc(D.idea) + '</p>';
-  if (D.more) h += '<p>' + esc(D.more) + '</p>';
+  if (D.old) h += '<h3>' + _('Other names', 'অন্য নাম') + '</h3><p>' + esc(fact(D.old)) + '</p>';
+  if (D.idea) h += '<h3>' + _('Core idea', 'মূল ভাবনা') + '</h3><p>' + esc(fact(D.idea)) + '</p>';
+  if (D.more) h += '<p>' + esc(fact(D.more)) + '</p>';
   if (it.x) h += factsHtml(it);
   if (D.books && D.books.length) {
     h += '<h3>' + _('Books and works', 'বই ও রচনা') + '</h3><div class="books">' + D.books.map(function (b, i) {
-      return '<details class="book"' + (open === i ? ' open' : '') + ' data-b="' + i + '"><summary><b>' + esc(b.t) + '</b><span>' + [b.y, b.lang].filter(Boolean).map(esc).join(', ') + '</span></summary>' +
-        (b.sum ? '<p>' + esc(b.sum) + '</p>' : '') + (b.key ? '<p class="bkey">' + esc(b.key) + '</p>' : '') + '</details>';
+      return '<details class="book"' + (open === i ? ' open' : '') + ' data-b="' + i + '"><summary><b>' + esc(fact(b.t)) + '</b><span>' + [b.y, b.lang].filter(Boolean).map(fact).map(esc).join(', ') + '</span></summary>' +
+        (b.sum ? '<p>' + esc(fact(b.sum)) + '</p>' : '') + (b.key ? '<p class="bkey">' + esc(fact(b.key)) + '</p>' : '') + '</details>';
     }).join('') + '</div>';
   }
   if (M && M[0]) h += '<a class="dwiki" href="https://en.wikipedia.org/wiki/' + encodeURIComponent(M[0].replace(/ /g, '_')) + '" target="_blank" rel="noopener">Wikipedia: ' + esc(M[0]) + ic('arrowUpRight', 15) + '</a>';
@@ -1374,7 +1375,7 @@ function select(it, fly) {
   if (!isPhone() && document.documentElement.classList.contains('side-hide')) {   // with the panel open, the card already says this
     var D = it.dt, extra = '';
     if (D && D.books && D.books.length) extra = '<div class="pbooks">' + D.books.map(function (b, i) { return '<a href="#" data-pb="' + i + '">' + esc(b.t) + (b.y ? ' <em>' + esc(b.y) + '</em>' : '') + '</a>'; }).join('') + '</div>';
-    L.popup({ offset: [0, -6], autoPan: !fly, maxWidth: 280 }).setLatLng(it.a).setContent('<b>' + esc(nm(it)) + '</b><small>' + esc([D && D.era, fact(it.s)].filter(Boolean).join(', ')) + '</small>' + extra).openOn(map);
+    L.popup({ offset: [0, -6], autoPan: !fly, maxWidth: 280 }).setLatLng(it.a).setContent('<b>' + esc(nm(it)) + '</b><small>' + esc([D && fact(D.era), fact(it.s)].filter(Boolean).join(', ')) + '</small>' + extra).openOn(map);
   } else { map.closePopup(); if (isPhone() && sheet !== 'half') setSheet('half'); }
   showDetail(it);
   if (fly) focusOn(it, true);
@@ -1391,10 +1392,10 @@ function itemStatOf(it, statAll) {
 function fillList(q) {
   var Lst = $('#list'); if (!Lst) return; q = (q || '').toLowerCase();
   var statAll = store.get('stat', {});
-  var its = cur.items.filter(visible).filter(function (it) { return !q || (it.n + ' ' + nm(it) + ' ' + it.s + ' ' + it.d + ' ' + noteOf(it) + (it.dt ? ' ' + (it.dt.old || '') + ' ' + (it.dt.books || []).map(function (b) { return b.t; }).join(' ') : '')).toLowerCase().indexOf(q) >= 0; }).sort(function (a, b) { return a.n.localeCompare(b.n); });
+  var its = cur.items.filter(visible).filter(function (it) { return !q || (it.n + ' ' + nm(it) + ' ' + it.s + ' ' + fact(it.s) + ' ' + it.d + ' ' + noteOf(it) + (it.dt ? ' ' + (it.dt.old || '') + ' ' + (fact(it.dt.old) || '') + ' ' + (it.dt.books || []).map(function (b) { return b.t + ' ' + fact(b.t); }).join(' ') : '')).toLowerCase().indexOf(q) >= 0; }).sort(byNm);
   Lst.innerHTML = its.map(function (it) {
     var ok = isSyllabusItem(cur, it) && isItemCleared(itemStatOf(it, statAll));
-    return '<button type="button" class="row' + (it === sel ? ' on' : '') + '" data-act="sel" data-i="' + it.i + '"><i style="background:' + colorOf(it) + '"></i><span><b>' + esc(nm(it)) + '</b><small>' + esc([it.dt && it.dt.era, fact(it.s)].filter(Boolean).join(', ')) + '</small></span>' + (ok ? learnedMark() : '') + '</button>';
+    return '<button type="button" class="row' + (it === sel ? ' on' : '') + '" data-act="sel" data-i="' + it.i + '"><i style="background:' + colorOf(it) + '"></i><span><b>' + esc(nm(it)) + '</b><small>' + esc([it.dt && fact(it.dt.era), fact(it.s)].filter(Boolean).join(', ')) + '</small></span>' + (ok ? learnedMark() : '') + '</button>';
   }).join('') || '<p class="empty">' + _('No place matches.', 'এমন কোনো জায়গা নেই।') + '</p>';
 }
 function learnedMark() { return '<span class="ck" role="img" aria-label="' + _('Learned', 'শেখা হয়েছে') + '" title="' + _('Learned', 'শেখা হয়েছে') + '">' + ic('check', 16) + '</span>'; }
@@ -1538,12 +1539,12 @@ function autoChapterRecords(p) {
     var unit = m === 'pop' ? '' : (M.unit === '%' ? '%' : M.unit === '/km²' ? ' /km²' : '');
     var ranked = Object.keys(CE.states).filter(function (k) { return CE.states[k][m] != null; })
       .sort(function (a, b) { return CE.states[b][m] - CE.states[a][m]; });
-    var nmOf = function (k) { return (p.remote.info && p.remote.info[k] && p.remote.info[k][0]) || k; };
+    var val = function (v) { return num(fmt(v)) + (unit === ' /km²' ? _(' /km²', ' প্রতি বর্গকিমি') : unit); };
+    var nmOf = function (k) { return I.name((p.remote.info && p.remote.info[k] && p.remote.info[k][0]) || k) + ' (' + val(CE.states[k][m]) + ')'; };
     if (ranked.length) {
-      var hi = ranked[0], lo = ranked[ranked.length - 1];
-      recs.push(['Highest in India', nmOf(hi) + ' (' + fmt(CE.states[hi][m]) + unit + ')', 'Top 3: ' + ranked.slice(0, 3).map(function (k) { return nmOf(k) + ' (' + fmt(CE.states[k][m]) + unit + ')'; }).join(' · ')]);
-      recs.push(['Lowest in India', nmOf(lo) + ' (' + fmt(CE.states[lo][m]) + unit + ')', 'Bottom 3: ' + ranked.slice(-3).reverse().map(function (k) { return nmOf(k) + ' (' + fmt(CE.states[k][m]) + unit + ')'; }).join(' · ')]);
-      recs.push(['All-India Average (Census 2011)', fmt(CE.india[m]) + unit, M.label + ' — ' + ranked.length + ' States & UTs ranked.']);
+      recs.push([_('Highest in India', 'ভারতে সর্বোচ্চ'), nmOf(ranked[0]), _('Top 3: ', 'প্রথম ৩: ') + ranked.slice(0, 3).map(nmOf).join(' · ')]);
+      recs.push([_('Lowest in India', 'ভারতে সর্বনিম্ন'), nmOf(ranked[ranked.length - 1]), _('Bottom 3: ', 'শেষ ৩: ') + ranked.slice(-3).reverse().map(nmOf).join(' · ')]);
+      recs.push([_('All-India Average (Census 2011)', 'সর্বভারতীয় মান (জনগণনা ২০১১)'), val(CE.india[m]), _(M.label + ' — ' + ranked.length + ' States & UTs ranked.', T(p) + ', ' + num(ranked.length) + 'টি রাজ্য ও কেন্দ্রশাসিত অঞ্চলের ক্রম।')]);
     }
     return recs;
   }
@@ -1552,22 +1553,24 @@ function autoChapterRecords(p) {
   if (p.remote && p.remote.src === 'grouping' && GEO.GROUPINGS && GEO.GROUPINGS[p.remote.g]) {
     var GR = GEO.GROUPINGS[p.remote.g];
     var mem = GR.members || [], obs = GR.observers || [], part = GR.partners || [], app = GR.applicants || [];
-    var indRole = mem.indexOf('India') >= 0 ? 'Full Member' : obs.indexOf('India') >= 0 ? 'Observer' : part.indexOf('India') >= 0 ? 'Dialogue / Partner' : app.indexOf('India') >= 0 ? 'Applicant' : 'Not a Member';
-    recs.push(['Total Members', mem.length + ' Member Countries', (obs.length ? obs.length + ' Observers' : '') + (part.length ? (obs.length ? ' · ' : '') + part.length + ' Partners' : '') + (app.length ? ' · ' + app.length + ' Applicants' : '') || 'Official full members shown on map.']);
-    recs.push(['India\'s Status', indRole, (GR.notes && GR.notes.India) || 'Check India\'s strategic engagement in this grouping.']);
-    if (obs.length) recs.push(['Observers (' + obs.length + ')', obs.slice(0, 6).join(', ') + (obs.length > 6 ? '…' : ''), 'Observer countries/states.']);
-    if (part.length) recs.push(['Partners (' + part.length + ')', part.slice(0, 6).join(', ') + (part.length > 6 ? '…' : ''), 'Dialogue / partner states.']);
+    var has = function (l) { return l.indexOf('India') >= 0; }, some = function (l) { return l.slice(0, 6).map(I.name).join(', ') + (l.length > 6 ? '…' : ''); };
+    var indRole = has(mem) ? _('Full Member', 'পূর্ণ সদস্য') : has(obs) ? _('Observer', 'পর্যবেক্ষক') : has(part) ? _('Dialogue / Partner', 'অংশীদার') : has(app) ? _('Applicant', 'আবেদনকারী') : _('Not a Member', 'সদস্য নয়');
+    recs.push([_('Total Members', 'মোট সদস্য'), _(mem.length + ' Member Countries', num(mem.length) + 'টি সদস্য দেশ'),
+      [obs.length && _(obs.length + ' Observers', num(obs.length) + ' পর্যবেক্ষক'), part.length && _(part.length + ' Partners', num(part.length) + ' অংশীদার'), app.length && _(app.length + ' Applicants', num(app.length) + ' আবেদনকারী')].filter(Boolean).join(' · ') || _('Official full members shown on map.', 'মানচিত্রে আনুষ্ঠানিক পূর্ণ সদস্যদের দেখানো হয়েছে।')]);
+    recs.push([_('India\'s Status', 'ভারতের অবস্থান'), indRole, fact(GR.notes && GR.notes.India) || '']);
+    if (obs.length) recs.push([_('Observers (' + obs.length + ')', 'পর্যবেক্ষক (' + num(obs.length) + ')'), some(obs), _('Observer countries/states.', 'পর্যবেক্ষক দেশ।')]);
+    if (part.length) recs.push([_('Partners (' + part.length + ')', 'অংশীদার (' + num(part.length) + ')'), some(part), _('Dialogue / partner states.', 'সংলাপ/অংশীদার দেশ।')]);
     return recs;
   }
 
   // 3. Smart Superlative & High-Yield Extractor for every chapter
   var BUCKETS = [
-    ['Largest / Longest', /\b(largest|longest|biggest|widest|vastest)\b/i],
-    ['Smallest / Shortest / Lowest', /\b(smallest|shortest|lowest|driest|tiniest)\b/i],
-    ['Highest / Tallest / Deepest', /\b(highest|tallest|deepest|wettest)\b/i],
-    ['Man-Made / Artificial', /\b(man-made|manmade|artificial|canal|barrage|reservoir|dam|dockyard|constructed|built by)\b/i],
-    ['Oldest / First / Only', /\b(oldest|earliest|first|1st|only\s+(?:active|floating|natural|riverine|mixed|country|state|indian|site|lake|national))\b/i],
-    ['UNESCO / Ramsar / Special Record', /\b(unesco|ramsar|world heritage|montreux|gi tag|biosphere|capital of|sorrow of|niagara|ruhr|granar)\b/i]
+    [_('Largest / Longest', 'বৃহত্তম / দীর্ঘতম'), /\b(largest|longest|biggest|widest|vastest)\b/i],
+    [_('Smallest / Shortest / Lowest', 'ক্ষুদ্রতম / হ্রস্বতম / নিম্নতম'), /\b(smallest|shortest|lowest|driest|tiniest)\b/i],
+    [_('Highest / Tallest / Deepest', 'উচ্চতম / গভীরতম'), /\b(highest|tallest|deepest|wettest)\b/i],
+    [_('Man-Made / Artificial', 'মানুষের তৈরি'), /\b(man-made|manmade|artificial|canal|barrage|reservoir|dam|dockyard|constructed|built by)\b/i],
+    [_('Oldest / First / Only', 'প্রাচীনতম / প্রথম / একমাত্র'), /\b(oldest|earliest|first|1st|only\s+(?:active|floating|natural|riverine|mixed|country|state|indian|site|lake|national))\b/i],
+    [_('UNESCO / Ramsar / Special Record', 'ইউনেস্কো / রামসার / বিশেষ রেকর্ড'), /\b(unesco|ramsar|world heritage|montreux|gi tag|biosphere|capital of|sorrow of|niagara|ruhr|granar)\b/i]
   ];
   var used = {};
   BUCKETS.forEach(function (bk) {
@@ -1581,9 +1584,9 @@ function autoChapterRecords(p) {
     if (hits.length) {
       var first = hits[0];
       var sub = hits.length > 1
-        ? hits.map(function (x) { return x.n + (x.d ? ' — ' + x.d.slice(0, 95) + (x.d.length > 95 ? '…' : '') : ''); }).join(' | ')
-        : (first.d || first.s || '');
-      recs.push([bk[0], hits.map(function (x) { return x.n; }).slice(0, 3).join(' · '), sub]);
+        ? hits.map(function (x) { var d = I.lang() === 'bn' ? noteOf(x) : x.d; return nm(x) + (d ? ' — ' + d.slice(0, 95) + (d.length > 95 ? '…' : '') : ''); }).join(' | ')
+        : ((I.lang() === 'bn' ? noteOf(first) : first.d) || fact(first.s) || '');
+      recs.push([bk[0], hits.map(nm).slice(0, 3).join(' · '), sub]);
     }
   });
   return recs;
@@ -1615,14 +1618,14 @@ function itemExtraSummary(it, p) {
   var parts = [], nt = noteOf(it);
   if (it.rn) {
     var rn = it.rn;
-    if (rn.src && rn.mouth) parts.push(_('From ', 'উৎস ') + rn.src[2] + _(' to ', ', মোহনা ') + rn.mouth[2] + '.');
-    if (rn.parent) parts.push((rn.role === 'dist' ? _('Distributary of ' + rn.parent, rn.parent + '-এর শাখানদী') : rn.role === 'head' ? _('Headstream of ' + rn.parent, rn.parent + '-এর উৎসধারা') : rn.bank === 'L' ? _('Left-bank tributary of ' + rn.parent, rn.parent + '-এর বাম তীরের উপনদী') : rn.bank === 'R' ? _('Right-bank tributary of ' + rn.parent, rn.parent + '-এর ডান তীরের উপনদী') : _('Tributary of ' + rn.parent, rn.parent + '-এর উপনদী')) + '.');
+    if (rn.src && rn.mouth) parts.push(_('From ', 'উৎস ') + I.name(rn.src[2]) + _(' to ', ', মোহনা ') + I.name(rn.mouth[2]) + _('.', '।'));
+    if (rn.parent) parts.push((rn.role === 'dist' ? _('Distributary of ' + rn.parent, I.name(rn.parent) + '-এর শাখানদী') : rn.role === 'head' ? _('Headstream of ' + rn.parent, I.name(rn.parent) + '-এর উৎসধারা') : rn.bank === 'L' ? _('Left-bank tributary of ' + rn.parent, I.name(rn.parent) + '-এর বাম তীরের উপনদী') : rn.bank === 'R' ? _('Right-bank tributary of ' + rn.parent, I.name(rn.parent) + '-এর ডান তীরের উপনদী') : _('Tributary of ' + rn.parent, I.name(rn.parent) + '-এর উপনদী')) + '.');
   }
   if (nt) parts.push(nt);
   if (it.dt) {
-    if (it.dt.old) parts.push(_('Other names: ', 'অন্য নাম: ') + it.dt.old);
-    if (it.dt.idea) parts.push(_('Core idea: ', 'মূল ভাবনা: ') + it.dt.idea);
-    if (it.dt.books && it.dt.books.length) parts.push(_('Works: ', 'রচনা: ') + it.dt.books.map(function (b) { return b.t + (b.y ? ' (' + b.y + ')' : ''); }).join(', '));
+    if (it.dt.old) parts.push(_('Other names: ', 'অন্য নাম: ') + fact(it.dt.old));
+    if (it.dt.idea) parts.push(_('Core idea: ', 'মূল ভাবনা: ') + fact(it.dt.idea));
+    if (it.dt.books && it.dt.books.length) parts.push(_('Works: ', 'রচনা: ') + it.dt.books.map(function (b) { return fact(b.t) + (b.y ? ' (' + fact(b.y) + ')' : ''); }).join(', '));
   }
   if (it.x && it.x.length) parts.push(it.x.slice(0, 4).map(fact).join('; '));
   return parts.join(' ');
@@ -1637,22 +1640,22 @@ function buildInfoHtml(p) {
     '<button type="button" class="icb" data-ix="close" aria-label="' + _('Close', 'বন্ধ করো') + '">' + ic('x', 22) + '</button></header><div class="im-body" id="infoBody">';
   if (intro) h += '<p class="im-intro">' + esc(intro) + '</p>';
   if (records.length) h += '<section class="im-sec"><h3>' + _('Records and key facts', 'রেকর্ড ও দরকারি তথ্য') + '</h3><dl class="im-rec">' + records.map(function (r) {
-    return '<div class="im-card"><dt>' + esc(r[0]) + '</dt><dd><b>' + esc(r[1]) + '</b>' + (r[2] ? '<p>' + esc(r[2]) + '</p>' : '') + '</dd></div>'; }).join('') + '</dl></section>';
+    return '<div class="im-card"><dt>' + esc(fact(r[0])) + '</dt><dd><b>' + esc(fact(r[1])) + '</b>' + (r[2] ? '<p>' + esc(fact(r[2])) + '</p>' : '') + '</dd></div>'; }).join('') + '</dl></section>';
   (cap && cap.tables || []).forEach(function (tb) {
-    h += '<section class="im-sec"><h3>' + esc(tb.title) + '</h3><div class="im-tw" tabindex="0"><table class="im-tbl"><thead><tr>' + tb.head.map(function (x) { return '<th scope="col">' + esc(x) + '</th>'; }).join('') +
-      '</tr></thead><tbody>' + tb.rows.map(function (row) { return '<tr>' + row.map(function (c, ci) { return ci === 0 ? '<th scope="row">' + esc(c) + '</th>' : '<td>' + esc(c) + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table></div></section>';
+    h += '<section class="im-sec"><h3>' + esc(fact(tb.title)) + '</h3><div class="im-tw" tabindex="0"><table class="im-tbl"><thead><tr>' + tb.head.map(function (x) { return '<th scope="col">' + esc(fact(x)) + '</th>'; }).join('') +
+      '</tr></thead><tbody>' + tb.rows.map(function (row) { return '<tr>' + row.map(function (c, ci) { return ci === 0 ? '<th scope="row">' + esc(fact(c)) + '</th>' : '<td>' + esc(fact(c)) + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table></div></section>';
   });
-  if (cap && cap.traps && cap.traps.length) h += '<section class="im-sec"><h3>' + _('Easy to get wrong', 'যেখানে ভুল হয়') + '</h3><ul class="im-traps">' + cap.traps.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul></section>';
+  if (cap && cap.traps && cap.traps.length) h += '<section class="im-sec"><h3>' + _('Easy to get wrong', 'যেখানে ভুল হয়') + '</h3><ul class="im-traps">' + cap.traps.map(function (t) { return '<li>' + esc(fact(t)) + '</li>'; }).join('') + '</ul></section>';
   h += chapterDistributionHtml(p);
   if (items.length) {
     var sorted = items.slice().sort(function (a, b) {
       var ta = p.types && p.types[a.t] ? p.types[a.t][0] : '', tb = p.types && p.types[b.t] ? p.types[b.t][0] : '';
-      return ta.localeCompare(tb) || a.n.localeCompare(b.n);
+      return ta.localeCompare(tb) || byNm(a, b);
     });
     h += '<section class="im-sec"><h3>' + _('Every place in this chapter', 'এই অধ্যায়ের সব জায়গা') + '</h3><div class="im-tw" tabindex="0"><table class="im-tbl im-all" id="infoTbl"><thead><tr><th scope="col">' + _('Name', 'নাম') + '</th>' +
       (p.types ? '<th scope="col">' + _('Type', 'ধরন') + '</th>' : '') + '<th scope="col">' + _('Where', 'কোথায়') + '</th><th scope="col">' + _('Notes', 'টীকা') + '</th></tr></thead><tbody>' +
       sorted.map(function (it) {
-        var cat = p.types && p.types[it.t] ? tyName(p.types[it.t][0]) : '', loc = [it.dt && it.dt.era, fact(it.s)].filter(Boolean).join(', '), note = itemExtraSummary(it, p);
+        var cat = p.types && p.types[it.t] ? tyName(p.types[it.t][0]) : '', loc = [it.dt && fact(it.dt.era), fact(it.s)].filter(Boolean).join(', '), note = itemExtraSummary(it, p);
         return '<tr data-itxt="' + esc((it.n + ' ' + nm(it) + ' ' + cat + ' ' + loc + ' ' + note).toLowerCase()) + '"><th scope="row"><button type="button" class="im-jump" data-ij="' + it.i + '">' + esc(nm(it)) + '</button></th>' +
           (p.types ? '<td>' + esc(cat) + '</td>' : '') + '<td>' + esc(loc) + '</td><td>' + esc(note) + '</td></tr>';
       }).join('') + '</tbody></table></div></section>';
@@ -2182,7 +2185,11 @@ function setHead() {
   if (!cur) return;
   $('#ptitle').textContent = T(cur);
 }
+var bnFailed = false;
 function go() {
+  if (location.hash.replace(/^#\/?/, '') && !I.ready() && !bnFailed) {   // a chapter in Bengali waits for its Bengali text; if that cannot load, it opens in English
+    I.load(function (ok) { bnFailed = !ok; if (ok) keepBn(); go(); }); return;
+  }
   closePops(); closeInfoModal();
   var wasHome = document.body.classList.contains('home');
   var m = location.hash.replace(/^#\/?/, '').split('/'), id = m[0], wantQuiz = m[1] === 'quiz', want = m[1] === 'at' ? decodeURIComponent(m[2] || '') : '';
@@ -2389,7 +2396,24 @@ document.getElementById('map').addEventListener('click', function (e) {
 });
 $('#gq').addEventListener('input', function (e) { var h = searchHtml(e.target.value), b = $('#gres'); b.innerHTML = h; b.classList.toggle('on', !!h); });
 $('#gres').addEventListener('click', function (e) { if (e.target.closest('a')) setDrawer(false); });
-document.querySelectorAll('[data-setlang]').forEach(function (b) { b.addEventListener('click', function () { if (I.lang() !== b.dataset.setlang) { I.set(b.dataset.setlang); refreshLang(); } }); });
+document.querySelectorAll('[data-setlang]').forEach(function (b) { b.addEventListener('click', function () { if (I.lang() !== b.dataset.setlang) { I.set(b.dataset.setlang); bnFailed = false; if (I.ready()) refreshLang(); else I.load(function (ok) { bnFailed = !ok; if (ok) keepBn(); refreshLang(); }); } }); });
+function keepBn() {   // the Bengali text joins the offline copy of the app only for people who use it
+  if (!window.caches) return;
+  swReady.then(function (r) { return r && caches.keys(); }).then(function (ks) {
+    (ks || []).filter(function (k) { return k.indexOf('geo-app-') === 0; }).forEach(function (k) {
+      caches.open(k).then(function (c) { I.files.forEach(function (f) { c.match(f).then(function (hit) { if (!hit) c.add(f).catch(function () {}); }); }); });
+    });
+  }).catch(function () {});
+}
+function keepFirst() {   // map files read before the service worker took over join the offline copy too
+  if (!window.caches || !window.performance || !performance.getEntriesByType || !navigator.serviceWorker || navigator.serviceWorker.controller) return;
+  swReady.then(function (r) { return r && caches.keys(); }).then(function (ks) {
+    var fs = performance.getEntriesByType('resource').map(function (e) { return e.name; }).filter(function (u) { return u.indexOf(location.origin) === 0 && /\/data\/geo\//.test(u); });
+    (ks || []).filter(function (k) { return k.indexOf('geo-app-') === 0; }).forEach(function (k) {
+      caches.open(k).then(function (c) { fs.forEach(function (f) { c.match(f).then(function (hit) { if (!hit) c.add(f).catch(function () {}); }); }); });
+    });
+  }).catch(function () {});
+}
 function refreshLang() {   // redraw every visible string without losing the place, the filters or a running quiz
   I.apply(); setHead(); buildNav(); syncPanelBtn(); syncSfx(); setSheet(sheet); mapLabels(); closePops(); closeInfoModal();
   if (window.GEO_DOTS) window.GEO_DOTS.lang();
@@ -2408,6 +2432,8 @@ if (window.GEO_ICON && window.GEO_ICON.init) window.GEO_ICON.init(GEO.pages);
 initMap(); initPops(); initInfoUI(); initSheet(); syncPanelBtn(); syncSfx();
 if (window.GEO_DOTS) window.GEO_DOTS.init({ isRiver: isRiverPage, statePos: LPOS, short: SHORT, load: loadRemote, title: T, name: I.name, t: _ });
 window.addEventListener('hashchange', go);
-window.GEOAPP = { map: function () { return map; }, load: loadRemote, cur: function () { return cur; }, Q: function () { return Q; }, sel: function () { return sel; } };
+window.GEOAPP = { detail: detailHtml, info: buildInfoHtml, note: noteOf, map: function () { return map; }, load: loadRemote, cur: function () { return cur; }, Q: function () { return Q; }, sel: function () { return sel; } };
+if (I.lang() === 'bn') I.load(function (ok) { if (ok) keepBn(); });
+keepFirst();
 go();
 })();

@@ -7,7 +7,7 @@
   } catch (e) {}
   document.documentElement.lang = lang;
 
-  // Reference names drawn on the map and listed in the region filter. Item names are never translated: saved progress is keyed by them.
+  // Reference names drawn on the map and listed in the region filter. Item names stay English in the data, because saved progress is keyed by them; only what is shown is translated.
   var BN = {
     // states and union territories
     'Andaman & Nicobar Islands': 'আন্দামান ও নিকোবর', 'Andaman & Nicobar Is.': 'আন্দামান ও নিকোবর', 'Andhra Pradesh': 'অন্ধ্রপ্রদেশ', 'Arunachal Pradesh': 'অরুণাচল প্রদেশ', 'Assam': 'অসম', 'Bihar': 'বিহার', 'Chandigarh': 'চণ্ডীগড়', 'Chhattisgarh': 'ছত্তিশগড়',
@@ -51,17 +51,76 @@
     [/^Member$/, 'সদস্য'], [/^Observer$/, 'পর্যবেক্ষক'], [/^Partner \/ dialogue partner/, 'অংশীদার'], [/^Applicant \/ invited/, 'আবেদনকারী / আমন্ত্রিত']
   ];
   var bnDigits = function (s) { return String(s).replace(/[0-9]/g, function (d) { return '০১২৩৪৫৬৭৮৯'[+d]; }); };
+  // Bengali for the study data (names, regions, notes). It is large, so it loads only when Bengali is chosen; keys are hashes of the English text.
+  var FILES = ['data/bn/names.js', 'data/bn/facts.js'], D = {}, state = 0, waiting = [], memo = {};
+  function hash(t) {
+    var a = 0xdeadbeef, b = 0x41c6ce57;
+    for (var i = 0; i < t.length; i++) { var c = t.charCodeAt(i); a = Math.imul(a ^ c, 2654435761); b = Math.imul(b ^ c, 1597334677); }
+    a = Math.imul(a ^ (a >>> 16), 2246822507) ^ Math.imul(b ^ (b >>> 13), 3266489909);
+    b = Math.imul(b ^ (b >>> 16), 2246822507) ^ Math.imul(a ^ (a >>> 13), 3266489909);
+    return (4294967296 * (2097151 & b) + (a >>> 0)).toString(36);
+  }
+  function find(t) { return Object.prototype.hasOwnProperty.call(BN, t) ? BN[t] : D[hash(t)] || ''; }
+  function list(t, sep) { return t.split(sep).map(function (x) { return piece(x.trim()); }).join(sep); }
+  // Text the app joins together from known parts: "Capital: …", "China (3,488 km), Bhutan", "x · y".
+  var JOIN = [
+    [/^Capital: (.*)$/, function (m) { return 'রাজধানী: ' + piece(m[1]); }],
+    [/^Area: (.*) — rank (\d+) among (\d+) (UTs|states)$/, function (m) { return 'আয়তন: ' + bnDigits(m[1].replace('km²', 'বর্গকিমি')) + ', ' + bnDigits(m[3]) + 'টি ' + (m[4] === 'UTs' ? 'কেন্দ্রশাসিত অঞ্চলের' : 'রাজ্যের') + ' মধ্যে স্থান ' + bnDigits(m[2]); }],
+    [/^Coastline: (.*) km \(2024 re-measurement\)$/, function (m) { return 'উপকূলরেখা: ' + bnDigits(m[1]) + ' কিমি (২০২৪ সালের পুনর্মাপ)'; }],
+    [/^Borders: (.*)$/, function (m) { return 'আন্তর্জাতিক সীমান্ত: ' + list(m[1], ', '); }],
+    [/^Neighbouring states\/UTs \((\d+)\): (.*)$/, function (m) { return 'প্রতিবেশী রাজ্য/কেন্দ্রশাসিত অঞ্চল (' + bnDigits(m[1]) + '): ' + list(m[2], ', '); }],
+    [/^Land neighbours \((\d+)\): (.*)$/, function (m) { return 'স্থলসীমার প্রতিবেশী (' + bnDigits(m[1]) + '): ' + list(m[2], ', '); }],
+    [/^Reference lines: (.*)$/, function (m) { return 'রেখা: ' + list(m[1], ' · '); }],
+    [/^Tropic of Cancer passes$/, function () { return 'কর্কটক্রান্তি রেখা গেছে'; }],
+    [/^82\.5°E Standard Meridian passes$/, function () { return '৮২.৫° পূর্ব প্রমাণ মধ্যরেখা গেছে'; }],
+    [/^State symbols — (.*)$/, function (m) { return 'রাজ্যের প্রতীক — ' + list(m[1], ' · '); }],
+    [/^(Animal|Bird|Flower|Tree): (.*)$/, function (m) { return { Animal: 'পশু', Bird: 'পাখি', Flower: 'ফুল', Tree: 'গাছ' }[m[1]] + ': ' + piece(m[2]); }],
+    [/^Under: (.*)$/, function (m) { return 'অধীন: ' + piece(m[1]); }],
+    [/^small state \(dot\)$/, function () { return 'ছোট রাষ্ট্র (বিন্দু)'; }],
+    [/^Pop\. ~([\d.]+) million$/, function (m) { return 'জনসংখ্যা ~' + (m[1] >= 10 ? bnDigits((+m[1] / 10).toFixed(m[1] < 1000 ? 1 : 0)) + ' কোটি' : bnDigits(String(Math.round(m[1] * 10))) + ' লক্ষ'); }],
+    [/^(Population|Population density|Sex ratio|Child sex ratio|Literacy rate|Urban population|Decadal growth 2001–11|Scheduled Tribe population|Scheduled Caste population) \(([^)]+)\): (.*)$/, function (m) {
+      return { 'Population': 'জনসংখ্যা', 'Population density': 'জনঘনত্ব', 'Sex ratio': 'লিঙ্গ অনুপাত', 'Child sex ratio': 'শিশু লিঙ্গ অনুপাত', 'Literacy rate': 'সাক্ষরতার হার', 'Urban population': 'শহুরে জনসংখ্যা', 'Decadal growth 2001–11': 'দশকীয় বৃদ্ধি ২০০১–১১', 'Scheduled Tribe population': 'তফসিলি উপজাতি', 'Scheduled Caste population': 'তফসিলি জাতি' }[m[1]] +
+        (m[1] === 'Sex ratio' ? ' (প্রতি ১০০০ পুরুষে নারী)' : m[1] === 'Child sex ratio' ? ' (০–৬)' : m[1] === 'Population' ? ' (২০১১)' : '') + ': ' + (m[3] === 'n/a' ? 'তথ্য নেই' : bnDigits(m[3]).replace(' /km²', ' প্রতি বর্গকিমি'));
+    }],
+    [/^Rank (\d+) of (\d+)$/, function (m) { return bnDigits(m[2]) + 'টির মধ্যে স্থান ' + bnDigits(m[1]); }],
+    [/^India: ([\d,.]+)(.*) \(Census 2011\)$/, function (m) { return 'ভারত: ' + bnDigits(m[1]) + m[2].replace(' /km²', ' প্রতি বর্গকিমি') + ' (জনগণনা ২০১১)'; }],
+    [/^boundary as per Survey of India map$/, function () { return 'সীমানা সার্ভে অব ইন্ডিয়ার মানচিত্র অনুযায়ী'; }],
+    [/^(.+) \(([\d,.]+) km\)$/, function (m) { return piece(m[1]) + ' (' + bnDigits(m[2]) + ' কিমি)'; }],
+    [/^(.+) \((\d+)\)$/, function (m) { var x = find(m[1]); return x ? x + ' (' + bnDigits(m[2]) + ')' : ''; }]
+  ];
+  function piece(t) {
+    var v = find(t); if (v || !/[A-Za-z]/.test(t)) return v || bnDigits(t);
+    for (var i = 0; i < JOIN.length; i++) { var m = t.match(JOIN[i][0]); if (m) { v = JOIN[i][1](m); if (v) return v; } }
+    if (t.indexOf(' · ') > 0) return list(t, ' · ');
+    for (i = 0; i < LEAD.length; i++) if (LEAD[i][0].test(t)) { v = t.replace(LEAD[i][0], ''); return LEAD[i][1] + (v ? piece(v) : ''); }
+    return t;
+  }
+  function show(t) {
+    if (lang !== 'bn' || !t) return t;
+    t = String(t); if (/[\u0980-\u09ff]/.test(t)) return t;
+    return Object.prototype.hasOwnProperty.call(memo, t) ? memo[t] : (memo[t] = piece(t));
+  }
   window.GEO_I18N = {
+    add: function (o) { for (var k in o) D[k] = o[k]; memo = {}; },
+    ready: function () { return lang !== 'bn' || state === 2; },
+    files: FILES,
+    load: function (cb) {   // cb runs once the Bengali text is here; without a connection the English text stays
+      if (cb) waiting.push(cb);
+      if (state === 1) return;
+      var left = FILES.length, bad = 0, end = function () { if (--left) return; state = bad ? 0 : 2; var w = waiting; waiting = []; w.forEach(function (f) { f(!bad); }); };
+      if (state === 2) { left = 1; end(); return; }
+      state = 1;
+      FILES.forEach(function (f) {
+        var el = document.createElement('script'); el.src = f; el.onload = end; el.onerror = function () { bad++; el.remove(); end(); };
+        document.head.appendChild(el);
+      });
+    },
     lang: function () { return lang; },
     set: function (l) { lang = l === 'bn' ? 'bn' : 'en'; document.documentElement.lang = lang; try { localStorage.setItem(KEY, lang); } catch (e) {} },
     t: function (en, bn) { return lang === 'bn' ? bn : en; },
     num: function (n) { var s = typeof n === 'number' ? n.toLocaleString('en-IN') : String(n); return lang === 'bn' ? bnDigits(s) : s; },
-    name: function (s) { return lang === 'bn' ? BN[s] || s : s; },
-    fact: function (s) {
-      if (lang !== 'bn' || !s) return s;
-      for (var i = 0; i < LEAD.length; i++) if (LEAD[i][0].test(s)) return s.replace(LEAD[i][0], LEAD[i][1]);
-      return s;
-    },
+    name: show,
+    fact: show,
     // fill every element that carries both languages in its markup
     apply: function (root) {
       (root || document).querySelectorAll('[data-en]').forEach(function (el) { el.textContent = lang === 'bn' ? el.dataset.bn : el.dataset.en; });
@@ -69,4 +128,5 @@
       document.querySelectorAll('[data-setlang]').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.setlang === lang); });
     }
   };
+  if (lang === 'bn') window.GEO_I18N.load();
 })();
