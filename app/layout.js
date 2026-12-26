@@ -6,10 +6,10 @@ const body = Hind_Siliguri({ subsets: ['bengali', 'latin'], weight: ['400', '500
 const mono = JetBrains_Mono({ subsets: ['latin'], weight: ['500', '700'], display: 'swap', preload: false, variable: '--f-mono' });
 
 export const metadata = {
-  metadataBase: new URL('https://devnetra-study.pages.dev'),
+  metadataBase: new URL('https://devnetra.in'),
   title: 'Sentinel',
   description: 'Geography, polity, maths, reasoning and static GK for UPSC, WBCS and SSC.',
-  icons: { icon: '/icons/sentinel.svg', apple: '/icons/sentinel-128.png' },
+  icons: { icon: '/sentinel/icons/sentinel.svg', apple: '/sentinel/icons/sentinel-128.png' },
 };
 
 export default function RootLayout({ children }) {

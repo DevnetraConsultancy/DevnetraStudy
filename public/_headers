@@ -1,21 +1,21 @@
-/geography/sw.js
+/sentinel/geography/sw.js
   Cache-Control: no-cache
-  Service-Worker-Allowed: /geography/
+  Service-Worker-Allowed: /sentinel/geography/
 
-/geography/data/geo/*
+/sentinel/geography/data/geo/*
   Cache-Control: public, max-age=86400, stale-while-revalidate=604800
 
-/geography/vendor/*
+/sentinel/geography/vendor/*
   Cache-Control: public, max-age=2592000, immutable
 
-/geography/assets/*
+/sentinel/geography/assets/*
   Cache-Control: public, max-age=604800
 
-/geography/js/*
+/sentinel/geography/js/*
   Cache-Control: public, max-age=0, must-revalidate
 
-/geography/css/*
+/sentinel/geography/css/*
   Cache-Control: public, max-age=0, must-revalidate
 
-/geography/data/*
+/sentinel/geography/data/*
   Cache-Control: public, max-age=0, must-revalidate

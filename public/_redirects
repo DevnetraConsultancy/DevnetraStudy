@@ -1,0 +1,2 @@
+/sentinel / 200
+/sentinel/* /:splat 200

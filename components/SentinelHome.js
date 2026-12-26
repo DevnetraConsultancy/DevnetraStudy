@@ -1,6 +1,7 @@
 'use client';
 import { useEffect, useState } from 'react';
 import { ArrowUpRight, BookOpen, ChartColumn, Target } from 'lucide-react';
+import { BASE } from '../lib/base';
 import s from './sentinel.module.css';
 
 const KEY = 'sentinel-lang';
@@ -53,11 +54,11 @@ const TEXT = {
 };
 
 const SUBJECTS = [
-  { id: 'geo', href: '/geography/', icon: '/icons/geoonline.webp', shots: ['geo-rivers', 'geo-empires'] },
-  { id: 'math', href: '/math', icon: '/icons/math.svg', shots: ['math-practice'] },
-  { id: 'rsn', href: '/reasoning', icon: '/icons/reasoning.svg', shots: ['rsn-series'] },
-  { id: 'polity', href: '/polity', icon: '/icons/polity.svg', shots: ['polity-cases'] },
-  { id: 'sgk', href: '/static-gk', icon: '/icons/sgk.svg', shots: ['sgk-learn'] },
+  { id: 'geo', href: `${BASE}/geography/`, icon: `${BASE}/icons/geoonline.webp`, shots: ['geo-rivers', 'geo-empires'] },
+  { id: 'math', href: `${BASE}/math`, icon: `${BASE}/icons/math.svg`, shots: ['math-practice'] },
+  { id: 'rsn', href: `${BASE}/reasoning`, icon: `${BASE}/icons/reasoning.svg`, shots: ['rsn-series'] },
+  { id: 'polity', href: `${BASE}/polity`, icon: `${BASE}/icons/polity.svg`, shots: ['polity-cases'] },
+  { id: 'sgk', href: `${BASE}/static-gk`, icon: `${BASE}/icons/sgk.svg`, shots: ['sgk-learn'] },
 ];
 const STEP_ICONS = [BookOpen, Target, ChartColumn];
 
@@ -82,8 +83,8 @@ export default function SentinelHome() {
   return (
     <div className={s.page} lang={lang}>
       <header className={s.bar}>
-        <a className={s.brand} href="/">
-          <img src="/icons/sentinel.svg" alt="" width="36" height="36" />
+        <a className={s.brand} href={BASE}>
+          <img src={`${BASE}/icons/sentinel.svg`} alt="" width="36" height="36" />
           Sentinel
         </a>
         <div className={s.lang} role="group" aria-label={t.lang}>
@@ -119,7 +120,7 @@ export default function SentinelHome() {
                 </div>
                 <div className={s.shots}>
                   {x.shots.map((f) => (
-                    <img key={f} src={`/home/${f}.webp`} alt="" width="1600" height="1000" loading={i ? 'lazy' : 'eager'} decoding="async" />
+                    <img key={f} src={`${BASE}/home/${f}.webp`} alt="" width="1600" height="1000" loading={i ? 'lazy' : 'eager'} decoding="async" />
                   ))}
                 </div>
               </a>
@@ -140,8 +141,8 @@ export default function SentinelHome() {
       </main>
 
       <footer className={s.foot}>
-        <a href="https://devnetra.vercel.app/" aria-label="Devnetra Consultancy"><img src="/icons/devnetra.svg" alt="Devnetra Consultancy" width="220" height="76" /></a>
-        <a className={s.all} href="https://devnetra.vercel.app/">{t.all}<ArrowUpRight size={16} aria-hidden="true" /></a>
+        <a href="https://devnetra.in/" aria-label="Devnetra Consultancy"><img src={`${BASE}/icons/devnetra.svg`} alt="Devnetra Consultancy" width="220" height="76" /></a>
+        <a className={s.all} href="https://devnetra.in/products">{t.all}<ArrowUpRight size={16} aria-hidden="true" /></a>
         <p>© 2026 Devnetra Consultancy</p>
       </footer>
     </div>

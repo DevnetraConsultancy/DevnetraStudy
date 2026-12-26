@@ -1,5 +1,5 @@
 /* Draws ✓ ✗ ⚡ and the other symbols in the lessons as Lucide icons. Built by scripts/symbols-font.py. */
-@font-face { font-family: 'Lucide Symbols'; src: url('/fonts/lucide-symbols.woff2') format('woff2'); font-display: block; unicode-range: U+23F1, U+2600, U+2696, U+26A0, U+26A1, U+2705, U+270F, U+2713-2715, U+2717, U+2718, U+274C, U+2B50, U+1F300-1FAFF; }
+@font-face { font-family: 'Lucide Symbols'; src: url('../public/fonts/lucide-symbols.woff2') format('woff2'); font-display: block; unicode-range: U+23F1, U+2600, U+2696, U+26A0, U+26A1, U+2705, U+270F, U+2713-2715, U+2717, U+2718, U+274C, U+2B50, U+1F300-1FAFF; }
 :root {
   --bg: #f5efe2;
   --paper: #fffdf7;

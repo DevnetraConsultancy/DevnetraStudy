@@ -9,7 +9,7 @@ const description = 'Five study apps in one place, with maps, notes, worked solu
 export const metadata = {
   title,
   description,
-  openGraph: { title: 'Sentinel', description, images: ['/home/og.jpg'], type: 'website' },
+  openGraph: { title: 'Sentinel', description, images: ['/sentinel/home/og.jpg'], type: 'website' },
   twitter: { card: 'summary_large_image' },
 };
 

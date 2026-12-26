@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Sentinel</title>
+<script>
+// Opened by the old address, devnetra-study.pages.dev, with the reader's saved progress after the #.
+// Progress is taken only from that address, only for Sentinel's own keys, and never over newer progress here.
+(function () {
+  var to = '/sentinel';
+  try {
+    var d = JSON.parse(decodeURIComponent(location.hash.slice(1)));
+    if (/^\/[\w\-/.]*$/.test(d.path) && d.path.indexOf('//') < 0) to += d.path === '/' ? '' : d.path;
+    if (document.referrer.indexOf('https://devnetra-study.pages.dev/') === 0) {
+      Object.keys(d.saved).forEach(function (k) {
+        if (/^(onko-champion-v1|reasoning-master-v1|devnetra-polity-v1|sgk-v1|sentinel-lang|dn-side|dn-fold:.+|geo\..+)$/.test(k) && localStorage.getItem(k) === null) localStorage.setItem(k, d.saved[k]);
+      });
+    }
+    if (typeof d.hash === 'string' && d.hash.charAt(0) === '#') to += d.hash;
+  } catch (e) {}
+  location.replace(to);
+})();
+</script>
+</head>
+<body><p><a href="/sentinel">Open Sentinel</a></p></body>
+</html>

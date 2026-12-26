@@ -1,17 +1,18 @@
 'use client';
 import { useEffect, useState } from 'react';
+import { BASE } from '../lib/base';
 import { Home, Menu, PanelLeftClose, PanelLeftOpen, X } from 'lucide-react';
 
 // Shared bottom of every Sentinel app sidebar: app switcher + collapse toggle (Ctrl+B).
 // Collapsed states live on <html class="side-mini"> / <html class="side-hide"> under localStorage 'dn-side',
 // shared across Geography, Math, Polity, Reasoning and Static GK.
 export const DN_APPS = [
-  { id: 'home', href: '/', t: 'Sentinel — সব বিষয়' },
-  { id: 'geo', href: '/geography/', t: 'GeoOnline Map Atlas', icon: '/icons/geoonline.webp' },
-  { id: 'math', href: '/math', t: 'Math Champion', icon: '/icons/math.svg' },
-  { id: 'polity', href: '/polity', t: 'Polity Master', icon: '/icons/polity.svg' },
-  { id: 'rsn', href: '/reasoning', t: 'Reasoning Master', icon: '/icons/reasoning.svg' },
-  { id: 'sgk', href: '/static-gk', t: 'Static GK', icon: '/icons/sgk.svg' },
+  { id: 'home', href: `${BASE}`, t: 'Sentinel — সব বিষয়' },
+  { id: 'geo', href: `${BASE}/geography/`, t: 'GeoOnline Map Atlas', icon: `${BASE}/icons/geoonline.webp` },
+  { id: 'math', href: `${BASE}/math`, t: 'Math Champion', icon: `${BASE}/icons/math.svg` },
+  { id: 'polity', href: `${BASE}/polity`, t: 'Polity Master', icon: `${BASE}/icons/polity.svg` },
+  { id: 'rsn', href: `${BASE}/reasoning`, t: 'Reasoning Master', icon: `${BASE}/icons/reasoning.svg` },
+  { id: 'sgk', href: `${BASE}/static-gk`, t: 'Static GK', icon: `${BASE}/icons/sgk.svg` },
 ];
 
 export function useMobileDrawer() {

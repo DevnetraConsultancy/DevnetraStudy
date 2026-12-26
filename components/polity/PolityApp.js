@@ -1,4 +1,5 @@
 'use client';
+import { BASE } from '../../lib/base';
 import SideDock, { BurgerButton, DrawerCloseButton, useMobileDrawer } from '../SideDock';
 import { useFolds, FoldAll, FoldHead } from '../Fold';
 import { ChapterIcon, TabIcon, UnitIcon } from '../StudyIcons';
@@ -61,7 +62,7 @@ function examStats(save) {
 
 // ---- data (static JSON compiled by scripts/polity-build.mjs) ----
 const cache = {};
-const getJSON = (p) => (cache[p] ??= fetch(`/polity/data/${p}.json`).then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }).catch((e) => { delete cache[p]; throw e; }));
+const getJSON = (p) => (cache[p] ??= fetch(`${BASE}/polity/data/${p}.json`).then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }).catch((e) => { delete cache[p]; throw e; }));
 function useData(p) {
   const [s, set] = useState({ d: null, err: null });
   useEffect(() => {
