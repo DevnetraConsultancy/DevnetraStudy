@@ -7,6 +7,7 @@ const title = 'Sentinel: geography, polity, maths, reasoning and static GK for U
 const description = 'Five study apps in one place, with maps, notes, worked solutions and quizzes. Free, no sign-in. In English and Bengali.';
 
 export const metadata = {
+  alternates: { canonical: '/sentinel' },
   title,
   description,
   openGraph: { title: 'Sentinel', description, images: ['/sentinel/home/og.jpg'], type: 'website' },
