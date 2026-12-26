@@ -17,14 +17,14 @@
 ![language](https://img.shields.io/badge/language-Bengali%20and%20English-0f766e?style=flat-square)
 ![sign-in](https://img.shields.io/badge/sign--in-not%20needed-0f766e?style=flat-square)
 ![Next.js](https://img.shields.io/badge/Next.js-static-000?style=flat-square&logo=nextdotjs&logoColor=white)
-[![Stars](https://img.shields.io/github/stars/DevnetraConsultancy/DevnetraStudy?style=flat-square&color=c9a24b)](https://github.com/DevnetraConsultancy/DevnetraStudy/stargazers)
+[![Stars](https://img.shields.io/github/stars/DevnetraConsultancy/Sentinel?style=flat-square&color=c9a24b)](https://github.com/DevnetraConsultancy/Sentinel/stargazers)
 
 [**Open**](https://devnetra.in/sentinel) &nbsp;·&nbsp;
-[Subjects](#subjects) &nbsp;·&nbsp;
-[Gallery](#gallery) &nbsp;·&nbsp;
-[Privacy](#privacy) &nbsp;·&nbsp;
-[FAQ](#faq) &nbsp;·&nbsp;
-[Developers](#for-developers)
+[Subjects](#-subjects) &nbsp;·&nbsp;
+[Gallery](#-gallery) &nbsp;·&nbsp;
+[Privacy](#-privacy) &nbsp;·&nbsp;
+[FAQ](#-faq) &nbsp;·&nbsp;
+[Developers](#-for-developers)
 
 <br>
 
@@ -57,7 +57,7 @@ Each chapter shows how much you have cleared, so you know what is left.
 </tr>
 </table>
 
-## Subjects
+## <picture><source media="(prefers-color-scheme: dark)" srcset="docs/icons/dark/book-open.svg"><img src="docs/icons/light/book-open.svg" width="20" height="20" align="absmiddle" alt=""></picture> Subjects
 
 | | Subject | What is inside |
 | --- | --- | --- |
@@ -67,7 +67,7 @@ Each chapter shows how much you have cleared, so you know what is left.
 | <img src="docs/logos/reasoning.png" width="28" height="28" alt=""> | [**Reasoning Master**](https://devnetra.in/sentinel/reasoning) | 38 chapters and 590 question types, verbal and non-verbal |
 | <img src="docs/logos/sgk.png" width="28" height="28" alt=""> | [**Static GK**](https://devnetra.in/sentinel/static-gk) | 2,851 facts in 88 topics, with lists, flashcards and quizzes |
 
-## Gallery
+## <picture><source media="(prefers-color-scheme: dark)" srcset="docs/icons/dark/images.svg"><img src="docs/icons/light/images.svg" width="20" height="20" align="absmiddle" alt=""></picture> Gallery
 
 <table>
 <tr>
@@ -88,11 +88,11 @@ Each chapter shows how much you have cleared, so you know what is left.
 </tr>
 </table>
 
-## Privacy
+## <picture><source media="(prefers-color-scheme: dark)" srcset="docs/icons/dark/shield-check.svg"><img src="docs/icons/light/shield-check.svg" width="20" height="20" align="absmiddle" alt=""></picture> Privacy
 
 There is no account and no sign-in. Your progress is saved in your own browser.
 
-## FAQ
+## <picture><source media="(prefers-color-scheme: dark)" srcset="docs/icons/dark/circle-question-mark.svg"><img src="docs/icons/light/circle-question-mark.svg" width="20" height="20" align="absmiddle" alt=""></picture> FAQ
 
 <details>
 <summary><b>Do I need an account?</b></summary>
@@ -114,7 +114,7 @@ There is no account and no sign-in. Your progress is saved in your own browser.
 <br>The home page opens in English and switches to Bengali with one click. GeoOnline has the same switch; in Bengali mode, most place names and many notes stay in English. In the other four subjects, explanations are mostly in Bengali; key terms, and many questions, are in English.
 </details>
 
-## For Developers
+## <picture><source media="(prefers-color-scheme: dark)" srcset="docs/icons/dark/code.svg"><img src="docs/icons/light/code.svg" width="20" height="20" align="absmiddle" alt=""></picture> For Developers
 
 A static Next.js site, served at devnetra.in/sentinel.
 
@@ -132,7 +132,7 @@ npm run build       # static output in out/
 | Reasoning Master | `/sentinel/reasoning` |
 | Static GK | `/sentinel/static-gk` |
 
-## About
+## <picture><source media="(prefers-color-scheme: dark)" srcset="docs/icons/dark/building-2.svg"><img src="docs/icons/light/building-2.svg" width="20" height="20" align="absmiddle" alt=""></picture> About
 
 <table>
   <tr>
@@ -144,13 +144,12 @@ npm run build       # static output in out/
     </td>
     <td valign="middle">
       <strong>Devnetra Consultancy</strong> designs and builds thoughtful, privacy-first software.<br>
-      Sentinel answers a simple question: why should exam preparation be spread over ten websites?<br><br>
-      <a href="https://devnetra.in/connect?product=Sentinel"><img src="docs/connect.svg" alt="Connect With Us" height="52"></a>
+      Sentinel answers a simple question: why should exam preparation be spread over ten websites?
     </td>
   </tr>
 </table>
 
-### More from Devnetra
+### <picture><source media="(prefers-color-scheme: dark)" srcset="docs/icons/dark/layout-grid.svg"><img src="docs/icons/light/layout-grid.svg" width="20" height="20" align="absmiddle" alt=""></picture> More from Devnetra
 
 <table>
 <tr><th colspan="3" align="left"><br>Web Apps</th></tr>
@@ -210,6 +209,10 @@ See them all at [devnetra.in/products](https://devnetra.in/products).
 <br>
 
 If Sentinel helps you prepare, star the repository and tell a friend who is preparing too.
+
+<a href="https://devnetra.in/connect?product=Sentinel"><img src="docs/connect.svg" alt="Connect with Us" height="52"></a>
+
+<br><br>
 
 <sub>© 2026 Devnetra Consultancy · Icons by <a href="https://lucide.dev">Lucide</a>, under the <a href="docs/icons/LICENSE.txt">ISC License</a></sub>
 
