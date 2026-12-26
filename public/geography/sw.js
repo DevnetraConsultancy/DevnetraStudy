@@ -2,7 +2,7 @@
    - app shell + data: network first (always the latest deploy), cached copy when offline
    - map tiles (Esri): cache-first, so India/Asia tiles downloaded once never wait on the network again
    - "pack" message: pre-downloads the India + Asia tile set for one basemap */
-const VER = 'v18';
+const VER = 'v19';
 const APP = 'geo-app-' + VER, TILES = 'geo-tiles-v1', PACK = 'geo-pack-v1', IMGS = 'geo-img-v1', TILE_MAX = 6000, IMG_MAX = 400;
 const CORE_GEO = ['data/geo/states.js', 'data/geo/borders.js', 'data/geo/clabels.js', 'data/geo/cities.js', 'data/geo/countries.js'];   // countries = offline basemap
 
@@ -13,8 +13,8 @@ self.addEventListener('install', e => {
     const refs = [...html.matchAll(/(?:src|href)="([^"#:]+\.(?:js|css|svg|png|json))"/g)].map(m => m[1]);
     const urls = ['./', ...new Set(refs), ...CORE_GEO];
     await Promise.all(urls.map(u => c.add(new Request(u, { cache: 'no-cache' })).catch(() => {})));
-    // fonts listed inside fonts.css
-    try { const css = await (await fetch('vendor/fonts/fonts.css')).text(); await Promise.all([...css.matchAll(/url\(([^)]+\.woff2)\)/g)].map(m => c.add('vendor/fonts/' + m[1].replace(/^\.\//, '').replace(/["']/g, '')).catch(() => {}))); } catch (er) {}
+    // fonts listed inside anek.css
+    try { const css = await (await fetch('vendor/fonts/anek.css')).text(); await Promise.all([...css.matchAll(/url\(([^)]+\.woff2)\)/g)].map(m => c.add('vendor/fonts/' + m[1].replace(/^\.\//, '').replace(/["']/g, '')).catch(() => {}))); } catch (er) {}
     self.skipWaiting();
   })());
 });

@@ -6,8 +6,7 @@ The following bundled or used materials keep their own licences.
 | Material | Where | Source | Licence |
 |---|---|---|---|
 | Leaflet 1.9.4 | `vendor/leaflet/` | https://leafletjs.com | BSD 2-Clause — `vendor/leaflet/LICENSE` |
-| Fraunces font | `vendor/fonts/` | https://github.com/undercasetype/Fraunces | SIL Open Font License 1.1 — `vendor/fonts/OFL-Fraunces.txt` |
-| Hind Siliguri font | `vendor/fonts/` | Indian Type Foundry | SIL Open Font License 1.1 — `vendor/fonts/OFL-HindSiliguri.txt` |
+| Anek Bangla font | `vendor/fonts/` | https://github.com/EkType/Anek | SIL Open Font License 1.1 — `vendor/fonts/OFL-Anek.txt` |
 | Rivers, country boundaries (India point-of-view), populated places | `data/geo/rivers.js`, `countries.js`, `borders.js`, `clabels.js`, `cities.js` | Natural Earth, https://www.naturalearthdata.com | Public domain |
 | Indian state & UT boundaries | `data/geo/states.js` | DataMeet India community, "maps" — States/Admin2, https://github.com/datameet/maps (simplified) | CC BY 4.0 |
 | River courses: Ganga, Bhagirathi, Alaknanda, Bhagirathi–Hooghly, Farakka Feeder Canal and 13 other Indian rivers | `data/base.js` (in-rivers `lines`) | © OpenStreetMap contributors, https://www.openstreetmap.org/copyright (simplified) | Open Database License (ODbL) 1.0 |

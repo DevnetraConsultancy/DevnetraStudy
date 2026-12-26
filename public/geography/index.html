@@ -1,71 +1,75 @@
 <!doctype html>
-<html lang="bn">
+<html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>GeoOnline — UPSC Map Atlas</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>GeoOnline</title>
 <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
 <link rel="apple-touch-icon" href="assets/icon-192.png">
 <link rel="manifest" href="manifest.json">
-<meta name="description" content="GeoOnline — interactive UPSC map atlas and quiz: geography, world atlas &amp; IR, history, art &amp; culture, books &amp; philosophy. Works offline.">
-<meta name="theme-color" content="#0d2428">
-<link rel="stylesheet" href="vendor/fonts/fonts.css">
+<meta name="description" content="Map atlas of India and the world with quizzes, for UPSC, WBCS and SSC. In English and Bengali. Works offline.">
+<meta name="theme-color" content="#0b4f4a">
+<link rel="stylesheet" href="vendor/fonts/anek.css">
 <link rel="stylesheet" href="vendor/leaflet/leaflet.min.css">
 <link rel="stylesheet" href="css/style.css">
-<script>try{var ds=localStorage.getItem('dn-side');if(ds==='mini')document.documentElement.classList.add('side-mini');else if(ds==='hide')document.documentElement.classList.add('side-hide');}catch(e){}</script>
+<script>try{if(localStorage.getItem('dn-side')==='hide')document.documentElement.classList.add('side-hide');if(!location.hash.replace(/^#\/?/,''))document.documentElement.classList.add('at-home');}catch(e){}</script>
+<script src="js/i18n.js"></script>
 </head>
 <body class="home">
-<aside id="side">
-  <div class="shead">
-    <a class="brand" href="#/">
-      <img class="logo" src="assets/logo.svg" alt="">
-      <span><b>GeoOnline</b><small>UPSC Map Atlas</small></span>
-    </a>
-    <button id="navAll" type="button" title="Expand All" aria-label="Expand All"></button>
-    <button id="sideClose" type="button" aria-label="Close menu"><svg class="lu" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+<div id="side">
+  <header id="top">
+    <button id="burger" class="icb" type="button" aria-expanded="false" aria-controls="drawer" aria-label="Menu" data-en-label="Menu" data-bn-label="মেনু"><svg class="lu" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg></button>
+    <a id="brand" href="#/"><img src="assets/logo.svg" alt="" width="32" height="32">GeoOnline</a>
+    <a id="topHome" href="#/"><svg class="lu" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg><span data-en="All chapters" data-bn="সব অধ্যায়">All chapters</span></a>
+    <div class="lang" role="group" aria-label="Language" data-en-label="Language" data-bn-label="ভাষা"><button type="button" lang="en" data-setlang="en" aria-pressed="true">English</button><button type="button" lang="bn" data-setlang="bn" aria-pressed="false">বাংলা</button></div>
+  </header>
+  <div id="sheetHead">
+    <button id="grab" type="button" aria-label="Expand panel"></button>
+    <h1 id="ptitle"></h1>
+    <div class="modes" role="group" aria-label="Mode" data-en-label="Mode" data-bn-label="মোড">
+      <button id="mStudy" type="button" aria-pressed="true"><span data-en="Study" data-bn="পড়া">Study</span></button>
+      <button id="mQuiz" type="button" aria-pressed="false"><span data-en="Quiz" data-bn="কুইজ">Quiz</span></button>
+    </div>
   </div>
-  <div id="sideMe" class="me"></div>
-  <div class="gsearch">
-    <input id="gq" type="search" aria-label="Search any place" placeholder="যেকোনো জায়গা খুঁজো… (Zoji La)" autocomplete="off">
-    <div id="gres"></div>
+  <section id="panel"></section>
+  <main id="home"></main>
+</div>
+
+<div id="stage">
+  <div id="map" role="region" aria-label="Map" data-en-label="Map" data-bn-label="মানচিত্র"></div>
+  <div id="dotmap">
+    <canvas id="dots" aria-hidden="true"></canvas>
+    <a id="dottip" hidden></a>
+    <div id="dotcap"></div>
+    <div class="seg dotview" role="group" aria-label="Area shown" data-en-label="Area shown" data-bn-label="কোন এলাকা"><button type="button" data-dv="india" aria-pressed="true"><span data-en="India" data-bn="ভারত">India</span></button><button type="button" data-dv="world" aria-pressed="false"><span data-en="World" data-bn="বিশ্ব">World</span></button></div>
   </div>
-  <nav id="nav"></nav>
-  <div class="side-foot">
-    <button id="geoReset" type="button" class="link">Progress Reset করো</button>
+  <button id="panelBtn" class="fl icb" type="button"></button>
+  <div class="tools fl">
+    <button id="layBtn" type="button" aria-expanded="false" aria-controls="layPop" aria-label="Layers" data-en-label="Layers" data-bn-label="স্তর"><svg class="lu" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/></svg><span data-en="Layers" data-bn="স্তর">Layers</span></button>
+    <button id="infoBtn" type="button" aria-label="Fact sheet" data-en-label="Fact sheet" data-bn-label="তথ্যপত্র"><svg class="lu" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg><span data-en="Fact sheet" data-bn="তথ্যপত্র">Fact sheet</span></button>
+    <button id="pBtn" type="button" aria-expanded="false" aria-controls="pPop" aria-label="Print" data-en-label="Print" data-bn-label="প্রিন্ট"><svg class="lu" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6"/><rect x="6" y="14" width="12" height="8" rx="1"/></svg><span data-en="Print" data-bn="প্রিন্ট">Print</span></button>
   </div>
-  <footer class="sfoot"><span class="copy">© 2026 Devnetra Consultancy</span></footer>
-</aside>
+  <div id="layPop" class="popv" role="dialog" aria-label="Layers" data-en-label="Layers" data-bn-label="স্তর"></div>
+  <div id="pPop" class="popv" role="dialog" aria-label="Print" data-en-label="Print" data-bn-label="প্রিন্ট"></div>
+  <div id="pack" aria-live="polite"></div>
+</div>
 
 <div id="scrim" aria-hidden="true"></div>
-<main id="main">
-  <header id="top">
-    <button id="burger" type="button" aria-label="Toggle sidebar menu" title="Menu (Ctrl+B)"><svg class="lu" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg></button>
-    <div class="ttl"><h1 id="ptitle">GeoOnline</h1><small id="psub"></small></div>
-    <a id="topHome" class="dn-topbtn" href="#/"><svg class="lu" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg> Home</a>
-    <div class="modes">
-      <button id="mStudy" class="on"><svg class="lu" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg> Study</button>
-      <button id="mQuiz"><svg class="lu" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg> Quiz</button>
-    </div>
-    <div class="tools">
-      <label class="tg study-only" title="Map Item Names (Study mode)"><input type="checkbox" id="tNames" checked><span>Names</span></label>
-      <label class="tg" title="State, Country &amp; Sea Names"><input type="checkbox" id="tAdmin" checked><span>States</span></label>
-      <label class="tg" title="State &amp; International Borders"><input type="checkbox" id="tBorders" checked><span>Borders</span></label>
-      <label class="tg study-only" title="Cities &amp; Towns (Study mode)"><input type="checkbox" id="tCities"><span>Cities</span></label>
-      <div class="bwrap"><button id="bBtn" type="button" title="Boundary style"><svg class="lu" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="21" x2="14" y1="4" y2="4"/><line x1="10" x2="3" y1="4" y2="4"/><line x1="21" x2="12" y1="12" y2="12"/><line x1="8" x2="3" y1="12" y2="12"/><line x1="21" x2="16" y1="20" y2="20"/><line x1="12" x2="3" y1="20" y2="20"/><line x1="14" x2="14" y1="2" y2="6"/><line x1="8" x2="8" y1="10" y2="14"/><line x1="16" x2="16" y1="18" y2="22"/></svg> Style</button><div id="bPop" class="bpop"></div></div>
-      <div class="bwrap"><button id="pBtn" type="button" title="Print / Blank Map Practice"><svg class="lu" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6"/><rect x="6" y="14" width="12" height="8" rx="1"/></svg> Print</button><div id="pPop" class="bpop ppop"></div></div>
-      <button id="infoBtn" type="button" title="UPSC · SSC Master Info Sheet (Largest, Smallest, Man-Made &amp; Full Notes)"><svg class="lu" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg> Info</button>
-      <button id="sfxBtn" type="button" title="Quiz Sound Effects ON/OFF" aria-label="Toggle Sound"></button>
-      <select id="bsel" title="Basemap" aria-label="Basemap"></select>
-    </div>
-  </header>
-  <div id="stage">
-    <div id="map"></div>
-    <section id="panel"></section>
-    <div id="home"></div>
-    <div id="infoModal" class="imodal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="infoTitle"></div>
-    <div id="pack" aria-live="polite"></div>
+<aside id="drawer" inert aria-label="Menu" data-en-label="Menu" data-bn-label="মেনু">
+  <header><a id="brand2" href="#/"><img src="assets/logo.svg" alt="" width="32" height="32">GeoOnline</a><button id="drawerClose" class="icb" type="button" aria-label="Close" data-en-label="Close" data-bn-label="বন্ধ করো"><svg class="lu" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></header>
+  <div class="dbody">
+    <label class="find"><svg class="lu" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><input id="gq" type="search" autocomplete="off" placeholder="Find a place or chapter" aria-label="Find a place or chapter" data-en-label="Find a place or chapter" data-bn-label="জায়গা বা অধ্যায় খোঁজো"></label>
+    <div id="gres"></div>
+    <nav id="nav" aria-label="Chapters" data-en-label="Chapters" data-bn-label="অধ্যায়"></nav>
+    <button id="navAll" type="button" class="link"></button>
+    <section id="sideMe"></section>
+    <div class="lang" role="group" aria-label="Language" data-en-label="Language" data-bn-label="ভাষা"><button type="button" lang="en" data-setlang="en" aria-pressed="true">English</button><button type="button" lang="bn" data-setlang="bn" aria-pressed="false">বাংলা</button></div>
+    <div class="setrow"><button id="sfxBtn" type="button"></button><button id="geoReset" type="button"><svg class="lu" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg><span data-en="Reset all progress" data-bn="সব অগ্রগতি মুছে দাও">Reset all progress</span></button></div>
+    <nav class="apps" aria-label="Other subjects" data-en-label="Other subjects" data-bn-label="অন্য বিষয়"><a href="/"><img src="/icons/sentinel.svg" alt="" width="28" height="28"><span data-en="Sentinel" data-bn="Sentinel">Sentinel</span></a><a href="/math"><img src="/icons/math.svg" alt="" width="28" height="28"><span data-en="Mathematics" data-bn="অঙ্ক">Mathematics</span></a><a href="/reasoning"><img src="/icons/reasoning.svg" alt="" width="28" height="28"><span data-en="Reasoning" data-bn="রিজনিং">Reasoning</span></a><a href="/polity"><img src="/icons/polity.svg" alt="" width="28" height="28"><span data-en="Polity" data-bn="পলিটি">Polity</span></a><a href="/static-gk"><img src="/icons/sgk.svg" alt="" width="28" height="28"><span data-en="Static GK" data-bn="স্ট্যাটিক জিকে">Static GK</span></a></nav>
+    <p class="src">© 2026 Devnetra Consultancy</p>
   </div>
-</main>
+</aside>
+<div id="infoModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="infoTitle"></div>
 
 <script defer src="vendor/leaflet/leaflet.min.js"></script>
 <script defer src="js/core.js"></script>
@@ -107,7 +111,10 @@
 <script defer src="data/sgk-things.js"></script>
 <script defer src="data/zz-spread.js"></script>
 <script defer src="data/regions.js"></script>
+<script defer src="data/land.js"></script>
+<script defer src="data/en.js"></script>
+<script defer src="data/bn-types.js"></script>
+<script defer src="js/home-map.js"></script>
 <script defer src="js/app.js"></script>
-<script defer src="js/dock.js"></script>
 </body>
 </html>
