@@ -6,7 +6,9 @@ import { copyFileSync, mkdirSync, rmSync } from 'node:fs';
 if (process.env.CF_PAGES) {
   rmSync('out', { recursive: true, force: true });
   mkdirSync('out');
-  copyFileSync('scripts/moved.html', 'out/index.html'); // with no 404.html, Pages answers every path with this page
+  mkdirSync('out/geography');
+  // With no 404.html, Pages answers every other path with index.html. The old pages are written out so no saved copy of them is served.
+  for (const f of ['index', 'math', 'polity', 'reasoning', 'static-gk', 'geography/index']) copyFileSync('scripts/moved.html', `out/${f}.html`);
 } else {
   execSync('next build', { stdio: 'inherit' });
 }
