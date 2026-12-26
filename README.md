@@ -39,7 +39,7 @@
 <td width="33%" valign="top">
 
 ### <picture><source media="(prefers-color-scheme: dark)" srcset="docs/icons/dark/book-open.svg"><img src="docs/icons/light/book-open.svg" width="20" height="20" align="absmiddle" alt=""></picture> Learn
-Notes, maps and worked examples for each chapter, in Bengali with the key terms in English.
+Notes, maps and worked examples for each chapter, in Bengali with the key terms in English. Geography is in both languages.
 
 </td>
 <td width="33%" valign="top">
@@ -111,7 +111,7 @@ There is no account and no sign-in. Your progress is saved in your own browser.
 
 <details>
 <summary><b>Which language is it in?</b></summary>
-<br>The home page opens in English and switches to Bengali with one click. Inside the subjects, explanations are mostly in Bengali; key terms, and many questions, are in English.
+<br>The home page opens in English and switches to Bengali with one click. GeoOnline has the same switch; in Bengali mode, most place names and many notes stay in English. In the other four subjects, explanations are mostly in Bengali; key terms, and many questions, are in English.
 </details>
 
 ## For Developers

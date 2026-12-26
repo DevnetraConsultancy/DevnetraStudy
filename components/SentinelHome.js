@@ -11,7 +11,7 @@ const TEXT = {
     lead: 'Sentinel keeps five study apps together: maps, polity, maths, reasoning and static GK. Read a chapter, practise it, then test yourself. It is free and needs no sign-in.',
     pick: 'Choose a subject',
     open: 'Open',
-    note: 'Lessons are in Bengali, with the key terms in English.',
+    note: 'Geography is in English and Bengali. The other lessons are in Bengali, with the key terms in English.',
     how: 'How every chapter works',
     steps: [
       ['Study', 'Short notes, maps and worked examples come first.'],
@@ -33,7 +33,7 @@ const TEXT = {
     lead: 'মানচিত্র, পলিটি, অঙ্ক, রিজনিং ও স্ট্যাটিক জিকে: পাঁচটা পড়ার অ্যাপ একসঙ্গে রাখে Sentinel। অধ্যায় পড়ো, অনুশীলন করো, তারপর নিজেকে যাচাই করো। পুরোটা বিনামূল্যে, সাইন-ইন লাগে না।',
     pick: 'বিষয় বেছে নাও',
     open: 'খোলো',
-    note: 'পড়া বাংলায়, দরকারি শব্দগুলো ইংরেজিতেও দেওয়া আছে।',
+    note: 'ভূগোল ইংরেজি ও বাংলায়। বাকি পড়া বাংলায়, দরকারি শব্দগুলো ইংরেজিতেও দেওয়া আছে।',
     how: 'প্রতিটা অধ্যায় যেভাবে এগোয়',
     steps: [
       ['পড়ো', 'আগে ছোট নোট, মানচিত্র আর কষে দেখানো উদাহরণ।'],
