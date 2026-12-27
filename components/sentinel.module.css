@@ -59,6 +59,10 @@
 .foot img { display: block; }
 .all { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; border-bottom: 2px solid #000; }
 .foot p { margin-left: auto; color: #444; }
+.copy { display: flex; align-items: center; }
+.copy a { display: flex; align-items: center; padding: 8px 8px 8px 0; border-radius: 4px; }
+.copy a::before { content: ""; width: 1px; height: 14px; margin: 0 14px; background: currentColor; opacity: .35; }
+.copy a:hover { color: #000; }
 
 @media (max-width: 860px) {
   .wall { grid-template-columns: minmax(0, 1fr); }

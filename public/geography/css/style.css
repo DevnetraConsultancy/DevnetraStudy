@@ -490,3 +490,4 @@ body.printing.pr-num #refl,body.printing.pr-dot #refl,body.printing.pr-blank #re
   body.printing-info .im-body{overflow:visible;padding:8px 0}
   body.printing-info .im-head{padding:0 0 8px}body.printing-info .im-head>:not(div){display:none}
 }
+.copy{display:flex;align-items:center}.copy .mail{display:flex;align-items:center;padding:8px 8px 8px 0;color:inherit}.copy .mail::before{content:"";width:1px;height:13px;margin:0 12px;background:currentColor;opacity:.35}.copy .mail:hover{color:var(--ink)}.copy svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}

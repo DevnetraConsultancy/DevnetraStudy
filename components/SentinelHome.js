@@ -1,6 +1,6 @@
 'use client';
 import { useEffect, useState } from 'react';
-import { ArrowUpRight, BookOpen, ChartColumn, Target } from 'lucide-react';
+import { ArrowUpRight, BookOpen, ChartColumn, Mail, Target } from 'lucide-react';
 import { BASE } from '../lib/base';
 import s from './sentinel.module.css';
 
@@ -145,8 +145,7 @@ export default function SentinelHome() {
       <footer className={s.foot}>
         <a href="https://devnetra.in/" aria-label="Devnetra Consultancy"><img src={`${BASE}/icons/devnetra.svg`} alt="Devnetra Consultancy" width="220" height="76" /></a>
         <a className={s.all} href="https://devnetra.in/products">{t.all}<ArrowUpRight size={16} aria-hidden="true" /></a>
-        <a className={s.all} href="https://devnetra.in/connect?product=Sentinel">{t.connect}</a>
-        <p>© 2026 Devnetra Consultancy</p>
+        <p className={s.copy}>© Devnetra Consultancy<a href="https://devnetra.in/connect?product=Sentinel" aria-label={t.connect}><Mail size={18} strokeWidth={1.75} aria-hidden="true" /></a></p>
       </footer>
     </div>
   );

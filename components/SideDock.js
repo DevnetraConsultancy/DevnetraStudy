@@ -1,7 +1,7 @@
 'use client';
 import { useEffect, useState } from 'react';
 import { BASE } from '../lib/base';
-import { Home, Menu, PanelLeftClose, PanelLeftOpen, X } from 'lucide-react';
+import { Home, Mail, Menu, PanelLeftClose, PanelLeftOpen, X } from 'lucide-react';
 
 // Shared bottom of every Sentinel app sidebar: app switcher + collapse toggle (Ctrl+B).
 // Collapsed states live on <html class="side-mini"> / <html class="side-hide"> under localStorage 'dn-side',
@@ -105,7 +105,7 @@ export default function SideDock({ current, onMobileToggle }) {
           {mini ? <PanelLeftOpen size={15} strokeWidth={1.85} aria-hidden="true" /> : <><PanelLeftClose size={15} strokeWidth={1.85} aria-hidden="true" /><span>Collapse</span></>}
         </button>
       </div>
-      <div className="dn-copy">© 2026 Devnetra Consultancy</div>
+      <div className="dn-copy">© Devnetra Consultancy<a href="https://devnetra.in/connect?product=Sentinel" aria-label="Connect with Us"><Mail size={14} strokeWidth={1.75} aria-hidden="true" /></a></div>
     </>
   );
 }

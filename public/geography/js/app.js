@@ -2133,7 +2133,7 @@ function renderHome() {
     '<dl class="me">' + meText(st).map(function (x) { return '<div><dt>' + x[0] + '</dt><dd>' + esc(x[1]) + '</dd></div>'; }).join('') + '</dl></section>' +
     '<div class="tabs" role="group" aria-label="' + _('Subjects', 'বিষয়') + '">' + SUBJECTS.map(function (s) { return '<button type="button" data-hsubj="' + s[0] + '" aria-pressed="' + (homeSubjFilter === s[0]) + '">' + _(s[4], s[3]) + '</button>'; }).join('') + '</div>' +
     '<div id="hlist"></div>' +
-    '<footer class="hfoot"><p>' + _('Base maps by Esri. Borders and rivers from Natural Earth, OpenStreetMap and DataMeet. Historical extents by A. Ourednik (GPL-3.0).', 'মূল মানচিত্র Esri-র। সীমানা ও নদী Natural Earth, OpenStreetMap ও DataMeet থেকে। ঐতিহাসিক বিস্তার A. Ourednik-এর (GPL-3.0)।') + '</p><p>© 2026 Devnetra Consultancy. <a href="https://github.com/DevnetraConsultancy/GeoOnline" target="_blank" rel="noopener">MIT License</a></p></footer>';
+    '<footer class="hfoot"><p>' + _('Base maps by Esri. Borders and rivers from Natural Earth, OpenStreetMap and DataMeet. Historical extents by A. Ourednik (GPL-3.0).', 'মূল মানচিত্র Esri-র। সীমানা ও নদী Natural Earth, OpenStreetMap ও DataMeet থেকে। ঐতিহাসিক বিস্তার A. Ourednik-এর (GPL-3.0)।') + '</p><p>© Devnetra Consultancy. <a href="https://github.com/DevnetraConsultancy/GeoOnline" target="_blank" rel="noopener">MIT License</a></p></footer>';
   renderIndex(st.stat);
   $('#dotcap').innerHTML = '<p class="dc-n">' + num(st.cleared) + '</p><p>' + _('of ' + num(st.total) + ' places learned', num(st.total) + 'টি জায়গার মধ্যে শেখা') + '</p>';
   if (window.GEO_DOTS) window.GEO_DOTS.show(function (d) { var m = st.stat[d.pid]; return !!(m && isItemCleared(m[d.n])); });

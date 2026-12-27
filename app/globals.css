@@ -938,7 +938,10 @@ svg { flex: none; }
   border-radius: 6px;
 }
 .side .dn-toggle:hover { color: #fff; background: rgba(255, 255, 255, .1); }
-.side .dn-copy { padding: 4px 12px 9px; font-size: 11px; color: var(--side-mute); flex: none; }
+.side .dn-copy { display: flex; align-items: center; padding: 0 12px 5px; font-size: 11px; color: var(--side-mute); flex: none; }
+.side .dn-copy a { display: flex; align-items: center; padding: 6px 8px 6px 0; border-radius: 4px; color: inherit; }
+.side .dn-copy a::before { content: ""; width: 1px; height: 11px; margin: 0 11px; background: currentColor; opacity: .4; }
+.side .dn-copy a:hover { color: #fff; }
 
 /* Desktop mini rail & hidden sidebar via Hamburger */
 @media (min-width: 901px) {
