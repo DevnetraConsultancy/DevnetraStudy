@@ -19,7 +19,8 @@ const TEXT = {
       ['Practise', 'Answer one kind of question at a time and read why the answer is right.'],
       ['Complete', 'Clear every question to finish a chapter. Your progress stays in this browser.'],
     ],
-    all: 'All Devnetra software',
+    all: 'All Devnetra Software',
+    connect: 'Connect with Us',
     lang: 'Language',
     subjects: {
       geo: ['Geography', 'An interactive atlas of India and the world, with history, culture and international relations on the map.', '234 chapters and 9,906 places'],
@@ -42,6 +43,7 @@ const TEXT = {
       ['শেষ করো', 'সব প্রশ্ন পারলে অধ্যায় শেষ। অগ্রগতি এই ব্রাউজারেই জমা থাকে।'],
     ],
     all: 'Devnetra-র সব সফটওয়্যার',
+    connect: 'যোগাযোগ করুন',
     lang: 'ভাষা',
     subjects: {
       geo: ['ভূগোল', 'ভারত ও বিশ্বের ইন্টার‍্যাক্টিভ মানচিত্র। ইতিহাস, সংস্কৃতি আর আন্তর্জাতিক সম্পর্কও মানচিত্রেই।', '২৩৪টি অধ্যায়, ৯,৯০৬টি জায়গা'],
@@ -143,6 +145,7 @@ export default function SentinelHome() {
       <footer className={s.foot}>
         <a href="https://devnetra.in/" aria-label="Devnetra Consultancy"><img src={`${BASE}/icons/devnetra.svg`} alt="Devnetra Consultancy" width="220" height="76" /></a>
         <a className={s.all} href="https://devnetra.in/products">{t.all}<ArrowUpRight size={16} aria-hidden="true" /></a>
+        <a className={s.all} href="https://devnetra.in/connect?product=Sentinel">{t.connect}</a>
         <p>© 2026 Devnetra Consultancy</p>
       </footer>
     </div>

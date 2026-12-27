@@ -3,7 +3,7 @@ import SentinelHome from '../components/SentinelHome';
 
 const grotesk = Space_Grotesk({ subsets: ['latin'], weight: ['400', '500', '700'], display: 'swap', variable: '--f-grotesk' });
 
-const title = 'Sentinel: geography, polity, maths, reasoning and static GK for UPSC, WBCS and SSC';
+const title = 'Sentinel: Free Study App for UPSC, WBCS and SSC';
 const description = 'Five study apps in one place, with maps, notes, worked solutions and quizzes. Free, no sign-in. In English and Bengali.';
 
 export const metadata = {

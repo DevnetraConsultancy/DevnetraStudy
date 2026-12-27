@@ -1,9 +1,9 @@
 /* /reasoning — builds on globals.css unified shell; distinct deep charcoal-teal sidebar + teal accent. */
 .rsn {
   --side-bg: #132328;
-  --side-mute: #8bb0b5;
+  --side-mute: #9dc0c5;
   --side-sub: #5eead4;
-  --accent: #0d9488;
+  --accent: #0b776d;
   --accent-soft: #f0fdfa;
   --c: var(--accent);
 }
