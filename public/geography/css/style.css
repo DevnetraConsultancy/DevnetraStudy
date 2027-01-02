@@ -197,7 +197,7 @@ html[lang=bn] .ask h2{line-height:1.3;letter-spacing:0}
 
 /* ---------- map ---------- */
 #stage{position:relative;flex:1;min-width:0;background:#dfe7e5}
-#map{position:absolute;inset:0;background:#dfe7e5}
+#map{position:absolute;inset:0;isolation:isolate;background:#dfe7e5}   /* isolated: nothing on the map can cover the panels above it */
 .fl{position:absolute;z-index:800;background:#fff;border-radius:0;box-shadow:var(--shadow)}
 #panelBtn{left:12px;top:12px}
 .tools{right:12px;top:12px;display:flex}
@@ -212,10 +212,15 @@ html[lang=bn] .ask h2{line-height:1.3;letter-spacing:0}
 .quiz-live .tools #infoBtn,.quiz-live .tools #pBtn{display:none}
 .leaflet-container{font-family:var(--font);cursor:default;background:#dfe7e5}
 body.pin .leaflet-container{cursor:crosshair}
-.leaflet-touch .leaflet-bar,.leaflet-bar{border:0!important;border-radius:0;box-shadow:var(--shadow)}
-.leaflet-touch .leaflet-bar a,.leaflet-bar a{width:44px;height:44px;line-height:44px;border:0;color:var(--text);background:#fff;font:400 24px/44px var(--font)}
-.leaflet-touch .leaflet-bar a:first-child{border-radius:0}.leaflet-touch .leaflet-bar a:last-child{border-radius:0 0 8px 8px}.leaflet-touch .leaflet-bar a:only-child{border-radius:0}
-.leaflet-bar a:hover{background:var(--wash);color:var(--text)}.leaflet-bar a.leaflet-disabled{color:#a9bab7;background:#fff}
+/* reset and zoom: see-through, only the signs show, with a soft edge so they read on every map */
+.leaflet-touch .leaflet-bar,.leaflet-bar{border:0;border-radius:0;background:none;box-shadow:none}
+.leaflet-touch .leaflet-bar a,.leaflet-bar a{width:44px;height:44px;border:0;border-radius:0!important;color:var(--text);background:none;font:600 26px/44px var(--font);text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 5px #fff}
+.leaflet-bar svg{filter:drop-shadow(0 0 1.5px #fff) drop-shadow(0 0 1.5px #fff)}
+.leaflet-bar a.leaflet-disabled{background:none;opacity:.4}
+@media(hover:hover){.leaflet-bar a:hover{background:rgba(255,255,255,.55);color:var(--text)}}
+body.dark .leaflet-bar a{color:#fff;text-shadow:0 0 3px #000,0 0 3px #000}
+body.dark .leaflet-bar svg{filter:drop-shadow(0 0 1.5px #000) drop-shadow(0 0 1.5px #000)}
+@media(hover:hover){body.dark .leaflet-bar a:hover{background:rgba(0,0,0,.45);color:#fff}}
 .leaflet-bar a:focus-visible{outline:2px solid var(--ink);outline-offset:-3px}
 .geo-reset-btn{display:grid!important;place-items:center}
 .leaflet-container .leaflet-control-attribution{background:rgba(255,255,255,.86);color:var(--mute);font-size:12.5px;line-height:1.5;padding:1px 8px;border-radius:0}
