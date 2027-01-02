@@ -67,12 +67,13 @@ var REGROUP = { 'w-stadiums': 'w-pol', 'w-countries': 'w-pol', 'w-capitals': 'w-
 GEO.pages.forEach(function (p) { if (REGROUP[p.id]) p.group = REGROUP[p.id]; else if (p.group === 'w-hum') p.group = 'w-econ'; });
 var BASES = {
   physical: [['Physical', 'প্রাকৃতিক'], 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Physical_Map/MapServer/tile/{z}/{y}/{x}', { maxNativeZoom: 8, attribution: 'Tiles © Esri, US National Park Service' }],
-  relief: [['Relief', 'ভূমিরূপ'], 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Shaded_Relief/MapServer/tile/{z}/{y}/{x}', { maxNativeZoom: 11, attribution: 'Tiles © Esri' }],
+  relief: [['Relief', 'ভূমিরূপ'], 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Shaded_Relief/MapServer/tile/{z}/{y}/{x}', { maxNativeZoom: 12, attribution: 'Tiles © Esri' }],
   sat: [['Satellite', 'উপগ্রহ'], 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', { maxNativeZoom: 17, attribution: 'Tiles © Esri, Maxar, Earthstar Geographics' }],
   light: [['Light', 'হালকা'], 'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}', { maxNativeZoom: 16, attribution: 'Tiles © Esri, HERE, Garmin' }],
   dark: [['Dark', 'গাঢ়'], 'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}', { maxNativeZoom: 16, attribution: 'Tiles © Esri, HERE, Garmin' }],
   offline: [['Offline', 'অফলাইন'], null, {}]
 };
+var HILL = 'https://server.arcgisonline.com/ArcGIS/rest/services/Elevation/World_Hillshade/MapServer/tile/{z}/{y}/{x}';   // fine hills for the Physical map, whose own pictures stop at zoom 8
 var LABELS = 'https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}';
 var REMOTE = GEO.REMOTE || {};
 var BG = {
@@ -412,9 +413,25 @@ function loadLocal(key) {   // bundled copy in data/geo/<key>.js (works offline 
   return new Promise(function (res, rej) {
     if (GEO.LOCAL && GEO.LOCAL[key]) return res(GEO.LOCAL[key]);
     var s = document.createElement('script'); s.src = 'data/geo/' + key + '.js';
-    s.onload = function () { if (GEO.LOCAL && GEO.LOCAL[key]) res(GEO.LOCAL[key]); else rej(); };
+    s.onload = function () {
+      if (GEO.PACKED && GEO.PACKED[key]) { GEO.LOCAL = GEO.LOCAL || {}; GEO.LOCAL[key] = GEO.unpack(GEO.PACKED[key]); delete GEO.PACKED[key]; }
+      if (GEO.LOCAL && GEO.LOCAL[key]) res(GEO.LOCAL[key]); else rej();
+    };
     s.onerror = rej; document.head.appendChild(s);
   });
+}
+var notesP = null;
+function loadNotes() {   // the long texts of every chapter: one file, asked for once (in the repository they are part of the data files)
+  if (!GEO.NOTES) return Promise.resolve();
+  if (notesP) return notesP;
+  notesP = new Promise(function (res, rej) {
+    var s = document.createElement('script'); s.src = GEO.NOTES; s.onload = res; s.onerror = rej; document.head.appendChild(s);
+  }).then(function () {
+    GEO.addNotes(GEO.NOTES_DATA); GEO.NOTES = GEO.NOTES_DATA = null;
+    GEO.pages.forEach(function (p) { if (p._from) fillMix(p); if (!p.built) p.items = null; });   // lists made before the texts came are made again
+  });
+  notesP.catch(function () { notesP = null; });
+  return notesP;
 }
 function loadRemote(key) {
   if (cache[key]) return cache[key];
@@ -434,7 +451,8 @@ function buildRemote(p) {
   if (p.built) return Promise.resolve();
   if (p._building) return p._building;
   var R = p.remote;
-  p._building = loadRemote(R.key || R.src).then(function (data) {
+  p._building = Promise.all([loadRemote(R.key || R.src), loadNotes()]).then(function (got) {
+    var data = got[0];
     if (p.built) return;
     norm(p);
     if (R.src === 'rivers') {
@@ -642,10 +660,17 @@ function initMap() {
   }
   window.addEventListener('resize', onResize);
 }
-var offL = null, offRend = null, curBase = '';
+var offL = null, offRend = null, curBase = '', hillL = null;
+var NET = navigator.connection || {}, SHARP = window.devicePixelRatio > 1.25 && !NET.saveData && !/2g|3g/.test(NET.effectiveType || '');
+function tiles(url, o) {   // on a fine screen each picture is drawn at half its size, so it stays sharp; not on a slow or metered connection
+  o = Object.assign({ maxZoom: 12, crossOrigin: true, keepBuffer: 4 }, o);
+  if (SHARP) { o.tileSize = 128; o.zoomOffset = 1; o.maxNativeZoom--; }
+  return L.tileLayer(url, o);
+}
 function setBase(k, auto) {
   if (!BASES[k]) k = 'physical';
   if (baseL) { map.removeLayer(baseL); baseL = null; }
+  if (hillL) { map.removeLayer(hillL); hillL = null; }
   if (offL) { map.removeLayer(offL); offL = null; }
   curBase = k;
   if (k === 'offline') {   // plain land/sea map drawn from the bundled country shapes — needs no internet
@@ -654,10 +679,11 @@ function setBase(k, auto) {
       offL = L.geoJSON(d, { pane: 'offbase', interactive: false, renderer: offRend || L.canvas({ pane: 'offbase' }), style: { color: '#c3d1cd', weight: 0.6, fillColor: '#f4f7f5', fillOpacity: 1 } }).addTo(map);
     }).catch(function () {});
   } else {
-    var ok = 0, bad = 0, lyr = L.tileLayer(BASES[k][1], Object.assign({ maxZoom: 12, crossOrigin: true }, BASES[k][2]));
+    var ok = 0, bad = 0, lyr = tiles(BASES[k][1], BASES[k][2]);
     lyr.on('tileload', function () { ok++; });
     lyr.on('tileerror', function () { if (++bad >= 4 && !ok && baseL === lyr) setBase('offline', true); });   // no internet → fall back
     baseL = lyr.addTo(map); baseL.bringToBack();
+    if (k === 'physical') hillL = tiles(HILL, { minZoom: 9, maxNativeZoom: 13, opacity: 0.5, className: 'hill', zIndex: 2 }).addTo(map);
   }
   document.body.classList.toggle('dark', k === 'dark' || k === 'sat');
   if (!auto) store.set('base', k);
@@ -667,7 +693,7 @@ function setBase(k, auto) {
 function setLabels(on) {
   if (!!on === !!labelL) return;   // already in the wanted state: no tile reload
   if (labelL) { map.removeLayer(labelL); labelL = null; }
-  if (on) labelL = L.tileLayer(LABELS, { pane: 'lbl', maxZoom: 12, maxNativeZoom: 13, crossOrigin: true }).addTo(map);
+  if (on) labelL = L.tileLayer(LABELS, { pane: 'lbl', maxZoom: 12, maxNativeZoom: 13, crossOrigin: true }).addTo(map);   // names stay at their normal size
 }
 function fit() {
   var p = cur, b = p.view ? null : (p.world ? [[-52, -165], [72, 175]] : [[6.5, 67.5], [36.8, 97.8]]), sb = scope && p.items ? scopeBounds() : null;
@@ -2185,6 +2211,7 @@ function go() {
   if (location.hash.replace(/^#\/?/, '') && !I.ready() && !bnFailed) {   // a chapter in Bengali waits for its Bengali text; if that cannot load, it opens in English
     I.load(function (ok) { bnFailed = !ok; if (ok) keepBn(); go(); }); return;
   }
+  if (/^#\/?sec-/.test(location.hash) && GEO.NOTES) { loadNotes().then(go, go); return; }   // a section quiz copies the texts of its chapters
   closePops(); closeInfoModal();
   var wasHome = document.body.classList.contains('home');
   var m = location.hash.replace(/^#\/?/, '').split('/'), id = m[0], wantQuiz = m[1] === 'quiz', want = m[1] === 'at' ? decodeURIComponent(m[2] || '') : '';
@@ -2217,9 +2244,10 @@ function go() {
     if (wantQuiz) setMode('quiz'); else { render(); renderPanel(); panel.scrollTop = 0; }
     if (want) { var it = p.items.filter(function (x) { return x.n === want; })[0]; if (it) setTimeout(function () { if (cur === p && mode === 'study') select(it, true); }, 420); }
   };
-  if (p.remote && !p.built) {
+  if ((p.remote && !p.built) || GEO.NOTES) {
+    if (p.remote && !p.built) loadRemote(p.remote.key || p.remote.src).catch(function () {});   // shapes and texts come side by side
     panel.innerHTML = '<p class="empty">' + _('Loading map data', 'মানচিত্রের ডেটা আসছে') + '</p>';
-    buildRemote(p).then(ready).catch(function () { if (cur === p) panel.innerHTML = '<p class="empty">' + _('The map data did not load. Check your connection, then try again.', 'মানচিত্রের ডেটা আসেনি। ইন্টারনেট দেখে আবার চেষ্টা করো।') + '</p><button type="button" class="btn" data-act="reload">' + _('Try again', 'আবার চেষ্টা করো') + '</button>'; });
+    loadNotes().then(function () { return p.remote && !p.built ? buildRemote(p) : norm(p); }).then(ready).catch(function () { if (cur === p) panel.innerHTML = '<p class="empty">' + _('The map data did not load. Check your connection, then try again.', 'মানচিত্রের ডেটা আসেনি। ইন্টারনেট দেখে আবার চেষ্টা করো।') + '</p><button type="button" class="btn" data-act="reload">' + _('Try again', 'আবার চেষ্টা করো') + '</button>'; });
   } else { norm(p); ready(); }
 }
 function buildCensus() {
@@ -2243,15 +2271,16 @@ function buildMix() {
   [['mix-in', 'Geography of India, mixed', 'ভারতের ভূগোল, সব মিলিয়ে', false, function (p) { return !p.world && !isCul(p) && !isBk(p); }],
    ['mix-w', 'World geography, mixed', 'বিশ্বের ভূগোল, সব মিলিয়ে', true, function (p) { return p.world && !isCul(p) && !isBk(p); }],
    ['mix-cul', 'Art, culture and history, mixed', 'শিল্প, সংস্কৃতি ও ইতিহাস, সব মিলিয়ে', false, isCul]].forEach(function (m) {
-    var pts = [], seen = {}, reg = [], srcMap = {};
+    var pts = [], seen = {}, reg = [], srcMap = {}, from = [];
     GEO.pages.forEach(function (p) { if (p.group === 'mix' || !m[4](p)) return; var R = regRec(p); p.pts.forEach(function (a, i) {
       var k = String(a[0]).toLowerCase().replace(/\(.*?\)|[^a-z]/g, ''), near = seen[k] = seen[k] || [];
       if (near.some(function (q) { return Math.abs(q[0] - a[1]) < 2.5 && Math.abs(q[1] - a[2]) < 2.5; })) return;   // the same place, told again in another chapter
-      near.push([a[1], a[2]]); srcMap[a[0]] = p.id; pts.push([a[0], a[1], a[2], a[3], (a[4] || '') + ' — [' + p.title + ']']); reg.push(R && R.pts ? R.pts[i] : '-'); }); });
+      near.push([a[1], a[2]]); srcMap[a[0]] = p.id; pts.push([a[0], a[1], a[2], a[3], '']); from.push([a, p.title]); reg.push(R && R.pts ? R.pts[i] : '-'); }); });
     if (RG && pts.length) RG.p[m[0]] = { pts: reg.join(' '), n: [pts.length, 0, 0] };   // regions travel with the copied pins
-    if (pts.length) GEO.add({ id: m[0], group: 'mix', _srcMap: srcMap, title: m[1], bn: m[2], icon: '', world: m[3], color: '#0b4f4a', intro: 'অনেক অধ্যায়ের জায়গা একসঙ্গে। প্রতিটা ঠিক উত্তর মূল অধ্যায়ের অগ্রগতিতে যোগ হয়।', introEn: 'Places from many chapters together. Each correct answer also counts in its own chapter.', pts: pts });
+    if (pts.length) GEO.add({ id: m[0], group: 'mix', _srcMap: srcMap, _from: from, title: m[1], bn: m[2], icon: '', world: m[3], color: '#0b4f4a', intro: 'অনেক অধ্যায়ের জায়গা একসঙ্গে। প্রতিটা ঠিক উত্তর মূল অধ্যায়ের অগ্রগতিতে যোগ হয়।', introEn: 'Places from many chapters together. Each correct answer also counts in its own chapter.', pts: pts });
   });
 }
+function fillMix(p) { p.pts.forEach(function (x, i) { x[4] = (p._from[i][0][4] || '') + ' — [' + p._from[i][1] + ']'; }); }
 /* ---------------- events ---------------- */
 panel.addEventListener('click', function (e) {
   var t = e.target.closest('[data-act]'); if (!t) return; var a = t.dataset.act;
@@ -2420,7 +2449,7 @@ function refreshLang() {   // redraw every visible string without losing the pla
 I.apply();
 if (!window.L) { document.body.classList.remove('home'); panel.innerHTML = '<p class="empty">' + _('The map library did not load. Check your connection and reload the page.', 'মানচিত্রের লাইব্রেরি আসেনি। ইন্টারনেট দেখে পাতাটা আবার খোলো।') + '</p>'; return; }
 homeSubjFilter = store.get('hsubj', 'geo');
-buildCensus(); buildMix();
+buildCensus(); buildMix(); GEO.pages.forEach(function (p) { if (p._from) fillMix(p); });
 if (window.GEO_ICON && window.GEO_ICON.init) window.GEO_ICON.init(GEO.pages);
 initMap(); initPops(); initInfoUI(); initSheet(); syncPanelBtn(); syncSfx();
 if (window.GEO_DOTS) window.GEO_DOTS.init({ isRiver: isRiverPage, statePos: LPOS, short: SHORT, load: loadRemote, title: T, name: I.name, t: _ });
@@ -2429,4 +2458,5 @@ window.GEOAPP = { detail: detailHtml, info: buildInfoHtml, note: noteOf, map: fu
 if (I.lang() === 'bn') I.load(function (ok) { if (ok) keepBn(); });
 keepFirst();
 go();
+if (GEO.NOTES) window.addEventListener('load', function () { setTimeout(function () { loadNotes().catch(function () {}); }, 600); });   // ready before the first chapter is opened
 })();

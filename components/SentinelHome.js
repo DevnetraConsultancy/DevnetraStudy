@@ -90,7 +90,7 @@ export default function SentinelHome() {
           Sentinel
         </a>
         <div className={s.tools}>
-          <a className={s.home} href="https://devnetra.in/">devnetra.in<ArrowUpRight size={16} aria-hidden="true" /></a>
+          <a className={s.home} href="https://devnetra.in/"><img src={`${BASE}/icons/devnetra-mark.svg`} alt="" width="24" height="24" />Devnetra.in</a>
           <button type="button" className={s.lang} onClick={() => choose(lang === 'en' ? 'bn' : 'en')} aria-label={t.lang}>
             <span lang="en" className={lang === 'en' ? s.on : undefined} aria-hidden="true">EN</span>
             <span lang="bn" className={lang === 'bn' ? s.on : undefined} aria-hidden="true">বাং</span>

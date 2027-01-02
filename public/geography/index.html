@@ -16,6 +16,8 @@
 <meta property="og:image" content="https://devnetra.in/sentinel/home/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0b4f4a">
+<link rel="preload" href="vendor/fonts/anek-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://server.arcgisonline.com" crossorigin>
 <link rel="stylesheet" href="vendor/fonts/anek.css">
 <link rel="stylesheet" href="vendor/leaflet/leaflet.min.css">
 <link rel="stylesheet" href="css/style.css">
@@ -23,13 +25,12 @@
 <script src="js/i18n.js"></script>
 </head>
 <body class="home">
+<script>if(location.hash.replace(/^#\/?/,''))document.body.classList.remove('home');</script>
 <div id="side">
   <header id="top">
     <button id="burger" class="icb" type="button" aria-expanded="false" aria-controls="drawer" aria-label="Menu" data-en-label="Menu" data-bn-label="মেনু"><svg class="lu" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg></button>
     <a id="brand" href="#/"><img src="assets/logo.svg" alt="" width="32" height="32">GeoOnline</a>
     <a id="topHome" href="#/"><svg class="lu" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg><span data-en="All chapters" data-bn="সব অধ্যায়">All chapters</span></a>
-    <a id="toSentinel" class="icb" href="/sentinel" aria-label="Sentinel, all subjects" data-en-label="Sentinel, all subjects" data-bn-label="Sentinel, সব বিষয়"><img src="/sentinel/icons/sentinel.svg" alt="" width="24" height="24"></a>
-    <button type="button" class="lsw" data-langswitch aria-label="Language: English. Switch to Bengali" data-en-label="Language: English. Switch to Bengali" data-bn-label="ভাষা: বাংলা। ইংরেজিতে বদলাও"><span lang="en" aria-hidden="true">EN</span><span lang="bn" aria-hidden="true">বাং</span></button>
   </header>
   <div id="sheetHead">
     <button id="grab" type="button" aria-label="Expand panel"></button>
@@ -66,12 +67,17 @@
 <aside id="drawer" inert aria-label="Menu" data-en-label="Menu" data-bn-label="মেনু">
   <header><a id="brand2" href="#/"><img src="assets/logo.svg" alt="" width="32" height="32">GeoOnline</a><button id="drawerClose" class="icb" type="button" aria-label="Close" data-en-label="Close" data-bn-label="বন্ধ করো"><svg class="lu" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></header>
   <div class="dbody">
+    <div class="menu">
+      <a href="/sentinel"><img src="/sentinel/icons/sentinel.svg" alt="" width="24" height="24"><span data-en="Sentinel Home" data-bn="Sentinel হোম">Sentinel Home</span></a>
+      <a href="https://devnetra.in/"><img src="/sentinel/icons/devnetra-mark.svg" alt="" width="24" height="24"><span>Devnetra.in</span></a>
+      <button type="button" data-langswitch aria-label="Language: English. Switch to Bengali" data-en-label="Language: English. Switch to Bengali" data-bn-label="ভাষা: বাংলা। ইংরেজিতে বদলাও"><svg class="lu" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg><span data-en="Language" data-bn="ভাষা">Language</span><i class="tg" aria-hidden="true"><b lang="en">EN</b><b lang="bn">বাং</b></i></button>
+    </div>
     <label class="find"><svg class="lu" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><input id="gq" type="search" autocomplete="off" placeholder="Find a place or chapter" aria-label="Find a place or chapter" data-en-label="Find a place or chapter" data-bn-label="জায়গা বা অধ্যায় খোঁজো"></label>
     <div id="gres"></div>
     <nav id="nav" aria-label="Chapters" data-en-label="Chapters" data-bn-label="অধ্যায়"></nav>
     <button id="navAll" type="button" class="link"></button>
     <section id="sideMe"></section>
-    <div class="setrow"><div class="langrow"><span data-en="Language" data-bn="ভাষা">Language</span><button type="button" class="lsw" data-langswitch aria-label="Language: English. Switch to Bengali" data-en-label="Language: English. Switch to Bengali" data-bn-label="ভাষা: বাংলা। ইংরেজিতে বদলাও"><span lang="en" aria-hidden="true">EN</span><span lang="bn" aria-hidden="true">বাং</span></button></div><button id="sfxBtn" type="button"></button><button id="geoReset" type="button"><svg class="lu" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg><span data-en="Reset all progress" data-bn="সব অগ্রগতি মুছে দাও">Reset all progress</span></button></div>
+    <div class="setrow"><button id="sfxBtn" type="button"></button><button id="geoReset" type="button"><svg class="lu" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg><span data-en="Reset all progress" data-bn="সব অগ্রগতি মুছে দাও">Reset all progress</span></button></div>
     <p class="src" id="credits" data-en="Base maps by Esri. Borders and rivers from Natural Earth, OpenStreetMap and DataMeet. Historical extents by A. Ourednik (GPL-3.0)." data-bn="মূল মানচিত্র Esri-র। সীমানা ও নদী Natural Earth, OpenStreetMap ও DataMeet থেকে। ঐতিহাসিক বিস্তার A. Ourednik-এর (GPL-3.0)।"></p>
     <p class="src"><a href="https://github.com/DevnetraConsultancy/GeoOnline" target="_blank" rel="noopener">MIT License</a></p>
     <p class="src copy">© Devnetra Consultancy<a class="mail" href="https://devnetra.in/connect?product=Sentinel" target="_blank" rel="noopener" aria-label="Connect with Us"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></a></p>

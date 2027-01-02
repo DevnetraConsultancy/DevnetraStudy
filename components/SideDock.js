@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react';
 import { BASE } from '../lib/base';
 import { Mail, Menu, PanelLeftClose, PanelLeftOpen, X } from 'lucide-react';
 
-// Shared bottom of every Sentinel app sidebar: the way back to Sentinel + collapse toggle (Ctrl+B).
+// Shared bottom of every Sentinel app sidebar: the ways to Sentinel and Devnetra + collapse toggle (Ctrl+B).
 // Collapsed states live on <html class="side-mini"> / <html class="side-hide"> under localStorage 'dn-side',
 // shared across Geography, Math, Polity, Reasoning and Static GK.
 export function useMobileDrawer() {
@@ -85,8 +85,11 @@ export default function SideDock({ onMobileToggle }) {
   return (
     <>
       <div className="dn-dock">
-        <a className="dn-home" href={BASE} aria-label="Sentinel, all subjects">
-          <img src={`${BASE}/icons/sentinel.svg`} alt="" width="22" height="22" /><span>Sentinel</span>
+        <a className="dn-home" href={BASE} aria-label="Sentinel Home">
+          <img src={`${BASE}/icons/sentinel.svg`} alt="" width="22" height="22" /><span>Sentinel Home</span>
+        </a>
+        <a className="dn-home" href="https://devnetra.in/" aria-label="Devnetra.in">
+          <img src={`${BASE}/icons/devnetra-mark.svg`} alt="" width="22" height="22" /><span>Devnetra.in</span>
         </a>
         <button type="button" className="dn-toggle" onClick={toggleMini} title={mini ? 'Open the sidebar (Ctrl+B)' : 'Collapse the sidebar (Ctrl+B)'} aria-label="Toggle sidebar">
           {mini ? <PanelLeftOpen size={15} strokeWidth={1.85} aria-hidden="true" /> : <><PanelLeftClose size={15} strokeWidth={1.85} aria-hidden="true" /><span>Collapse</span></>}

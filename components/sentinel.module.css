@@ -14,7 +14,7 @@
 .bar { display: flex; align-items: center; justify-content: space-between; height: 76px; }
 .brand { display: inline-flex; align-items: center; gap: 11px; font-weight: 700; font-size: 1.3rem; letter-spacing: -.03em; }
 .tools { display: flex; align-items: center; gap: 8px; }
-.home { display: inline-flex; align-items: center; gap: 4px; min-height: 40px; padding: 0 12px; font-weight: 600; font-size: .95rem; }
+.home { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 12px; font-weight: 600; font-size: .95rem; }
 .home:hover { background: #ededed; }
 .lang { display: flex; height: 40px; padding: 3px; border: 0; background: #ededed; cursor: pointer; font: 600 .9rem/1 var(--face); color: #444; }
 .lang span { display: grid; place-items: center; min-width: 42px; padding-top: 1px; }
