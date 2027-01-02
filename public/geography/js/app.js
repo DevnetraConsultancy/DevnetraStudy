@@ -1842,14 +1842,76 @@ function quizStart(kind, pool, bks0) {
     else if (!pool && qCount) qs = qs.slice(0, qCount);
   }
   Q = { kind: kind, label: label, partial: partial, bks: bks, wrongBk: [], qs: qs, i: 0, ok: 0, streak: 0, bestStreak: 0, wrong: [], t0: Date.now(), lock: false, km: 0 };
-  fit(); clearInterval(tick);
+  clearInterval(tick);
   tick = setInterval(function () { var e = $('#qt'); if (e && Q) { var s = Math.floor((Date.now() - Q.t0) / 1000); e.textContent = num(Math.floor(s / 60) + ':' + ('0' + s % 60).slice(-2)); } }, 500);
   quizAsk();
+}
+/* Where a question looks: the state the place lies in, abroad its country, for a river all of it. Questions about a whole state or country keep the full map. */
+var QAREA = {};
+function partOf(poly) {   // [west, south, east, north, outer ring]
+  var b = [180, 90, -180, -90, poly[0]];
+  poly[0].forEach(function (c) { if (c[0] < b[0]) b[0] = c[0]; if (c[1] < b[1]) b[1] = c[1]; if (c[0] > b[2]) b[2] = c[0]; if (c[1] > b[3]) b[3] = c[1]; });
+  return b;
+}
+function partHas(b, x, y) {
+  if (x < b[0] || x > b[2] || y < b[1] || y > b[3]) return false;
+  for (var r = b[4], i = 0, j = r.length - 1, inside = false; i < r.length; j = i++) if ((r[i][1] > y) !== (r[j][1] > y) && x < (r[j][0] - r[i][0]) * (y - r[i][1]) / (r[j][1] - r[i][1]) + r[i][0]) inside = !inside;
+  return inside;
+}
+function quizAreas(kind) {   // the parts of every state, by its code, or of every country
+  if (!QAREA[kind]) QAREA[kind] = loadRemote(kind).then(function (d) {
+    var out = {}, st = GEO.byId['in-states'], G = kind === 'states' && groupStates(d, st && st.remote || {});
+    if (G) G.order.forEach(function (k) { out[RG && RG.stkey[k] || k] = G.grp[k].polys.map(partOf); });
+    else d.features.forEach(function (f, i) { if (f.geometry) out[i] = (f.geometry.type === 'Polygon' ? [f.geometry.coordinates] : f.geometry.coordinates).map(partOf); });
+    return out;
+  }).catch(function () { QAREA[kind] = null; return {}; });
+  return QAREA[kind];
+}
+function quizBox(it) {   // bounds for one place, or null when there is nothing better than the full map
+  var x = it.a.lng, y = it.a.lat, world = !!cur.world;
+  var find = function (A) { return Object.keys(A).filter(function (k) { return A[k].some(function (b) { return partHas(b, x, y); }); })[0]; };
+  var box = function (parts, dx, dy) {   // never farther from the place than dx, dy degrees, so a huge country stays readable
+    var b = [x, y, x, y]; parts.forEach(function (q) { b = [Math.min(b[0], q[0]), Math.min(b[1], q[1]), Math.max(b[2], q[2]), Math.max(b[3], q[3])]; });
+    return L.latLngBounds([Math.max(b[1], y - dy, -80), Math.max(b[0], x - dx)], [Math.min(b[3], y + dy, 82), Math.min(b[2], x + dx)]);
+  };
+  var abroad = function () {
+    return quizAreas('countries').then(function (A) {
+      var k = find(A), m = world ? [24, 15] : [6, 5], low = world ? [5, 4] : [2, 1.6], parts = k ? A[k].filter(function (q) { return partHas(q, x, y); }) : [[x - m[0], y - m[1], x + m[0], y + m[1]]];
+      var b = box(parts, m[0], m[1]);
+      return L.latLngBounds([Math.min(b.getSouth(), y - low[1]), Math.min(b.getWest(), x - low[0])], [Math.max(b.getNorth(), y + low[1]), Math.max(b.getEast(), x + low[0])]);
+    });
+  };
+  if (world) return abroad();
+  return quizAreas('states').then(function (A) {
+    var codes = (it.rk || []).filter(function (k) { return k.indexOf('s:') === 0 && A[k.slice(2)]; }).map(function (k) { return k.slice(2); }), at = find(A);
+    if (codes.length !== 1) codes = at ? [at] : codes.slice(0, 1);
+    if (!codes.length) return abroad();
+    var parts = A[codes[0]], big = Math.max.apply(null, parts.map(function (q) { return (q[2] - q[0]) * (q[3] - q[1]); }));
+    return big < 1.2 ? L.latLngBounds([y - 0.9, x - 0.9], [y + 0.9, x + 0.9]) : box(parts, 11, 11);   // Delhi, Goa, Puducherry and other small ones: with their surroundings
+  });
+}
+function quizLook(slow) {
+  var it = Q && Q.cur, q = Q; if (!it) return; Q.tol = 0;
+  if (it.order || it.k === 'poly') { if (!it.order && (slow || (cur.world && Q.kind === 'name'))) focusOn(it, false); else fit(); return; }
+  var go = function (b) {
+    if (Q !== q || q.cur !== it || (q.lock && !slow) || printing) return;
+    if (map._animatingZoom) { map.once('zoomend', function () { setTimeout(function () { go(b); }, 0); }); return; }   // let the running zoom end, or it would undo this one
+    var o = { padding: [12, 12], maxZoom: cur.world ? 6 : 9 };
+    if (q.kind === 'pin') {   // the closer the map, the closer the pin has to be: a tenth of what is shown
+      var km = Math.min(map.distance([b.getSouth(), it.a.lng], [b.getNorth(), it.a.lng]), map.distance([it.a.lat, b.getWest()], [it.a.lat, b.getEast()])) / 1000;
+      q.tol = Math.max(10, Math.min(cur.world ? 400 : 100, Math.round(km / 50) * 5));
+    }
+    if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) map.fitBounds(b, Object.assign({ animate: false }, o)); else map.flyToBounds(b, Object.assign({ duration: 0.6 }, o));
+  };
+  if (it.k === 'line') { go(L.latLngBounds([].concat.apply([], it.c)).pad(0.15)); return; }
+  quizBox(it).then(function (b) { if (b) go(b.pad(0.06)); });
 }
 function quizAsk() {
   clearTimeout(autoT); Q.lock = false; Q.cur = Q.qs[Q.i]; Q.bk = Q.bks ? Q.bks[Q.i] : null; Q.pick = []; sel = null;
   render(); quizPanel();
-  if (Q.kind === 'name') { ring(Q.cur, '#ffc53d'); if (Q.cur.k === 'pt' && Q.cur.L) { Q.cur.L.setStyle({ fillColor: '#ffc53d', radius: 9, color: '#111' }); Q.cur.L.bringToFront(); } focusOn(Q.cur, false); }
+  if (Q.kind === 'name') { ring(Q.cur, '#ffc53d'); if (Q.cur.k === 'pt' && Q.cur.L) { Q.cur.L.setStyle({ fillColor: '#ffc53d', radius: 9, color: '#111' }); Q.cur.L.bringToFront(); } }
+  if (Q.kind === 'book' || Q.kind === 'old') fit();   // here the state would give the answer away: it is shown after the answer
+  else quizLook();
 }
 function quizPanel() {
   document.body.classList.add('quiz-live');
@@ -2042,7 +2104,7 @@ function onItemClick(it) {
 function onMapClick(e) {
   if (mode === 'study' && sel) { clearSel(); return; }
   if (mode !== 'quiz' || !Q || Q.lock || Q.kind !== 'pin') return;
-  var it = Q.cur, km = map.distance(e.latlng, it.a) / 1000, T0 = cur.world ? 400 : 100, ok = km <= T0; Q.km += km;
+  var it = Q.cur, km = map.distance(e.latlng, it.a) / 1000, T0 = Q.tol || (cur.world ? 400 : 100), ok = km <= T0; Q.km += km;
   L.circleMarker(e.latlng, { radius: 6, color: '#fff', weight: 2, fillColor: ok ? '#1f8a5b' : '#c8372d', fillOpacity: 1, interactive: false }).addTo(tmpG);
   L.circleMarker(it.a, { radius: 8, color: '#fff', weight: 2, fillColor: '#ffc53d', fillOpacity: 1, interactive: false }).addTo(tmpG);
   L.polyline([e.latlng, it.a], { color: '#0a2f2c', weight: 2, dashArray: '5 6', interactive: false }).addTo(tmpG);
@@ -2061,7 +2123,7 @@ function reveal() {
   }
   if (Q.kind === 'pin') { render(); L.circleMarker(it.a, { radius: 8, color: '#fff', weight: 2, fillColor: '#ffc53d', fillOpacity: 1, interactive: false }).addTo(tmpG); }
   else ring(it, '#1f8a5b');
-  tag(it, nm(it), 'ok'); focusOn(it, false); answer(false, '');
+  tag(it, nm(it), 'ok'); quizLook(true); answer(false, '');
 }
 /* ---------------- chrome ---------------- */
 var isPhone = function () { return window.innerWidth < 720; };
@@ -2315,7 +2377,7 @@ panel.addEventListener('click', function (e) {
   else if (a === 'opt') {
     if (!Q || Q.lock) return; var o = Q.opts[+t.dataset.i], ok = o === Q.cur;
     var bs = panel.querySelectorAll('.opts button'); for (var i = 0; i < bs.length; i++) { if (Q.opts[i] === Q.cur) bs[i].classList.add('ok'); else if (i === +t.dataset.i) bs[i].classList.add('no'); }
-    if (Q.kind === 'book' || Q.kind === 'old') { ring(Q.cur, '#1f8a5b'); focusOn(Q.cur, true); }
+    if (Q.kind === 'book' || Q.kind === 'old') { ring(Q.cur, '#1f8a5b'); quizLook(true); }
     tag(Q.cur, nm(Q.cur), ok ? 'ok' : 'no'); answer(ok, (Q.bk && Q.bk.sum ? '<p>' + esc(Q.bk.sum) + '</p>' : '') + (Q.bk && Q.bk.old && Q.cur.dt ? '<p>' + esc(Q.cur.dt.old) + '</p>' : ''));
   }
 });
