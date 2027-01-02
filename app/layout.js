@@ -17,6 +17,7 @@ export default function RootLayout({ children }) {
     <html lang="bn" className={`${body.variable} ${mono.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: "try{var s=localStorage.getItem('dn-side');if(s==='mini')document.documentElement.classList.add('side-mini');else if(s==='hide')document.documentElement.classList.add('side-hide');}catch(e){}" }} />
+        <script async src="/sentinel/account.js" />
       </head>
       <body>{children}</body>
     </html>

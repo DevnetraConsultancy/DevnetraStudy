@@ -10,6 +10,7 @@ import {
 import { createContext, useContext, useEffect, useRef, useState } from 'react';
 import { pick } from '../lib/util';
 import { exactPct, fmtPct, barPct, rollup } from '../lib/progress';
+import { keep, onProgress } from '../lib/keep';
 
 // Shared shell for generator-based subjects (Math, Reasoning).
 // cfg: { key, sections, units, name: [title, sub], title, sub, dock, cls }
@@ -87,16 +88,20 @@ export default function StudyApp({ cfg }) {
   const prevBadges = useRef(null);
 
   useEffect(() => {
-    try {
-      const s = JSON.parse(localStorage.getItem(KEY));
-      if (s) setSave({ ...blank, ...s, qclear: s.qclear || {} });
-    } catch {}
+    const read = () => {
+      try {
+        const s = JSON.parse(localStorage.getItem(KEY));
+        if (s) setSave({ ...blank, ...s, qclear: s.qclear || {} });
+      } catch {}
+    };
+    read();
     setReady(true);
+    return onProgress(read);
   }, []);
 
   useEffect(() => {
     if (!ready) return;
-    try { localStorage.setItem(KEY, JSON.stringify(save)); } catch {}
+    keep(KEY, save);
     const now = BADGES.filter((b) => b.t(save)).map((b) => b.id);
     if (prevBadges.current) {
       const fresh = BADGES.find((b) => now.includes(b.id) && !prevBadges.current.includes(b.id));

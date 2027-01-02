@@ -907,6 +907,9 @@ svg { flex: none; }
   flex: none;
 }
 .side .dn-home { display: flex; align-items: center; gap: 10px; min-height: 36px; padding: 0 6px; color: #fff; font-size: 14px; font-weight: 600; text-decoration: none; }
+.side button.dn-home { width: 100%; text-align: left; }
+.side .dn-home .lu { flex: none; }
+.side button.dn-home span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .side .dn-home:hover { background: rgba(255, 255, 255, .1); }
 .side .dn-home img { width: 22px; height: 22px; display: block; }
 html.side-mini .side .dn-home span { display: none; }

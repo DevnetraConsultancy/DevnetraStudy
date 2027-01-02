@@ -1,6 +1,7 @@
 'use client';
 import { useEffect, useState } from 'react';
 import { BASE } from '../lib/base';
+import Account from './Account';
 import { Mail, Menu, PanelLeftClose, PanelLeftOpen, X } from 'lucide-react';
 
 // Shared bottom of every Sentinel app sidebar: the ways to Sentinel and Devnetra + collapse toggle (Ctrl+B).
@@ -91,6 +92,7 @@ export default function SideDock({ onMobileToggle }) {
         <a className="dn-home" href="https://devnetra.in/" aria-label="Devnetra.in">
           <img src={`${BASE}/icons/devnetra-mark.svg`} alt="" width="22" height="22" /><span>Devnetra.in</span>
         </a>
+        <Account lang="en" row="dn-home" />
         <button type="button" className="dn-toggle" onClick={toggleMini} title={mini ? 'Open the sidebar (Ctrl+B)' : 'Collapse the sidebar (Ctrl+B)'} aria-label="Toggle sidebar">
           {mini ? <PanelLeftOpen size={15} strokeWidth={1.85} aria-hidden="true" /> : <><PanelLeftClose size={15} strokeWidth={1.85} aria-hidden="true" /><span>Collapse</span></>}
         </button>

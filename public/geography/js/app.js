@@ -4,7 +4,7 @@ var $ = function (s, r) { return (r || document).querySelector(s); };
 var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
 var store = {
   get: function (k, d) { try { var v = localStorage.getItem('geo.' + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
-  set: function (k, v) { try { localStorage.setItem('geo.' + k, JSON.stringify(v)); } catch (e) {} }
+  set: function (k, v) { try { localStorage.setItem('geo.' + k, JSON.stringify(v)); } catch (e) {} if (/^(stat|streak|daily|last)$/.test(k)) window.dispatchEvent(new Event('sentinel-save')); }   // account.js saves these in the reader's account
 };
 var shuffle = function (a) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; };
 /* ---------------- language ---------------- */
@@ -2436,6 +2436,7 @@ $('#geoReset').addEventListener('click', function () {
     buildNav(); if (!cur) renderHome(); else if (cur.items) { Q = null; render(); renderPanel(); }
   }
 });
+window.addEventListener('sentinel-progress', function () { buildNav(); if (!cur) renderHome(); else if (cur.items && !Q) renderPanel(); });
 $('#mStudy').onclick = function () { if (cur) setMode('study'); };
 $('#mQuiz').onclick = function () { if (cur) setMode('quiz'); };
 function syncSfx() {

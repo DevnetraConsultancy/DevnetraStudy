@@ -12,6 +12,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { PARTS, CHAPTERS } from '../../lib/polity/chapters';
 import { exactPct, fmtPct, barPct, rollup } from '../../lib/progress';
 import META from '../../public/polity/data/meta.json';
+import { keep, onProgress } from '../../lib/keep';
 
 const KEY = 'devnetra-polity-v1';
 const META_N = Object.fromEntries(META.map((m) => [m.id, m.n || 0]));
@@ -97,10 +98,12 @@ export default function PolityApp() {
   const busy = useRef(false);
 
   useEffect(() => {
-    try { const s = JSON.parse(localStorage.getItem(KEY)); if (s) setSave({ ...blank, ...s, examBest: s.examBest || {} }); } catch {}
+    const read = () => { try { const s = JSON.parse(localStorage.getItem(KEY)); if (s) setSave({ ...blank, ...s, examBest: s.examBest || {} }); } catch {} };
+    read();
     setReady(true);
+    return onProgress(read);
   }, []);
-  useEffect(() => { if (ready) try { localStorage.setItem(KEY, JSON.stringify(save)); } catch {} }, [save, ready]);
+  useEffect(() => { if (ready) keep(KEY, save); }, [save, ready]);
 
   const mut = (fn) => setSave((s) => { const n = structuredClone(s); fn(n); return n; });
   const setView = (v) => {

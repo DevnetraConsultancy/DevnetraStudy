@@ -2,6 +2,7 @@
 import { useEffect, useState } from 'react';
 import { ArrowUpRight, BookOpen, ChartColumn, Mail, Target } from 'lucide-react';
 import { BASE } from '../lib/base';
+import Account from './Account';
 import s from './sentinel.module.css';
 
 const KEY = 'sentinel-lang';
@@ -9,7 +10,7 @@ const KEY = 'sentinel-lang';
 const TEXT = {
   en: {
     title: 'Everything for UPSC, WBCS and SSC, one click apart.',
-    lead: 'Sentinel keeps five study apps together: maps, polity, maths, reasoning and static GK. Read a chapter, practise it, then test yourself. It is free and needs no sign-in.',
+    lead: 'Sentinel keeps five study apps together: maps, polity, maths, reasoning and static GK. Read a chapter, practise it, then test yourself. It is free. Sign in to keep your progress on every device, or just start reading.',
     pick: 'Choose a subject',
     open: 'Open',
     note: 'Geography is in English and Bengali. The other lessons are in Bengali, with the key terms in English.',
@@ -17,7 +18,7 @@ const TEXT = {
     steps: [
       ['Study', 'Short notes, maps and worked examples come first.'],
       ['Practise', 'Answer one kind of question at a time and read why the answer is right.'],
-      ['Complete', 'Clear every question to finish a chapter. Your progress stays in this browser.'],
+      ['Complete', 'Clear every question to finish a chapter. Your progress stays in this browser, and in your account when you sign in.'],
     ],
     all: 'All Devnetra Software',
     connect: 'Connect with Us',
@@ -32,7 +33,7 @@ const TEXT = {
   },
   bn: {
     title: 'UPSC, WBCS ও SSC, সব পড়া এক ক্লিকে।',
-    lead: 'মানচিত্র, পলিটি, অঙ্ক, রিজনিং ও স্ট্যাটিক জিকে: পাঁচটা পড়ার অ্যাপ একসঙ্গে রাখে Sentinel। অধ্যায় পড়ো, অনুশীলন করো, তারপর নিজেকে যাচাই করো। পুরোটা বিনামূল্যে, সাইন-ইন লাগে না।',
+    lead: 'মানচিত্র, পলিটি, অঙ্ক, রিজনিং ও স্ট্যাটিক জিকে: পাঁচটা পড়ার অ্যাপ একসঙ্গে রাখে Sentinel। অধ্যায় পড়ো, অনুশীলন করো, তারপর নিজেকে যাচাই করো। পুরোটা বিনামূল্যে। সাইন ইন করলে সব যন্ত্রে তোমার অগ্রগতি থাকবে, না করলেও পড়া যাবে।',
     pick: 'বিষয় বেছে নাও',
     open: 'খোলো',
     note: 'ভূগোল ইংরেজি ও বাংলায়। বাকি পড়া বাংলায়, দরকারি শব্দগুলো ইংরেজিতেও দেওয়া আছে।',
@@ -40,7 +41,7 @@ const TEXT = {
     steps: [
       ['পড়ো', 'আগে ছোট নোট, মানচিত্র আর কষে দেখানো উদাহরণ।'],
       ['অনুশীলন করো', 'এক এক ধরনের প্রশ্ন ধরে উত্তর দাও, আর উত্তরটা কেন ঠিক সেটা পড়ো।'],
-      ['শেষ করো', 'সব প্রশ্ন পারলে অধ্যায় শেষ। অগ্রগতি এই ব্রাউজারেই জমা থাকে।'],
+      ['শেষ করো', 'সব প্রশ্ন পারলে অধ্যায় শেষ। অগ্রগতি এই ব্রাউজারে জমা থাকে, সাইন ইন করলে তোমার অ্যাকাউন্টেও।'],
     ],
     all: 'Devnetra-র সব সফটওয়্যার',
     connect: 'যোগাযোগ করুন',
@@ -102,6 +103,7 @@ export default function SentinelHome() {
         <section className={s.hero}>
           <h1>{t.title}</h1>
           <p>{t.lead}</p>
+          <Account lang={lang} row={s.account} />
           <nav aria-label={t.pick} className={s.quick}>
             {SUBJECTS.map((x) => (
               <a key={x.id} href={x.href}>

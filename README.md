@@ -15,7 +15,7 @@
 [![Live](https://img.shields.io/badge/live-devnetra.in%2Fsentinel-0f766e?style=flat-square)](https://devnetra.in/sentinel)
 ![subjects](https://img.shields.io/badge/subjects-5-0f766e?style=flat-square)
 ![language](https://img.shields.io/badge/language-Bengali%20and%20English-0f766e?style=flat-square)
-![sign-in](https://img.shields.io/badge/sign--in-not%20needed-0f766e?style=flat-square)
+![sign-in](https://img.shields.io/badge/sign--in-optional-0f766e?style=flat-square)
 ![Next.js](https://img.shields.io/badge/Next.js-static-000?style=flat-square&logo=nextdotjs&logoColor=white)
 [![Stars](https://img.shields.io/github/stars/DevnetraConsultancy/Sentinel?style=flat-square&color=c9a24b)](https://github.com/DevnetraConsultancy/Sentinel/stargazers)
 
@@ -90,18 +90,18 @@ Each chapter shows how much you have cleared, so you know what is left.
 
 ## <picture><source media="(prefers-color-scheme: dark)" srcset="docs/icons/dark/shield-check.svg"><img src="docs/icons/light/shield-check.svg" width="20" height="20" align="absmiddle" alt=""></picture> Privacy
 
-There is no account and no sign-in. Your progress is saved in your own browser.
+No account is needed: your progress is saved in your own browser. If you sign in with Google, it is also saved in your account, so it is there on every device. Only your email address, your Google account number and your progress are kept. **Delete Account** in the account box removes them.
 
 ## <picture><source media="(prefers-color-scheme: dark)" srcset="docs/icons/dark/circle-question-mark.svg"><img src="docs/icons/light/circle-question-mark.svg" width="20" height="20" align="absmiddle" alt=""></picture> FAQ
 
 <details>
 <summary><b>Do I need an account?</b></summary>
-<br>No. Open a subject and start.
+<br>No. Open a subject and start. Sign in with Google only if you want the same progress on every device.
 </details>
 
 <details>
 <summary><b>Where is my progress saved?</b></summary>
-<br>In the browser you study in. Clearing the site’s data, or moving to another browser or device, starts again from zero.
+<br>In the browser you study in. Sign in with Google and it is saved in your account too, and comes back on any device. Without signing in, clearing the site’s data or changing device starts again from zero.
 </details>
 
 <details>

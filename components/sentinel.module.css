@@ -24,6 +24,11 @@
 .hero h1 { font-size: clamp(2.4rem, 5.6vw, 4.9rem); line-height: 1.02; }
 .page:lang(bn) .hero h1 { font-size: clamp(2.1rem, 4.8vw, 4.1rem); line-height: 1.22; }
 .hero > p { margin-top: 22px; max-width: 62ch; font-size: clamp(1.06rem, 1.4vw, 1.25rem); color: #333; }
+.hero sentinel-account { display: block; min-height: 48px; margin-top: 26px; }
+.account { display: inline-flex; align-items: center; gap: 10px; max-width: 100%; min-height: 48px; padding: 0 20px 0 16px; border: 0; background: #000; color: #fff; font: 600 1rem/1.2 var(--face); cursor: pointer; }
+.account:hover { background: #333; }
+.account svg { flex: none; }
+.account span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .page .quick { display: flex; flex-direction: row; flex-wrap: wrap; gap: 8px; margin-top: 30px; }
 .quick a { display: inline-flex; align-items: center; gap: 9px; min-height: 48px; padding: 0 18px 0 10px; border: 1.5px solid #000; border-radius: 14px; font-weight: 500; }
 .quick a:hover { background: #000; color: #fff; }

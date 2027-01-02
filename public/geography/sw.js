@@ -67,7 +67,7 @@ self.addEventListener('fetch', e => {
   const u = req.url;
   if (isTile(u)) { e.respondWith(tileFirst(req).catch(() => fetch(req))); return; }
   const url = new URL(u);
-  if (url.origin !== self.location.origin) return;
+  if (url.origin !== self.location.origin || /^\/sentinel\/(api|auth)\//.test(url.pathname)) return;   // a reader's account is never kept in the cache
   if (url.pathname.includes('/geography/b/')) { e.respondWith(fixed(req)); return; }   // the name changes whenever the file does
   if (url.pathname.includes('/assets/img/')) { e.respondWith(imgFirst(req).catch(() => fetch(req))); return; }
   e.respondWith(appNet(e));

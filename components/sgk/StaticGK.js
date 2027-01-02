@@ -9,6 +9,7 @@ import {
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { CATS, TOPICS, TOPIC, FACTS, FACT, makeQuiz, shuffle } from '../../lib/sgk';
 import { exactPct, fmtPct, barPct, rollup } from '../../lib/progress';
+import { keep, onProgress } from '../../lib/keep';
 
 const KEY = 'sgk-v1';
 const bn = (n) => String(n);
@@ -61,15 +62,17 @@ function useStore() {
   const blank = { s: {}, fc: {}, bm: [], quizzes: 0, best: {}, streak: { day: '', n: 0 } };
   const [st, setSt] = useState(blank);
   useEffect(() => {
-    try {
+    const read = () => { try {
       const v = JSON.parse(localStorage.getItem(KEY) || 'null');
       if (v) setSt({ s: v.s || {}, fc: v.fc || {}, bm: v.bm || [], quizzes: v.quizzes || 0, best: v.best || {}, streak: v.streak || { day: '', n: 0 } });
-    } catch {}
+    } catch {} };
+    read();
+    return onProgress(read);
   }, []);
   const save = (fn) =>
     setSt((p) => {
       const n = fn(p);
-      try { localStorage.setItem(KEY, JSON.stringify(n)); } catch {}
+      keep(KEY, n);
       return n;
     });
   return {

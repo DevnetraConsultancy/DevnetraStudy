@@ -338,6 +338,7 @@ body.dark .rl.ct i{background:#fff;border-color:#000}
 body.home #drawer :is(.find,#nav,#navAll,#sideMe){display:none}
 .menu{margin:0 -16px 8px}
 .menu>*{display:flex;align-items:center;gap:12px;width:100%;min-height:42px;padding:0 16px;font-weight:600}
+.menu sentinel-account button{display:flex;align-items:center;gap:12px;width:100%;min-height:inherit;font-weight:600;text-align:left}.menu sentinel-account span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.menu sentinel-account{overflow:hidden}
 .menu img,.menu .lu{width:24px;height:24px}.menu .lu{color:var(--mute)}
 @media(hover:hover){.menu>*:hover{background:var(--wash)}}
 /* one button for the language: the block slides and names the language in use */
