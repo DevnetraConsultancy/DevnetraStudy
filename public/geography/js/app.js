@@ -1064,13 +1064,9 @@ var swReady = null, packTimer = null, packing = {};
 if ('serviceWorker' in navigator && /^https:|^http:\/\/(localhost|127\.0\.0\.1)/.test(location.href)) {
   swReady = navigator.serviceWorker.register('sw.js').then(function () { return navigator.serviceWorker.ready; }).catch(function () { return null; });
   navigator.serviceWorker.addEventListener('message', function (e) {
-    var d = e.data || {}; if (d.type !== 'pack') return;
-    var el = $('#pack'); if (!el) return;
-    if (!d.fin) { el.className = 'on'; el.textContent = _('Saving the India and Asia map for offline use, ' + num(Math.round(d.done / d.total * 100)) + '%', 'ভারত ও এশিয়ার মানচিত্র অফলাইনের জন্য জমা হচ্ছে, ' + num(Math.round(d.done / d.total * 100)) + '%'); return; }
+    var d = e.data || {}; if (d.type !== 'pack' || !d.fin) return;   // the map is saved quietly, nothing is shown
     packing[d.base] = false;
     if (d.fail < d.total * 0.05) store.set('pack2.' + d.base, Date.now());
-    el.className = 'on done'; el.textContent = d.fail < d.total * 0.05 ? _('India and Asia map saved for offline use', 'ভারত ও এশিয়ার মানচিত্র অফলাইনে জমা হয়েছে') : _('Part of the map could not be saved. It will try again later.', 'মানচিত্রের কিছু অংশ জমা হয়নি। পরে আবার চেষ্টা হবে।');
-    setTimeout(function () { el.className = ''; }, 4000);
   });
 }
 function packSoon(k) {   // after the page settles, quietly download the India + Asia tiles of this basemap once (~4 MB)

@@ -266,9 +266,6 @@ body.dark .rl.ct i{background:#fff;border-color:#000}
 #rvbar span{display:flex;align-items:center;gap:10px;min-height:26px}
 #rvbar span i{width:20px;height:4px;border-radius:2px}
 #rvbar button{min-height:36px;color:var(--ink);font-weight:600}
-#pack{position:absolute;z-index:750;left:50%;bottom:36px;transform:translateX(-50%);padding:8px 16px;border-radius:0;background:var(--text);color:#fff;font-size:15.5px;opacity:0;pointer-events:none;transition:opacity .2s;max-width:calc(100% - 24px);text-align:center}
-#pack.on{opacity:1}
-body.home #pack{display:none}
 
 /* ---------- popovers ---------- */
 .popv{display:none;position:absolute;z-index:900;right:12px;top:66px;width:336px;max-height:calc(100% - 100px);overflow-y:auto;overscroll-behavior:contain;padding:8px 18px 14px;background:#fff;border-radius:0;box-shadow:0 8px 36px rgba(8,48,45,.2)}
@@ -446,7 +443,6 @@ html[lang=bn] .tg b{margin-left:auto}
   .pick{width:calc(100% + 40px);margin:0 -20px;padding:10px 20px}
   #rvbar{left:12px;right:12px;top:64px;bottom:auto;max-width:none;padding:0 14px;overflow-x:auto;white-space:nowrap;scrollbar-width:none;font-size:14.5px}
   #rvbar.on{display:flex;align-items:center;gap:14px}#rvbar span{gap:6px;flex:none}#rvbar button{flex:none;order:-1}
-  #pack{bottom:calc(var(--sheet,50vh) + 40px)}
 
   .quiz-live:not(.home) #side,.side-hide .quiz-live:not(.home) #side{height:auto!important;max-height:62dvh;transition:none}
   html[lang=bn] #ptitle{line-height:1.4}
@@ -481,7 +477,7 @@ body.printing.pr-num #refl,body.printing.pr-dot #refl,body.printing.pr-blank #re
 @media print{
   @page{size:A4 landscape;margin:9mm}
   html,body{display:block!important;height:auto!important;overflow:visible!important;background:#fff!important}
-  #side,#drawer,#pack,#scrim,.fl,.popv,#dotmap,.leaflet-control-zoom,.geo-reset-ctrl,.leaflet-control-scale{display:none!important}
+  #side,#drawer,#scrim,.fl,.popv,#dotmap,.leaflet-control-zoom,.geo-reset-ctrl,.leaflet-control-scale{display:none!important}
   #stage{display:block!important;position:static!important;height:auto!important;width:auto!important}
   #map{position:relative!important;inset:auto!important;width:277mm!important;height:176mm!important;border:1px solid #999}
   #printTitle{display:block!important;margin:0 0 3mm}
