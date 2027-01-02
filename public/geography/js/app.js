@@ -69,12 +69,11 @@ var BASES = {
   physical: [['Physical', 'প্রাকৃতিক'], 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Physical_Map/MapServer/tile/{z}/{y}/{x}', { maxNativeZoom: 8, attribution: 'Tiles © Esri, US National Park Service' }],
   relief: [['Relief', 'ভূমিরূপ'], 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Shaded_Relief/MapServer/tile/{z}/{y}/{x}', { maxNativeZoom: 12, attribution: 'Tiles © Esri' }],
   sat: [['Satellite', 'উপগ্রহ'], 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', { maxNativeZoom: 17, attribution: 'Tiles © Esri, Maxar, Earthstar Geographics' }],
-  light: [['Light', 'হালকা'], 'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}', { maxNativeZoom: 16, attribution: 'Tiles © Esri, HERE, Garmin' }],
-  dark: [['Dark', 'গাঢ়'], 'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}', { maxNativeZoom: 16, attribution: 'Tiles © Esri, HERE, Garmin' }],
-  offline: [['Offline', 'অফলাইন'], null, {}]
+  light: [['Light', 'হালকা'], null, { land: '#ffffff', sea: '#dce8ec', line: '#c9d4d6', hill: 1 }],
+  dark: [['Dark', 'গাঢ়'], null, { land: '#3b4144', sea: '#14181a', line: '#5b6367', hill: 1 }],
+  offline: [['Offline', 'অফলাইন'], null, { land: '#f4f7f5', sea: '#dfe7e5', line: '#c3d1cd' }]
 };
-var HILL = 'https://server.arcgisonline.com/ArcGIS/rest/services/Elevation/World_Hillshade/MapServer/tile/{z}/{y}/{x}';   // fine hills for the Physical map, whose own pictures stop at zoom 8
-var LABELS = 'https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}';
+var HILL = 'https://server.arcgisonline.com/ArcGIS/rest/services/Elevation/World_Hillshade/MapServer/tile/{z}/{y}/{x}', HILL_BY = 'Hills © Esri';   // hill shading, without any names in it
 var REMOTE = GEO.REMOTE || {};
 var BG = {
   'in-rivercities': 'in-rivers', 'in-dams': 'in-rivers', 'in-falls': 'in-rivers', 'in-sources': 'in-rivers',
@@ -82,7 +81,7 @@ var BG = {
   'sec-in-phy': 'in-rivers', 'sec-w-phy': 'w-rivers'
 };
 
-var map, baseL, labelL, layerG, tmpG, bgG, stG, flowG, rvBar, namesEl, panel = $('#panel');
+var map, baseL, layerG, tmpG, bgG, stG, flowG, rvBar, namesEl, panel = $('#panel');
 var cur = null, mode = 'study', sel = null, hidden = {}, showNames = store.get('showNames', true), Q = null, lastQ = null, qCount = 10, tick = null, autoT = null;
 var rvFlow = store.get('rvFlow', true), rvArrows = store.get('rvArrows', true);
 var isRiverPage = function (p) { return !!(p && GEO.RIVER_NET && GEO.RIVER_NET[p.id]); };
@@ -618,7 +617,7 @@ function initMap() {
   L.control.scale({ imperial: false, position: 'bottomleft' }).addTo(map);
   map.createPane('bg').style.zIndex = 350; map.getPane('bg').style.pointerEvents = 'none';
   map.createPane('names').style.zIndex = 640; map.getPane('names').style.pointerEvents = 'none';
-  map.createPane('lbl').style.zIndex = 300; map.getPane('lbl').style.pointerEvents = 'none';
+  map.createPane('hill').style.zIndex = 220; map.getPane('hill').style.pointerEvents = 'none';
   map.createPane('bnd').style.zIndex = 355; map.getPane('bnd').style.pointerEvents = 'none';
   map.createPane('refl').style.zIndex = 390; map.getPane('refl').style.pointerEvents = 'none';
   map.createPane('flow').style.zIndex = 435; map.getPane('flow').style.pointerEvents = 'none';
@@ -636,13 +635,11 @@ function initMap() {
   stG = L.layerGroup().addTo(map); bgG = L.layerGroup().addTo(map); layerG = L.featureGroup().addTo(map); flowG = L.layerGroup().addTo(map); tmpG = L.layerGroup().addTo(map);
   map.createPane('offbase').style.zIndex = 210; map.getPane('offbase').style.pointerEvents = 'none';
   offRend = L.canvas({ pane: 'offbase', padding: 0.3 });
-  if (navigator.onLine === false) setBase('offline', true); else setBase(store.get('base', 'physical'));
   map.on('zoomstart', function () { namesEl.style.opacity = 0; refEl.style.opacity = 0; });
   map.on('zoomend moveend viewreset', drawNames);
   map.on('zoomend viewreset', function () { if (isRiverPage(cur) && mode === 'study' && !printing) renderRiverFlow(); });
   map.on('click', onMapClick);
   map.setView([22.5, 82], 5);
-  if (bst.esri) setLabels(true);
   var rszT = null, rszT2 = null;
   var syncMapSize = function () {
     if (!map || printing || document.body.classList.contains('home')) return;
@@ -660,40 +657,42 @@ function initMap() {
   }
   window.addEventListener('resize', onResize);
 }
-var offL = null, offRend = null, curBase = '', hillL = null;
-var NET = navigator.connection || {}, SHARP = window.devicePixelRatio > 1.25 && !NET.saveData && !/2g|3g/.test(NET.effectiveType || '');
-function tiles(url, o) {   // on a fine screen each picture is drawn at half its size, so it stays sharp; not on a slow or metered connection
-  o = Object.assign({ maxZoom: 12, crossOrigin: true, keepBuffer: 4 }, o);
-  if (SHARP) { o.tileSize = 128; o.zoomOffset = 1; o.maxNativeZoom--; }
-  return L.tileLayer(url, o);
+var offL = null, offRend = null, curBase = '', hillL = null, baseArea = null;
+var NET = navigator.connection || {}, SHARP = !NET.saveData && !/2g|3g/.test(NET.effectiveType || '');
+var INDIA = L.latLngBounds([3, 60], [40, 101]);   // India and its surroundings
+function sharpArea() {   // where the map is drawn from twice the pixels: India on its own chapters, everything on the others
+  var p = cur; return !SHARP ? 'none' : p && !p.world && (!p.view || INDIA.contains([p.view[0], p.view[1]])) ? 'india' : 'all';
+}
+function tiles(url, o) {
+  var area = sharpArea(), g = L.layerGroup(), add = function (x) { return L.tileLayer(url, Object.assign({ maxZoom: 12, crossOrigin: true, keepBuffer: 3 }, o, x)).addTo(g); };
+  var fine = { tileSize: 128, zoomOffset: 1, maxNativeZoom: o.maxNativeZoom - 1 };   // pictures of the next zoom at half their size
+  g.first = add(area === 'all' ? fine : {});
+  if (area === 'india') add(Object.assign(fine, { bounds: INDIA, zIndex: (o.zIndex || 1) + 1 }));
+  return g;
 }
 function setBase(k, auto) {
   if (!BASES[k]) k = 'physical';
-  if (baseL) { map.removeLayer(baseL); baseL = null; }
-  if (hillL) { map.removeLayer(hillL); hillL = null; }
-  if (offL) { map.removeLayer(offL); offL = null; }
-  curBase = k;
-  if (k === 'offline') {   // plain land/sea map drawn from the bundled country shapes — needs no internet
+  [baseL, hillL, offL].forEach(function (l) { if (l) map.removeLayer(l); }); baseL = hillL = offL = null;
+  curBase = k; baseArea = sharpArea();
+  var B = BASES[k], o = B[2], box = map.getContainer();
+  box.style.background = o.sea || '';
+  if (!B[1]) {   // land and sea drawn from our own country shapes: sharp at every zoom, no printed names, and they need no internet
     loadRemote('countries').then(function (d) {
-      if (curBase !== 'offline' || offL) return;
-      offL = L.geoJSON(d, { pane: 'offbase', interactive: false, renderer: offRend || L.canvas({ pane: 'offbase' }), style: { color: '#c3d1cd', weight: 0.6, fillColor: '#f4f7f5', fillOpacity: 1 } }).addTo(map);
+      if (curBase !== k || offL) return;
+      offL = L.geoJSON(d, { pane: 'offbase', interactive: false, renderer: offRend || L.canvas({ pane: 'offbase' }), style: { color: o.line, weight: 0.6, fillColor: o.land, fillOpacity: 1 } }).addTo(map);
     }).catch(function () {});
   } else {
-    var ok = 0, bad = 0, lyr = tiles(BASES[k][1], BASES[k][2]);
-    lyr.on('tileload', function () { ok++; });
-    lyr.on('tileerror', function () { if (++bad >= 4 && !ok && baseL === lyr) setBase('offline', true); });   // no internet → fall back
-    baseL = lyr.addTo(map); baseL.bringToBack();
-    if (k === 'physical') hillL = tiles(HILL, { minZoom: 9, maxNativeZoom: 13, opacity: 0.5, className: 'hill', zIndex: 2 }).addTo(map);
+    var ok = 0, bad = 0, lyr = tiles(B[1], o);
+    lyr.first.on('tileload', function () { ok++; });
+    lyr.first.on('tileerror', function () { if (++bad >= 4 && !ok && baseL === lyr) setBase('offline', true); });   // no internet → fall back
+    baseL = lyr.addTo(map);
   }
+  map.getPane('hill').style.opacity = o.hill || 0.7;
+  if (o.hill || k === 'physical') hillL = tiles(HILL, { pane: 'hill', minZoom: o.hill ? 0 : 8, maxNativeZoom: 13, attribution: HILL_BY }).addTo(map);   // the Physical pictures stop at zoom 8; the hills carry on
   document.body.classList.toggle('dark', k === 'dark' || k === 'sat');
   if (!auto) store.set('base', k);
   packSoon(k);
   document.querySelectorAll('[data-base]').forEach(function (b) { b.setAttribute('aria-checked', b.dataset.base === k); });
-}
-function setLabels(on) {
-  if (!!on === !!labelL) return;   // already in the wanted state: no tile reload
-  if (labelL) { map.removeLayer(labelL); labelL = null; }
-  if (on) labelL = L.tileLayer(LABELS, { pane: 'lbl', maxZoom: 12, maxNativeZoom: 13, crossOrigin: true }).addTo(map);   // names stay at their normal size
 }
 function fit() {
   var p = cur, b = p.view ? null : (p.world ? [[-52, -165], [72, 175]] : [[6.5, 67.5], [36.8, 97.8]]), sb = scope && p.items ? scopeBounds() : null;
@@ -1086,7 +1085,7 @@ function packSoon(k) {   // after the page settles, quietly download the India +
 
 /* ---------------- boundaries (user-styled) ---------------- */
 var BDEF = { st: { on: true, c: '#7a5c45', w: 1, o: 0.8, d: 'dash' }, in: { on: true, c: '#8e2a4a', w: 1.6, o: 0.9, d: 'solid' } };
-var bst = (function () { var s = store.get('bstyle', null) || {}; return { st: Object.assign({}, BDEF.st, s.st), in: Object.assign({}, BDEF.in, s.in), esri: !!s.esri }; })();
+var bst = (function () { var s = store.get('bstyle', null) || {}; return { st: Object.assign({}, BDEF.st, s.st), in: Object.assign({}, BDEF.in, s.in) }; })();
 var bRend = null, stL = null, inL = null, inG = null, extG = null, extSel = {};
 function bStyle(k) {
   var s = bst[k], w = +s.w;
@@ -1137,7 +1136,6 @@ function bPopHtml() {
         return '<button type="button" data-k="' + k + '" data-d="' + d[0] + '"' + (s.d === d[0] ? ' class="on"' : '') + ' aria-label="' + d[2] + '"><svg width="34" height="8" aria-hidden="true"><line x1="2" y1="4" x2="32" y2="4" stroke="currentColor" stroke-width="2" stroke-linecap="round"' + (d[1] !== '0' ? ' stroke-dasharray="' + d[1] + '"' : '') + '/></svg></button>'; }).join('') + '</div></div></fieldset>';
   };
   return sec('in', _('International boundary', 'আন্তর্জাতিক সীমানা')) + sec('st', _('State boundary', 'রাজ্য সীমানা')) +
-    '<label class="sw-row"><span>' + _('Labels from the base map (online)', 'বেসম্যাপের নিজস্ব লেবেল (অনলাইন)') + '</span><input type="checkbox" class="switch" data-k="esri"' + (bst.esri ? ' checked' : '') + '></label>' +
     '<p class="src">' + _('India as per the Government of India view (Natural Earth). State lines: Survey of India, via DataMeet.', 'ভারত সরকারের দৃষ্টিভঙ্গি অনুযায়ী (Natural Earth)। রাজ্যের সীমানা: Survey of India, DataMeet থেকে।') + '</p>' +
     '<button type="button" class="link" data-x="reset">' + _('Restore default lines', 'আগের রেখা ফিরিয়ে আনো') + '</button>';
 }
@@ -1152,12 +1150,11 @@ function initBoundsUI() {
   });
   pop.addEventListener('change', function (e) {
     var t = e.target, k = t.dataset.k;
-    if (k === 'esri') { bst.esri = t.checked; setLabels(t.checked && mode === 'study'); bSave(); return; }
     if (t.dataset.f === 'on') { bst[k].on = t.checked; bSave(); syncBordersUI(); loadBg(); }
   });
   pop.addEventListener('click', function (e) {
     var b = e.target.closest('button'); if (!b) return; var k = b.dataset.k;
-    if (b.dataset.x === 'reset') { bst.st = Object.assign({}, BDEF.st); bst.in = Object.assign({}, BDEF.in); bst.esri = false; setLabels(false); bSave(); syncBordersUI(); restyleBounds(); loadBg(); pop.innerHTML = bPopHtml(); return; }
+    if (b.dataset.x === 'reset') { bst.st = Object.assign({}, BDEF.st); bst.in = Object.assign({}, BDEF.in); bSave(); syncBordersUI(); restyleBounds(); loadBg(); pop.innerHTML = bPopHtml(); return; }
     if (b.dataset.c) bst[k].c = b.dataset.c; else if (b.dataset.d) bst[k].d = b.dataset.d; else return;
     restyleBounds(); bSave();
     var sel2 = b.dataset.c ? '[data-k="' + k + '"][data-c="' + b.dataset.c + '"]' : '[data-k="' + k + '"][data-d="' + b.dataset.d + '"]';
@@ -1249,15 +1246,17 @@ function drawRef(placed) {
     var box = [x - pad, y - pad, x + w + pad, y + h + pad]; if (hit(box)) return false; placed.push(box);
     var d = document.createElement('div'); d.className = cls; d.innerHTML = html; d.style.transform = 'translate(' + Math.round(x) + 'px,' + Math.round(y) + 'px)'; frag.appendChild(d); return true;
   };
+  var used = {}, key = function (n) { return String(n).replace(/\s*\(.*/, '').toLowerCase(); };   // each name is written once: first the places of the chapter, then states and countries, then cities
+  (cur.items || []).forEach(function (it) { if (it.k === 'pt' && visible(it)) used[key(it.n)] = 1; });
   var caps = function (list, cls, fs, ls) {
     if (I.lang() === 'bn') { ls = 0; fs += 1.5; }
     list.forEach(function (o) {
-      if (o.z > z + 0.01 || !b.contains(o.a)) return;
+      if (o.z > z + 0.01 || used[key(o.n)] || !b.contains(o.a)) return;
       var nm = I.name(o.n).toUpperCase(), words = nm.split(' '), lines = [nm];
       if (nm.length > 13 && words.length > 1) { var best = 1, bd = 1e9; for (var i = 1; i < words.length; i++) { var l1 = words.slice(0, i).join(' ').length, d = Math.abs(l1 - (nm.length - l1)); if (d < bd) { bd = d; best = i; } } lines = [words.slice(0, best).join(' '), words.slice(best).join(' ')]; }
       var cw = fs * (0.68 + ls), w = Math.max.apply(null, lines.map(function (l) { return l.length; })) * cw, h = lines.length * fs * 1.15, pt = map.latLngToLayerPoint(o.a);
       var html = lines.map(esc).join('<br>');
-      if ([0, -1, 1, -2, 2].some(function (k) { return put(cls, html, pt.x - w / 2, pt.y - h / 2 + k * h * 0.9, w, h, 3); })) { frag.lastChild.style.fontSize = fs + 'px'; frag.lastChild.style.width = Math.ceil(w) + 'px'; }   // nudge up/down to find room
+      if ([0, -1, 1, -2, 2].some(function (k) { return put(cls, html, pt.x - w / 2, pt.y - h / 2 + k * h * 0.9, w, h, 3); })) { frag.lastChild.style.fontSize = fs + 'px'; frag.lastChild.style.width = Math.ceil(w) + 'px'; used[key(o.n)] = 1; }   // nudge up/down to find room
     });
   };
   if (showAdmin) {
@@ -1273,7 +1272,7 @@ function drawRef(placed) {
   if (cityOn && REF.cities) {
     var n = 0, lim = Math.round(map.getSize().x * map.getSize().y / 9000);
     REF.cities.some(function (c) {
-      if (c.z > z + 0.7 || !b.contains(c.a)) return false;
+      if (c.z > z + 0.7 || used[key(c.n)] || !b.contains(c.a)) return false;
       if (!cur.world && !c.ind && z < 6) return false;
       var pt = map.latLngToLayerPoint(c.a), fs = c.cap ? 12 : 11, w = c.n.length * fs * 0.56 + 4;
       if (put('rl ct' + (c.cap ? ' cap' : ''), '<i></i>' + esc(c.n), pt.x - 4, pt.y - fs * 0.62, w + 10, fs * 1.25, 1)) n++;
@@ -1461,7 +1460,7 @@ function printMap(kind) {   // num: numbered pins + answer key · dot: unnamed d
   if (printing || !cur || !cur.items) return; printing = true; printKind = kind;
   var vis = cur.items.filter(visible), base0 = curBase, prG = L.layerGroup(), view = [map.getCenter(), map.getZoom()];
   document.body.classList.add('printing', 'pr-' + kind);
-  setLabels(false); setBase('offline', true); sel = null; tmpG.clearLayers(); if (flowG) flowG.clearLayers(); updateRvBar(null); map.closePopup();
+  setBase('offline', true); sel = null; tmpG.clearLayers(); if (flowG) flowG.clearLayers(); updateRvBar(null); map.closePopup();
   if (kind === 'blank') map.removeLayer(layerG);
   if (kind === 'num') vis.forEach(function (it, i) {
     L.marker(it.a, { interactive: false, keyboard: false, icon: L.divIcon({ className: 'pnum', html: String(i + 1), iconSize: null }) }).addTo(prG);
@@ -1482,7 +1481,7 @@ function printMap(kind) {   // num: numbered pins + answer key · dot: unnamed d
     window.removeEventListener('afterprint', done); if (!printing) return; printing = false; printKind = '';
     document.body.classList.remove('printing', 'pr-' + kind); key.remove(); ttl.remove(); map.removeLayer(prG);
     if (!map.hasLayer(layerG)) layerG.addTo(map);
-    setBase(base0, true); setLabels(mode === 'study' && bst.esri);
+    setBase(base0, true);
     map.invalidateSize({ animate: false }); map.setView(view[0], view[1]); drawNames(); renderRiverFlow();
   };
   window.addEventListener('afterprint', done);
@@ -1501,8 +1500,8 @@ function layersHtml() {
   var sw = function (id, on, en, bn, cls) { return '<label class="sw-row' + (cls ? ' ' + cls : '') + '"><span>' + _(en, bn) + '</span><input type="checkbox" class="switch" id="' + id + '"' + (on ? ' checked' : '') + '></label>'; };
   return '<header><h2>' + _('Layers', 'স্তর') + '</h2><button type="button" class="icb" data-x="close" aria-label="' + _('Close', 'বন্ধ করো') + '">' + ic('x', 20) + '</button></header>' +
     '<div class="bases" role="radiogroup" aria-label="' + _('Base map', 'মূল মানচিত্র') + '">' + Object.keys(BASES).map(function (k) {
-      var B = BASES[k], u = B[1] ? B[1].replace('{z}', 4).replace('{y}', 6).replace('{x}', 11) : '';
-      return '<button type="button" role="radio" aria-checked="' + (k === curBase) + '" data-base="' + k + '"><span' + (u ? ' style="background-image:url(' + u + ')"' : '') + '></span>' + _(B[0][0], B[0][1]) + '</button>';
+      var B = BASES[k], u = B[1] || B[2].hill ? (B[1] || HILL).replace('{z}', 4).replace('{y}', 6).replace('{x}', 11) : '';
+      return '<button type="button" role="radio" aria-checked="' + (k === curBase) + '" data-base="' + k + '"><span' + ' style="' + (u ? 'background-image:url(' + u + ');' : '') + 'background-color:' + (B[2].land || '#fff') + '"' + '></span>' + _(B[0][0], B[0][1]) + '</button>';
     }).join('') + '</div>' +
     sw('tNames', showNames, 'Place names', 'জায়গার নাম', 'study-only') + sw('tAdmin', showAdmin, 'States, countries and seas', 'রাজ্য, দেশ ও সাগরের নাম') +
     sw('tCities', showCities, 'Cities', 'শহর', 'study-only') + sw('tBorders', bst.st.on || bst.in.on, 'Borders', 'সীমানা') +
@@ -1844,7 +1843,6 @@ function quizStart(kind, pool, bks0) {
     else if (!pool && qCount) qs = qs.slice(0, qCount);
   }
   Q = { kind: kind, label: label, partial: partial, bks: bks, wrongBk: [], qs: qs, i: 0, ok: 0, streak: 0, bestStreak: 0, wrong: [], t0: Date.now(), lock: false, km: 0 };
-  setLabels(false);
   fit(); clearInterval(tick);
   tick = setInterval(function () { var e = $('#qt'); if (e && Q) { var s = Math.floor((Date.now() - Q.t0) / 1000); e.textContent = num(Math.floor(s / 60) + ':' + ('0' + s % 60).slice(-2)); } }, 500);
   quizAsk();
@@ -2100,7 +2098,7 @@ function initSheet() {
   setSheet('half');
 }
 function setMode(m) {
-  mode = m; Q = null; clearInterval(tick); clearTimeout(autoT); sel = null; setLabels(m === 'study' && bst.esri);
+  mode = m; Q = null; clearInterval(tick); clearTimeout(autoT); sel = null;
   document.body.classList.remove('pin', 'quiz-live');
   document.body.classList.toggle('quiz-mode', m === 'quiz');
   markMode();
@@ -2216,7 +2214,7 @@ function go() {
   var wasHome = document.body.classList.contains('home');
   var m = location.hash.replace(/^#\/?/, '').split('/'), id = m[0], wantQuiz = m[1] === 'quiz', want = m[1] === 'at' ? decodeURIComponent(m[2] || '') : '';
   if (/^sec-/.test(id) && !GEO.byId[id]) makeSection(id.slice(4));   // section quizzes are built on demand, so a reload or a shared link works too
-  var p = GEO.byId[id] || null; cur = p; Q = null; clearInterval(tick); clearTimeout(autoT); mode = 'study'; hidden = {}; sel = null; scope = ''; setLabels(bst.esri);
+  var p = GEO.byId[id] || null; cur = p; Q = null; clearInterval(tick); clearTimeout(autoT); mode = 'study'; hidden = {}; sel = null; scope = '';
   if (p && p.hideTypes) p.hideTypes.forEach(function (t) { hidden[t] = true; });
   document.body.classList.toggle('home', !p); document.body.classList.remove('pin', 'quiz-mode', 'quiz-live');
   if (document.body.classList.contains('nav')) setDrawer(false);
@@ -2227,6 +2225,8 @@ function go() {
   if (window.GEO_DOTS) window.GEO_DOTS.hide();
   setSheet(want ? 'half' : sheet === 'full' ? 'half' : sheet);
   layerG.clearLayers(); tmpG.clearLayers(); if (flowG) flowG.clearLayers(); updateRvBar(null); namesEl.innerHTML = '';
+  if (!curBase) { var b0 = (/[?&]base=(\w+)/.exec(location.search) || [])[1]; setBase(navigator.onLine === false ? 'offline' : BASES.hasOwnProperty(b0) ? b0 : store.get('base', 'physical'), true); }   // the map starts with the first chapter; ?base=light opens it on that map
+  else if (sharpArea() !== baseArea) setBase(curBase, true);
   map.invalidateSize({ animate: false }); fit(); loadBg(); drawExtent();
   if (wasHome) {
     requestAnimationFrame(function () {
