@@ -1,4 +1,4 @@
-import StaticGK from '../../components/sgk/StaticGK';
+import StaticGK from '../../../components/sgk/StaticGK';
 import './sgk.css';
 
 export const metadata = {

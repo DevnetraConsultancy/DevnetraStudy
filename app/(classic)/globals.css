@@ -1,5 +1,5 @@
 /* Draws ✓ ✗ ⚡ and the other symbols in the lessons as Lucide icons. Built by scripts/symbols-font.py. */
-@font-face { font-family: 'Lucide Symbols'; src: url('../public/fonts/lucide-symbols.woff2') format('woff2'); font-display: block; unicode-range: U+23F1, U+2600, U+2696, U+26A0, U+26A1, U+2705, U+270F, U+2713-2715, U+2717, U+2718, U+274C, U+2B50, U+1F300-1FAFF; }
+@font-face { font-family: 'Lucide Symbols'; src: url('../../public/fonts/lucide-symbols.woff2') format('woff2'); font-display: block; unicode-range: U+23F1, U+2600, U+2696, U+26A0, U+26A1, U+2705, U+270F, U+2713-2715, U+2717, U+2718, U+274C, U+2B50, U+1F300-1FAFF; }
 :root {
   --bg: #f5efe2;
   --paper: #fffdf7;
@@ -451,7 +451,7 @@ details.short summary { cursor: pointer; font-weight: 600; color: #2f5fe0; }
 .side nav h5 .fold-t > i:last-child, .side .pl-navpart > .fold-t > i:last-child { color: #f5efe288; font-size: .9rem; }
 html.side-mini .side nav h5 { display: none; }
 
-/* ===== Compact inner views of the generator apps (Math, Reasoning: components/StudyApp.js, `.shell.study`) =====
+/* ===== Compact inner views of the Reasoning app (components/StudyApp.js, `.shell.study`) =====
    Chapter bar, lesson, practice, quiz, games, notes, sheet and calculator sized so a question fits 1366×768. */
 /* chapter header + tabs on one row */
 .shell.study .chbar { display: flex; flex-wrap: wrap; align-items: flex-end; gap: .3rem 1rem; border-bottom: 1.5px solid var(--line); margin-bottom: .6rem; }

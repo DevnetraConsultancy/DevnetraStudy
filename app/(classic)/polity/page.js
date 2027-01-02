@@ -1,4 +1,4 @@
-import PolityApp from '../../components/polity/PolityApp';
+import PolityApp from '../../../components/polity/PolityApp';
 import './polity.css';
 
 export const metadata = {

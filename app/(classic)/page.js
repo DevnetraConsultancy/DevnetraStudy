@@ -1,5 +1,5 @@
 import { Space_Grotesk } from 'next/font/google';
-import SentinelHome from '../components/SentinelHome';
+import SentinelHome from '../../components/SentinelHome';
 
 const grotesk = Space_Grotesk({ subsets: ['latin'], weight: ['400', '500', '700'], display: 'swap', variable: '--f-grotesk' });
 

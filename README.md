@@ -63,7 +63,7 @@ Each chapter shows how much you have cleared, so you know what is left.
 | --- | --- | --- |
 | <img src="docs/logos/geoonline.png" width="28" height="28" alt=""> | [**GeoOnline**](https://devnetra.in/sentinel/geography/) | 234 chapters of maps: Indian and world geography, international relations, history, art and culture |
 | <img src="docs/logos/polity.png" width="28" height="28" alt=""> | [**Polity Master**](https://devnetra.in/sentinel/polity) | 78 chapters and 1,606 questions, with notes, articles, landmark cases and flashcards |
-| <img src="docs/logos/math.png" width="28" height="28" alt=""> | [**Math Champion**](https://devnetra.in/sentinel/math) | 45 chapters and 1,104 question types, with lessons, formulas and calculators |
+| <img src="docs/logos/math.png" width="28" height="28" alt=""> | [**Math Champion**](https://devnetra.in/sentinel/math) | 45 chapters and 1,104 question types in English and Bengali, with lessons, formulas and calculators |
 | <img src="docs/logos/reasoning.png" width="28" height="28" alt=""> | [**Reasoning Master**](https://devnetra.in/sentinel/reasoning) | 38 chapters and 590 question types, verbal and non-verbal |
 | <img src="docs/logos/sgk.png" width="28" height="28" alt=""> | [**Static GK**](https://devnetra.in/sentinel/static-gk) | 2,851 facts in 88 topics, with lists, flashcards and quizzes |
 
@@ -79,7 +79,7 @@ Each chapter shows how much you have cleared, so you know what is left.
 <td width="50%"><img src="docs/showcase/polity-quiz.webp" alt="A Polity question with its explanation"><p align="center"><sub><b>Quiz</b> · the reason after each answer</sub></p></td>
 </tr>
 <tr>
-<td width="50%"><img src="docs/showcase/math-study.webp" alt="A lesson on square roots with a figure"><p align="center"><sub><b>Math Champion</b> · lessons with figures</sub></p></td>
+<td width="50%"><img src="docs/showcase/math-study.webp" alt="A lesson on lines and angles with a figure"><p align="center"><sub><b>Math Champion</b> · lessons with figures</sub></p></td>
 <td width="50%"><img src="docs/showcase/reasoning-study.webp" alt="A figure analogy lesson"><p align="center"><sub><b>Reasoning Master</b> · figure questions, from zero</sub></p></td>
 </tr>
 <tr>

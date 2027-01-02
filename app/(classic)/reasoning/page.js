@@ -1,4 +1,4 @@
-import ReasoningApp from '../../components/reasoning/ReasoningApp';
+import ReasoningApp from '../../../components/reasoning/ReasoningApp';
 import './reasoning.css';
 
 export const metadata = {
