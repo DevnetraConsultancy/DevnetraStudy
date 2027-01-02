@@ -679,7 +679,10 @@ function setBase(k, auto) {
   if (!B[1]) {   // land and sea drawn from our own country shapes: sharp at every zoom, no printed names, and they need no internet
     loadRemote('countries').then(function (d) {
       if (curBase !== k || offL) return;
-      offL = L.geoJSON(d, { pane: 'offbase', interactive: false, renderer: offRend || L.canvas({ pane: 'offbase' }), style: { color: o.line, weight: 0.6, fillColor: o.land, fillOpacity: 1 } }).addTo(map);
+      var at = { pane: 'offbase', interactive: false, renderer: offRend };
+      offL = L.layerGroup().addTo(map);   // the sea is painted too, and first, or the hill shading would leave it white
+      L.rectangle([[-85.06, -900], [85.06, 900]], Object.assign({ stroke: false, fillColor: o.sea, fillOpacity: 1 }, at)).addTo(offL);
+      L.geoJSON(d, Object.assign({ style: { color: o.line, weight: 0.6, fillColor: o.land, fillOpacity: 1 } }, at)).addTo(offL);
     }).catch(function () {});
   } else {
     var ok = 0, bad = 0, lyr = tiles(B[1], o);
