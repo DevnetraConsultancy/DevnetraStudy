@@ -21,7 +21,7 @@ const TEXT = {
     ],
     all: 'All Devnetra Software',
     connect: 'Connect with Us',
-    lang: 'Language',
+    lang: 'Language: English. Switch to Bengali',
     subjects: {
       geo: ['Geography', 'An interactive atlas of India and the world, with history, culture and international relations on the map.', '234 chapters and 9,906 places'],
       math: ['Mathematics', 'Quantitative aptitude for SSC, with a figure and a step-by-step solution for each kind of question.', '45 chapters and 1,104 question types'],
@@ -44,7 +44,7 @@ const TEXT = {
     ],
     all: 'Devnetra-র সব সফটওয়্যার',
     connect: 'যোগাযোগ করুন',
-    lang: 'ভাষা',
+    lang: 'ভাষা: বাংলা। ইংরেজিতে বদলাও',
     subjects: {
       geo: ['ভূগোল', 'ভারত ও বিশ্বের ইন্টার‍্যাক্টিভ মানচিত্র। ইতিহাস, সংস্কৃতি আর আন্তর্জাতিক সম্পর্কও মানচিত্রেই।', '২৩৪টি অধ্যায়, ৯,৯০৬টি জায়গা'],
       math: ['অঙ্ক', 'SSC-র কোয়ান্টিটেটিভ অ্যাপটিটিউড। প্রতিটা ধরনের প্রশ্নে ছবি আর ধাপে ধাপে সমাধান।', '৪৫টি অধ্যায়, ১,১০৪ ধরনের প্রশ্ন'],
@@ -89,9 +89,12 @@ export default function SentinelHome() {
           <img src={`${BASE}/icons/sentinel.svg`} alt="" width="36" height="36" />
           Sentinel
         </a>
-        <div className={s.lang} role="group" aria-label={t.lang}>
-          <button type="button" lang="en" aria-pressed={lang === 'en'} onClick={() => choose('en')}>English</button>
-          <button type="button" lang="bn" aria-pressed={lang === 'bn'} onClick={() => choose('bn')}>বাংলা</button>
+        <div className={s.tools}>
+          <a className={s.home} href="https://devnetra.in/">devnetra.in<ArrowUpRight size={16} aria-hidden="true" /></a>
+          <button type="button" className={s.lang} onClick={() => choose(lang === 'en' ? 'bn' : 'en')} aria-label={t.lang}>
+            <span lang="en" className={lang === 'en' ? s.on : undefined} aria-hidden="true">EN</span>
+            <span lang="bn" className={lang === 'bn' ? s.on : undefined} aria-hidden="true">বাং</span>
+          </button>
         </div>
       </header>
 
@@ -143,9 +146,9 @@ export default function SentinelHome() {
       </main>
 
       <footer className={s.foot}>
-        <a href="https://devnetra.in/" aria-label="Devnetra Consultancy"><img src={`${BASE}/icons/devnetra.svg`} alt="Devnetra Consultancy" width="220" height="76" /></a>
+        <img src={`${BASE}/icons/devnetra.svg`} alt="Devnetra Consultancy" width="220" height="76" />
         <a className={s.all} href="https://devnetra.in/products">{t.all}<ArrowUpRight size={16} aria-hidden="true" /></a>
-        <p className={s.copy}>© Devnetra Consultancy<a href="https://devnetra.in/connect?product=Sentinel" aria-label={t.connect}><Mail size={18} strokeWidth={1.75} aria-hidden="true" /></a></p>
+        <p className={s.legal}>© Devnetra Consultancy<a href="https://devnetra.in/connect?product=Sentinel" aria-label={t.connect}><Mail size={18} strokeWidth={1.75} aria-hidden="true" /></a></p>
       </footer>
     </div>
   );

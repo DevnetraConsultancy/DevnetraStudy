@@ -17,7 +17,7 @@
 .sgk .chead p { font-size: .8rem; margin-top: .05rem; }
 .sgk .chead .chap-icon { width: 34px; height: 34px; font-size: 1.05rem; border-radius: 9px; }
 .sgk .chead .btn { flex: none; }
-.sg-crumb { font: inherit; color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+.sg-crumb { font: inherit; color: inherit; text-decoration:none; }
 .sgk .tabs { margin: .3rem 0 .6rem; gap: .3rem; border-bottom-width: 1.5px; }
 .sgk .tabs button { padding: .26rem .75rem; font-size: .88rem; border-width: 1.5px; margin-bottom: -1.5px; border-radius: 9px 9px 0 0; }
 .sgk .row { margin-top: .55rem; gap: .45rem; }

@@ -15,7 +15,6 @@ const CFG = {
   name: ['Math Champion', 'SSC Quantitative Aptitude'],
   title: 'Math Champion',
   sub: 'সব Question Type 100% clear করে Chapter, Section ও পুরো Math complete করো',
-  dock: 'math',
 };
 
 export default function App() {

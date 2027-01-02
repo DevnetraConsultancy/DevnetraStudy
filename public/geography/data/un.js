@@ -6,7 +6,7 @@
   /* ======================= PRINCIPAL ORGANS + SPECIALIZED AGENCIES ======================= */
   GEO.add({
     id: 'un-core', group: G, title: 'UN — Principal Organs & Specialized Agencies', bn: 'জাতিসংঘ: প্রধান অঙ্গ ও বিশেষায়িত সংস্থা', world: true,
-    intro: 'জাতিসংঘ সনদের ৬টি প্রধান অঙ্গ এবং ১৫টি বিশেষায়িত সংস্থা (Specialized Agencies) — প্রতিটি আলাদা পিনে, সদর দপ্তরের শহরে। প্রতিষ্ঠার সাল ও মূল কাজ নোটে।',
+    intro: 'জাতিসংঘ সনদের ৬টি প্রধান অঙ্গ এবং ১৫টি বিশেষায়িত সংস্থা — প্রতিটি আলাদা পিনে, সদর দপ্তরের শহরে। প্রতিষ্ঠার সাল ও মূল কাজ নোটে।',
     types: { organ: ['Principal organ (UN Charter)', '#0d47a1'], spec: ['Specialized agency', '#1e88e5'] },
     pts: [
       ['UN General Assembly', 40.7494, -73.9681, 'New York, USA', 'সব ১৯৩ সদস্য রাষ্ট্র, এক দেশ এক ভোট। প্রথম অধিবেশন ১৯৪৬, লন্ডন। বাজেট ও নতুন সদস্য ভর্তি অনুমোদন করে।', 'organ'],
@@ -201,7 +201,7 @@
   /* ======================= UNESCO IN INDIA: CREATIVE CITIES ======================= */
   GEO.add({
     id: 'unesco-creative', group: G, title: 'UNESCO Creative Cities of India', bn: 'ইউনেস্কো ক্রিয়েটিভ সিটি (ভারত)', world: false,
-    intro: 'UNESCO Creative Cities Network (২০০৪)-এ ভারতের শহরগুলি — কোন শহর কোন ক্ষেত্রে। (World Heritage Sites ও Intangible Heritage আলাদা পাতায় আছে।)',
+    intro: 'UNESCO-র সৃজনশীল শহর নেটওয়ার্কে (২০০৪) ভারতের শহরগুলি — কোন শহর কোন ক্ষেত্রে। (বিশ্ব ঐতিহ্য স্থান ও অমূর্ত ঐতিহ্য আলাদা পাতায় আছে।)',
     types: { craft: ['Crafts & Folk Art', '#8d6e63'], music: ['Music', '#7b1fa2'], film: ['Film', '#c62828'], food: ['Gastronomy', '#ef6c00'], lit: ['Literature', '#1565c0'] },
     pts: [
       ['Jaipur', 26.9124, 75.7873, 'Rajasthan', 'Crafts & Folk Art, ২০১৫ — ভারতের প্রথম দুটি ক্রিয়েটিভ সিটির একটি।', 'craft'],

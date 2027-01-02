@@ -125,7 +125,6 @@
     apply: function (root) {
       (root || document).querySelectorAll('[data-en]').forEach(function (el) { el.textContent = lang === 'bn' ? el.dataset.bn : el.dataset.en; });
       (root || document).querySelectorAll('[data-en-label]').forEach(function (el) { var v = lang === 'bn' ? el.dataset.bnLabel : el.dataset.enLabel; el.setAttribute('aria-label', v); if (el.hasAttribute('title')) el.title = v; if (el.hasAttribute('placeholder')) el.placeholder = v; });
-      document.querySelectorAll('[data-setlang]').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.setlang === lang); });
     }
   };
   if (lang === 'bn') window.GEO_I18N.load();

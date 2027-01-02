@@ -2,7 +2,7 @@
    - app shell + data: network first (always the latest deploy), cached copy when offline
    - map tiles (Esri): cache-first, so India/Asia tiles downloaded once never wait on the network again
    - "pack" message: pre-downloads the India + Asia tile set for one basemap */
-const VER = 'v21';
+const VER = 'v22';   // the build puts a hash of the files here (scripts/geography.mjs)
 const APP = 'geo-app-' + VER, TILES = 'geo-tiles-v1', PACK = 'geo-pack-v1', IMGS = 'geo-img-v1', TILE_MAX = 6000, IMG_MAX = 400;
 const CORE_GEO = ['data/geo/states.js', 'data/geo/borders.js', 'data/geo/clabels.js', 'data/geo/cities.js', 'data/geo/countries.js'];   // countries = offline basemap
 
@@ -46,6 +46,13 @@ async function imgFirst(req) {   // item photos: file names are content-specific
   if (res.ok && res.type === 'basic') { c.put(req, res.clone()); if (++puts % 50 === 0) trimCache(IMGS, IMG_MAX); }
   return res;
 }
+async function fixed(req) {
+  const c = await caches.open(APP), hit = await c.match(req);
+  if (hit) return hit;
+  const res = await fetch(req);
+  if (res.ok) c.put(req, res.clone());
+  return res;
+}
 async function appNet(e) {   // network first (fresh after every deploy), cache when offline or slow (> 4 s)
   const c = await caches.open(APP), req = e.request, u = new URL(req.url), scope = new URL(self.registration.scope).pathname;
   const shell = req.mode === 'navigate' && (u.pathname === scope || u.pathname === scope + 'index.html'), key = shell ? './' : req;   // only the app page itself is the shell
@@ -61,6 +68,7 @@ self.addEventListener('fetch', e => {
   if (isTile(u)) { e.respondWith(tileFirst(req).catch(() => fetch(req))); return; }
   const url = new URL(u);
   if (url.origin !== self.location.origin) return;
+  if (url.pathname.includes('/geography/b/')) { e.respondWith(fixed(req)); return; }   // the name changes whenever the file does
   if (url.pathname.includes('/assets/img/')) { e.respondWith(imgFirst(req).catch(() => fetch(req))); return; }
   e.respondWith(appNet(e));
 });

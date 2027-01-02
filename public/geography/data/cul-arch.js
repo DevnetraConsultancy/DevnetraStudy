@@ -81,7 +81,7 @@ GEO.add({
 /* ======================= BUDDHIST & JAIN ======================= */
 GEO.add({
   id: 'cul-buddhist', group: 'cul-arch', title: 'Buddhist & Jain Sites', bn: 'বৌদ্ধ ও জৈন তীর্থ', world: false,
-  intro: 'বুদ্ধের জীবনের আট মহাস্থান, স্তূপ, হিমালয়ের মঠ আর জৈন তীর্থ — কোন রাজা, কোন সংগীতি (council), কোন তীর্থঙ্কর, ক্লিক করে মিলিয়ে নাও।',
+  intro: 'বুদ্ধের জীবনের আট মহাস্থান, স্তূপ, হিমালয়ের মঠ আর জৈন তীর্থ — কোন রাজা, কোন সংগীতি, কোন তীর্থঙ্কর, ক্লিক করে মিলিয়ে নাও।',
   types: { buddhist: ['Buddhist', '#f08a24'], jain: ['Jain', '#1f9d7a'], abroad: ['Outside India', '#7b2cbf'] },
   pts: [
     ['Bodh Gaya — Mahabodhi Temple', 24.696, 84.991, 'Bihar', 'Enlightenment under the Bodhi tree; Ashoka’s first shrine; present brick temple Gupta era; UNESCO 2002.', 'buddhist'],

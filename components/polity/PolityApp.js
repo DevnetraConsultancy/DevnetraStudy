@@ -200,7 +200,7 @@ export default function PolityApp() {
         <div className="side-foot">
           <button type="button" className="link" onClick={() => { if (confirm('সব Quiz Progress ও Score reset করবে? এটা undo করা যাবে না।')) setSave({ ...blank }); }}>Progress Reset করো</button>
         </div>
-        <SideDock current="polity" onMobileToggle={() => setMobOpen((v) => !v)} />
+        <SideDock onMobileToggle={() => setMobOpen((v) => !v)} />
       </aside>
 
       <div className="dn-scrim" onClick={closeMob} aria-hidden="true" />

@@ -14,7 +14,6 @@ const CFG = {
   name: ['Reasoning Master', 'Verbal & Non-Verbal'],
   title: 'Reasoning Master',
   sub: 'সব Question Type 100% clear করে Chapter, Section ও পুরো Reasoning complete করো',
-  dock: 'rsn',
   cls: 'rsn',
 };
 

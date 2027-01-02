@@ -1,7 +1,7 @@
 /* India — Economic & Human geography data */
 GEO.add({
  id:'in-dams', group:'in-eco', title:'Dams & River Projects', bn:'বাঁধ ও নদী প্রকল্প', icon:'', world:false,
- intro:'প্রতিটি Dam-এর সাথে River + State + Reservoir-এর নাম মিলিয়ে মনে রাখো। UPSC/WBCS-এ "কোন নদীর উপর" প্রশ্ন সবচেয়ে বেশি আসে।',
+ intro:'প্রতিটি বাঁধের সঙ্গে নদী, রাজ্য ও জলাধারের নাম মিলিয়ে মনে রাখো। UPSC/WBCS-এ "কোন নদীর উপর" প্রশ্ন সবচেয়ে বেশি আসে।',
  types:{him:['Himalayan rivers','#2f6fde'],pen:['Peninsular rivers','#e4572e'],bar:['Barrage / Anicut','#12a17a']},
  pts:[
   ['Bhakra Dam',31.411,76.433,'Himachal Pradesh','River: Sutlej. 226 m gravity dam; Gobind Sagar reservoir; benefits Punjab, Haryana, Rajasthan.','him'],
@@ -658,7 +658,7 @@ GEO.add({
 
 GEO.add({
  id:'in-rivercities', group:'in-hum', title:'Cities on River Banks', bn:'নদীর তীরের শহর', icon:'', world:false,
- intro:'কোন শহর কোন নদীর তীরে — Prelims-এর প্রিয় প্রশ্ন। Confluence শহরগুলো আলাদা করে মনে রাখো, বিশেষ করে Panch Prayag।',
+ intro:'কোন শহর কোন নদীর তীরে — প্রিলিমসের প্রিয় প্রশ্ন। সঙ্গমের শহরগুলো আলাদা করে মনে রাখো, বিশেষ করে পঞ্চ প্রয়াগ।',
  types:{ganga:['Ganga system','#2f6fde'],indus:['Indus system','#7b4fbf'],brahma:['Brahmaputra & North-East','#12a17a'],pen:['Peninsular east-flowing','#e4572e'],west:['West-flowing rivers','#f2a900']},
  pts:[
   ['Badrinath',30.74,79.49,'Uttarakhand','River: Alaknanda.','ganga'],

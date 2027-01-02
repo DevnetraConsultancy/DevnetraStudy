@@ -11,4 +11,5 @@ if (process.env.CF_PAGES) {
   for (const f of ['index', 'math', 'polity', 'reasoning', 'static-gk', 'geography/index']) copyFileSync('scripts/moved.html', `out/${f}.html`);
 } else {
   execSync('next build', { stdio: 'inherit' });
+  await import('./geography.mjs');
 }

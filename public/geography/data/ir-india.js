@@ -1,7 +1,7 @@
 // India abroad — missions, consulates, projects, Indian Ocean (as of 2026). Sources: MEA "Indian Missions Abroad", Wikipedia "List of diplomatic missions of India"; coordinates from Wikipedia/Wikidata.
 
 GEO.add({ id: 'ir-missions', group: 'ir-india', title: 'Indian Embassies & High Commissions', bn: 'ভারতের দূতাবাস ও হাই কমিশন', world: true,
-  intro: 'বিশ্বজুড়ে ভারতের দূতাবাস (Embassy), হাই কমিশন (কমনওয়েলথ দেশে) ও প্রতিনিধি অফিস — ২০২৬ অনুযায়ী (MEA তালিকা)। পরীক্ষার টিপ: কমনওয়েলথ দেশে রাষ্ট্রদূতের বদলে "হাই কমিশনার" থাকে; তাইপেই-তে "India Taipei Association" আর রামাল্লায় Representative Office — এগুলো স্বীকৃতি-নীতির প্রশ্নে আসে।',
+  intro: 'বিশ্বজুড়ে ভারতের দূতাবাস, হাই কমিশন (কমনওয়েলথ দেশে) ও প্রতিনিধি অফিস — ২০২৬ অনুযায়ী (MEA তালিকা)। পরীক্ষার টিপ: কমনওয়েলথ দেশে রাষ্ট্রদূতের বদলে "হাই কমিশনার" থাকে; তাইপেই-তে "India Taipei Association" আর রামাল্লায় Representative Office — এগুলো স্বীকৃতি-নীতির প্রশ্নে আসে।',
   types: { hc: ['High Commission (Commonwealth)', '#c0392b'], emb: ['Embassy', '#1f618d'], rep: ['Representative Office / special', '#8e44ad'], pm: ['Permanent Mission (UN / multilateral)', '#16a085'] },
   pts: [
     ['Algiers — Embassy of India', 36.7764, 3.0586, 'Algeria', 'Embassy of India to Algeria.', 'emb', { more: 'Pin: city centre (Wikipedia/Wikidata coordinate).' }],

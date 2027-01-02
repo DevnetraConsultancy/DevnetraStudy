@@ -79,7 +79,7 @@ GEO.add({
 
 GEO.add({
  id:'w-seas', group:'w-oce', title:'Seas, Gulfs & Bays', bn:'সাগর, উপসাগর ও খাঁড়ি', world:true,
- intro:'প্রতিটি সাগরের তীরবর্তী দেশগুলো ঘড়ির কাঁটার দিকে মনে রাখুন — Black Sea, Caspian, Red Sea, Baltic ও South China Sea থেকে প্রায়ই প্রশ্ন আসে।',
+ intro:'প্রতিটি সাগরের তীরবর্তী দেশগুলো ঘড়ির কাঁটার দিকে মনে রাখুন — কৃষ্ণসাগর, কাস্পিয়ান, লোহিত সাগর, বাল্টিক ও দক্ষিণ চীন সাগর থেকে প্রায়ই প্রশ্ন আসে।',
  types:{sea:['Sea','#1f78b4'],gulf:['Gulf','#e67e22'],bay:['Bay / Bight','#27ae60']},
  pts:[
   ['Mediterranean Sea',35.0,18.0,'Europe – Africa – Asia','Linked to Atlantic by Gibraltar, Black Sea by Turkish Straits, Red Sea by Suez. High salinity (evaporation > inflow).','sea'],
@@ -217,7 +217,7 @@ GEO.add({
 
 GEO.add({
  id:'w-trenches', group:'w-oce', title:'Trenches, Ridges & Banks', bn:'সামুদ্রিক খাত, শৈলশিরা ও মগ্নচড়া', world:true,
- intro:'খাত (Trench) তৈরি হয় অভিসারী পাত সীমানায় (subduction), শৈলশিরা (Ridge) অপসারী সীমানায়। মগ্নচড়া (Bank) = অগভীর মৎস্যক্ষেত্র।',
+ intro:'খাত তৈরি হয় অভিসারী পাত সীমানায়, শৈলশিরা অপসারী সীমানায়। মগ্নচড়া = অগভীর মৎস্যক্ষেত্র।',
  types:{trench:['Trench / Deep','#6c3483'],ridge:['Ridge / Rise','#d35400'],bank:['Bank / Other feature','#16a085']},
  pts:[
   ['Mariana Trench (Challenger Deep)',11.35,142.2,'Western Pacific','Deepest point on Earth (about 10,900 m); Pacific Plate subducts beneath Mariana Plate; near Guam.','trench'],
@@ -261,7 +261,7 @@ GEO.add({
 
 GEO.add({
  id:'w-parallels', group:'w-oce', title:'Latitudes, Meridians & Boundary Lines', bn:'অক্ষরেখা, দ্রাঘিমারেখা ও সীমারেখা', world:true,
- intro:'কর্কটক্রান্তি, নিরক্ষরেখা ও মকরক্রান্তি কোন কোন দেশের উপর দিয়ে গেছে — এটা UPSC-র প্রিয় প্রশ্ন। সীমারেখাগুলো আনুমানিক (approximate) ভাবে আঁকা।',
+ intro:'কর্কটক্রান্তি, নিরক্ষরেখা ও মকরক্রান্তি কোন কোন দেশের উপর দিয়ে গেছে — এটা UPSC-র প্রিয় প্রশ্ন। সীমারেখাগুলো আনুমানিক ভাবে আঁকা।',
  types:{lat:['Latitude / Meridian','#f39c12'],boundary:['Boundary / Military line (approx.)','#c0392b']},
  lines:[
   ['Equator (0°)',[[0,-179],[0,-120],[0,-60],[0,0],[0,60],[0,120],[0,179]],'World','Passes Ecuador, Colombia, Brazil, Sao Tome & Principe, Gabon, Congo, DR Congo, Uganda, Kenya, Somalia, Indonesia.','lat'],
@@ -292,7 +292,7 @@ GEO.add({
 
 GEO.add({
  id:'w-capitals', group:'w-hum', title:'Countries & Capitals', bn:'দেশ ও রাজধানী', world:true,
- intro:'রাজধানীর অবস্থান দিয়ে দেশ চিনুন। স্থলবেষ্টিত (landlocked) দেশ, ভারতের প্রতিবেশী এবং নদীতীরের রাজধানীগুলো বিশেষ ভাবে লক্ষ্য করুন।',
+ intro:'রাজধানীর অবস্থান দিয়ে দেশ চিনুন। স্থলবেষ্টিত দেশ, ভারতের প্রতিবেশী এবং নদীতীরের রাজধানীগুলো বিশেষ ভাবে লক্ষ্য করুন।',
  types:{asia:['Asia','#e4572e'],europe:['Europe','#2e86de'],africa:['Africa','#27ae60'],namerica:['North & Central America','#8e44ad'],samerica:['South America','#f39c12'],oceania:['Oceania','#16a085']},
  pts:[
   ['New Delhi (India)',28.61,77.21,'South Asia','On the Yamuna; India has land borders with 7 countries.','asia'],
@@ -483,7 +483,7 @@ GEO.add({
 
 GEO.add({
  id:'w-rivercities', group:'w-hum', title:'World Cities on Rivers', bn:'নদীতীরের শহর (বিশ্ব)', icon:'', world:true,
- intro:'City–River pair ভালো করে মনে রাখো। Danube সবচেয়ে বেশি রাজধানী ছুঁয়ে যায় — Vienna, Bratislava, Budapest, Belgrade।',
+ intro:'শহর ও নদীর জোড়া ভালো করে মনে রাখো। দানিউব সবচেয়ে বেশি রাজধানী ছুঁয়ে যায় — ভিয়েনা, ব্রাতিস্লাভা, বুদাপেস্ট, বেলগ্রেড।',
  types:{eur:['Europe','#1565c0'], asia:['Asia','#e4572e'], afr:['Africa','#f9a825'], nam:['North America','#7b2cbf'], sam:['South America','#2e7d32'], oce:['Oceania','#ad1457']},
  pts:[
   ['London',51.51,-0.13,'United Kingdom','River: Thames','eur'],
@@ -570,7 +570,7 @@ GEO.add({
 
 GEO.add({
  id:'w-news', group:'w-hum', title:'Places in News & Geopolitical Hotspots', bn:'খবরের জায়গা ও ভূ-রাজনৈতিক হটস্পট', world:true,
- intro:'UPSC Prelims-এ "Places in News" থেকে প্রতি বছর ম্যাপ-ভিত্তিক প্রশ্ন আসে — জায়গাটা কোন দেশে, কোন সাগর/নদীর পাশে, কোন দেশের সীমানায় — এটা দেখুন।',
+ intro:'UPSC প্রিলিমসে "খবরে আসা জায়গা" থেকে প্রতি বছর ম্যাপ-ভিত্তিক প্রশ্ন আসে — জায়গাটা কোন দেশে, কোন সাগর/নদীর পাশে, কোন দেশের সীমানায় — এটা দেখুন।',
  types:{conflict:['Conflict zone','#d62828'],disputed:['Disputed territory','#f77f00'],strategic:['Strategic port / base / corridor','#1d6fd1']},
  pts:[
   ['Gaza Strip',31.42,34.38,'Palestine','Mediterranean coastal strip bordering Israel and Egypt; Israel–Hamas war since Oct 2023.','conflict'],
@@ -660,7 +660,7 @@ GEO.add({
 
 GEO.add({
  id:'w-resources', group:'w-hum', title:'World Minerals & Industrial Regions', bn:'বিশ্বের খনিজ ও শিল্পাঞ্চল', world:true,
- intro:'খনিজ → দেশ → নির্দিষ্ট খনি অঞ্চল, এই ক্রমে মনে রাখুন। Critical minerals (lithium, cobalt, nickel, rare earths) এখন UPSC-র হট টপিক।',
+ intro:'খনিজ → দেশ → নির্দিষ্ট খনি অঞ্চল, এই ক্রমে মনে রাখুন। জরুরি খনিজ (লিথিয়াম, কোবাল্ট, নিকেল, বিরল মৃত্তিকা) এখন UPSC-র হট টপিক।',
  types:{mineral:['Mineral / Mining','#b5651d'],oil:['Oil & Gas','#2d3436'],industry:['Industrial region','#6c5ce7']},
  pts:[
   ['Ruhr (Essen)',51.45,7.01,'Germany','Classic coal & steel region on the Rhine–Ruhr; Essen, Dortmund, Duisburg.','industry'],

@@ -1,20 +1,11 @@
 'use client';
 import { useEffect, useState } from 'react';
 import { BASE } from '../lib/base';
-import { Home, Mail, Menu, PanelLeftClose, PanelLeftOpen, X } from 'lucide-react';
+import { Mail, Menu, PanelLeftClose, PanelLeftOpen, X } from 'lucide-react';
 
-// Shared bottom of every Sentinel app sidebar: app switcher + collapse toggle (Ctrl+B).
+// Shared bottom of every Sentinel app sidebar: the way back to Sentinel + collapse toggle (Ctrl+B).
 // Collapsed states live on <html class="side-mini"> / <html class="side-hide"> under localStorage 'dn-side',
 // shared across Geography, Math, Polity, Reasoning and Static GK.
-export const DN_APPS = [
-  { id: 'home', href: `${BASE}`, t: 'Sentinel — সব বিষয়' },
-  { id: 'geo', href: `${BASE}/geography/`, t: 'GeoOnline Map Atlas', icon: `${BASE}/icons/geoonline.webp` },
-  { id: 'math', href: `${BASE}/math`, t: 'Math Champion', icon: `${BASE}/icons/math.svg` },
-  { id: 'polity', href: `${BASE}/polity`, t: 'Polity Master', icon: `${BASE}/icons/polity.svg` },
-  { id: 'rsn', href: `${BASE}/reasoning`, t: 'Reasoning Master', icon: `${BASE}/icons/reasoning.svg` },
-  { id: 'sgk', href: `${BASE}/static-gk`, t: 'Static GK', icon: `${BASE}/icons/sgk.svg` },
-];
-
 export function useMobileDrawer() {
   const [mobOpen, setMobOpen] = useState(false);
 
@@ -57,7 +48,7 @@ export function DrawerCloseButton({ onClick }) {
   );
 }
 
-export default function SideDock({ current, onMobileToggle }) {
+export default function SideDock({ onMobileToggle }) {
   const [mini, setMini] = useState(false);
 
   const toggleMini = () => {
@@ -94,14 +85,10 @@ export default function SideDock({ current, onMobileToggle }) {
   return (
     <>
       <div className="dn-dock">
-        <div className="dn-apps" aria-label="Sentinel subjects">
-          {DN_APPS.map((a) => (
-            <a key={a.id} href={a.href} title={a.t} aria-label={a.t} className={a.id === current ? 'on' : ''}>
-              {a.icon ? <img src={a.icon} alt="" /> : <Home size={16} strokeWidth={1.85} aria-hidden="true" />}
-            </a>
-          ))}
-        </div>
-        <button type="button" className="dn-toggle" onClick={toggleMini} title={mini ? 'Sidebar Expand করো (Ctrl+B)' : 'Sidebar Collapse করো (Ctrl+B)'} aria-label="Toggle sidebar">
+        <a className="dn-home" href={BASE} aria-label="Sentinel, all subjects">
+          <img src={`${BASE}/icons/sentinel.svg`} alt="" width="22" height="22" /><span>Sentinel</span>
+        </a>
+        <button type="button" className="dn-toggle" onClick={toggleMini} title={mini ? 'Open the sidebar (Ctrl+B)' : 'Collapse the sidebar (Ctrl+B)'} aria-label="Toggle sidebar">
           {mini ? <PanelLeftOpen size={15} strokeWidth={1.85} aria-hidden="true" /> : <><PanelLeftClose size={15} strokeWidth={1.85} aria-hidden="true" /><span>Collapse</span></>}
         </button>
       </div>

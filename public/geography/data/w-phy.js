@@ -1,7 +1,7 @@
 /* World — Physical geography data */
 GEO.add({
  id:'w-ranges', group:'w-phy', title:'Mountain Ranges', bn:'পর্বতশ্রেণী', world:true,
- intro:'নবীন ভঙ্গিল (Alps, Himalaya, Andes, Rockies) বনাম প্রাচীন ভঙ্গিল (Ural, Appalachian) ও স্তূপ পর্বত (Vosges, Black Forest) — পার্থক্য মনে রাখো। রেখাগুলো পর্বতের আনুমানিক অক্ষ।',
+ intro:'নবীন ভঙ্গিল (আল্পস, হিমালয়, আন্দিজ, রকি) বনাম প্রাচীন ভঙ্গিল (উরাল, অ্যাপালাচিয়ান) ও স্তূপ পর্বত (ভোজ, ব্ল্যাক ফরেস্ট) — পার্থক্য মনে রাখো। রেখাগুলো পর্বতের আনুমানিক অক্ষ।',
  types:{as:['Asia','#e4572e'],eu:['Europe','#3b82f6'],af:['Africa','#f59e0b'],na:['North America','#10b981'],sa:['South America','#8b5cf6'],oc:['Oceania / Antarctica','#ec4899']},
  lines:[
   ['Himalaya',[[35.24,74.59],[33.0,76.6],[31.0,78.8],[29.6,81.5],[28.4,84.3],[27.95,86.9],[27.8,90.0],[29.63,95.05]],'Pakistan-occupied Kashmir, India, Nepal, Bhutan, China','Young fold mountains, ~2400 km from Nanga Parbat to Namcha Barwa; highest range on Earth.','as'],
@@ -72,7 +72,7 @@ GEO.add({
 
 GEO.add({
  id:'w-peaks', group:'w-phy', title:'Peaks & Volcanoes', bn:'শৃঙ্গ ও আগ্নেয়গিরি', world:true,
- intro:'Seven Summits, প্রতিটি পর্বতশ্রেণীর সর্বোচ্চ শৃঙ্গ এবং খবরে আসা সক্রিয় আগ্নেয়গিরি (Pacific Ring of Fire) — এই তিন ভাগে মনে রাখো।',
+ intro:'সাত মহাদেশের সাত শৃঙ্গ, প্রতিটি পর্বতশ্রেণীর সর্বোচ্চ শৃঙ্গ এবং খবরে আসা সক্রিয় আগ্নেয়গিরি (প্রশান্ত মহাসাগরীয় অগ্নিবলয়) — এই তিন ভাগে মনে রাখো।',
  types:{top:['Highest of continent / range','#e4572e'],act:['Active volcano','#f59e0b'],oth:['Other peak / dormant volcano','#3b82f6']},
  pts:[
   ['Mount Everest',27.988,86.925,'Nepal–China','8848.86 m, highest on Earth; Sagarmatha (Nepal) / Chomolungma (Tibet).','top'],
@@ -177,7 +177,7 @@ GEO.add({
 
 GEO.add({
  id:'w-lakes', group:'w-phy', title:'Lakes', bn:'হ্রদ', world:true,
- intro:'কোন হ্রদ কোন কোন দেশকে ছুঁয়েছে এবং superlatives (বৃহত্তম, গভীরতম, উচ্চতম, নিম্নতম) — UPSC-র প্রিয় প্রশ্ন।',
+ intro:'কোন হ্রদ কোন কোন দেশকে ছুঁয়েছে এবং কোনটা সেরা (বৃহত্তম, গভীরতম, উচ্চতম, নিম্নতম) — UPSC-র প্রিয় প্রশ্ন।',
  types:{as:['Asia','#e4572e'],eu:['Europe','#3b82f6'],af:['Africa','#f59e0b'],na:['North America','#10b981'],sa:['South America','#8b5cf6'],oc:['Oceania / Antarctica','#ec4899']},
  pts:[
   ['Caspian Sea',41.7,50.6,'Russia, Kazakhstan, Turkmenistan, Iran, Azerbaijan','Largest lake/inland water body in the world; saline; Volga and Ural drain into it.','as'],
@@ -263,7 +263,7 @@ GEO.add({
 
 GEO.add({
  id:'w-falls', group:'w-phy', title:'Waterfalls', bn:'জলপ্রপাত', world:true,
- intro:'জলপ্রপাত + নদী + দেশ — এই তিনটে একসাথে মনে রাখো (Angel–Churun, Victoria–Zambezi, Boyoma–Congo)।',
+ intro:'জলপ্রপাত + নদী + দেশ — এই তিনটে একসাথে মনে রাখো (অ্যাঞ্জেল–চুরুন, ভিক্টোরিয়া–জাম্বেজি, বোয়োমা–কঙ্গো)।',
  pts:[
   ['Angel Falls',5.968,-62.536,'Venezuela','Highest uninterrupted waterfall (979 m); Churun river (Caroni basin) from Auyan-tepui.'],
   ['Kaieteur Falls',5.175,-59.48,'Guyana','On the Potaro river; one of the most powerful single-drop falls (226 m).'],
@@ -289,7 +289,7 @@ GEO.add({
 
 GEO.add({
  id:'w-deserts', group:'w-phy', title:'Deserts', bn:'মরুভূমি', world:true,
- intro:'উষ্ণ মরুভূমি মহাদেশের পশ্চিম প্রান্তে (15°–30° অক্ষাংশ) এবং পাশে শীতল স্রোত — Atacama–Humboldt, Namib–Benguela, Sahara–Canary। শীতল মরুভূমি বৃষ্টিচ্ছায় বা মহাদেশের অভ্যন্তরে।',
+ intro:'উষ্ণ মরুভূমি মহাদেশের পশ্চিম প্রান্তে (১৫°–৩০° অক্ষাংশ) এবং পাশে শীতল স্রোত — আটাকামা–হামবোল্ট, নামিব–বেঙ্গুয়েলা, সাহারা–ক্যানারি। শীতল মরুভূমি বৃষ্টিচ্ছায় বা মহাদেশের অভ্যন্তরে।',
  types:{hot:['Hot desert','#e4572e'],cold:['Cold / temperate desert','#3b82f6'],coast:['Coastal (cold-current) desert','#10b981']},
  pts:[
   ['Sahara',23.0,10.0,'North Africa','Largest hot desert in the world; Canary current on its west; ergs, regs and hamadas.','hot'],
@@ -339,7 +339,7 @@ GEO.add({
 
 GEO.add({
  id:'w-plateaus', group:'w-phy', title:'Plateaus, Plains & Basins', bn:'মালভূমি, সমভূমি ও অববাহিকা', world:true,
- intro:'মালভূমির ধরন মনে রাখো — পর্বতবেষ্টিত (Tibet, Altiplano), লাভা (Deccan, Columbia), পাদদেশীয় (Patagonia)। প্রাচীন shield অঞ্চল খনিজে সমৃদ্ধ।',
+ intro:'মালভূমির ধরন মনে রাখো — পর্বতবেষ্টিত (তিব্বত, আলতিপ্লানো), লাভা (দাক্ষিণাত্য, কলম্বিয়া), পাদদেশীয় (প্যাটাগোনিয়া)। প্রাচীন শিল্ড অঞ্চল খনিজে সমৃদ্ধ।',
  types:{plat:['Plateau','#e4572e'],plain:['Plain / Basin / Depression','#10b981'],shield:['Shield / Highland','#8b5cf6']},
  pts:[
   ['Tibetan Plateau',33.0,88.0,'China','Highest and largest plateau; "Roof of the World"; intermontane between Himalaya and Kunlun.','plat'],
@@ -411,7 +411,7 @@ GEO.add({
 
 GEO.add({
  id:'w-grass', group:'w-phy', title:'Grasslands, Forests & Biomes', bn:'তৃণভূমি, অরণ্য ও বায়োম', world:true,
- intro:'নাতিশীতোষ্ণ তৃণভূমির স্থানীয় নাম — Prairies (উ. আমেরিকা), Pampas (আর্জেন্টিনা), Steppes (ইউরেশিয়া), Veld (দ. আফ্রিকা), Downs (অস্ট্রেলিয়া), Canterbury (নিউজিল্যান্ড), Pustaz (হাঙ্গেরি)।',
+ intro:'নাতিশীতোষ্ণ তৃণভূমির স্থানীয় নাম — প্রেইরি (উ. আমেরিকা), পম্পাস (আর্জেন্টিনা), স্তেপ (ইউরেশিয়া), ভেল্ড (দ. আফ্রিকা), ডাউনস (অস্ট্রেলিয়া), ক্যান্টারবেরি (নিউজিল্যান্ড), পুস্তা (হাঙ্গেরি)।',
  types:{temp:['Temperate grassland','#f59e0b'],trop:['Tropical grassland / savanna','#e4572e'],forest:['Forest / wetland / other biome','#10b981']},
  pts:[
   ['Prairies',49.5,-104.0,'USA, Canada','Temperate grassland; "granary of the world" for wheat; extensive mechanised farming.','temp'],
@@ -455,7 +455,7 @@ GEO.add({
 
 GEO.add({
  id:'w-islands', group:'w-phy', title:'Islands & Island Groups', bn:'দ্বীপ ও দ্বীপপুঞ্জ', world:true,
- intro:'ভারত মহাসাগরের কৌশলগত দ্বীপ (Diego Garcia, Agalega, Assumption, Sabang) ও দক্ষিণ/পূর্ব চীন সাগরের বিতর্কিত দ্বীপ (Spratly, Paracel, Senkaku) বারবার খবরে আসে।',
+ intro:'ভারত মহাসাগরের কৌশলগত দ্বীপ (দিয়েগো গার্সিয়া, আগালেগা, অ্যাসাম্পশন, সাবাং) ও দক্ষিণ/পূর্ব চীন সাগরের বিতর্কিত দ্বীপ (স্প্র্যাটলি, প্যারাসেল, সেনকাকু) বারবার খবরে আসে।',
  types:{ind:['Indian Ocean & Persian Gulf','#e4572e'],pac:['Pacific Ocean & East Asian seas','#3b82f6'],atl:['Atlantic Ocean & Caribbean','#10b981'],arc:['Arctic','#8b5cf6'],med:['Mediterranean / Black / Baltic','#f59e0b']},
  pts:[
   ['Diego Garcia (Chagos)',-7.31,72.41,'British Indian Ocean Territory','US–UK military base; 2025 UK–Mauritius treaty transfers Chagos sovereignty to Mauritius with a 99-year base lease.','ind'],
@@ -583,7 +583,7 @@ GEO.add({
 
 GEO.add({
  id:'w-penin', group:'w-phy', title:'Peninsulas, Capes & Isthmuses', bn:'উপদ্বীপ, অন্তরীপ ও যোজক', world:true,
- intro:'মহাদেশগুলোর চরম বিন্দু (northernmost/southernmost cape) ও যোজক (Panama, Suez, Kra) — ম্যাপ-ভিত্তিক প্রশ্নে আসে।',
+ intro:'মহাদেশগুলোর চরম বিন্দু (সবচেয়ে উত্তর ও দক্ষিণের অন্তরীপ) ও যোজক (পানামা, সুয়েজ, ক্রা) — ম্যাপ-ভিত্তিক প্রশ্নে আসে।',
  types:{pen:['Peninsula','#e4572e'],cape:['Cape / extreme point','#3b82f6'],isth:['Isthmus','#10b981']},
  pts:[
   ['Arabian Peninsula',23.0,46.0,'West Asia','Largest peninsula in the world; between the Red Sea and Persian Gulf.','pen'],

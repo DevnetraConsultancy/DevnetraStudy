@@ -56,7 +56,7 @@ GEO.add({
 
 GEO.add({
  id:'w-stadiums', group:'w-hum', title:'Famous Stadiums & Venues (World)', bn:'বিশ্বের বিখ্যাত স্টেডিয়াম ও ক্রীড়াক্ষেত্র', world:true,
- intro:'বিশ্বের বিখ্যাত ক্রিকেট মাঠ, ফুটবল স্টেডিয়াম, গ্র্যান্ড স্ল্যাম টেনিস কেন্দ্র, অলিম্পিক স্টেডিয়াম ও রেসিং সার্কিট। "Home of Cricket/Golf", বিশ্বকাপ ফাইনাল ও অলিম্পিক আয়োজক — পরীক্ষার প্রিয় প্রশ্ন।',
+ intro:'বিশ্বের বিখ্যাত ক্রিকেট মাঠ, ফুটবল স্টেডিয়াম, গ্র্যান্ড স্ল্যাম টেনিস কেন্দ্র, অলিম্পিক স্টেডিয়াম ও রেসিং সার্কিট। "ক্রিকেটের ঘর", "গলফের ঘর", বিশ্বকাপ ফাইনাল ও অলিম্পিক আয়োজক — পরীক্ষার প্রিয় প্রশ্ন।',
  types:{ cricket:['Cricket','#2e7d32'], football:['Football','#1565c0'], tennis:['Tennis (Grand Slams)','#c0ca33'], olympic:['Olympic / athletics','#7b2cbf'], other:['Other (golf, motor racing, rugby, arenas…)','#8d6e63'] },
  pts:[
   ['Lord\'s',51.5294,-0.1727,'UK (London)','"Home of Cricket"; MCC HQ; 1983 World Cup final (India won).','cricket'],

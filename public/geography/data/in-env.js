@@ -204,7 +204,7 @@ GEO.add({
 
 GEO.add({
  id:'in-ramsar', group:'in-env', title:'Ramsar Wetlands', bn:'রামসার জলাভূমি', world:false,
- intro:'ভারতে ১০৩টি রামসার সাইট (১৫ অক্টোবর ২০২৬ পর্যন্ত; সবচেয়ে বেশি তামিলনাড়ুতে — ২০টি)। প্রথম = চিলিকা ও কেওলাদেও (১৯৮১), বৃহত্তম = সুন্দরবন, ক্ষুদ্রতম = রেণুকা। Montreux Record-এ: কেওলাদেও ও লোকটাক।',
+ intro:'ভারতে ১০৩টি রামসার সাইট (১৫ অক্টোবর ২০২৬ পর্যন্ত; সবচেয়ে বেশি তামিলনাড়ুতে — ২০টি)। প্রথম = চিলিকা ও কেওলাদেও (১৯৮১), বৃহত্তম = সুন্দরবন, ক্ষুদ্রতম = রেণুকা। মন্ট্রো রেকর্ডে: কেওলাদেও ও লোকটাক।',
  pts:[
   ['Chilika Lake',19.72,85.32,'Odisha','India\'s first Ramsar site (1981); largest brackish lagoon of Asia; Irrawaddy dolphin; Nalabana island'],
   ['Keoladeo National Park',27.16,77.52,'Rajasthan','Ramsar 1981; on Montreux Record; man-made wetland at Bharatpur'],

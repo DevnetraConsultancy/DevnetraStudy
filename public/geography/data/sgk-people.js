@@ -28,7 +28,7 @@
 
   GEO.add({
     id: 'gk-firsts-people', group: G, title: 'Indian Firsts — Where They Were Born', bn: 'প্রথম ভারতীয় (পুরুষ ও মহিলা): জন্মস্থান', world: true,
-    intro: 'Static GK-র "ভারতে প্রথম" ও "প্রথম মহিলা" তালিকার মানুষেরা কোথায় জন্মেছিলেন।',
+    intro: 'স্ট্যাটিক জিকে-র "ভারতে প্রথম" ও "প্রথম মহিলা" তালিকার মানুষেরা কোথায় জন্মেছিলেন।',
     types: { pol: ['Politics & constitution', '#c62828'], mil: ['Defence & services', '#37474f'], sport: ['Sport & adventure', '#2e7d32'], other: ['Science, arts & society', '#6a1b9a'] },
     pts: [
       ['Rajendra Prasad — Ziradei', 26.2200, 84.2300, 'Siwan, Bihar', 'প্রথম রাষ্ট্রপতি।', 'pol'],
@@ -128,7 +128,7 @@
 
   GEO.add({
     id: 'gk-sportspeople', group: G, title: 'Sportspersons — Birthplaces & Nicknames', bn: 'খেলোয়াড়: জন্মস্থান, ডাকনাম ও আত্মজীবনী', world: true,
-    intro: 'Static GK-র খেলোয়াড়দের ডাকনাম ও আত্মজীবনী — কে কোথা থেকে।',
+    intro: 'স্ট্যাটিক জিকে-র খেলোয়াড়দের ডাকনাম ও আত্মজীবনী — কে কোথা থেকে।',
     types: { in: ['Indian', '#ef6c00'], w: ['World', '#1565c0'] },
     pts: [
       ['Dhyan Chand — Prayagraj', 25.4500, 81.8300, 'Uttar Pradesh', '"The Wizard"; জন্মদিন ২৯ আগস্ট জাতীয় ক্রীড়া দিবস।', 'in'],
@@ -162,7 +162,7 @@
 
   GEO.add({
     id: 'gk-writers', group: G, title: 'Writers & Their Books — Birthplaces', bn: 'লেখক ও বই: জন্মস্থান (ভারত ও বিশ্ব)', world: true,
-    intro: 'Static GK-র বই, আত্মজীবনী ও ছদ্মনামের লেখকেরা কোথায় জন্মেছিলেন — নোটে তাঁদের বই। (দার্শনিক ও প্রাচীন গ্রন্থ "বই, লেখক ও দর্শন" অংশে আছে।)',
+    intro: 'স্ট্যাটিক জিকে-র বই, আত্মজীবনী ও ছদ্মনামের লেখকেরা কোথায় জন্মেছিলেন — নোটে তাঁদের বই। (দার্শনিক ও প্রাচীন গ্রন্থ "বই, লেখক ও দর্শন" অংশে আছে।)',
     types: { in: ['Indian & South Asian', '#ef6c00'], w: ['World', '#1565c0'] },
     pts: [
       ['George Orwell — Motihari', 26.6470, 84.9170, 'Bihar', 'আসল নাম এরিক আর্থার ব্লেয়ার; Animal Farm, Nineteen Eighty-Four।', 'in'],

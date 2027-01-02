@@ -58,7 +58,7 @@ nav small { margin-left: auto; font: 500 .75rem var(--mono); opacity: .7; }
 .seg { display: grid; grid-template-columns: 1fr 1fr; background: #ffffff12; border-radius: 9px; padding: 3px; }
 .seg button { text-align: center; font-size: .78rem; padding: .4rem 0; border-radius: 7px; }
 .seg .on { background: var(--accent); color: #fff; font-weight: 600; }
-.link { font-size: .85rem; text-decoration: underline; text-underline-offset: 3px; opacity: .75; }
+.link { font-size: .85rem; text-decoration:none; opacity: .75; }
 .link:hover { opacity: 1; }
 
 .card { background: var(--paper); border: 2px solid var(--line); border-radius: 16px; box-shadow: var(--sh); padding: 1.5rem 1.7rem; }
@@ -356,11 +356,6 @@ h2 { font-size: 1.22rem; margin: 1.3rem 0 .6rem; }
 /* app dock at the foot of every sidebar */
 .dn-dock { margin-top: auto; padding-top: .6rem; border-top: 1px solid #ffffff1f; display: flex; flex-direction: column; gap: .5rem; }
 .side-foot + .dn-dock { margin-top: 0; }
-.dn-apps { display: flex; gap: .35rem; }
-.dn-apps a { width: 32px; height: 32px; flex: none; display: grid; place-items: center; border-radius: 9px; background: #ffffff12; color: #f5efe2; text-decoration: none; font-size: 1.15rem; outline: 2px solid transparent; outline-offset: 1px; transition: background .15s; }
-.dn-apps a:hover { background: #ffffff26; }
-.dn-apps a.on { outline-color: var(--yellow); }
-.dn-apps img { width: 26px; height: 26px; border-radius: 7px; display: block; }
 .dn-toggle { font: 500 .78rem var(--body); color: #f5efe2aa; padding: .2rem .3rem; border-radius: 7px; align-self: flex-start; }
 .dn-toggle:hover { color: #fff; background: #ffffff14; }
 
@@ -376,7 +371,6 @@ h2 { font-size: 1.22rem; margin: 1.3rem 0 .6rem; }
   html.side-mini nav button { font-size: 0; justify-content: center; padding: .35rem 0; }
   html.side-mini nav button em { font-size: .95rem; width: auto; }
   html.side-mini .dn-dock { margin-top: auto; align-items: center; width: 100%; }
-  html.side-mini .dn-apps { flex-direction: column; }
   html.side-mini .dn-toggle { align-self: center; font-size: 1.1rem; }
 }
 @media (max-width: 900px) {
@@ -901,7 +895,7 @@ svg { flex: none; }
 .side .seg button { font-size: 11.5px; padding: 3px 0; border-radius: 5px; color: #cbd5e1; }
 .side .seg button.on { background: var(--accent); color: #fff; font-weight: 600; }
 .side .side-foot .link { font-size: 11px; color: var(--side-mute); text-decoration: none; opacity: .85; padding: 2px 2px; }
-.side .side-foot .link:hover { color: #fff; text-decoration: underline; }
+.side .side-foot .link:hover { color: #fff; text-decoration:none; }
 
 .side .dn-dock {
   margin-top: 0;
@@ -912,22 +906,10 @@ svg { flex: none; }
   gap: 6px;
   flex: none;
 }
-.side .dn-apps { display: flex; gap: 5px; }
-.side .dn-apps a {
-  width: 31px;
-  height: 31px;
-  flex: none;
-  display: grid;
-  place-items: center;
-  border-radius: 8px;
-  background: rgba(255, 255, 255, .08);
-  color: #e2e8f0;
-  outline: 1.5px solid transparent;
-  outline-offset: 1px;
-}
-.side .dn-apps a:hover { background: rgba(255, 255, 255, .16); color: #fff; }
-.side .dn-apps a.on { outline-color: #fbbf24; background: rgba(255, 255, 255, .14); }
-.side .dn-apps img { width: 22px; height: 22px; border-radius: 6px; }
+.side .dn-home { display: flex; align-items: center; gap: 10px; min-height: 36px; padding: 0 6px; color: #fff; font-size: 14px; font-weight: 600; text-decoration: none; }
+.side .dn-home:hover { background: rgba(255, 255, 255, .1); }
+.side .dn-home img { width: 22px; height: 22px; display: block; }
+html.side-mini .side .dn-home span { display: none; }
 .side .dn-toggle {
   display: inline-flex;
   align-items: center;
@@ -939,7 +921,7 @@ svg { flex: none; }
 }
 .side .dn-toggle:hover { color: #fff; background: rgba(255, 255, 255, .1); }
 .side .dn-copy { display: flex; align-items: center; padding: 0 12px 5px; font-size: 11px; color: var(--side-mute); flex: none; }
-.side .dn-copy a { display: flex; align-items: center; padding: 6px 8px 6px 0; border-radius: 4px; color: inherit; }
+.side .dn-copy a { text-decoration: none; display: flex; align-items: center; padding: 6px 8px 6px 0; border-radius: 4px; color: inherit; }
 .side .dn-copy a::before { content: ""; width: 1px; height: 11px; margin: 0 11px; background: currentColor; opacity: .4; }
 .side .dn-copy a:hover { color: #fff; }
 
@@ -962,7 +944,6 @@ svg { flex: none; }
   html.side-mini .side nav { padding: 4px 6px; }
   html.side-mini .side nav > button { justify-content: center; padding: 7px 0; }
   html.side-mini .side .dn-dock { margin-top: auto; align-items: center; padding: 8px 0; border-top: 0; }
-  html.side-mini .side .dn-apps { flex-direction: column; }
   html.side-mini .side .dn-toggle { align-self: center; padding: 6px; }
   html.side-mini .side .dn-toggle span { display: none; }
   html.side-hide .shell .side { width: 0; border-right-width: 0; pointer-events: none; opacity: 0; }

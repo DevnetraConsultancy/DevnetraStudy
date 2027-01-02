@@ -6,7 +6,7 @@
 
   GEO.add({
     id: 'gk-science', group: G, title: 'Inventions & Discoveries — Where They Happened', bn: 'আবিষ্কার ও উদ্ভাবন: কোথায় হয়েছিল', world: true,
-    intro: 'Static GK-র উদ্ভাবক ও বিজ্ঞানীরা কোথায় কাজটি করেছিলেন — শহর বা গবেষণাগার।',
+    intro: 'স্ট্যাটিক জিকে-র উদ্ভাবক ও বিজ্ঞানীরা কোথায় কাজটি করেছিলেন — শহর বা গবেষণাগার।',
     types: { inv: ['Invention', '#ef6c00'], disc: ['Discovery / theory', '#1565c0'], med: ['Medicine', '#2e7d32'], india: ['In India', '#c62828'] },
     pts: [
       ['Telephone — Alexander Graham Bell (1876)', 42.3601, -71.0589, 'Boston, USA', '', 'inv'],
@@ -67,7 +67,7 @@
 
   GEO.add({
     id: 'gk-art', group: G, title: 'Famous Artworks — Where to See Them', bn: 'বিখ্যাত চিত্র ও ভাস্কর্য: কোন মিউজিয়ামে', world: true,
-    intro: 'Static GK-র চিত্রকর্ম ও ভাস্কর্য এখন কোন মিউজিয়াম বা ভবনে আছে।',
+    intro: 'স্ট্যাটিক জিকে-র চিত্রকর্ম ও ভাস্কর্য এখন কোন মিউজিয়াম বা ভবনে আছে।',
     types: { w: ['World', '#1565c0'], in: ['Indian', '#ef6c00'] },
     pts: [
       ['Mona Lisa & Liberty Leading the People', 48.8606, 2.3376, 'Louvre, Paris', 'লিওনার্দো দা ভিঞ্চি; দেলাক্রোয়া।', 'w'],
@@ -97,7 +97,7 @@
 
   GEO.add({
     id: 'gk-founded', group: G, title: 'Where Organisations & Movements Were Founded', bn: 'সংগঠন ও আন্দোলন: কোথায় প্রতিষ্ঠিত', world: true,
-    intro: 'Static GK-র "প্রতিষ্ঠাতা" তালিকার প্রতিটি সংগঠন বা আন্দোলন কোথায় শুরু হয়েছিল।',
+    intro: 'স্ট্যাটিক জিকে-র "প্রতিষ্ঠাতা" তালিকার প্রতিটি সংগঠন বা আন্দোলন কোথায় শুরু হয়েছিল।',
     types: { reform: ['Social & religious reform', '#6a1b9a'], pol: ['Political', '#c62828'], soc: ['Social movement / NGO', '#2e7d32'], world: ['World', '#1565c0'] },
     pts: [
       ['Brahmo Samaj (1828) & Atmiya Sabha (1815)', 22.5800, 88.3600, 'Kolkata', 'রাজা রামমোহন রায় (জন্ম রাধানগর, হুগলি)।', 'reform'],
@@ -145,7 +145,7 @@
 
   GEO.add({
     id: 'gk-companies', group: G, title: 'Companies & Tech — Headquarters', bn: 'কোম্পানি ও প্রযুক্তি: সদর দপ্তর', world: true,
-    intro: 'Static GK-র প্রতিষ্ঠাতা তালিকার কোম্পানিগুলির সদর দপ্তর।',
+    intro: 'স্ট্যাটিক জিকে-র প্রতিষ্ঠাতা তালিকার কোম্পানিগুলির সদর দপ্তর।',
     types: { w: ['World', '#1565c0'], in: ['Indian', '#ef6c00'] },
     pts: [
       ['Microsoft', 47.6420, -122.1370, 'Redmond, Washington', 'বিল গেটস ও পল অ্যালেন, ১৯৭৫ (আলবুকার্কে শুরু)।', 'w'],
@@ -169,7 +169,7 @@
 
   GEO.add({
     id: 'gk-trophies', group: G, title: 'Trophies & Cups — Where They Began', bn: 'কাপ ও ট্রফি: কোথায় শুরু, কার নামে', world: true,
-    intro: 'Static GK-র কাপ ও ট্রফি — কোথায় শুরু হয়েছিল বা যাঁর নামে।',
+    intro: 'স্ট্যাটিক জিকে-র কাপ ও ট্রফি — কোথায় শুরু হয়েছিল বা যাঁর নামে।',
     types: { in: ['India', '#ef6c00'], w: ['World', '#1565c0'] },
     pts: [
       ['Durand Cup (1888)', 31.1048, 77.1734, 'Shimla (Dagshai), Himachal Pradesh', 'স্যার মর্টিমার ডুরান্ড; এশিয়ার প্রাচীনতম ফুটবল টুর্নামেন্ট। এখন কলকাতায়।', 'in'],
@@ -201,7 +201,7 @@
 
   GEO.add({
     id: 'gk-isro', group: G, title: 'ISRO Missions — Launch Sites & Control Centres', bn: 'ইসরোর অভিযান: উৎক্ষেপণস্থল ও নিয়ন্ত্রণ কেন্দ্র', world: true,
-    intro: 'Static GK-র মহাকাশ অভিযান কোথা থেকে উৎক্ষেপিত বা কোথা থেকে নিয়ন্ত্রিত। শ্রীহরিকোটার পিনগুলি দ্বীপের মধ্যে আলাদা করে রাখা হয়েছে।',
+    intro: 'স্ট্যাটিক জিকে-র মহাকাশ অভিযান কোথা থেকে উৎক্ষেপিত বা কোথা থেকে নিয়ন্ত্রিত। শ্রীহরিকোটার পিনগুলি দ্বীপের মধ্যে আলাদা করে রাখা হয়েছে।',
     types: { launch: ['Launched from', '#c62828'], ctrl: ['Built / controlled at', '#1565c0'] },
     pts: [
       ['Aryabhata (1975) — Kapustin Yar', 48.5860, 45.7200, 'Russia', 'ভারতের প্রথম উপগ্রহ, সোভিয়েত রকেটে।', 'launch'],
@@ -247,7 +247,7 @@
 
   GEO.add({
     id: 'gk-mottos', group: G, title: 'Mottos — Forces & Institutions', bn: 'আদর্শবাক্য: বাহিনী ও প্রতিষ্ঠানের সদর দপ্তর', world: false,
-    intro: 'Static GK-র আদর্শবাক্য — প্রতিষ্ঠানের সদর দপ্তরে।',
+    intro: 'স্ট্যাটিক জিকে-র আদর্শবাক্য — প্রতিষ্ঠানের সদর দপ্তরে।',
     types: { force: ['Armed / police force', '#37474f'], inst: ['Institution', '#1565c0'] },
     pts: [
       ['Indian Army HQ — "Service Before Self"', 28.6100, 77.1900, 'New Delhi', '', 'force'],
@@ -294,7 +294,7 @@
 
   GEO.add({
     id: 'gk-religions', group: G, title: 'Religions — Founders\' Places & Holy Centres', bn: 'ধর্ম: প্রবর্তকের স্থান ও পবিত্র কেন্দ্র', world: true,
-    intro: 'Static GK-র ধর্ম, প্রবর্তক ও ধর্মগ্রন্থ — মানচিত্রে।',
+    intro: 'স্ট্যাটিক জিকে-র ধর্ম, প্রবর্তক ও ধর্মগ্রন্থ — মানচিত্রে।',
     types: { r: ['Religion', '#6a1b9a'] },
     pts: [
       ['Buddhism — Lumbini, Bodh Gaya, Sarnath, Kushinagar', 24.6960, 84.9910, 'Bodh Gaya, Bihar', 'গৌতম বুদ্ধ: জন্ম লুম্বিনী, বোধিলাভ বোধগয়া, প্রথম উপদেশ সারনাথ, মহাপরিনির্বাণ কুশীনগর। ধর্মগ্রন্থ ত্রিপিটক।', 'r'],
@@ -334,7 +334,7 @@
 
   GEO.add({
     id: 'gk-viceroys', group: G, title: 'Governors-General & Viceroys — Events on the Map', bn: 'গভর্নর জেনারেল ও ভাইসরয়: কার সময়ে কোথায় কী', world: false,
-    intro: 'Static GK-র "কার সময়ে কোন ঘটনা" তালিকা — ঘটনাস্থলে।',
+    intro: 'স্ট্যাটিক জিকে-র "কার সময়ে কোন ঘটনা" তালিকা — ঘটনাস্থলে।',
     types: { e: ['Event', '#1565c0'] },
     pts: [
       ['Warren Hastings — first Governor-General (1773)', 22.5650, 88.3430, 'Fort William, Kolkata', 'রেগুলেটিং অ্যাক্ট; এশিয়াটিক সোসাইটির পৃষ্ঠপোষক।', 'e'],

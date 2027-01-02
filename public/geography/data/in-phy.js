@@ -2,7 +2,7 @@
 
 GEO.add({
  id:'in-ranges', group:'in-phy', title:'Mountain Ranges & Hills', bn:'পর্বতশ্রেণী ও পাহাড়', world:false,
- intro:'উত্তর থেকে দক্ষিণে ক্রম মনে রাখো: কারাকোরাম → লাদাখ → জাস্কর → হিমাদ্রি → পীর পঞ্জাল/ধৌলাধর → শিবালিক। রেখাগুলো পর্বতের মোটামুটি অক্ষ (crest) দেখায়।',
+ intro:'উত্তর থেকে দক্ষিণে ক্রম মনে রাখো: কারাকোরাম → লাদাখ → জাস্কর → হিমাদ্রি → পীর পঞ্জাল/ধৌলাধর → শিবালিক। রেখাগুলো পর্বতের মোটামুটি অক্ষ দেখায়।',
  types:{th:['Trans-Himalaya','#8e44ad'], him:['Himalaya','#e4572e'], ne:['Purvanchal / NE Hills','#16a085'], cen:['Central Highlands','#d68910'], pen:['Peninsular (Ghats & Deccan)','#2e86ab']},
  lines:[
   ['Karakoram Range',[[36.5,74.5],[36.0,75.8],[35.88,76.51],[35.4,77.0],[35.0,77.6],[34.5,78.2]],'Ladakh / Gilgit-Baltistan','Northernmost range; K2 (8,611 m); Siachen, Baltoro, Biafo, Hispar glaciers; older name Krishnagiri.','th'],
@@ -114,7 +114,7 @@ GEO.add({
 
 GEO.add({
  id:'in-passes', group:'in-phy', title:'Mountain Passes', bn:'গিরিপথ', world:false,
- intro:'প্রতিটি গিরিপথ কোন রাজ্যে এবং কোন দুটি জায়গাকে যুক্ত করে — এটাই আসল প্রশ্ন। "La" মানে তিব্বতি ভাষায় গিরিপথ।',
+ intro:'প্রতিটি গিরিপথ কোন রাজ্যে এবং কোন দুটি জায়গাকে যুক্ত করে — এটাই আসল প্রশ্ন। "লা" মানে তিব্বতি ভাষায় গিরিপথ।',
  types:{lad:['Ladakh / J&K / PoK','#8e44ad'], hp:['Himachal Pradesh','#e4572e'], uk:['Uttarakhand','#d68910'], sk:['Sikkim','#c2185b'], ne:['Arunachal / North-East','#16a085'], pen:['Peninsular & Aravalli','#2e86ab']},
  pts:[
   ['Karakoram Pass',35.513,77.823,'Ladakh – Xinjiang','5,540 m; on ancient Leh–Yarkand caravan route; north of Daulat Beg Oldi.','lad'],
@@ -165,7 +165,7 @@ GEO.add({
 
 GEO.add({
  id:'in-lakes', group:'in-phy', title:'Lakes', bn:'হ্রদ', world:false,
- intro:'হ্রদের ধরন (মিষ্টি জল / লবণাক্ত / লেগুন / ক্রেটার), রাজ্য আর Ramsar মর্যাদা — এই তিনটে দিয়ে মনে রাখো।',
+ intro:'হ্রদের ধরন (মিষ্টি জল / লবণাক্ত / লেগুন / ক্রেটার), রাজ্য আর রামসার মর্যাদা — এই তিনটে দিয়ে মনে রাখো।',
  types:{fresh:['Freshwater','#2e86ab'], salt:['Saline / Brackish (inland)','#c2185b'], lagoon:['Coastal lagoon / backwater','#16a085'], crater:['Crater','#6d4c41'], high:['High-altitude','#8e44ad'], art:['Artificial / Reservoir','#d68910']},
  pts:[
   ['Wular Lake',34.37,74.56,'Jammu & Kashmir','Largest freshwater lake of India; tectonic origin; fed by Jhelum; Ramsar site; Tulbul project.','fresh'],

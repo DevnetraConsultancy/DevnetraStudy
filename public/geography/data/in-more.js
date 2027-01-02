@@ -2,7 +2,7 @@
 
 GEO.add({
  id:'in-sources', group:'in-phy', title:'River Origins & Confluences', bn:'নদীর উৎস ও সঙ্গম', icon:'', world:false,
- intro:'কোন নদী কোথা থেকে উঠেছে আর কোথায় কোন নদী মিশেছে — Panch Prayag, Triveni ও Delta mouth। Exam-এ "X ও Y কোথায় মেলে" প্রশ্ন খুব আসে।',
+ intro:'কোন নদী কোথা থেকে উঠেছে আর কোথায় কোন নদী মিশেছে — পঞ্চ প্রয়াগ, ত্রিবেণী ও বদ্বীপের মোহনা। পরীক্ষায় "ক ও খ কোথায় মেলে" প্রশ্ন খুব আসে।',
  types:{origin:['Origin (source)','#1565c0'], confluence:['Confluence / bifurcation','#e4572e'], prayag:['Panch Prayag & Himalayan prayags','#7b2cbf']},
  pts:[
   ['Gaumukh — Bhagirathi (Ganga) source',30.925,79.081,'Uttarakhand','Snout of Gangotri glacier; Bhagirathi rises here and becomes Ganga at Devprayag.','origin'],
@@ -174,7 +174,7 @@ GEO.add({
 
 GEO.add({
  id:'in-elephant', group:'in-env', title:'Elephant Reserves & Corridors', bn:'হাতি সংরক্ষণ এলাকা', world:false,
- intro:'Project Elephant (১৯৯২)। ভারতে ৩৩টি Elephant Reserve (Terai ER, UP — ২০২২)। হাতি = জাতীয় ঐতিহ্য প্রাণী (২০১০)। চিহ্নগুলো বড় ভূ-অঞ্চলের কেন্দ্র।',
+ intro:'হাতি প্রকল্প (১৯৯২)। ভারতে ৩৩টি হাতি সংরক্ষণ এলাকা (তরাই, উত্তরপ্রদেশ — ২০২২)। হাতি = জাতীয় ঐতিহ্য প্রাণী (২০১০)। চিহ্নগুলো বড় ভূ-অঞ্চলের কেন্দ্র।',
  types:{reserve:['Elephant Reserve (landscape centre)','#6d4c41'], corridor:['Elephant corridor','#e4572e']},
  pts:[
   ['Mayurjharna ER',22.450,86.990,'West Bengal','Jhargram–Bankura–Purulia; links Jharkhand & Odisha elephant herds.','reserve'],

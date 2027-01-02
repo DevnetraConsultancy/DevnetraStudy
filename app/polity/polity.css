@@ -135,7 +135,7 @@
 .pl-day.done { background: #f1faf4; border-color: var(--green); }
 .pl-day.now { outline: 3px solid var(--accent); outline-offset: 2px; }
 .pl-dayc { font-size: .9rem; padding: .1rem 0; }
-.pl-dayc:hover { text-decoration: underline; }
+.pl-dayc:hover { text-decoration:none; }
 
 /* ===== Compact, uniform layout (matches the shared block at the end of globals.css) =====
    Home fits 1366x768 with the first "ভাগ" open; inner views use smaller type, panels and buttons. */

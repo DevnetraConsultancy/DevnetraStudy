@@ -13,9 +13,12 @@
 
 .bar { display: flex; align-items: center; justify-content: space-between; height: 76px; }
 .brand { display: inline-flex; align-items: center; gap: 11px; font-weight: 700; font-size: 1.3rem; letter-spacing: -.03em; }
-.lang { display: flex; padding: 3px; border-radius: 99px; background: #ededed; }
-.lang button { min-height: 38px; padding: 0 16px; border: 0; border-radius: 99px; background: none; color: #444; font: 500 .95rem/1 var(--face); cursor: pointer; }
-.lang button[aria-pressed='true'] { background: #000; color: #fff; }
+.tools { display: flex; align-items: center; gap: 8px; }
+.home { display: inline-flex; align-items: center; gap: 4px; min-height: 40px; padding: 0 12px; font-weight: 600; font-size: .95rem; }
+.home:hover { background: #ededed; }
+.lang { display: flex; height: 40px; padding: 3px; border: 0; background: #ededed; cursor: pointer; font: 600 .9rem/1 var(--face); color: #444; }
+.lang span { display: grid; place-items: center; min-width: 42px; padding-top: 1px; }
+.lang .on { background: #000; color: #fff; }
 
 .hero { padding: clamp(36px, 7vh, 88px) 0 clamp(32px, 5vh, 60px); max-width: 1000px; }
 .hero h1 { font-size: clamp(2.4rem, 5.6vw, 4.9rem); line-height: 1.02; }
@@ -57,12 +60,12 @@
 
 .foot { display: flex; flex-wrap: wrap; align-items: center; gap: 20px 40px; padding: 34px 0 44px; border-top: 1.5px solid #000; }
 .foot img { display: block; }
-.all { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; border-bottom: 2px solid #000; }
+.all { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; }
 .foot p { margin-left: auto; color: #444; }
-.copy { display: flex; align-items: center; }
-.copy a { display: flex; align-items: center; padding: 8px 8px 8px 0; border-radius: 4px; }
-.copy a::before { content: ""; width: 1px; height: 14px; margin: 0 14px; background: currentColor; opacity: .35; }
-.copy a:hover { color: #000; }
+.legal { display: flex; align-items: center; }
+.legal a { display: flex; align-items: center; padding: 8px 8px 8px 0; border-radius: 4px; }
+.legal a::before { content: ""; width: 1px; height: 14px; margin: 0 14px; background: currentColor; opacity: .35; }
+.legal a:hover { color: #000; }
 
 @media (max-width: 860px) {
   .wall { grid-template-columns: minmax(0, 1fr); }
@@ -74,5 +77,5 @@
   .how ol { grid-template-columns: minmax(0, 1fr); gap: 28px; }
   .foot p { margin-left: 0; }
 }
-@media (max-width: 420px) { .bar { height: 66px; } .lang button { padding: 0 12px; } }
+@media (max-width: 420px) { .bar { height: 66px; } .home { padding: 0 6px; } }
 @media (prefers-reduced-motion: reduce) { .shots img { transition: none; } .tile:hover .shots img { transform: none; } }

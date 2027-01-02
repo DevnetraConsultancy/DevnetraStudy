@@ -10,7 +10,7 @@ GEO.REMOTE = {
 /* ======================= INDIA — RIVERS ======================= */
 GEO.add({
   id: 'in-rivers', group: 'in-phy', title: 'Rivers of India', bn: 'ভারতের নদনদী', icon: '', world: false,
-  intro: 'যেকোনো নদীতে click করো — উৎস, মুখ, Flow direction, Left/Right Tributary ও Distributary live animation-এ দেখতে পাবে। রং = River system।',
+  intro: 'যেকোনো নদী বেছে নাও — উৎস, মোহনা, প্রবাহের দিক, বাম ও ডান তীরের উপনদী এবং শাখানদী দেখতে পাবে। রং = নদী-ব্যবস্থা।',
   types: {
     indus: ['Indus system', '#7b2cbf'], ganga: ['Ganga system', '#1565c0'], brahma: ['Brahmaputra & NE', '#00897b'],
     east: ['Peninsular — east-flowing (Bay of Bengal)', '#e4572e'], west: ['West-flowing (Arabian Sea)', '#ad1457']
@@ -135,7 +135,7 @@ GEO.add({
 /* ======================= WORLD — RIVERS ======================= */
 GEO.add({
   id: 'w-rivers', group: 'w-phy', title: 'Major Rivers of the World', bn: 'বিশ্বের প্রধান নদী', icon: '', world: true,
-  intro: 'যেকোনো নদীতে click করো — উৎস, মুখ, Flow direction ও Tributary live animation-এ দেখো। রং = Continent।',
+  intro: 'যেকোনো নদী বেছে নাও — উৎস, মোহনা, প্রবাহের দিক ও উপনদী দেখতে পাবে। রং = মহাদেশ।',
   types: { asia: ['Asia', '#e4572e'], eur: ['Europe', '#1565c0'], afr: ['Africa', '#f9a825'], nam: ['North America', '#7b2cbf'], sam: ['South America', '#2e7d32'], oce: ['Oceania', '#ad1457'] },
   remote: {
     src: 'rivers',

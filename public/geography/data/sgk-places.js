@@ -6,7 +6,7 @@
   /* ---------- National institutions: finance, academies, research, PSUs ---------- */
   GEO.add({
     id: 'in-national', group: 'in-trans', title: 'National Institutions — HQs', bn: 'জাতীয় প্রতিষ্ঠানের সদর দপ্তর', world: false,
-    intro: 'আর্থিক নিয়ন্ত্রক, প্রশিক্ষণ অ্যাকাডেমি, প্রতিরক্ষা ও গবেষণা সংস্থা, সাংবিধানিক সংস্থা এবং রাষ্ট্রায়ত্ত সংস্থার সদর দপ্তর — Static GK-র তালিকা থেকে।',
+    intro: 'আর্থিক নিয়ন্ত্রক, প্রশিক্ষণ অ্যাকাডেমি, প্রতিরক্ষা ও গবেষণা সংস্থা, সাংবিধানিক সংস্থা এবং রাষ্ট্রায়ত্ত সংস্থার সদর দপ্তর — স্ট্যাটিক জিকে-র তালিকা থেকে।',
     types: { fin: ['Bank / regulator', '#1565c0'], acad: ['Training academy', '#6a1b9a'], res: ['Research / health / defence', '#2e7d32'], gov: ['Constitutional & policy body', '#c62828'], psu: ['Public sector enterprise', '#ef6c00'] },
     pts: [
       ['Mumbai — RBI Central Office', 18.9322, 72.8360, 'Maharashtra', 'ভারতীয় রিজার্ভ ব্যাংক, ১ এপ্রিল ১৯৩৫ (প্রথমে কলকাতায়, ১৯৩৭-এ মুম্বই)। প্রথম ভারতীয় গভর্নর সি.ডি. দেশমুখ।', 'fin'],
@@ -42,7 +42,7 @@
   /* ---------- Famous battles with years ---------- */
   GEO.add({
     id: 'his-battles-gk', group: 'his-med', title: 'Famous Battles with Years', bn: 'বিখ্যাত যুদ্ধ ও সাল', world: true,
-    intro: 'Static GK-র "যুদ্ধ ও সাল" তালিকা এক ম্যাপে — প্রাচীন থেকে আধুনিক, ভারত ও বিশ্ব। কে কার বিরুদ্ধে, ফল কী — নোটে।',
+    intro: 'স্ট্যাটিক জিকে-র "যুদ্ধ ও সাল" তালিকা এক ম্যাপে — প্রাচীন থেকে আধুনিক, ভারত ও বিশ্ব। কে কার বিরুদ্ধে, ফল কী — নোটে।',
     types: { anc: ['Ancient', '#8d6e63'], med: ['Medieval / Mughal', '#c62828'], col: ['Colonial', '#1565c0'], mod: ['Modern & world', '#2e7d32'] },
     pts: [
       ['Hydaspes (Jhelum) — 326 BC', 32.9300, 73.7300, 'Punjab, Pakistan', 'আলেকজান্ডার বনাম পুরু (পোরাস)।', 'anc'],
@@ -78,7 +78,7 @@
   /* ---------- Monuments and their builders ---------- */
   GEO.add({
     id: 'cul-builders', group: 'cul-arch', title: 'Monuments & Their Builders', bn: 'স্থাপত্য ও নির্মাতা', world: false,
-    intro: 'কোন স্থাপত্য কে নির্মাণ করিয়েছিলেন — Static GK-র তালিকা ম্যাপে। ক্লিক করলে নির্মাতা ও বংশ।',
+    intro: 'কোন স্থাপত্য কে নির্মাণ করিয়েছিলেন — স্ট্যাটিক জিকে-র তালিকা ম্যাপে। ক্লিক করলে নির্মাতা ও বংশ।',
     types: { anc: ['Ancient & early medieval', '#8d6e63'], sul: ['Sultanate & Deccan', '#00897b'], mug: ['Mughal', '#c62828'], raj: ['Rajput & others', '#f9a825'], col: ['Colonial', '#1565c0'] },
     pts: [
       ['Sanchi Stupa', 23.4795, 77.7398, 'Madhya Pradesh', 'মূল স্তূপ অশোকের; তোরণ সাতবাহন যুগের।', 'anc'],

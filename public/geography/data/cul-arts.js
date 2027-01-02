@@ -22,7 +22,7 @@ GEO.add({
 
 GEO.add({
  id:'cul-dance-folk', group:'cul-arts', title:'Folk & Tribal Dances', bn:'লোক ও উপজাতি নৃত্য', world:false,
- intro:'রাজ্য অনুযায়ী লোকনৃত্য — পরীক্ষায় "কোন নাচ কোন রাজ্যের" প্রশ্ন সবচেয়ে বেশি আসে। "(state-wide)" লেখা থাকলে নাচটা পুরো রাজ্যের, পিনটা শুধু সাংস্কৃতিক কেন্দ্র।',
+ intro:'রাজ্য অনুযায়ী লোকনৃত্য — পরীক্ষায় "কোন নাচ কোন রাজ্যের" প্রশ্ন সবচেয়ে বেশি আসে। "(রাজ্য জুড়ে)" লেখা থাকলে নাচটা পুরো রাজ্যের, পিনটা শুধু সাংস্কৃতিক কেন্দ্র।',
  types:{north:['North','#e4572e'], west:['West','#f08a24'], central:['Central','#8d6e63'], east:['East','#2e86ab'], south:['South','#1f9d7a'], ne:['North-East','#7b2cbf']},
  pts:[
   ['Bhangra',31.634,74.873,'Punjab','(state-wide) Vigorous harvest dance of men at Baisakhi to the dhol; Majha region roots.','north'],
